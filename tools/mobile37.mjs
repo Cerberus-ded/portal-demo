@@ -70,6 +70,14 @@ const STEPS = [
   } },
   { name: "home-cookie", page: HOME, fresh: true }
 ];
+// Mastino's entrance doors, once they are in the catalogue: its first series with its models, and a door up close
+const MASTINO = join(site, "mastino", "covers.json");
+if (existsSync(MASTINO)) {
+  const first = CAT + "#vhodnye-" + Object.keys(JSON.parse(readFileSync(MASTINO, "utf8")))[0];
+  STEPS.splice(STEPS.findIndex((s) => s.name === "cat-search"), 0,
+    { name: "cat-mastino", page: first, full: true },
+    { name: "cat-mastino-viewer", page: first, run: () => document.querySelector(".model").click() });
+}
 
 for (const w of WIDTHS) {
   for (const st of STEPS) {
