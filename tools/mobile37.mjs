@@ -44,7 +44,7 @@ const STEPS = [
   { name: "cat-torex", page: CAT + "#vhodnye-TOREX-CYBER-PRO", full: true },
   { name: "cat-torex-viewer", page: CAT + "#vhodnye-TOREX-DELTA-PRO", run: () => document.querySelector(".model").click() },
   { name: "cat-torex-kit", page: CAT + "#vhodnye-TOREX-SNEGIR-ARCTIC", run: () => document.querySelector(".kit").scrollIntoView({ block: "start", behavior: "instant" }) },
-  { name: "cat-torex-opts", page: CAT + "#vhodnye-TOREX-DELTA-PRO", run: () => document.querySelector(".kit__opts").scrollIntoView({ block: "start", behavior: "instant" }) },
+  { name: "cat-torex-opts", page: CAT + "#vhodnye-TOREX-DELTA-PRO", run: () => { document.querySelectorAll(".kit__tab")[1].click(); document.querySelector(".kit__tabs").scrollIntoView({ block: "start", behavior: "instant" }); } },
   { name: "cat-vhodnye", page: CAT + "#vhodnye" },
   { name: "cat-search", page: CAT, run: async () => {
     document.getElementById("seekfield").click();

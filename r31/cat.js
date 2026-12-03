@@ -1488,10 +1488,39 @@
     sec.appendChild(text("p", "kit__lead", "Базовая комплектация — то, что входит в дверь серии " + item.name + ". Дополнительные опции — что можно поменять или добавить при заказе. Картинки и подписи из каталога фабрики " + item.brand + ", цену с выбранными опциями назовёт менеджер."));
     var cols = el("div", "kit__cols");
     var base = el("div", "kit__base"), opts = el("div", "kit__opts");
-    base.appendChild(text("h3", "kit__h", "Базовая комплектация"));
-    opts.appendChild(text("h3", "kit__h", "Дополнительные опции"));
     cols.appendChild(base);
     cols.appendChild(opts);
+    // переключатель «Базовая комплектация / Опции»: на экране одна часть, чтобы не листать обе (просьба владельца 03.12.2026)
+    var tabs = el("div", "kit__tabs"), panes = [[base, "Базовая комплектация"], [opts, "Опции"]];
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Комплектация серии");
+    var btns = panes.map(function (p, i) {
+      var b = text("button", "kit__tab", p[1]);
+      b.type = "button"; b.id = "kit-tab-" + i;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", "kit-pane-" + i);
+      p[0].id = "kit-pane-" + i;
+      p[0].setAttribute("role", "tabpanel");
+      p[0].setAttribute("aria-labelledby", b.id);
+      b.addEventListener("click", function () { showPane(i); });
+      b.addEventListener("keydown", function (ev) {
+        if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+        ev.preventDefault();
+        showPane(1 - i);
+        btns[1 - i].focus();
+      });
+      tabs.appendChild(b);
+      return b;
+    });
+    function showPane(i) {
+      panes.forEach(function (p, j) {
+        p[0].hidden = j !== i;
+        btns[j].setAttribute("aria-selected", j === i ? "true" : "false");
+        btns[j].tabIndex = j === i ? 0 : -1;
+      });
+    }
+    showPane(0);
+    sec.appendChild(tabs);
     sec.appendChild(cols);
     var wait = text("p", "kit__wait", "Загружаем картинки из каталога фабрики…");
     sec.appendChild(wait);
