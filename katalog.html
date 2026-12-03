@@ -1335,7 +1335,12 @@ mark.legal-fill { background: color-mix(in oklab, var(--color-accent) 22%, trans
 .kit__cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
 .kit__base, .kit__opts { columns: 3 300px; column-gap: var(--space-2xl); min-width: 0; }
 .kit__base > *, .kit__opts > * { break-inside: avoid; margin-bottom: var(--space-lg); }
-.kit__base > .kit__h, .kit__opts > .kit__h, .kit__models { column-span: all; }
+.kit__models { column-span: all; }
+.kit__tabs { display: flex; flex-wrap: wrap; gap: 0 var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.kit__tab { min-height: 44px; padding: 0 var(--space-md); margin-bottom: -1px; background: none; border: 0; border-bottom: 2px solid transparent; font: inherit; font-size: var(--text-md); font-weight: 600; color: var(--color-muted); cursor: pointer; }
+.kit__tab:hover { color: var(--color-ink); }
+.kit__tab:focus-visible { outline: 2px solid var(--color-mat-accent); outline-offset: -2px; }
+.kit__tab[aria-selected="true"] { color: var(--color-ink); border-bottom-color: var(--color-accent); }
 .kit__h { font-size: var(--text-xl); font-weight: 600; padding-bottom: var(--space-xs); border-bottom: 2px solid var(--color-accent); }
 .kit__models { margin-top: calc(-1 * var(--space-xs)); font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
 .kit__cat { margin-top: var(--space-xs); margin-bottom: var(--space-xs); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
@@ -3761,10 +3766,39 @@ window.PortalSeek = function (o) {
     sec.appendChild(text("p", "kit__lead", "Базовая комплектация — то, что входит в дверь серии " + item.name + ". Дополнительные опции — что можно поменять или добавить при заказе. Картинки и подписи из каталога фабрики " + item.brand + ", цену с выбранными опциями назовёт менеджер."));
     var cols = el("div", "kit__cols");
     var base = el("div", "kit__base"), opts = el("div", "kit__opts");
-    base.appendChild(text("h3", "kit__h", "Базовая комплектация"));
-    opts.appendChild(text("h3", "kit__h", "Дополнительные опции"));
     cols.appendChild(base);
     cols.appendChild(opts);
+    // переключатель «Базовая комплектация / Опции»: на экране одна часть, чтобы не листать обе (просьба владельца 03.12.2026)
+    var tabs = el("div", "kit__tabs"), panes = [[base, "Базовая комплектация"], [opts, "Опции"]];
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Комплектация серии");
+    var btns = panes.map(function (p, i) {
+      var b = text("button", "kit__tab", p[1]);
+      b.type = "button"; b.id = "kit-tab-" + i;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", "kit-pane-" + i);
+      p[0].id = "kit-pane-" + i;
+      p[0].setAttribute("role", "tabpanel");
+      p[0].setAttribute("aria-labelledby", b.id);
+      b.addEventListener("click", function () { showPane(i); });
+      b.addEventListener("keydown", function (ev) {
+        if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+        ev.preventDefault();
+        showPane(1 - i);
+        btns[1 - i].focus();
+      });
+      tabs.appendChild(b);
+      return b;
+    });
+    function showPane(i) {
+      panes.forEach(function (p, j) {
+        p[0].hidden = j !== i;
+        btns[j].setAttribute("aria-selected", j === i ? "true" : "false");
+        btns[j].tabIndex = j === i ? 0 : -1;
+      });
+    }
+    showPane(0);
+    sec.appendChild(tabs);
     sec.appendChild(cols);
     var wait = text("p", "kit__wait", "Загружаем картинки из каталога фабрики…");
     sec.appendChild(wait);
