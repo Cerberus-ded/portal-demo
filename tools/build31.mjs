@@ -159,11 +159,25 @@ function loadTorex() {
 //    any?, fin?: { m, p, i: colour ids }, more?: ["what else can be ordered"], models: [{ code: "MS-…", title, on? }] }]
 // fin: the series' colours outside (m metal, p panel) and inside (i), squares from web/<dir>/colors.json and swatch/<id>.webp
 // kit: web/<dir>/kit/<slug>.json, the same as Torex's (what the door is made of, the panels' patterns, the options), no prices
+// rows «Основной замок, тип» go under a group «Основной замок» as «Тип»; the row «Основной замок» itself becomes its «Модель»
+function groupRows(specs) {
+  const heads = new Set(specs.map(([k]) => (/^(.+?), /.exec(k) || [])[1]).filter(Boolean)), out = [], seen = new Set();
+  const head = (g) => { if (!seen.has(g)) { seen.add(g); out.push([g, null]); } };
+  for (const [k, v, l] of specs) {
+    const m = /^(.+?), (.+)$/.exec(k);
+    if (heads.has(k)) { head(k); out.push(["Модель", v, l]); }
+    else if (m && heads.has(m[1])) { head(m[1]); out.push([m[2].charAt(0).toUpperCase() + m[2].slice(1), v, l]); }
+    else out.push([k, v, l]);
+  }
+  return out;
+}
 const loadEntry = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => {
   const kp = "web/" + dir + "/kit/" + c.slug + ".json";
   const kit = existsSync(join(root, kp)) ? JSON.parse(R(kp)) : null;
+  // status: the factory's own page for the series is not finished yet («раздел в разработке»)
   return { slug: c.slug, name: c.name, url: c.url || "", styles: [], coat: [], about: c.about || "",
-    specs: kit && kit.specs && kit.specs.length ? kit.specs : c.specs || [], any: !!c.any, kit, fin: c.fin || null, more: kit ? null : c.more,
+    specs: kit && kit.specs && kit.specs.length ? kit.specs : groupRows(c.specs || []), any: !!c.any, kit, fin: c.fin || null, more: kit ? null : c.more,
+    note: c.status ? "Новинка: страница серии у фабрики ещё в разработке, состав и цвета уточнит менеджер." : null,
     f: { kind: [].concat(c.kind || []), lock: [].concat(c.lock || []) },
     vars: c.models.map((m) => ({ name: m.title, code: m.code, on: m.on || (c.any ? "пример дизайна: снаружи и изнутри" : undefined) })) };
 });
@@ -238,6 +252,7 @@ for (const fab of FACTORIES) {
     if (own || c.about) item.about = own || c.about;
     if (c.specs.length) item.specs = c.specs;
     if (c.more && c.more.length) item.more = c.more;
+    if (c.note) item.specNote = [c.note];
     if (c.kit) {
       item.kit = 1;
       // сноски таблицы: «* с доплатой» у размеров — это размер под заказ, цену не пишем

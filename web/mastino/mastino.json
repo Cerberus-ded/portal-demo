@@ -1,0 +1,3305 @@
+[
+ {
+  "slug": "home-eco",
+  "name": "ХОУМ ЭКО",
+  "url": "https://mastino.ru/products/home_eco",
+  "kind": "Квартирные",
+  "lock": "Механические",
+  "about": "Разумная экономия без потерь.",
+  "specs": [
+   [
+    "Толщина металла",
+    "короб 1,4 мм с ППП / полотно 1 мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "цельнокатаный 80 мм / наличник 50 мм"
+   ],
+   [
+    "Петли",
+    "2 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 60 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "пенополистирол"
+   ],
+   [
+    "Уплотнитель",
+    "2-х контурный трубчатый / 2 по периметру короба"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя МДФ 10 мм / внутренняя МДФ 6 мм / лист металла"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Ручка",
+    "0826 (хром)"
+   ],
+   [
+    "Глазок",
+    "обзор 180°"
+   ],
+   [
+    "Ночная задвижка",
+    "опция"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050 мм / Ширина: 860, 960 мм"
+   ],
+   [
+    "Основной замок",
+    "МАСТИНО T-32"
+   ],
+   [
+    "Основной замок, тип",
+    "цилиндровый"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Основной замок, бэксет",
+    "68 мм"
+   ],
+   [
+    "Дополнительный замок",
+    "МАСТИНО T 37/S6"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Дополнительный замок, бэксет",
+    "68 мм"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-HOME-ECO",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar"
+   ],
+   "p": [],
+   "i": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "mokko",
+    "latte",
+    "belyy-soft",
+    "belyy-larche",
+    "byanko-larche",
+    "dub-belyy-skandinavskiy",
+    "dub-seryy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-shale-naturalnyy",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-temnyy",
+    "grafit-soft",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл",
+   "Материал внутренней отделки: Металл или МДФ",
+   "Фурнитура: Хром 0826, Черная TOR mini",
+   "Ночная задвижка (опция для Хром)"
+  ]
+ },
+ {
+  "slug": "family-eco",
+  "name": "ФЭМЕЛИ ЭКО",
+  "url": "https://mastino.ru/products/Family_eco",
+  "kind": "Квартирные",
+  "lock": "Механические",
+  "about": "Надежность и уверенность без лишних слов.",
+  "specs": [
+   [
+    "Толщина металла",
+    "короб 1,4 мм с ППП / полотно 1 мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "цельнокатаный 104 мм / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "2 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 70 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "пенополистирол"
+   ],
+   [
+    "Уплотнитель",
+    "2-х контурный трубчатый / 2 по периметру короба"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя МДФ 10 мм / внутренняя МДФ 6 мм / лист металла"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Ручка",
+    "0883 (хром)"
+   ],
+   [
+    "Глазок",
+    "обзор 180°"
+   ],
+   [
+    "Ночная задвижка",
+    "опция"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050, 2100 мм / Ширина: 860, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "МАСТИНО T-32"
+   ],
+   [
+    "Основной замок, тип",
+    "цилиндровый"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Основной замок, бэксет",
+    "68 мм"
+   ],
+   [
+    "Дополнительный замок",
+    "МАСТИНО T 37/S6"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Дополнительный замок, бэксет",
+    "68 мм"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-FAMILY-ECO",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "oreh-krem-soft",
+    "oreh-muss-soft",
+    "yasen-zolotistyy",
+    "dub-pesochnyy",
+    "dub-shale-naturalnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-belyy-skandinavskiy",
+    "byanko-larche",
+    "belyy-larche",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "okean-strong",
+    "avokado",
+    "kampari-strong",
+    "holst-vulkanicheskiy",
+    "potal",
+    "mokko",
+    "latte",
+    "belyy-soft",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "emal-moloko",
+    "emal-belosnezhnaya",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "dub-seryy",
+    "karamel",
+    "oreh-greckiy",
+    "venge",
+    "shokolad-larche",
+    "dub-konyak",
+    "chernyy-matovyy"
+   ],
+   "i": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar",
+    "potal",
+    "mokko",
+    "latte",
+    "emal-kapuchino",
+    "emal-svetlo-seraya",
+    "emal-moloko",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-galifaks-grey",
+    "dub-galifaks-medovyy",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "oreh-krem-soft",
+    "oreh-muss-soft",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "holst-vulkanicheskiy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "dub-seryy",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: Металл или МДФ",
+   "Фурнитура: Хром 0883, Черная TOR mini",
+   "Ночная задвижка (опция для Хром)",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "family-mass",
+  "name": "ФЭМЕЛИ МАСС",
+  "url": "https://mastino.ru/products/Family_mass",
+  "kind": "Квартирные",
+  "lock": "Механические",
+  "about": "Надежная защита для самых важных.",
+  "specs": [
+   [
+    "Толщина металла",
+    "короб 1,4 мм с ППП/ полотно 1,4 мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "цельнокатаный 104 мм / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "2 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 70 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "жесткий вспененный пенополиуретан"
+   ],
+   [
+    "Уплотнитель",
+    "2-х контурный трубчатый / 2 по периметру короба"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя МДФ 10 мм / внутренняя МДФ 10 мм / ПВХ покрытие"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Ручка",
+    "0883 (хром)"
+   ],
+   [
+    "Глазок",
+    "обзор 180°"
+   ],
+   [
+    "Ночная задвижка",
+    "платная опция"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050, 2100 мм / Ширина: 860, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "Guardian 32.11"
+   ],
+   [
+    "Основной замок, тип",
+    "цилиндровый"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "15,8 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Основной замок, количество оборотов",
+    "2"
+   ],
+   [
+    "Дополнительный замок",
+    "Guardian 30.01"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "15,8 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Дополнительный замок, количество оборотов",
+    "2"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-FAMILY-MASS",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "oreh-krem-soft",
+    "oreh-muss-soft",
+    "yasen-zolotistyy",
+    "dub-pesochnyy",
+    "dub-shale-naturalnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "okean-strong",
+    "avokado",
+    "kampari-strong",
+    "potal",
+    "mokko",
+    "latte",
+    "emal-kapuchino",
+    "emal-svetlo-seraya",
+    "emal-moloko",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "dub-seryy",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy"
+   ],
+   "i": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar",
+    "potal",
+    "mokko",
+    "latte",
+    "belyy-soft",
+    "byanko-larche",
+    "belyy-larche",
+    "emal-belosnezhnaya",
+    "emal-moloko",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "dub-belyy-skandinavskiy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "oreh-krem-soft",
+    "oreh-muss-soft",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "dub-seryy",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: Металл или МДФ",
+   "Фурнитура: Хром 0883, Черная TOR mini",
+   "Ночная задвижка (опция для Хром)",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "family-bs",
+  "name": "ФЭМЕЛИ БС",
+  "url": "https://mastino.ru/products/Family_bs",
+  "kind": "Квартирные",
+  "lock": "Механические",
+  "about": "Дверь, которая бережет моменты счастья.",
+  "specs": [
+   [
+    "Толщина металла",
+    "короб 1,4 мм с ППП/ полотно 1,4 мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "цельнокатаный 104 мм / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "2 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 70 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "Базальтовая плита (110 кг/куб.м)"
+   ],
+   [
+    "Уплотнитель",
+    "2-х контурный трубчатый / 2 по периметру короба"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя МДФ 10 мм / внутренняя МДФ 10 мм / ПВХ покрытие"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Ручка",
+    "0883 (хром)"
+   ],
+   [
+    "Глазок",
+    "обзор 180°"
+   ],
+   [
+    "Ночная задвижка",
+    "опция"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050, 2100 мм / Ширина: 860, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "Guardian 32.11"
+   ],
+   [
+    "Основной замок, тип",
+    "цилиндровый"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "15,8 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Основной замок, количество оборотов",
+    "2"
+   ],
+   [
+    "Дополнительный замок",
+    "Guardian 30.01"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "15,8 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Дополнительный замок, количество оборотов",
+    "2"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-FAMILY-BS",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "yasen-zolotistyy",
+    "dub-pesochnyy",
+    "dub-shale-naturalnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "byanko-larche",
+    "belyy-larche",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "okean-strong",
+    "avokado",
+    "kampari-strong",
+    "potal",
+    "mokko",
+    "latte",
+    "emal-kapuchino",
+    "emal-svetlo-seraya",
+    "emal-moloko",
+    "emal-belosnezhnaya",
+    "dub-belyy-skandinavskiy",
+    "belyy-soft",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "dub-seryy",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy"
+   ],
+   "i": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar",
+    "potal",
+    "mokko",
+    "latte",
+    "emal-kapuchino",
+    "emal-moloko",
+    "emal-svetlo-seraya",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-galifaks-grey",
+    "dub-galifaks-medovyy",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "oreh-krem-soft",
+    "oreh-muss-soft",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "dub-seryy",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: Металл или МДФ",
+   "Ручка: Хром 0883, Черная TOR mini",
+   "Ночная задвижка (опция для Хром)",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "trust-eco",
+  "name": "ТРАСТ ЭКО",
+  "url": "https://mastino.ru/products/Trust_eco",
+  "kind": "Квартирные",
+  "lock": "Механические",
+  "about": "Стандарт безопасности нового поколения.",
+  "specs": [
+   [
+    "Толщина металла",
+    "короб 1,4 мм с ППП/ полотно 1 мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "цельнокатаный 104 мм / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "2 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 90 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "пенополистирол"
+   ],
+   [
+    "Уплотнитель",
+    "3-х контурный трубчатый / 2 по периметру короба + 1 по полотну"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя МДФ 10 мм / внутренняя МДФ 10 мм"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Глазок",
+    "обзор 180°"
+   ],
+   [
+    "Ночная задвижка",
+    "опция"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050 мм / Ширина: 860, 960 мм"
+   ],
+   [
+    "Основной замок",
+    "МАСТИНО Т-32"
+   ],
+   [
+    "Основной замок, тип",
+    "цилиндровый"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Дополнительный замок",
+    "МАСТИНО Т 37/S6"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "16 мм"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-TRUST-ECO",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "yasen-zolotistyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "dub-shale-naturalnyy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "chernyy-matovyy",
+    "shokolad-larche",
+    "venge",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "okean-strong",
+    "avokado",
+    "kampari-strong",
+    "emal-kapuchino",
+    "emal-svetlo-seraya",
+    "emal-moloko",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "byanko-larche",
+    "belyy-larche",
+    "potal",
+    "dub-belyy-skandinavskiy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "dub-seryy",
+    "dub-konyak",
+    "oreh-greckiy",
+    "karamel",
+    "latte",
+    "mokko"
+   ],
+   "i": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar",
+    "potal",
+    "mokko",
+    "latte",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "dub-seryy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy",
+    "oreh-krem-soft",
+    "oreh-muss-soft"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: Металл или МДФ",
+   "Фурнитура: Хром 0593, Хром TOR, Сатин TOR, Черная TOR",
+   "Ночная задвижка (опция для Хром)",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "trust-mass",
+  "name": "ТРАСТ МАСС",
+  "url": "https://mastino.ru/products/Trust_mass",
+  "kind": "Квартирные",
+  "lock": "Механические",
+  "about": "Профессиональная забота о комфорте и безопасности.",
+  "specs": [
+   [
+    "Толщина металла",
+    "Короб 1,4 мм с ППП/ полотно 1,4 мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "цельнокатаный 104 мм / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "3 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 90 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "базальтовая плита 110 кг/м³"
+   ],
+   [
+    "Уплотнитель",
+    "3-х контурный трубчатый /2 по периметру короба / 1 по периметру полотна"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя МДФ 10 мм / внутренняя МДФ 16 мм / ПВХ покрытие"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Глазок",
+    "обзор 180°"
+   ],
+   [
+    "Ночная задвижка",
+    "есть"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050, 2100 мм / Ширина: 860, 880, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "Guardian 32.11"
+   ],
+   [
+    "Основной замок, тип",
+    "цилиндровый"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "15,8 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Основной замок, количество оборотов",
+    "2"
+   ],
+   [
+    "Дополнительный замок",
+    "Guardian 30.01"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "15,8 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Дополнительный замок, количество оборотов",
+    "2"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-TRUST-MASS",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "yasen-zolotistyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "dub-shale-naturalnyy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "chernyy-matovyy",
+    "shokolad-larche",
+    "venge",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "okean-strong",
+    "avokado",
+    "kampari-strong",
+    "emal-kapuchino",
+    "emal-svetlo-seraya",
+    "emal-moloko",
+    "belyy-soft",
+    "emal-belosnezhnaya",
+    "byanko-larche",
+    "belyy-larche",
+    "potal",
+    "dub-belyy-skandinavskiy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "dub-seryy",
+    "dub-konyak",
+    "oreh-greckiy",
+    "karamel",
+    "latte",
+    "mokko"
+   ],
+   "i": [
+    "potal",
+    "mokko",
+    "latte",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "dub-seryy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy",
+    "oreh-krem-soft",
+    "oreh-muss-soft"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: МДФ",
+   "Декоративный элемент стекло: Si-2 Matelac silver Grey, Si-2 Lakobel White, Si-4 Matelac silver Bronze, Si-2 Matelac silver Bronze, Si-3 Lakobel White, Si-2 Lakobel Black, Si-2 Matelac silver clear, Si-2 Mirox Grey, Si-3 Mirox, Si-3 Matelac silver Grey, Si-3 Matelac silver clear, Si-4 Lakobel White, Si-3 Matelac silver Bronze, Si-3 Lakobel Black, Si-4 Lakobel Black, Si-4 Matelac silver Grey, Si-4 Mirox Grey, Si-4 Matelac silver clear",
+   "Фурнитура: Хром 0593, Хром TOR, Сатин TOR, Черная TOR",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "mega",
+  "name": "МЕГА МАСС",
+  "url": "https://mastino.ru/products/door32",
+  "kind": "Квартирные",
+  "lock": "Механические",
+  "about": "Для гостеприимных хозяев.",
+  "specs": [
+   [
+    "Толщина металла",
+    "Короб 1,4 мм с ППП рулонная холоднокатаная сталь"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "цельнокатаный 104 мм / наличник 70 мм"
+   ],
+   [
+    "Утепление короба / опция",
+    "в комплекте / при монтаже"
+   ],
+   [
+    "Петли",
+    "4 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "4 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 70 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "пенополистирол"
+   ],
+   [
+    "Уплотнитель",
+    "2-х контурный трубчатый / 2 по периметру короба"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя панель 10 мм / внутренняя панель МДФ 6 мм"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Ручка",
+    "0883 (хром)"
+   ],
+   [
+    "Глазок",
+    "обзор 180°"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050 мм/ Ширина: 1200, 1300 мм"
+   ],
+   [
+    "Основной замок",
+    "Border ЗВ 4-3/85Г"
+   ],
+   [
+    "Основной замок, тип",
+    "цилиндровый"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "15,8 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "22,8 мм"
+   ],
+   [
+    "Основной замок, количество оборотов",
+    "2"
+   ],
+   [
+    "Дополнительный замок",
+    "Border ЗВ 8-6/14"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "2 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "21 мм"
+   ],
+   [
+    "Дополнительный замок, количество оборотов",
+    "2"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-MEGA",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: вид изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "yasen-zolotistyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "dub-shale-naturalnyy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "grafit-soft",
+    "chernyy-matovyy",
+    "shokolad-larche",
+    "venge",
+    "gridzhio",
+    "oskuro",
+    "okean-strong",
+    "avokado",
+    "kampari-strong",
+    "holst-vulkanicheskiy",
+    "belyy-soft",
+    "emal-kapuchino",
+    "emal-svetlo-seraya",
+    "emal-moloko",
+    "emal-belosnezhnaya",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "dub-seryy",
+    "dub-konyak",
+    "oreh-greckiy",
+    "karamel",
+    "latte",
+    "mokko"
+   ],
+   "i": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar",
+    "mokko",
+    "latte",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "dub-seryy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-zolotistyy",
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "grafit-soft",
+    "holst-vulkanicheskiy",
+    "oskuro",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy",
+    "gridzhio"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: Металл или МДФ",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "city-lite",
+  "name": "СИТИ ЛАЙТ",
+  "url": "https://mastino.ru/products/City_lite",
+  "kind": "Квартирные",
+  "lock": "Механические",
+  "about": "Защита, которая вдохновляет.",
+  "specs": [
+   [
+    "Толщина металла",
+    "Короб 1,4 мм с ППП/ полотно 1 мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "115 мм / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "3 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 90 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "пенополистирол"
+   ],
+   [
+    "Уплотнитель",
+    "3 контура D-образного уплотнителя"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя МДФ 10 мм / внутренняя МДФ 6 мм"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Ручка",
+    "Н-0826"
+   ],
+   [
+    "Глазок",
+    "обзор 180°"
+   ],
+   [
+    "Ночная задвижка",
+    "есть"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050, 2100 мм/ Ширина: 880, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "Fuaro MDV25/C-60.85.3R16"
+   ],
+   [
+    "Основной замок, тип",
+    "цилиндровый"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "36 мм"
+   ],
+   [
+    "Основной замок, бэксет",
+    "60 мм"
+   ],
+   [
+    "Дополнительный замок",
+    "Fuaro MDV25/S-60.00.3R16 4key"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "36 мм"
+   ],
+   [
+    "Дополнительный замок, бэксет",
+    "60 мм"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-CITY-LITE",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "yasen-zolotistyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "dub-shale-naturalnyy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "chernyy-matovyy",
+    "shokolad-larche",
+    "venge",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "okean-strong",
+    "avokado",
+    "kampari-strong",
+    "emal-kapuchino",
+    "emal-svetlo-seraya",
+    "emal-moloko",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "byanko-larche",
+    "belyy-larche",
+    "potal",
+    "dub-belyy-skandinavskiy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "dub-konyak",
+    "temnyy-pepel",
+    "dub-seryy",
+    "karamel",
+    "oreh-greckiy",
+    "latte",
+    "mokko"
+   ],
+   "i": [
+    "potal",
+    "mokko",
+    "latte",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "dub-seryy",
+    "yasen-rivera-ays",
+    "yasen-rivera-krem",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy",
+    "oreh-krem-soft",
+    "oreh-muss-soft"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: МДФ",
+   "Фурнитура: Хром Н-0826, Хром TOR, Черная TOR",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "city-max",
+  "name": "СИТИ МАКС",
+  "url": "https://mastino.ru/products/City_max",
+  "kind": "Квартирные",
+  "lock": "Механические",
+  "about": "Безопасность и комфорт без границ.",
+  "specs": [
+   [
+    "Толщина металла",
+    "Короб 1,4 мм с ППП/ Полотно 1,4 мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "115 мм / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "3 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 90 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "Комбинированное ППС+базальтовая плита 110 кг/м³"
+   ],
+   [
+    "Уплотнитель",
+    "3 контура: 2 контура полиуретановых V-образных , 1контур - магнитный"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя МДФ 10 мм / внутренняя МДФ 10 мм / ПВХ покрытие"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть, круглый"
+   ],
+   [
+    "Ручка",
+    "Fuaro Red Line"
+   ],
+   [
+    "Глазок",
+    "обзор 180°"
+   ],
+   [
+    "Ночная задвижка",
+    "есть"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050,2100 мм / Ширина: 880, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "KALE 252/R"
+   ],
+   [
+    "Основной замок, тип",
+    "цилиндровый"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "37 мм"
+   ],
+   [
+    "Основной замок, бэксет",
+    "60 мм"
+   ],
+   [
+    "Дополнительный замок",
+    "KALE 257/L"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "35 мм"
+   ],
+   [
+    "Дополнительный замок, бэксет",
+    "60 мм"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-CITY-MAX",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "yasen-zolotistyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "dub-shale-naturalnyy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "chernyy-matovyy",
+    "shokolad-larche",
+    "venge",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "okean-strong",
+    "avokado",
+    "kampari-strong",
+    "emal-kapuchino",
+    "emal-svetlo-seraya",
+    "emal-moloko",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "dub-belyy-skandinavskiy",
+    "byanko-larche",
+    "belyy-larche",
+    "potal",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "dub-seryy",
+    "dub-konyak",
+    "oreh-greckiy",
+    "karamel",
+    "latte",
+    "mokko"
+   ],
+   "i": [
+    "potal",
+    "mokko",
+    "latte",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "dub-seryy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy",
+    "oreh-krem-soft",
+    "oreh-muss-soft"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: МДФ",
+   "Фурнитура: Черная Fuaro Red Line, Золото Fuaro Red Line, Сатин Fuaro Red Line, Черная Fuaro Red Line+ручка Армадилло, Золото Fuaro Red Line+ручка Армадилло, Сатин Fuaro Red Line+ручка Армадилло",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "city-lite-iq",
+  "name": "СИТИ ЛАЙТ АйКью",
+  "url": "https://mastino.ru/products/City_liteIQ",
+  "kind": "Квартирные",
+  "lock": "Электронный",
+  "about": "Мир инноваций и комфорта.",
+  "specs": [
+   [
+    "Толщина металла",
+    "Короб 1,4 мм с ППП/ полотно 1 мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "115 мм / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "3 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 90 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "Пенополистирол"
+   ],
+   [
+    "Уплотнитель",
+    "3 контура D-образного уплотнителя"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя МДФ 10 мм / внутренняя МДФ 6 мм"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Ручка",
+    "блок управления Apecs Smart"
+   ],
+   [
+    "Глазок",
+    "обзор 180°"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050, 2100 мм / Ширина: 880, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "Полуавтомат Apecs Smart SL-52-60/85/8001-BLM"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Дополнительный замок",
+    "Fuaro MDV25/S-60.00.3R16 4key"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "36 мм"
+   ],
+   [
+    "Дополнительный замок, бэксет",
+    "60 мм"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-CITY-LITE-IQ",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "yasen-zolotistyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "dub-shale-naturalnyy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "chernyy-matovyy",
+    "shokolad-larche",
+    "venge",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "okean-strong",
+    "avokado",
+    "kampari-strong",
+    "holst-vulkanicheskiy",
+    "emal-kapuchino",
+    "emal-svetlo-seraya",
+    "emal-moloko",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "dub-belyy-skandinavskiy",
+    "byanko-larche",
+    "belyy-larche",
+    "potal",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "dub-seryy",
+    "dub-konyak",
+    "oreh-greckiy",
+    "karamel",
+    "latte",
+    "mokko"
+   ],
+   "i": [
+    "potal",
+    "mokko",
+    "latte",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "dub-seryy",
+    "yasen-rivera-ays",
+    "yasen-rivera-krem",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "grafit-soft",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy",
+    "oreh-krem-soft",
+    "oreh-muss-soft"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: МДФ",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "city-max-iq",
+  "name": "СИТИ МАКС АйКью",
+  "url": "https://mastino.ru/products/City_maxIQ",
+  "kind": "Квартирные",
+  "lock": "Электронный",
+  "about": "Жизнь без ключей! На замке D301 внутреннюю тяговую ручку, при желании, можно разворачивать в горизонтальное положение (параллельно плоскости пола) , для комфортного и удобного закрывания/открывания.",
+  "specs": [
+   [
+    "Толщина металла",
+    "Короб 1,4 мм с ППП / короб 1,4 мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "115 мм / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "3 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "90 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "Комбинированное ППС+базальтовая плита 110 кг/м³"
+   ],
+   [
+    "Уплотнитель",
+    "3 контура: 2 контура полиуретановых V-образных , 1 контур - магнитный"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя МДФ 10 мм / внутренняя МДФ 10 мм / ПВХ покрытие"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "нет"
+   ],
+   [
+    "Ручка",
+    "Привод от блока управления"
+   ],
+   [
+    "Глазок",
+    "видеоглазок"
+   ],
+   [
+    "Ночная задвижка",
+    "есть в составе электронного замка"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050, 2100 мм / Ширина: 880, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "Автоматический электронный замок с видеоглазком Sanyo (D301)"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "18 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "20 мм"
+   ],
+   [
+    "Дополнительный замок",
+    "KALE 257/L"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "16 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "35 мм"
+   ],
+   [
+    "Дополнительный замок, бэксет",
+    "60 мм"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-CITY-MAX-IQ",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "yasen-zolotistyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "dub-shale-naturalnyy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "beton-seryy",
+    "beton-temnyy",
+    "beton-grafit",
+    "chernyy-matovyy",
+    "shokolad-larche",
+    "venge",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "okean-strong",
+    "avokado",
+    "kampari-strong",
+    "emal-kapuchino",
+    "emal-svetlo-seraya",
+    "emal-moloko",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "byanko-larche",
+    "belyy-larche",
+    "potal",
+    "dub-belyy-skandinavskiy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "dub-seryy",
+    "dub-konyak",
+    "oreh-greckiy",
+    "karamel",
+    "latte",
+    "mokko"
+   ],
+   "i": [
+    "potal",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "dub-seryy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "grafit-soft",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy",
+    "oreh-krem-soft",
+    "oreh-muss-soft",
+    "latte",
+    "mokko"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: МДФ",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "city-integra-iq",
+  "name": "СИТИ ИНТЕГРА АйКью",
+  "url": "https://mastino.ru/products/City_integraIQ",
+  "kind": "Квартирные",
+  "lock": "Электронный",
+  "about": "Новинка. Элегантность и комфорт в каждом движении.",
+  "specs": [
+   [
+    "Толщина металла",
+    "1,4 мм/1,4 мм с ППП рулонная холоднокатаная сталь"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "115 мм / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "3 шт. / на упорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "100 мм"
+   ],
+   [
+    "Наполнение полотна",
+    "Комбинированное ППС+базальтовая плита 110 кг/м³"
+   ],
+   [
+    "Уплотнитель",
+    "3 контура: 2 контура полиуретановых V-образных , 1 контур - магнитный"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя МДФ 10 мм / внутренняя МДФ 10 мм / ПВХ покрытие"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "нет"
+   ],
+   [
+    "Ручка",
+    "интегрированная"
+   ],
+   [
+    "Глазок",
+    "видеоглазок"
+   ],
+   [
+    "Ночная задвижка",
+    "есть в составе электронного замка"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050, 2100 мм / Ширина: 880, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "SANYO D600"
+   ],
+   [
+    "Основной замок, тип",
+    "Автоматический электронный замок с видеоглазком"
+   ],
+   [
+    "Основной замок, Способ открывания",
+    "5 способов открывания: цифровой пароль, RFID-карта, отпечаток пальца, механический ключ, приложение"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-CITY-INTEGRA-IQ",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [],
+   "p": [],
+   "i": [
+    "potal",
+    "mokko",
+    "latte",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "dub-seryy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy",
+    "oreh-krem-soft",
+    "oreh-muss-soft"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: МДФ",
+   "Материал внутренней отделки: МДФ",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "termo-lite",
+  "name": "ТЕРМО ЛАЙТ",
+  "url": "https://mastino.ru/products/Termo_lite",
+  "kind": "Уличные",
+  "lock": "Механические",
+  "about": "Современная защита от холода.",
+  "specs": [
+   [
+    "Толщина металла",
+    "Короб 1,4 мм с ППП/ полотно 1мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "цельнокатаный 143 мм, с терморазрывом / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "2 шт. / на опорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 104 мм, с терморазрывом"
+   ],
+   [
+    "Наполнение полотна",
+    "слой тепло-звукоизолирующего материала пенополистирол"
+   ],
+   [
+    "Уплотнитель",
+    "3-х контурный D-образный по периметру короба"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя панель МДФ 10 мм / внутренняя МДФ 6мм / ПВХ покрытие"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Ручка",
+    "ручка Н-0593"
+   ],
+   [
+    "Порог",
+    "накладной / нержавеющая сталь (опция)"
+   ],
+   [
+    "Ночная задвижка",
+    "есть"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050, 2100 мм / Ширина: 880, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "Guardian 32.11"
+   ],
+   [
+    "Основной замок, тип",
+    "цилиндровый"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "15.8 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Основной замок, количество оборотов",
+    "2"
+   ],
+   [
+    "Дополнительный замок",
+    "Guardian 30.01"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "15,8 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Дополнительный замок, количество оборотов",
+    "2"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-TERMO-LITE",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "kashemir-soft",
+    "lebedinyy-puh",
+    "temnyy-pepel"
+   ],
+   "i": [
+    "potal",
+    "mokko",
+    "latte",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "yasen-zolotistyy",
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-shale-naturalnyy",
+    "dub-galifaks-grey",
+    "dub-seryy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: МДФ",
+   "Фурнитура: Хром Н-0593, Черная Fuaro Red Line, Сатин Fuaro Red Line, Золото Fuaro Red Line, Сатин TOR, Черная TOR, Черная Fuaro Red Line+ручка Армадилло, Золото Fuaro Red Line+ручка Армадилло, Сатин Fuaro Red Line+ручка Армадилло",
+   "Накладной порог (нержавеющая сталь)"
+  ]
+ },
+ {
+  "slug": "termo-split",
+  "name": "ТЕРМО СПЛИТ",
+  "url": "https://mastino.ru/products/Termo_split",
+  "kind": "Уличные",
+  "lock": "Механические",
+  "about": "Технологии, сохраняющие тепло. С технологией терморазрыва.",
+  "specs": [
+   [
+    "Толщина металла",
+    "Короб 1,4 мм с ППП/ полотно 1,4 мм (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "цельнокатаный 143 мм, с терморазрывом / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "3 шт. / на опорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 104 мм, с терморазрывом"
+   ],
+   [
+    "Наполнение полотна",
+    "слой тепло-звукоизолирующего материала базальтовая плита / пенополистирол"
+   ],
+   [
+    "Уплотнитель",
+    "3-х контурный трубчатый / 3 по периметру короба"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя декоративная панель МДФ 10 мм / внутренняя МДФ 10мм / ПВХ покрытие"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Ручка",
+    "ручка Н-0593"
+   ],
+   [
+    "Порог",
+    "накладной / нержавеющая сталь"
+   ],
+   [
+    "Ночная задвижка",
+    "есть"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050, 2100 мм / Ширина: 880, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "Guardian 30.11"
+   ],
+   [
+    "Основной замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "15.8 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Основной замок, количество оборотов",
+    "2"
+   ],
+   [
+    "Дополнительный замок",
+    "Guardian 30.01"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "15,8 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Дополнительный замок, количество оборотов",
+    "2"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-TERMO-SPLIT",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "kashemir-soft",
+    "lebedinyy-puh",
+    "temnyy-pepel"
+   ],
+   "i": [
+    "potal",
+    "latte",
+    "mokko",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "yasen-zolotistyy",
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "dub-galifaks-medovyy",
+    "dub-pesochnyy",
+    "dub-shale-naturalnyy",
+    "dub-galifaks-grey",
+    "dub-seryy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: МДФ",
+   "Фурнитура: Хром Н-0593, Черная Fuaro Red Line, Сатин Fuaro Red Line, Золото Fuaro Red Line, Сатин TOR, Черная TOR, Черная Fuaro Red Line+ручка Армадилло, Золото Fuaro Red Line+ручка Армадилло, Сатин Fuaro Red Line+ручка Армадилло"
+  ]
+ },
+ {
+  "slug": "termo-split-iq",
+  "name": "ТЕРМО СПЛИТ АйКью",
+  "url": "https://mastino.ru/products/Termo_split_iq",
+  "kind": "Уличные",
+  "lock": "Электронный",
+  "about": "Новинка 2026. На замке D502 внутреннюю тяговую ручку, при желании, можно разворачивать в горизонтальное положение (параллельно плоскости пола) , для комфортного и удобного закрывания/открывания.",
+  "specs": [
+   [
+    "Толщина металла",
+    "короб 1,4 мм с ППП / полотно 1,4 мм с ППП (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "цельнокатаный 143 мм, с терморазрывом / наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "3 шт. / на опорных подшипниках"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт. / с петлевой стороны"
+   ],
+   [
+    "Полотно",
+    "цельногнутое 104 мм, с терморазрывом"
+   ],
+   [
+    "Наполнение полотна",
+    "слой тепло-звукоизолирующего материала: пенополистирол+базальтовая плита"
+   ],
+   [
+    "Уплотнитель",
+    "3-х контурный трубчатый / 3 по периметру короба"
+   ],
+   [
+    "Декоративная панель",
+    "внутренняя МДФ 10мм / ПВХ покрытие"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Ручка",
+    "Тяговая ручка"
+   ],
+   [
+    "Порог",
+    "накладной / нержавеющая сталь"
+   ],
+   [
+    "Ночная задвижка",
+    "есть"
+   ],
+   [
+    "Размеры",
+    "Высота: 2050, 2100 мм / Ширина: 880, 960, 1000 мм"
+   ],
+   [
+    "Основной замок",
+    "SANYO D502"
+   ],
+   [
+    "Основной замок, тип",
+    "электронный"
+   ],
+   [
+    "Основной замок, Способ открывания",
+    "6 способов открывания: цифровой пароль, RFID-карта, отпечаток пальца, механический ключ, приложение, сканер лица"
+   ],
+   [
+    "Дополнительный замок",
+    "Guardian 32.01"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "цилиндровый"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "4 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "15.8 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Дополнительный замок, бэксет",
+    "65 мм"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-TERMO-SPLIT-IQ",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "kashemir-soft",
+    "lebedinyy-puh",
+    "temnyy-pepel"
+   ],
+   "i": [
+    "potal",
+    "mokko",
+    "latte",
+    "belyy-soft",
+    "emal-belosnezhnaya",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "dub-seryy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "dub-shale-naturalnyy",
+    "dub-pesochnyy",
+    "dub-galifaks-medovyy",
+    "dub-galifaks-grey",
+    "yasen-zolotistyy",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy",
+    "oreh-krem-soft",
+    "oreh-muss-soft"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: МДФ",
+   "Фурнитура: D502"
+  ]
+ },
+ {
+  "slug": "termo-split-st",
+  "name": "ТЕРМО СПЛИТ СТ (стеклопакет)",
+  "url": "https://mastino.ru/products/door45",
+  "kind": "Уличные",
+  "lock": "Механические",
+  "about": "Новинка 2026. Когда видно, что Вас ждут!",
+  "specs": [
+   [
+    "Толщина металла",
+    "Короб 1,4 мм с ППП/ полотно 1,4 мм (рулонная холоднокатаная сталь)"
+   ],
+   [
+    "Покрытие металла",
+    "порошково-полимерное"
+   ],
+   [
+    "Короб",
+    "цельнокатаный 143 мм, с терморазрывом/ наличник 70 мм"
+   ],
+   [
+    "Петли",
+    "3 шт. / на опорных шарнирах"
+   ],
+   [
+    "Противосъёмные ригели",
+    "2 шт./ с петлевой стороны"
+   ],
+   [
+    "Наполнение полотна",
+    "слой тепло-звукоизолирующего материала базальтовая плита/ пенополистирол"
+   ],
+   [
+    "Уплотнитель",
+    "3-х контурный трубчатый/ 3 по периметру короба"
+   ],
+   [
+    "Декоративная панель",
+    "внешняя декоративная панель МДФ 10 мм / внутренний МДФ 10 мм/ ПВХ покрытие"
+   ],
+   [
+    "Механизм регулировки притвора полотна",
+    "есть"
+   ],
+   [
+    "Ручка",
+    "ручка Н-0593"
+   ],
+   [
+    "Порог",
+    "накладной/ нержавеющая сталь"
+   ],
+   [
+    "Ночная задвижка",
+    "есть"
+   ],
+   [
+    "Размеры",
+    "Высота 2050, 2070, 2100 мм (нестандартная высота 2150, 2200, 2250, 2300 мм) / Ширина 880, 960 мм (нестандартная ширина 1000 мм)"
+   ],
+   [
+    "Основной замок",
+    "Гардиан 30.11"
+   ],
+   [
+    "Основной замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Основной замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Основной замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Основной замок, диаметр ригелей",
+    "15,8 мм"
+   ],
+   [
+    "Основной замок, вылет ригелей",
+    "26 мм"
+   ],
+   [
+    "Дополнительный замок",
+    "Гардиан 30.01"
+   ],
+   [
+    "Дополнительный замок, тип",
+    "сувальдный"
+   ],
+   [
+    "Дополнительный замок, взломостойкость",
+    "3 класс"
+   ],
+   [
+    "Дополнительный замок, количество ригелей",
+    "3 шт."
+   ],
+   [
+    "Дополнительный замок, диаметр ригелей",
+    "15,8 мм"
+   ],
+   [
+    "Дополнительный замок, вылет ригелей",
+    "26 мм"
+   ]
+  ],
+  "any": true,
+  "models": [
+   {
+    "code": "MS-TERMO-SPLIT-ST",
+    "title": "Дизайн на выбор",
+    "on": "пример дизайна: снаружи и изнутри"
+   }
+  ],
+  "fin": {
+   "m": [
+    "shokolad-bukle",
+    "chernyy-muar-metallik",
+    "antracit-bukle",
+    "seryy-muar",
+    "korichnevyy-muar"
+   ],
+   "p": [
+    "kashemir-soft",
+    "lebedinyy-puh",
+    "temnyy-pepel"
+   ],
+   "i": [
+    "potal",
+    "latte",
+    "mokko",
+    "emal-belosnezhnaya",
+    "belyy-soft",
+    "emal-moloko",
+    "byanko-larche",
+    "belyy-larche",
+    "dub-belyy-skandinavskiy",
+    "emal-svetlo-seraya",
+    "emal-kapuchino",
+    "yasen-zolotistyy",
+    "oreh-muss-soft",
+    "oreh-krem-soft",
+    "dub-galifaks-medovyy",
+    "dub-pesochnyy",
+    "dub-shale-naturalnyy",
+    "dub-galifaks-grey",
+    "dub-seryy",
+    "yasen-rivera-krem",
+    "yasen-rivera-ays",
+    "beton-seryy",
+    "beton-grafit",
+    "beton-temnyy",
+    "lebedinyy-puh",
+    "kashemir-soft",
+    "temnyy-pepel",
+    "holst-vulkanicheskiy",
+    "grafit-soft",
+    "oskuro",
+    "gridzhio",
+    "avokado",
+    "okean-strong",
+    "kampari-strong",
+    "karamel",
+    "oreh-greckiy",
+    "dub-konyak",
+    "shokolad-larche",
+    "venge",
+    "chernyy-matovyy"
+   ]
+  },
+  "more": [
+   "Материал внешней отделки: Металл или МДФ",
+   "Материал внутренней отделки: МДФ",
+   "Фурнитура: Хром Н-0593, Черная Fuaro Red Line, Сатин Fuaro Red Line, Золото Fuaro Red Line, Сатин TOR, Черная TOR, Черная Fuaro Red Line+ручка Армадилло, Золото Fuaro Red Line+ручка Армадилло, Сатин Fuaro Red Line+ручка Армадилло",
+   "Нестандартные размеры: нестандартная высота 2150, 2200, 2250, 2300 мм; нестандартная ширина 1000 мм"
+  ],
+  "status": "раздел в разработке"
+ }
+]
