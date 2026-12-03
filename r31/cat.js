@@ -1,7 +1,8 @@
 (function () {
   "use strict";
   // Каталог салона «Портал», собранный заново. Сейчас в нём межкомнатные двери фабрик Лорд, Зодчий, Андора, Хамелеон, Адема и серия «Лайн», коллекциями,
-  // и входные двери Торекс сериями, квартирные и уличные: дизайн у серии любой на выбор, цена по запросу (item.any).
+  // и входные двери сериями, квартирные и уличные: у Торекса дизайн серии любой на выбор, цена по запросу (item.any).
+  // На фото входной двери она снаружи и изнутри рядом (item.pair): карточки и плитки моделей шире.
   // Этот файл и есть исходник скрипта каталога: tools/build31.mjs подставляет в него данные и админку.
   // Карточка коллекции показывает одну её модель. Внутри коллекции все модели: нажатие открывает дверь крупно.
   // Анимаций у дверей нет: карточка только приподнимается под курсором.
@@ -41,6 +42,11 @@
   // Коллекции фабрик: название, стиль, покрытия и характеристики с сайта фабрики, модели по порядку фабрики.
   // pack: папка фабрики и коллекция, где лежат фото моделей (lord/punta). cover: какая модель стоит на карточке.
   var ITEMS = /*DATA*/[];
+  // фабрики в фильтре раздела: сначала перечисленные выше, затем новые из данных по порядку сборки
+  SECTIONS.forEach(function (s) {
+    var b = s.facets[0];
+    if (b.id === "brand") ITEMS.forEach(function (i) { if (i.s === s.id && b.opts.indexOf(i.brand) < 0) b.opts.push(i.brand); });
+  });
 
   // ---- state ----
   var current = SECTIONS[0].id;
@@ -155,6 +161,8 @@
 
   // входные двери у фабрики делятся на квартирные и уличные (для частного дома): сначала квартирные
   var KINDS = [["Квартирные", "Квартирные двери"], ["Уличные", "Уличные двери для частного дома"]];
+  // входные двери фабрики называют сериями, межкомнатные — коллекциями
+  function series(i) { return i.s === "vhodnye"; }
   function kindOf(i) { return [].concat((i.f && i.f.kind) || [])[0] || ""; }
   function kindRank(i) {
     for (var k = 0; k < KINDS.length; k++) if (KINDS[k][0] === kindOf(i)) return k;
@@ -534,7 +542,7 @@
     }
 
     var list = found();
-    $("count").textContent = "Показано " + list.length + " из " + pool().length + " " + (pool().some(function (x) { return x.any; }) ? plural(pool().length, "серии", "серий", "серий") : plural(pool().length, "коллекции", "коллекций", "коллекций"));
+    $("count").textContent = "Показано " + list.length + " из " + pool().length + " " + (pool().some(series) ? plural(pool().length, "серии", "серий", "серий") : plural(pool().length, "коллекции", "коллекций", "коллекций"));
     if (!list.length) {
       grid.hidden = true; empty.hidden = false;
       empty.appendChild(text("h2", null, "Под эти фильтры ничего не подошло"));
@@ -548,7 +556,7 @@
 
     grid.hidden = false; empty.hidden = true;
     // входные двери: на фото серии две двери рядом, снаружи и изнутри, карточкам нужна ширина
-    grid.classList.toggle("grid--pair", list.some(function (x) { return x.any; }));
+    grid.classList.toggle("grid--pair", list.some(function (x) { return x.pair; }));
     var lastBrand = null, lastKind = null;
     list.forEach(function (item) {
       if (sortBy === "brand" && item.brand !== lastBrand) {
@@ -556,7 +564,7 @@
         var inBrand = list.filter(function (x) { return x.brand === item.brand; }).length;
         var group = el("div", "grid__group");
         group.appendChild(text("h2", null, item.brand));
-        group.appendChild(text("span", null, inBrand + " " + (item.any ? plural(inBrand, "серия", "серии", "серий") : plural(inBrand, "коллекция", "коллекции", "коллекций"))));
+        group.appendChild(text("span", null, inBrand + " " + (series(item) ? plural(inBrand, "серия", "серии", "серий") : plural(inBrand, "коллекция", "коллекции", "коллекций"))));
         grid.appendChild(group);
       }
       // внутри фабрики входных дверей: квартирные отдельно, уличные отдельно
@@ -569,7 +577,7 @@
         sub.appendChild(text("span", null, inKind + " " + plural(inKind, "серия", "серии", "серий")));
         grid.appendChild(sub);
       }
-      var card = el("article", item.any ? "card card--pair lift" : "card lift");
+      var card = el("article", item.pair ? "card card--pair lift" : "card lift");
       card.setAttribute("data-id", itemId(item));
       var pic = el("div", "pic");
       pic.appendChild(photo("pic__img", item, item.cover || 0, "c", item.vars[item.cover || 0].name + ", " + item.brand));
@@ -1087,7 +1095,7 @@
     function paint() {
       var item = st.item, x = item.vars[st.at], n = item.vars.length;
       name.textContent = x.name;
-      sub.textContent = item.brand + (item.any ? ", серия " : ", коллекция ") + item.name + (x.on ? " · на фото: " + x.on : "") + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
+      sub.textContent = item.brand + (series(item) ? ", серия " : ", коллекция ") + item.name + (x.on ? " · на фото: " + x.on : "") + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
       img.alt = "Дверь " + x.name + ", " + item.brand;
       hint.textContent = n > 1 ? "Соседние модели: стрелки или пальцем вбок." : "";
       // пока большой снимок едет, стоит маленький
@@ -1178,7 +1186,7 @@
     var n = item.vars.length;
 
     // назад в сетку раздела: на то же место и с теми же фильтрами, что были до открытия коллекции
-    var back = text("a", "btn btn--outline btn--mini detail__back", "← Назад к коллекциям");
+    var back = text("a", "btn btn--outline btn--mini detail__back", series(item) ? "← Назад к сериям" : "← Назад к коллекциям");
     back.href = "#" + current;
     back.addEventListener("click", function (ev) {
       if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
@@ -1194,17 +1202,19 @@
     top.appendChild(text("p", null, item.any ? "Дизайн любой на выбор · цена по запросу" : n + " " + plural(n, "модель", "модели", "моделей") + " · цена по запросу"));
     box.appendChild(top);
 
-    var cols = el("div", "coll");
+    // входная дверь (item.pair): фото рядом с заявкой, характеристики и цвета ниже во всю ширину, колонками,
+    // чтобы страница серии не тянулась узкой лентой (просьба владельца 03.12.2026)
+    var cols = el("div", item.pair ? "coll coll--pair" : "coll");
     var models = el("section", "coll__models");
     models.setAttribute("aria-labelledby", "models-h");
-    var hd = el("div", "variants__head"), h2 = text("h2", null, item.any ? "Пример дизайна" : "Модели коллекции");
+    var hd = el("div", "variants__head"), h2 = text("h2", null, item.any ? "Пример дизайна" : series(item) ? "Модели серии" : "Модели коллекции");
     h2.id = "models-h";
     hd.appendChild(h2);
-    hd.appendChild(text("span", "count", item.any ? "снаружи и изнутри, нажмите, чтобы рассмотреть" : "нажмите на дверь, чтобы рассмотреть"));
+    hd.appendChild(text("span", "count", item.pair ? "снаружи и изнутри, нажмите, чтобы рассмотреть" : "нажмите на дверь, чтобы рассмотреть"));
     models.appendChild(hd);
-    var ul = el("ul", item.any ? "models models--pair" : "models"), tiles = [];
+    var ul = el("ul", item.pair ? "models models--pair" : "models"), tiles = [];
     item.vars.forEach(function (x, i) {
-      var li = el("li"), b = el("button", item.any ? "model model--pair" : "model");
+      var li = el("li"), b = el("button", item.pair ? "model model--pair" : "model");
       b.type = "button";
       b.setAttribute("aria-pressed", i === selected ? "true" : "false");
       b.setAttribute("aria-label", "Рассмотреть крупно: " + x.name);
@@ -1218,13 +1228,14 @@
       tiles.push(b);
     });
     models.appendChild(ul);
-    if (item.fin) models.appendChild(finishes(item));
+    var finSec = item.fin ? finishes(item) : null;
+    if (finSec && !item.pair) models.appendChild(finSec);
     cols.appendChild(models);
 
     var side = el("div", "coll__side");
     var pick = el("div", "pick"), info = el("div", "pick__info");
     var tag = text("p", "pick__tag", item.any ? "Серия " + item.name : "Выбрана модель"), nm = text("p", "pick__name", "");
-    var fin = text("p", "pick__fin", item.brand + (item.any ? ([].concat(item.f.kind || []).indexOf("Уличные") >= 0 ? ", уличная входная дверь" : ", квартирная входная дверь") : ", коллекция " + item.name));
+    var fin = text("p", "pick__fin", item.brand + (item.any ? ([].concat(item.f.kind || []).indexOf("Уличные") >= 0 ? ", уличная входная дверь" : ", квартирная входная дверь") : (series(item) ? ", серия " : ", коллекция ") + item.name));
     info.appendChild(tag); info.appendChild(nm); info.appendChild(fin);
     pick.appendChild(info);
     // дизайн серии любой: так и говорим, цену называет менеджер
@@ -1250,12 +1261,23 @@
 
     // что фабрика пишет о коллекции
     var specs = el("section", "specs");
-    specs.appendChild(text("h2", null, item.any ? "О серии" : "О коллекции"));
+    specs.appendChild(text("h2", null, series(item) ? "О серии" : "О коллекции"));
     if (item.about) specs.appendChild(text("p", "specs__about", item.about));
-    var tbl = el("table"), tb = el("tbody");
+    // у входной двери таблица режется на части по группам («Полотно», «Короб»), части встают колонками;
+    // таблица без групп режется на три части поровну
+    var parts = item.pair ? el("div", "specs__cols") : null, tbl, tb, tb0, rowsIn = 0;
+    var total = 3 + (item.specs || []).length, per = parts && !(item.specs || []).some(function (p) { return p[1] === null; }) && total > 6 ? Math.ceil(total / 3) : 0;
+    function part() {
+      tbl = el("table"); tb = el("tbody"); tbl.appendChild(tb); rowsIn = 0;
+      if (!tb0) tb0 = tb;
+      if (parts) { var box = el("div", "specs__part"); box.appendChild(tbl); parts.appendChild(box); }
+    }
+    part();
     // list: длинный перечень (цвета покрытия) прячется под строкой «N вариантов» и раскрывается по нажатию
     function row(k, v, list) {
       var tr = el("tr");
+      if (parts && rowsIn && (v === null || (per && rowsIn >= per))) part();
+      rowsIn++;
       // строка без значения — группа таблицы из прайса фабрики («Полотно», «Короб»)
       if (v === null) {
         tr.className = "specs__grp";
@@ -1282,17 +1304,25 @@
     if (styles.length) row("Стиль", styles.join(", "));
     (item.specs || []).forEach(function (p) { row(p[0], p[1], p[2]); });
     if (item.sizes) row("Размеры", item.sizes);
+    // итоговая строка у входной двери — в первую часть, к фабрике и назначению
+    if (parts && !per) { tb = tb0; rowsIn = 0; }
     if (item.any) row("Дизайн", "любой на выбор, цена зависит от дизайна, по запросу");
-    else row("Моделей в коллекции", String(n));
-    tbl.appendChild(tb);
-    specs.appendChild(tbl);
+    else row(series(item) ? "Моделей в серии" : "Моделей в коллекции", String(n));
+    specs.appendChild(parts || tbl);
     (item.specNote || []).forEach(function (s) { specs.appendChild(text("p", "specs__note", s)); });
+    // что ещё можно заказать к серии, когда у фабрики нет картинок комплектации (с ними это в блоке комплектации ниже)
+    if (item.more && item.more.length) {
+      specs.appendChild(text("p", "kit__cat", "Ещё можно заказать"));
+      var mul = el("ul", "kit__more");
+      item.more.forEach(function (m) { mul.appendChild(text("li", null, m)); });
+      specs.appendChild(mul);
+    }
     if (item.url) {
-      var src = text("a", "detail__src", (item.any ? "Серия" : "Коллекция") + " на сайте фабрики " + item.brand);
+      var src = text("a", "detail__src", (series(item) ? "Серия" : "Коллекция") + " на сайте фабрики " + item.brand);
       src.href = item.url; src.target = "_blank"; src.rel = "noopener";
       specs.appendChild(src);
     }
-    side.appendChild(specs);
+    if (!item.pair) side.appendChild(specs);
 
     var visit = el("section", "visit");
     visit.appendChild(text("h2", null, "Посмотреть вживую"));
@@ -1316,13 +1346,16 @@
     visit.appendChild(vdl);
     side.appendChild(visit);
     cols.appendChild(side);
+    if (item.pair) cols.appendChild(specs);
+    if (finSec && item.pair) cols.appendChild(finSec);
     box.appendChild(cols);
     if (item.kit) box.appendChild(kitSection(item));
 
     var form = orderForm({
       key: "one",
       qty: { unit: "шт.", one: true },
-      hint: item.any ? "Размер проёма, сторона открывания, какой дизайн нравится снаружи и изнутри, нужен ли замер" : "Размер проёма, сторона открывания, покрытие и цвет, нужен ли замер",
+      hint: item.any ? "Размер проёма, сторона открывания, какой дизайн нравится снаружи и изнутри, нужен ли замер"
+        : series(item) ? "Размер проёма, сторона открывания, какая модель и цвет нравятся, нужен ли замер" : "Размер проёма, сторона открывания, покрытие и цвет, нужен ли замер",
       what: function () { return lineText(lineOf(item, item.vars[selected], null)); },
       lines: function (q, how) { return [lineOf(item, item.vars[selected], q, how)]; },
       done: function (order, into, again) {
@@ -1370,9 +1403,9 @@
     if (selected) tiles[selected].scrollIntoView({ block: "nearest" });
   }
 
-  // ---- отделки серии (Торекс): какие цвета можно заказать снаружи и внутри, по каталогу фабрики ----
+  // ---- отделки серии входных дверей: какие цвета можно заказать снаружи и внутри, по каталогу фабрики ----
   // Как в прайсе салона: квадратики с цветом и его названием. Ничего не выбирается и не нажимается, доплаты и цены не пишем,
-  // их называет менеджер. Образцы всех серий в одной пачке torex/colors.json (номер цвета: название и картинка),
+  // их называет менеджер. Образцы всех серий фабрики в одной пачке <фабрика>/colors.json (номер цвета: название и картинка),
   // у серии item.fin: номера её цветов, m снаружи металл, p снаружи панель, i внутри панель.
   var FIN = [["m", "Снаружи: металл с покрытием"], ["p", "Снаружи: панель"], ["i", "Внутри: панель"]];
   function finishes(item) {
@@ -1390,7 +1423,7 @@
       sec.appendChild(text("h3", "fins__side", g[1] + " · " + n + " " + plural(n, "цвет", "цвета", "цветов")));
       grids.push([ids, sec.appendChild(el("ul", "fins__grid"))]);
     });
-    pack("torex/colors").then(function (d) {
+    pack(String(item.pack).split("/")[0] + "/colors").then(function (d) {
       grids.forEach(function (g) {
         g[0].forEach(function (id) {
           var x = d[id];
@@ -1410,22 +1443,22 @@
     return sec;
   }
 
-  // ---- комплектация серии по прайсу фабрики (Торекс): справа что входит в дверь, слева что можно добавить ----
+  // ---- комплектация серии по прайсу или каталогу фабрики (Торекс, Мастино): справа что входит в дверь, слева что можно добавить ----
   // Картинки и подписи взяты из розничного прайса фабрики, цен и доплат нет: цену с опциями называет менеджер.
-  // Ничего не нажимается. Пачка torex/k-<серия>: m исполнения, dev разрез двери, hw фурнитура в комплекте,
+  // Ничего не нажимается. Пачка <фабрика>/k-<серия>: m исполнения, dev разрез двери, hw фурнитура в комплекте,
   // base блоки базовой комплектации, opts опции с картинками (c раздел прайса, t название, x строки; плашку «Скоро в продаже» из прайса не показываем),
   // more опции без картинок. Плитка: u картинка, w и h её размер, c подпись, sw образец цвета (квадратом), k вырезана из сборной.
   var KIT_CAT = { "цвета отделки": "Цвета", "рисунок отделки": "Рисунки отделки", "защита": "Замки и защита", "прочие": "Фурнитура и другое" };
-  function kitTiles(list) {
+  function kitTiles(list, tall) {
     var ul = el("ul", "kit__tiles");
     list.forEach(function (t) {
       var li = el("li", t.sw ? "kit__tile kit__tile--sw" : "kit__tile");
       var img = el("img", "kit__img");
       img.alt = t.c || "";
       img.decoding = "async";
-      // как в прайсе, не крупнее своего размера; высокие картинки (двери в рост) не выше 220 точек,
-      // плитки-образцы из сборной картинки (k) не шире 100 точек: у фабрики они бывают крупными
-      var k = t.sw ? 1 : t.k && t.h < t.w * 1.6 ? Math.min(1, 100 / t.w) : Math.min(1, 220 / t.h);
+      // как в прайсе, не крупнее своего размера; высокие картинки (двери в рост) не выше 160 точек (разрез двери tall),
+      // плитки-образцы из сборной картинки (k) не шире 84 точек: у фабрики они бывают крупными
+      var k = t.sw ? 1 : t.k && t.h < t.w * 1.6 ? Math.min(1, 84 / t.w) : Math.min(1, (tall || 160) / t.h);
       img.width = Math.round(t.w * k);
       img.height = Math.round(t.h * k);
       img.src = t.u;
@@ -1462,36 +1495,41 @@
     sec.appendChild(cols);
     var wait = text("p", "kit__wait", "Загружаем картинки из каталога фабрики…");
     sec.appendChild(wait);
-    function group(into, title, lines, tiles) {
+    // cat: подпись раздела опций («Цвета») идёт внутри первой группы раздела, чтобы колонка не оторвала её от группы
+    var cat = null;
+    function group(into, title, lines, tiles, tall) {
       if (!tiles.length && !(lines && lines.length)) return;
       var g = el("div", "kit__grp");
+      if (cat) { g.appendChild(text("p", "kit__cat", cat)); cat = null; }
       if (title) g.appendChild(text("h4", "kit__name", title));
       (lines || []).forEach(function (x) { g.appendChild(text("p", "kit__what", x)); });
-      if (tiles.length) g.appendChild(kitTiles(tiles));
+      if (tiles.length) g.appendChild(kitTiles(tiles, tall));
       into.appendChild(g);
     }
-    pack("torex/k-" + String(item.pack).split("/")[1]).then(function (k) {
+    pack(String(item.pack).replace("/", "/k-")).then(function (k) {
       wait.remove();
       var mt = kitModels(k.m);
       if (mt) base.appendChild(text("p", "kit__models", mt));
-      group(base, "Как устроена дверь", null, k.dev || []);
+      group(base, "Как устроена дверь", null, k.dev || [], 260);
       group(base, "Фурнитура в комплекте", null, k.hw || []);
       (k.base || []).forEach(function (b) { group(base, b.t, null, b.i); });
       var last = null;
       (k.opts || []).forEach(function (o) {
         if (o.c !== last) {
           last = o.c;
-          opts.appendChild(text("p", "kit__cat", KIT_CAT[o.c] || (o.c ? o.c.charAt(0).toUpperCase() + o.c.slice(1) : "Ещё")));
+          cat = KIT_CAT[o.c] || (o.c ? o.c.charAt(0).toUpperCase() + o.c.slice(1) : "Ещё");
         }
         // одна строка без своего названия — сама и есть название блока
         if (!o.t && o.x.length === 1) group(opts, o.x[0], null, o.i);
         else group(opts, o.t || null, o.x, o.i);
       });
       if (k.more && k.more.length) {
-        opts.appendChild(text("p", "kit__cat", "Ещё можно заказать"));
+        var mg = el("div", "kit__grp");
+        mg.appendChild(text("p", "kit__cat", "Ещё можно заказать"));
         var ul = el("ul", "kit__more");
         k.more.forEach(function (m) { ul.appendChild(text("li", null, m.x)); });
-        opts.appendChild(ul);
+        mg.appendChild(ul);
+        opts.appendChild(mg);
       }
     }).catch(function () {
       wait.textContent = "Картинки комплектации не загрузились. Обновите страницу или спросите менеджера.";

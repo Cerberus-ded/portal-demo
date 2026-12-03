@@ -6,8 +6,9 @@
 //   site31/x1/seek.json      what the homepage's search reads
 // --packs <dir>: the source photos (web/<factory>/s, l, swatch, web/torex/kit/<series>/) live only on the owner's computer.
 // Without them the pages can still be built: every picture is taken from the packs already built in <dir> (the repository
-// root), the packs come out the same, and only the pages, the search data and the texts change. A model with no photo in
-// those packs stops the build: new photos need the owner's computer.
+// root), the packs come out the same, and only the pages, the search data and the texts change. A door photo that is there
+// as a source (web/<factory>/s/<code>.webp and l/<code>.webp) is taken from the source instead, so a new factory's photos can
+// be put in web/ and built in the cloud. A model with a photo in neither stops the build.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, copyFileSync, rmSync, realpathSync } from "node:fs";
 import { join, resolve, sep, relative, isAbsolute } from "node:path";
 const root = process.argv[2];
@@ -152,12 +153,28 @@ function loadTorex() {
       vars: c.models.map((m) => ({ name: m.title, code: m.code, on: "пример дизайна: снаружи и изнутри" })) };
   });
 }
+// other entrance doors (web/<dir>/<dir>.json, catalog-data): series as the factory's site has them, each with its models;
+// kind and lock fill the section's filters, any: the series' design is any of the factory's, like Torex's
+// [{ slug, name, url, kind: "Квартирные"|"Уличные", lock: "Механические"|"Электронный" or a list, about, specs: [[k, v]],
+//    any?, fin?: { m, p, i: colour ids }, more?: ["what else can be ordered"], models: [{ code: "MS-…", title, on? }] }]
+// fin: the series' colours outside (m metal, p panel) and inside (i), squares from web/<dir>/colors.json and swatch/<id>.webp
+// kit: web/<dir>/kit/<slug>.json, the same as Torex's (what the door is made of, the panels' patterns, the options), no prices
+const loadEntry = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => {
+  const kp = "web/" + dir + "/kit/" + c.slug + ".json";
+  const kit = existsSync(join(root, kp)) ? JSON.parse(R(kp)) : null;
+  return { slug: c.slug, name: c.name, url: c.url || "", styles: [], coat: [], about: c.about || "",
+    specs: kit && kit.specs && kit.specs.length ? kit.specs : c.specs || [], any: !!c.any, kit, fin: c.fin || null, more: kit ? null : c.more,
+    f: { kind: [].concat(c.kind || []), lock: [].concat(c.lock || []) },
+    vars: c.models.map((m) => ({ name: m.title, code: m.code, on: m.on || (c.any ? "пример дизайна: снаружи и изнутри" : undefined) })) };
+});
 // the price list's pictures for the series page: every tile inlined, so the series is one request
 // old (--packs): the series' pack already built; its pictures stand in for the price list's, tile by tile in the same place,
 // and a tile whose size differs means the price list's pictures changed: that needs the owner's computer
 function kitPack(kit, old) {
+  // a picture that is there as a source is taken from it, as door photos are
   const pic = (x, o) => {
-    if (!PACKS) return b64(join(root, x.img));
+    if (existsSync(join(root, x.img))) return b64(join(root, x.img));
+    if (!PACKS) throw new Error("no kit picture " + x.img);
     if (!o || !o.u || o.w !== x.w || o.h !== x.h) throw new Error("kit picture not in the built packs: " + x.img + " (build on the owner's computer)");
     return o.u;
   };
@@ -178,6 +195,8 @@ function kitPack(kit, old) {
 }
 // skip: a model whose photo the factory's site does not have (a broken link) is left out, said aloud at build time
 // s: the catalogue section, interior doors unless said
+// pair: the photos show the door outside and inside side by side (entrance doors), the cards are wide
+// opt: a factory whose data is still being gathered; with no web/<dir>/<dir>.json it is left out, said aloud at build time
 const FACTORIES = [
   { dir: "lord", brand: "Лорд", tag: "LORD", load: loadLord },
   { dir: "zodchij", brand: "Зодчий", tag: "ZODCHIJ", load: loadZod },
@@ -185,7 +204,8 @@ const FACTORIES = [
   { dir: "chameleon", brand: "Хамелеон", tag: "CHAMELEON", load: loadCham, skip: true },
   { dir: "adema", brand: "Адема", tag: "ADEMA", load: loadPdf("adema") },
   { dir: "raznye", brand: "Разные производители", tag: "RAZNYE", load: loadPdf("raznye") },
-  { dir: "torex", brand: "Торекс", tag: "TOREX", s: "vhodnye", load: loadTorex }
+  { dir: "torex", brand: "Торекс", tag: "TOREX", s: "vhodnye", pair: true, load: loadTorex },
+  { dir: "mastino", brand: "Мастино", tag: "MASTINO", s: "vhodnye", pair: true, load: loadEntry("mastino"), opt: true }
 ];
 
 const ITEMS = [];
@@ -196,13 +216,15 @@ const aboutUsed = new Set();
 const b64 = (p) => "data:image/webp;base64," + readFileSync(p).toString("base64");
 let packBytes = 0, files = 0;
 for (const fab of FACTORIES) {
+  if (fab.opt && !existsSync(join(root, "web", fab.dir, fab.dir + ".json"))) { console.log("no data yet, left out:", fab.brand); continue; }
   mkdirSync(join(OUT, fab.dir), { recursive: true });
   const covers = {};
   for (const c of fab.load()) {
     const slug = c.slug.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     const oldS = () => oldPack(fab.dir + "/s-" + slug + ".json"), oldL = () => oldPack(fab.dir + "/l-" + slug + ".json");
-    const has = (v) => PACKS ? !!(oldS()[v.code] && oldL()[v.code])
-      : existsSync(join(root, "web", fab.dir, "s", v.code + ".webp")) && existsSync(join(root, "web", fab.dir, "l", v.code + ".webp"));
+    const srcS = (v) => join(root, "web", fab.dir, "s", v.code + ".webp"), srcL = (v) => join(root, "web", fab.dir, "l", v.code + ".webp");
+    const fromSrc = (v) => existsSync(srcS(v)) && existsSync(srcL(v));
+    const has = (v) => fromSrc(v) || (!!PACKS && !!(oldS()[v.code] && oldL()[v.code]));
     if (fab.skip) c.vars.filter((v) => !has(v)).forEach((v) => console.log("left out, no photo:", fab.brand, c.name, v.name, v.code));
     const vars = c.vars.filter((v) => !fab.skip || has(v)).map((v) => { const o = { name: v.name, code: v.code, fin: "none" }; if (v.on) o.on = v.on; return o; });
     if (!vars.length) continue;
@@ -210,10 +232,12 @@ for (const fab of FACTORIES) {
     if (c.coat.length) f.coat = c.coat;
     const item = { s: fab.s || "mezhkomnatnye", brand: fab.brand, name: c.name, code: fab.tag + "-" + slug.toUpperCase(), pack: fab.dir + "/" + slug, cover: 0, url: c.url, f, vars };
     if (c.any) item.any = 1;
+    if (fab.pair) item.pair = 1;
     const own = ABOUT[item.code];
     if (own) aboutUsed.add(item.code);
     if (own || c.about) item.about = own || c.about;
     if (c.specs.length) item.specs = c.specs;
+    if (c.more && c.more.length) item.more = c.more;
     if (c.kit) {
       item.kit = 1;
       // сноски таблицы: «* с доплатой» у размеров — это размер под заказ, цену не пишем
@@ -227,14 +251,11 @@ for (const fab of FACTORIES) {
     ITEMS.push(item);
     const s = {}, l = {};
     for (const v of vars) {
-      if (PACKS) {
-        if (!has(v)) throw new Error("no photo in the built packs " + fab.dir + " " + c.slug + " " + v.code + " (build on the owner's computer)");
-        s[v.code] = oldS()[v.code]; l[v.code] = oldL()[v.code];
-        continue;
-      }
-      const ps = join(root, "web", fab.dir, "s", v.code + ".webp"), pl = join(root, "web", fab.dir, "l", v.code + ".webp");
-      if (!existsSync(ps) || !existsSync(pl)) throw new Error("no photo " + fab.dir + " " + c.slug + " " + v.code);
-      s[v.code] = b64(ps); l[v.code] = b64(pl);
+      if (fromSrc(v)) { s[v.code] = b64(srcS(v)); l[v.code] = b64(srcL(v)); continue; }
+      if (!PACKS) throw new Error("no photo " + fab.dir + " " + c.slug + " " + v.code);
+      if (!has(v)) throw new Error("no photo in the built packs " + fab.dir + " " + c.slug + " " + v.code
+        + " (put web/" + fab.dir + "/s/" + v.code + ".webp and l/ to build it here, or build on the owner's computer)");
+      s[v.code] = oldS()[v.code]; l[v.code] = oldL()[v.code];
     }
     covers[item.code] = s[vars[item.cover].code];
     // the series' colours (colour ids): outside metal (the MP variant), outside panel (PP), inside panel
@@ -246,16 +267,18 @@ for (const fab of FACTORIES) {
     }
   }
   W(fab.dir + "/covers.json", JSON.stringify(covers)); files++;
-  // Torex colours as squares, one pack for every series: colour id → [name, picture] (web/torex/colors.json, swatch/<id>.webp)
-  if (fab.dir === "torex" && ITEMS.some((i) => i.fin) && existsSync(join(root, "web/torex/colors.json"))) {
-    const cols = JSON.parse(R("web/torex/colors.json")), d = {};
+  // the factory's colours as squares, one pack for every series: colour id → [name, picture] (web/<dir>/colors.json, swatch/<id>.webp)
+  if (ITEMS.some((i) => i.fin && i.brand === fab.brand) && existsSync(join(root, "web", fab.dir, "colors.json"))) {
+    const cols = JSON.parse(R("web/" + fab.dir + "/colors.json")), d = {};
     for (const [id, x] of Object.entries(cols)) {
-      const was = PACKS ? oldPack("torex/colors.json")[id] : null;
-      if (PACKS && !(was && was[1])) throw new Error("colour square not in the built packs: torex " + id + " (build on the owner's computer)");
-      d[id] = [x.name, PACKS ? was[1] : b64(join(root, "web/torex/swatch", id + ".webp"))];
+      const sw = join(root, "web", fab.dir, "swatch", id + ".webp");
+      if (existsSync(sw)) { d[id] = [x.name, b64(sw)]; continue; }
+      const was = PACKS ? oldPack(fab.dir + "/colors.json")[id] : null;
+      if (!(was && was[1])) throw new Error("no colour square " + fab.dir + " " + id + (PACKS ? " in the built packs (build on the owner's computer)" : ""));
+      d[id] = [x.name, was[1]];
     }
     const txt = JSON.stringify(d);
-    W("torex/colors.json", txt);
+    W(fab.dir + "/colors.json", txt);
     packBytes += txt.length; files++;
   }
 }

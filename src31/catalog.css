@@ -714,9 +714,21 @@ html:has(.show[open]) { overflow: hidden; }
 .specs th { font-weight: 500; color: var(--color-muted); width: 42%; padding-right: var(--space-md); }
 .specs__list summary { cursor: pointer; color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
 .specs__list p { margin-top: var(--space-xs); color: var(--color-ink-2); }
+/* входная дверь: фото и заявка рядом, характеристики и цвета ниже во всю ширину, частями в колонки */
+.coll--pair { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-xl) var(--space-2xl); }
+.coll--pair .coll__side { position: static; }
+.coll--pair .models--pair { max-width: none; }
+.coll--pair > .specs, .coll--pair > .fins { grid-column: 1 / -1; margin-top: 0; }
+.coll--pair .specs__about { max-width: 70ch; }
+.specs__cols { columns: 3 260px; column-gap: var(--space-2xl); }
+.specs__part { break-inside: avoid; margin-bottom: var(--space-md); }
+.specs__part .specs__grp:first-child th { padding-top: 0; }
 @media (max-width: 1000px) {
   .coll { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .coll__side { position: static; }
+  /* на телефоне «Посмотреть вживую» после характеристик и цветов */
+  .coll--pair .coll__side { display: contents; }
+  .coll--pair .visit { order: 9; }
 }
 @media (max-width: 560px) { .models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -814,12 +826,14 @@ mark.legal-fill { background: color-mix(in oklab, var(--color-accent) 22%, trans
 .kit > h2 { max-width: 30ch; }
 .kit__lead { max-width: 70ch; font-size: var(--text-sm); line-height: 1.55; color: var(--color-ink-2); }
 .kit__wait { font-size: var(--text-sm); color: var(--color-muted); }
-.kit__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl) var(--space-2xl); align-items: start; }
-.kit__opts { order: -1; }
-.kit__base, .kit__opts { display: grid; gap: var(--space-lg); align-content: start; min-width: 0; }
+/* базовая комплектация, под ней опции; группы встают колонками, а не одной длинной лентой */
+.kit__cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.kit__base, .kit__opts { columns: 3 300px; column-gap: var(--space-2xl); min-width: 0; }
+.kit__base > *, .kit__opts > * { break-inside: avoid; margin-bottom: var(--space-lg); }
+.kit__base > .kit__h, .kit__opts > .kit__h, .kit__models { column-span: all; }
 .kit__h { font-size: var(--text-xl); font-weight: 600; padding-bottom: var(--space-xs); border-bottom: 2px solid var(--color-accent); }
 .kit__models { margin-top: calc(-1 * var(--space-xs)); font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
-.kit__cat { margin-top: var(--space-xs); margin-bottom: calc(-1 * var(--space-xs)); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+.kit__cat { margin-top: var(--space-xs); margin-bottom: var(--space-xs); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
 .kit__grp { display: grid; gap: var(--space-2xs); min-width: 0; }
 .kit__name { margin: 0; font-size: var(--text-md); font-weight: 600; line-height: 1.35; text-wrap: balance; }
 .kit__what { font-size: var(--text-sm); line-height: 1.45; color: var(--color-ink-2); }
@@ -830,10 +844,6 @@ mark.legal-fill { background: color-mix(in oklab, var(--color-accent) 22%, trans
 .kit__tile--sw .kit__img { width: 68px; height: 68px; object-fit: cover; border: var(--rule-hair) solid var(--color-rule); }
 .kit__cap { max-width: 100%; font-size: var(--text-2xs); line-height: 1.25; text-align: center; color: oklch(32% 0.01 60); overflow-wrap: anywhere; }
 .kit__more { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-2xs); font-size: var(--text-sm); line-height: 1.45; color: var(--color-ink-2); }
-@media (max-width: 900px) {
-  .kit__cols { grid-template-columns: minmax(0, 1fr); }
-  .kit__opts { order: 0; }
-}
 @media (max-width: 560px) { .kit__tiles { padding: var(--space-xs); gap: var(--space-xs) 6px; } }
 .pick__note { flex-basis: 100%; padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-left: 3px solid var(--color-accent); font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink); }
 /* телефон: всё, что нажимают пальцем, не ниже 40–44 px. Ссылки-строки (крошки, подвал, «Посмотреть вживую», сайт фабрики)
