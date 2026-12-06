@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # python -I floor_style.py <factory dir>        (web/<factory>: reads src/<code>.*, writes s/<code>.webp and l/<code>.webp)
 # Floor decor photos (laminate, SPC, vinyl tile) in the catalogue's common style: the decor fills the whole frame, no margins,
-# s 780x800 for the grid, l 1560x1600 for the enlarged view, the size of the wide cards of the entrance doors.
+# a square: s 400x400 for the grid, l 1000x1000 for the enlarged view (format agreed with frontend-dev 06.12.2026).
 #   - a plain border round the picture (white, grey or see-through, the colour of the corners) is cut off first;
 #   - a picture of the floor surface (about square) is cropped to the frame from its centre;
 #   - a single long plank or tile (more than 2:1) is laid as a floor: rows of the same plank, each row shifted by a third;
@@ -71,9 +71,9 @@ for p in sorted(glob.glob(os.path.join(D, 'src', '*'))):
     if ext.lower() not in ('.jpg', '.jpeg', '.png', '.webp'):
         continue
     im = trim(flat(Image.open(p)))
-    big = max(im.width, im.height) >= 2340 if long(im) else min(im.width, im.height) >= 1400
-    s = frame(im, 780, 800)
-    l = frame(im, 1560, 1600) if big else s
-    s.save(os.path.join(D, 's', code + '.webp'), 'WEBP', quality=84, method=6)
-    l.save(os.path.join(D, 'l', code + '.webp'), 'WEBP', quality=84, method=6)
+    big = max(im.width, im.height) >= 1500 if long(im) else min(im.width, im.height) >= 900
+    s = frame(im, 400, 400)
+    l = frame(im, 1000, 1000) if big else s
+    s.save(os.path.join(D, 's', code + '.webp'), 'WEBP', quality=80, method=6)
+    l.save(os.path.join(D, 'l', code + '.webp'), 'WEBP', quality=80, method=6)
     print(code, im.size, 'plank' if long(im) else 'surface', 'l', l.size)
