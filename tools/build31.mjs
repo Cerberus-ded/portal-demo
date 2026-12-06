@@ -181,6 +181,16 @@ const loadEntry = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json"
     f: { kind: [].concat(c.kind || []), lock: [].concat(c.lock || []) },
     vars: c.models.map((m) => ({ name: m.title, code: m.code, on: m.on || (c.any ? "пример дизайна: снаружи и изнутри" : undefined) })) };
 });
+// floor coverings (web/<dir>/<dir>.json, catalog-data): collections with their decors; the decor's photo is a square,
+// the decor edge to edge (tools/floor_style.py). kind: «Ламинат», «SPC», «ПВХ-плитка»…, cls: the wear class («33», «33/43»)
+// [{ slug, name, url, kind, cls, about, specs: [[k, v]], models: [{ code: "TK-…", title }] }]
+// the class filter goes by single numbers («23/34» is both 23 and 34); the table shows the type and the class as the factory writes them
+const loadFloor = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => {
+  const cls = String(c.cls || "").trim(), kind = [].concat(c.kind || []);
+  const head = [["Тип покрытия", kind.join(", ")]].concat(cls ? [["Класс износостойкости", cls.replace(/\s*\/\s*/g, "/")]] : []);
+  return { slug: c.slug, name: c.name, url: c.url || "", styles: [], coat: [], about: c.about || "", specs: head.concat(c.specs || []),
+    f: { kind, cls: [...new Set(cls.split(/[^0-9]+/).filter(Boolean))] }, vars: c.models.map((m) => ({ name: m.title, code: m.code })) };
+});
 // the price list's pictures for the series page: every tile inlined, so the series is one request
 // old (--packs): the series' pack already built; its pictures stand in for the price list's, tile by tile in the same place,
 // and a tile whose size differs means the price list's pictures changed: that needs the owner's computer
@@ -210,6 +220,7 @@ function kitPack(kit, old) {
 // skip: a model whose photo the factory's site does not have (a broken link) is left out, said aloud at build time
 // s: the catalogue section, interior doors unless said
 // pair: the photos show the door outside and inside side by side (entrance doors), the cards are wide
+// flat: square photos of a floor decor, edge to edge
 // opt: a factory whose data is still being gathered; with no web/<dir>/<dir>.json it is left out, said aloud at build time
 const FACTORIES = [
   { dir: "lord", brand: "Лорд", tag: "LORD", load: loadLord },
@@ -219,7 +230,12 @@ const FACTORIES = [
   { dir: "adema", brand: "Адема", tag: "ADEMA", load: loadPdf("adema") },
   { dir: "raznye", brand: "Разные производители", tag: "RAZNYE", load: loadPdf("raznye") },
   { dir: "torex", brand: "Торекс", tag: "TOREX", s: "vhodnye", pair: true, load: loadTorex },
-  { dir: "mastino", brand: "Мастино", tag: "MASTINO", s: "vhodnye", pair: true, load: loadEntry("mastino"), opt: true }
+  { dir: "mastino", brand: "Мастино", tag: "MASTINO", s: "vhodnye", pair: true, load: loadEntry("mastino"), opt: true },
+  { dir: "tarkett", brand: "Таркетт", tag: "TARKETT", s: "poly", flat: true, load: loadFloor("tarkett"), opt: true },
+  { dir: "laminext", brand: "Laminext", tag: "LAMINEXT", s: "poly", flat: true, load: loadFloor("laminext"), opt: true },
+  { dir: "kastamonu", brand: "Кастамону", tag: "KASTAMONU", s: "poly", flat: true, load: loadFloor("kastamonu"), opt: true },
+  { dir: "aroma", brand: "Арома", tag: "AROMA", s: "poly", flat: true, load: loadFloor("aroma"), opt: true },
+  { dir: "royal", brand: "Royal Floor", tag: "ROYAL", s: "poly", flat: true, load: loadFloor("royal"), opt: true }
 ];
 
 const ITEMS = [];
@@ -247,6 +263,7 @@ for (const fab of FACTORIES) {
     const item = { s: fab.s || "mezhkomnatnye", brand: fab.brand, name: c.name, code: fab.tag + "-" + slug.toUpperCase(), pack: fab.dir + "/" + slug, cover: 0, url: c.url, f, vars };
     if (c.any) item.any = 1;
     if (fab.pair) item.pair = 1;
+    if (fab.flat) item.flat = 1;
     const own = ABOUT[item.code];
     if (own) aboutUsed.add(item.code);
     if (own || c.about) item.about = own || c.about;
@@ -326,6 +343,10 @@ if (!js.includes("/*LEGAL*/{}")) throw new Error("LEGAL slot missing");
 js = js.replace("/*LEGAL*/{}", () => JSON.stringify(LEGAL));
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const fill = (html) => html.replace(/\{\{(\w+)\|([^}]*)\}\}/g, (m, k, hint) => LEGAL[k] ? esc(LEGAL[k]) : `<mark class="legal-fill">${hint}</mark>`);
+// the meterage calculator for floors (src31/calc.js) goes into the catalogue script
+if (!/^ {2}\/\*CALC\*\/\r?\n/m.test(js)) throw new Error("CALC slot missing");
+js = js.replace(/^ {2}\/\*CALC\*\/\r?\n/m, () => R("src31/calc.js").replace(/\r\n/g, "\n"));
+if (!js.includes("function calcFor")) throw new Error("calc.js did not go in");
 if (!js.includes("/*ADMIN*/")) throw new Error("ADMIN slot missing");
 js = js.replace(/^ {2}\/\*ADMIN\*\/\r?\n/m, () => R("src31/admin.js"));
 if (!js.includes("function renderAdmin")) throw new Error("admin.js did not go in");

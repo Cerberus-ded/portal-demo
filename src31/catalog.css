@@ -803,6 +803,11 @@ mark.legal-fill { background: color-mix(in oklab, var(--color-accent) 22%, trans
 .grid.grid--pair { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .card--pair .pic { aspect-ratio: 1 / 1.02; padding: var(--space-sm); }
 .models--pair { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+/* полы: декор квадратом во весь кадр */
+.card--flat .pic { aspect-ratio: 1 / 1; padding: 0; }
+.card--flat .pic__img, .models--flat .model__img { width: 100%; height: 100%; object-fit: cover; }
+.models--flat .model__pic { aspect-ratio: 1 / 1; }
+@media (max-width: 720px) { .grid.grid--flat { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-sm); } }
 .model--pair .model__pic { aspect-ratio: 1560 / 1600; }
 /* цвета отделки серии Торекс: квадратики с цветом и названием, как в прайсе салона; ничего не нажимается */
 .fins { display: grid; gap: var(--space-sm); margin-top: var(--space-xl); }
@@ -856,7 +861,7 @@ mark.legal-fill { background: color-mix(in oklab, var(--color-accent) 22%, trans
 @media (max-width: 720px) {
   .btn--mini, .railtoggle { min-height: 44px; }
   .rail__reset { min-height: 44px; }
-  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .crumbs a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
   .visit dd a, .soon a { padding-block: 11px; }
   .detail__src { display: inline-block; padding-block: 10px; }
   .foot a { padding-block: 10px; }

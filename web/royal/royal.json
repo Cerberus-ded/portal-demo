@@ -1,0 +1,354 @@
+[
+ {
+  "slug": "royal-star",
+  "name": "Royal Star",
+  "url": "https://www.rusroyal.ru/catalog/napolnye_pokrytiya/vinilovyy_pol_spc_i_lvt/spc/filter/kollektsiya_main-is-royal%20star/apply/",
+  "kind": "SPC",
+  "cls": "42",
+  "about": "ROYAL FLOOR — это долговечность, стремление к максимальной натуральности, экологичность эксплуатации и оптимальные технические характеристики по разумной цене. Antiscratch&antistain — усиленная дополнительная защита от царапин и пятен; размер ёлки кратен 1:5, что позволяет применять различные варианты укладки.",
+  "specs": [
+   [
+    "Толщина",
+    "4 мм"
+   ],
+   [
+    "Размер планки / плитки",
+    "1220 × 182 мм; 625 × 125 мм; 610 × 305 мм"
+   ],
+   [
+    "Защитный слой",
+    "0,5 мм"
+   ],
+   [
+    "Способ укладки",
+    "Замковой"
+   ],
+   [
+    "Класс пожарной опасности",
+    "КМ2"
+   ]
+  ],
+  "models": [
+   {
+    "code": "RR-ROYAL-STAR-ALTAIR",
+    "title": "Альтаир"
+   },
+   {
+    "code": "RR-ROYAL-STAR-ATLAS",
+    "title": "Атлас"
+   },
+   {
+    "code": "RR-ROYAL-STAR-RIGEL",
+    "title": "Ригель"
+   },
+   {
+    "code": "RR-ROYAL-STAR-ANTARES",
+    "title": "Антарес"
+   },
+   {
+    "code": "RR-ROYAL-STAR-NORD-STAR",
+    "title": "Норд Стар"
+   },
+   {
+    "code": "RR-ROYAL-STAR-SIRIUS",
+    "title": "Сириус"
+   },
+   {
+    "code": "RR-ROYAL-STAR-VEGA",
+    "title": "Вега"
+   },
+   {
+    "code": "RR-ROYAL-STAR-MIRA",
+    "title": "Мира"
+   },
+   {
+    "code": "RR-ROYAL-STAR-KAPELLA",
+    "title": "Капелла"
+   },
+   {
+    "code": "RR-ROYAL-STAR-OMEGA",
+    "title": "Омега"
+   }
+  ]
+ },
+ {
+  "slug": "royal-style",
+  "name": "Royal Style",
+  "url": "https://www.rusroyal.ru/catalog/napolnye_pokrytiya/vinilovyy_pol_spc_i_lvt/spc/filter/kollektsiya_main-is-royal%20style/apply/",
+  "kind": "SPC",
+  "cls": "42",
+  "about": "Royal Style — это долговечность, стремление к максимальной натуральности, экологичность эксплуатации и оптимальные технические характеристики по разумной цене.",
+  "specs": [
+   [
+    "Толщина",
+    "4 мм"
+   ],
+   [
+    "Размер планки",
+    "625 × 125 мм"
+   ],
+   [
+    "Защитный слой",
+    "0,3 мм"
+   ],
+   [
+    "Способ укладки",
+    "Замковой"
+   ],
+   [
+    "Класс пожарной опасности",
+    "КМ2"
+   ]
+  ],
+  "models": [
+   {
+    "code": "RR-ROYAL-STYLE-DUB-VELVET",
+    "title": "Дуб Вельвет"
+   },
+   {
+    "code": "RR-ROYAL-STYLE-DUB-GILOSH",
+    "title": "Дуб Гильош"
+   },
+   {
+    "code": "RR-ROYAL-STYLE-DUB-KAMEYA",
+    "title": "Дуб Камея"
+   },
+   {
+    "code": "RR-ROYAL-STYLE-DUB-KASHEMIR",
+    "title": "Дуб Кашемир"
+   },
+   {
+    "code": "RR-ROYAL-STYLE-DUB-KORUND",
+    "title": "Дуб Корунд"
+   },
+   {
+    "code": "RR-ROYAL-STYLE-DUB-SAPFIR",
+    "title": "Дуб Сапфир"
+   },
+   {
+    "code": "RR-ROYAL-STYLE-DUB-FLERON",
+    "title": "Дуб Флерон"
+   },
+   {
+    "code": "RR-ROYAL-STYLE-DUB-SHANZHAN",
+    "title": "Дуб Шанжан"
+   }
+  ]
+ },
+ {
+  "slug": "royal-base",
+  "name": "Royal Base",
+  "url": "https://www.rusroyal.ru/catalog/napolnye_pokrytiya/vinilovyy_pol_spc_i_lvt/spc/filter/kollektsiya_main-is-royal%20base/apply/",
+  "kind": "SPC",
+  "cls": "42",
+  "about": "Royal Base — это долговечность, стремление к максимальной натуральности, экологичность эксплуатации и оптимальные технические характеристики по разумной цене.",
+  "specs": [
+   [
+    "Толщина",
+    "3,5 мм"
+   ],
+   [
+    "Размер планки",
+    "1220 × 182 мм"
+   ],
+   [
+    "Защитный слой",
+    "0,3 мм"
+   ],
+   [
+    "Способ укладки",
+    "Замковой"
+   ],
+   [
+    "Класс пожарной опасности",
+    "КМ2"
+   ]
+  ],
+  "models": [
+   {
+    "code": "RR-ROYAL-BASE-DUB-KING",
+    "title": "Дуб Кинг"
+   },
+   {
+    "code": "RR-ROYAL-BASE-DUB-KOPPER",
+    "title": "Дуб Коппер"
+   },
+   {
+    "code": "RR-ROYAL-BASE-DUB-KRONA",
+    "title": "Дуб Крона"
+   },
+   {
+    "code": "RR-ROYAL-BASE-DUB-LEND",
+    "title": "Дуб Ленд"
+   },
+   {
+    "code": "RR-ROYAL-BASE-DUB-TAUN",
+    "title": "Дуб Таун"
+   },
+   {
+    "code": "RR-ROYAL-BASE-DUB-FLET",
+    "title": "Дуб Флэт"
+   },
+   {
+    "code": "RR-ROYAL-BASE-DUB-FORT",
+    "title": "Дуб Форт"
+   },
+   {
+    "code": "RR-ROYAL-BASE-DUB-FEST",
+    "title": "Дуб Фэст"
+   },
+   {
+    "code": "RR-ROYAL-BASE-DUB-KHOLD",
+    "title": "Дуб Холд"
+   },
+   {
+    "code": "RR-ROYAL-BASE-DUB-CHIP",
+    "title": "Дуб Чип"
+   }
+  ]
+ },
+ {
+  "slug": "royal-home",
+  "name": "Royal Home",
+  "url": "https://www.rusroyal.ru/catalog/napolnye_pokrytiya/vinilovyy_pol_spc_i_lvt/spc/filter/kollektsiya_main-is-royal%20home/apply/",
+  "kind": "SPC",
+  "cls": "43",
+  "about": "ROYAL HOME — это долговечность, стремление к максимальной натуральности, экологичность эксплуатации и оптимальные технические характеристики по разумной цене. Реалистичные текстуры дерева, природного камня и промышленного бетона позволяют создать в интерьере идеальный образ.",
+  "specs": [
+   [
+    "Толщина",
+    "4 мм"
+   ],
+   [
+    "Размер планки / плитки",
+    "1200 × 180 мм; 600 × 300 мм"
+   ],
+   [
+    "Защитный слой",
+    "0,5 мм"
+   ],
+   [
+    "Способ укладки",
+    "Замковой"
+   ],
+   [
+    "Класс пожарной опасности",
+    "КМ2"
+   ]
+  ],
+  "models": [
+   {
+    "code": "RR-ROYAL-HOME-DUB-SVON",
+    "title": "Дуб Свон"
+   },
+   {
+    "code": "RR-ROYAL-HOME-DUB-LAMINA",
+    "title": "Дуб Ламина"
+   },
+   {
+    "code": "RR-ROYAL-HOME-DUB-ROSSI",
+    "title": "Дуб Росси"
+   },
+   {
+    "code": "RR-ROYAL-HOME-DUB-SHEYD",
+    "title": "Дуб Шейд"
+   },
+   {
+    "code": "RR-ROYAL-HOME-DUB-GAVI",
+    "title": "Дуб Гави"
+   },
+   {
+    "code": "RR-ROYAL-HOME-DUB-ENTSO",
+    "title": "Дуб Энцо"
+   },
+   {
+    "code": "RR-ROYAL-HOME-DUB-MIKADO",
+    "title": "Дуб Микадо"
+   },
+   {
+    "code": "RR-ROYAL-HOME-GRIDZHIO",
+    "title": "Гриджио"
+   },
+   {
+    "code": "RR-ROYAL-HOME-FYUZHEN-BLEK",
+    "title": "Фьюжен Блэк"
+   },
+   {
+    "code": "RR-ROYAL-HOME-KREMA-DARK",
+    "title": "Крема Дарк"
+   }
+  ]
+ },
+ {
+  "slug": "royal-space",
+  "name": "Royal Space",
+  "url": "https://www.rusroyal.ru/catalog/napolnye_pokrytiya/vinilovyy_pol_spc_i_lvt/spc/filter/kollektsiya_main-is-royal%20space/apply/",
+  "kind": "SPC",
+  "cls": "42",
+  "about": "ROYAL FLOOR — это долговечность, стремление к максимальной натуральности, экологичность эксплуатации и оптимальные технические характеристики по разумной цене. Antiscratch&antistain — усиленная дополнительная защита от царапин и пятен; размер ёлки кратен 1:5, что позволяет применять различные варианты укладки.",
+  "specs": [
+   [
+    "Толщина",
+    "5 мм"
+   ],
+   [
+    "Размер планки / плитки",
+    "1218 × 180 мм; 610 × 305 мм"
+   ],
+   [
+    "Защитный слой",
+    "0,5 мм"
+   ],
+   [
+    "Способ укладки",
+    "Замковой"
+   ],
+   [
+    "Класс пожарной опасности",
+    "КМ2"
+   ]
+  ],
+  "models": [
+   {
+    "code": "RR-ROYAL-SPACE-DUB-TSEFEY",
+    "title": "Дуб Цефей"
+   },
+   {
+    "code": "RR-ROYAL-SPACE-PERSEY",
+    "title": "Персей"
+   },
+   {
+    "code": "RR-ROYAL-SPACE-GERMES",
+    "title": "Гермес"
+   },
+   {
+    "code": "RR-ROYAL-SPACE-DUB-OBERON",
+    "title": "Дуб Оберон"
+   },
+   {
+    "code": "RR-ROYAL-SPACE-DUB-TSERERA",
+    "title": "Дуб Церера"
+   },
+   {
+    "code": "RR-ROYAL-SPACE-URAN",
+    "title": "Уран"
+   },
+   {
+    "code": "RR-ROYAL-SPACE-NEPTUN",
+    "title": "Нептун"
+   },
+   {
+    "code": "RR-ROYAL-SPACE-VESTA",
+    "title": "Веста"
+   },
+   {
+    "code": "RR-ROYAL-SPACE-PROTEY",
+    "title": "Протей"
+   },
+   {
+    "code": "RR-ROYAL-SPACE-ORION",
+    "title": "Орион"
+   }
+  ]
+ }
+]
