@@ -1,0 +1,898 @@
+[
+ {
+  "slug": "floorpan-emerald",
+  "name": "Floorpan Emerald",
+  "url": "https://www.kastamonuentegre.com/ru_ru/tovary/emerald",
+  "kind": "Ламинат",
+  "cls": "33",
+  "about": "Emerald. Жизнь, свобода, стремление к счастью. Индивидуальность - часть неповторимого стиля. Жить лучше – легко!",
+  "specs": [
+   [
+    "Толщина",
+    "12 мм"
+   ],
+   [
+    "Размер планки",
+    "1380 × 193 мм"
+   ],
+   [
+    "Фаска",
+    "С фаской"
+   ],
+   [
+    "Замок",
+    "Unilin"
+   ],
+   [
+    "Структура поверхности",
+    "Кантри / Винтаж / Рустикальная"
+   ],
+   [
+    "Основа",
+    "HDF (древесноволокнистая плита высокой плотности)"
+   ],
+   [
+    "В упаковке",
+    "1,864 м²"
+   ]
+  ],
+  "models": [
+   {
+    "code": "KS-FLOORPAN-EMERALD-DUB-ORLANDO",
+    "title": "Дуб Орландо"
+   },
+   {
+    "code": "KS-FLOORPAN-EMERALD-SOSNA-MONTANA",
+    "title": "Сосна Монтана"
+   },
+   {
+    "code": "KS-FLOORPAN-EMERALD-DUB-MAGELLAN",
+    "title": "Дуб Магеллан"
+   },
+   {
+    "code": "KS-FLOORPAN-EMERALD-DUB-BERING",
+    "title": "Дуб Беринг"
+   },
+   {
+    "code": "KS-FLOORPAN-EMERALD-DUB-LARSEN",
+    "title": "Дуб Ларсен"
+   },
+   {
+    "code": "KS-FLOORPAN-EMERALD-DUB-MORGAN",
+    "title": "Дуб Морган"
+   },
+   {
+    "code": "KS-FLOORPAN-EMERALD-DUB-BATLER",
+    "title": "Дуб Батлер"
+   },
+   {
+    "code": "KS-FLOORPAN-EMERALD-DUB-PRESTON",
+    "title": "Дуб Престон"
+   },
+   {
+    "code": "KS-FLOORPAN-EMERALD-DUB-DZHAGGER",
+    "title": "Дуб Джаггер"
+   },
+   {
+    "code": "KS-FLOORPAN-EMERALD-DUB-KOVENTRI",
+    "title": "Дуб Ковентри"
+   }
+  ]
+ },
+ {
+  "slug": "floorpan-malva",
+  "name": "Floorpan Malva",
+  "url": "https://www.kastamonuentegre.com/ru_ru/tovary/malva",
+  "kind": "Ламинат",
+  "cls": "32 / 33",
+  "about": "С ламинатом Floorpan жить лучше - легко! Создайте атмосферу уюта и гармонии в вашем доме!",
+  "specs": [
+   [
+    "Толщина",
+    "8 мм"
+   ],
+   [
+    "Размер планки",
+    "1380 × 193 мм"
+   ],
+   [
+    "Фаска",
+    "С фаской"
+   ],
+   [
+    "Замок",
+    "Unilin"
+   ],
+   [
+    "Структура поверхности",
+    "Рустикальная"
+   ],
+   [
+    "Основа",
+    "HDF (древесноволокнистая плита высокой плотности)"
+   ],
+   [
+    "В упаковке",
+    "2,131 м²"
+   ]
+  ],
+  "models": [
+   {
+    "code": "KS-FLOORPAN-MALVA-DUB-MIRAZH",
+    "title": "Дуб Мираж"
+   },
+   {
+    "code": "KS-FLOORPAN-MALVA-DUB-KAMPO",
+    "title": "Дуб Кампо"
+   },
+   {
+    "code": "KS-FLOORPAN-MALVA-DUB-SAVANNA",
+    "title": "Дуб Саванна"
+   },
+   {
+    "code": "KS-FLOORPAN-MALVA-DUB-MASAI",
+    "title": "Дуб Масаи"
+   },
+   {
+    "code": "KS-FLOORPAN-MALVA-DUB-BERBER",
+    "title": "Дуб Бербер"
+   }
+  ]
+ },
+ {
+  "slug": "floorpan-marsala",
+  "name": "Floorpan Marsala",
+  "url": "https://www.kastamonuentegre.com/ru_ru/tovary/marsala",
+  "kind": "Ламинат",
+  "cls": "33",
+  "about": "С ламинатом Floorpan жить лучше - легко! Создайте атмосферу уюта и гармонии в вашем доме!",
+  "specs": [
+   [
+    "Толщина",
+    "8 мм"
+   ],
+   [
+    "Размер планки",
+    "1380 × 134 мм"
+   ],
+   [
+    "Фаска",
+    "С фаской"
+   ],
+   [
+    "Замок",
+    "Unilin"
+   ],
+   [
+    "Структура поверхности",
+    "Рустикальная"
+   ],
+   [
+    "Основа",
+    "HDF (древесноволокнистая плита высокой плотности)"
+   ],
+   [
+    "В упаковке",
+    "2,219 м²"
+   ]
+  ],
+  "models": [
+   {
+    "code": "KS-FLOORPAN-MARSALA-DUB-MENARA",
+    "title": "Дуб Менара"
+   },
+   {
+    "code": "KS-FLOORPAN-MARSALA-DUB-DZHAKHOR",
+    "title": "Дуб Джахор"
+   },
+   {
+    "code": "KS-FLOORPAN-MARSALA-DUB-BORNEO",
+    "title": "Дуб Борнео"
+   },
+   {
+    "code": "KS-FLOORPAN-MARSALA-DUB-AMAN",
+    "title": "Дуб Аман"
+   },
+   {
+    "code": "KS-FLOORPAN-MARSALA-DUB-REDANG",
+    "title": "Дуб Реданг"
+   },
+   {
+    "code": "KS-FLOORPAN-MARSALA-DUB-SABAKH",
+    "title": "Дуб Сабах"
+   }
+  ]
+ },
+ {
+  "slug": "floorpan-river",
+  "name": "Floorpan River",
+  "url": "https://www.kastamonuentegre.com/ru_ru/tovary/river",
+  "kind": "Ламинат",
+  "cls": "32",
+  "about": "С ламинатом Floorpan жить лучше - легко! Создайте атмосферу уюта и гармонии в вашем доме!",
+  "specs": [
+   [
+    "Толщина",
+    "8 мм"
+   ],
+   [
+    "Размер планки",
+    "1205 × 197 мм"
+   ],
+   [
+    "Фаска",
+    "С фаской"
+   ],
+   [
+    "Замок",
+    "Unilin"
+   ],
+   [
+    "Структура поверхности",
+    "Аутентичная текстура древесины"
+   ],
+   [
+    "Основа",
+    "HDF (древесноволокнистая плита высокой плотности)"
+   ],
+   [
+    "В упаковке",
+    "1,899 м²"
+   ]
+  ],
+  "models": [
+   {
+    "code": "KS-FLOORPAN-RIVER-DUB-DUNAY",
+    "title": "Дуб Дунай"
+   },
+   {
+    "code": "KS-FLOORPAN-RIVER-DUB-TIGRIS",
+    "title": "Дуб Тигрис"
+   },
+   {
+    "code": "KS-FLOORPAN-RIVER-DUB-DELAVER",
+    "title": "Дуб Делавэр"
+   },
+   {
+    "code": "KS-FLOORPAN-RIVER-DUB-GANG",
+    "title": "Дуб Ганг"
+   },
+   {
+    "code": "KS-FLOORPAN-RIVER-DUB-TEMZA",
+    "title": "Дуб Темза"
+   },
+   {
+    "code": "KS-FLOORPAN-RIVER-DUB-NIL",
+    "title": "Дуб Нил"
+   },
+   {
+    "code": "KS-FLOORPAN-RIVER-DUB-TRENT",
+    "title": "Дуб Трент"
+   },
+   {
+    "code": "KS-FLOORPAN-RIVER-DUB-ERN",
+    "title": "Дуб Эрн"
+   }
+  ]
+ },
+ {
+  "slug": "floorpan-blue",
+  "name": "Floorpan Blue",
+  "url": "https://www.kastamonuentegre.com/ru_ru/tovary/blue",
+  "kind": "Ламинат",
+  "cls": "33",
+  "about": "Blue. Ощущение комфорта, расслабления и умиротворения, благодаря глубине текстур. Жить лучше – легко!",
+  "specs": [
+   [
+    "Толщина",
+    "8 мм"
+   ],
+   [
+    "Размер планки",
+    "1380 × 193 мм"
+   ],
+   [
+    "Фаска",
+    "С фаской"
+   ],
+   [
+    "Замок",
+    "Unilin"
+   ],
+   [
+    "Структура поверхности",
+    "Рустикальная"
+   ],
+   [
+    "Основа",
+    "HDF (древесноволокнистая плита высокой плотности)"
+   ],
+   [
+    "В упаковке",
+    "2,131 м²"
+   ]
+  ],
+  "models": [
+   {
+    "code": "KS-FLOORPAN-BLUE-DUB-NORTLEND",
+    "title": "Дуб Нортленд"
+   },
+   {
+    "code": "KS-FLOORPAN-BLUE-DUB-KASADOR",
+    "title": "Дуб Касадор"
+   },
+   {
+    "code": "KS-FLOORPAN-BLUE-DUB-ALEN",
+    "title": "Дуб Ален"
+   },
+   {
+    "code": "KS-FLOORPAN-BLUE-DUB-KHAROLD",
+    "title": "Дуб Харольд"
+   },
+   {
+    "code": "KS-FLOORPAN-BLUE-DUB-OKLEND",
+    "title": "Дуб Окленд"
+   },
+   {
+    "code": "KS-FLOORPAN-BLUE-DUB-ADANA",
+    "title": "Дуб Адана"
+   },
+   {
+    "code": "KS-FLOORPAN-BLUE-DUB-DAKAR",
+    "title": "Дуб Дакар"
+   },
+   {
+    "code": "KS-FLOORPAN-BLUE-DUB-BRAZZAVIL",
+    "title": "Дуб Браззавиль"
+   },
+   {
+    "code": "KS-FLOORPAN-BLUE-DUB-KEYPTAUN",
+    "title": "Дуб Кейптаун"
+   },
+   {
+    "code": "KS-FLOORPAN-BLUE-DUB-TANZANIYA",
+    "title": "Дуб Танзания"
+   }
+  ]
+ },
+ {
+  "slug": "floorpan-violet",
+  "name": "Floorpan Violet",
+  "url": "https://www.kastamonuentegre.com/ru_ru/tovary/violet",
+  "kind": "Ламинат",
+  "cls": "33",
+  "about": "С ламинатом Floorpan жить лучше - легко! Создайте атмосферу уюта и гармонии в вашем доме!",
+  "specs": [
+   [
+    "Толщина",
+    "10 мм"
+   ],
+   [
+    "Размер планки",
+    "1380 × 193 мм"
+   ],
+   [
+    "Фаска",
+    "С фаской"
+   ],
+   [
+    "Замок",
+    "Unilin"
+   ],
+   [
+    "Структура поверхности",
+    "Кантри"
+   ],
+   [
+    "Основа",
+    "HDF (древесноволокнистая плита высокой плотности)"
+   ],
+   [
+    "В упаковке",
+    "2,131 м²"
+   ]
+  ],
+  "models": [
+   {
+    "code": "KS-FLOORPAN-VIOLET-DUB-VOSTOK",
+    "title": "Дуб Восток"
+   },
+   {
+    "code": "KS-FLOORPAN-VIOLET-DUB-SOYUZ",
+    "title": "Дуб Союз"
+   },
+   {
+    "code": "KS-FLOORPAN-VIOLET-DUB-VOYADZHER",
+    "title": "Дуб Вояджер"
+   },
+   {
+    "code": "KS-FLOORPAN-VIOLET-DUB-FALKON",
+    "title": "Дуб Фалкон"
+   },
+   {
+    "code": "KS-FLOORPAN-VIOLET-DUB-KVAZAR",
+    "title": "Дуб Квазар"
+   },
+   {
+    "code": "KS-FLOORPAN-VIOLET-DUB-ORION",
+    "title": "Дуб Орион"
+   }
+  ]
+ },
+ {
+  "slug": "floorpan-black",
+  "name": "Floorpan Black",
+  "url": "https://www.kastamonuentegre.com/ru_ru/tovary/black",
+  "kind": "Ламинат",
+  "cls": "33",
+  "about": "Black. Стиль, стать и изящность - прочная основа коллекции. Жить лучше – легко!",
+  "specs": [
+   [
+    "Толщина",
+    "8 мм"
+   ],
+   [
+    "Размер планки",
+    "1380 × 193 мм; 1380 × 195 мм"
+   ],
+   [
+    "Фаска",
+    "С фаской"
+   ],
+   [
+    "Замок",
+    "Unilin"
+   ],
+   [
+    "Структура поверхности",
+    "Рустикальная"
+   ],
+   [
+    "Основа",
+    "HDF (древесноволокнистая плита высокой плотности)"
+   ],
+   [
+    "В упаковке",
+    "2,131 м²"
+   ]
+  ],
+  "models": [
+   {
+    "code": "KS-FLOORPAN-BLACK-DUB-PRAYS",
+    "title": "Дуб Прайс"
+   },
+   {
+    "code": "KS-FLOORPAN-BLACK-DUB-GORNYY-SVETLYY",
+    "title": "Дуб Горный Светлый"
+   },
+   {
+    "code": "KS-FLOORPAN-BLACK-DUB-SEVERNYY",
+    "title": "Дуб Северный"
+   },
+   {
+    "code": "KS-FLOORPAN-BLACK-DUB-ZIGFRID",
+    "title": "Дуб Зигфрид"
+   },
+   {
+    "code": "KS-FLOORPAN-BLACK-SOSNA-ASAKHI",
+    "title": "Сосна Асахи"
+   },
+   {
+    "code": "KS-FLOORPAN-BLACK-DUB-KADYAK",
+    "title": "Дуб Кадьяк"
+   },
+   {
+    "code": "KS-FLOORPAN-BLACK-DUB-AYVARI",
+    "title": "Дуб Айвари"
+   },
+   {
+    "code": "KS-FLOORPAN-BLACK-DUB-ARAGON",
+    "title": "Дуб Арагон"
+   },
+   {
+    "code": "KS-FLOORPAN-BLACK-DUB-RIVOLI",
+    "title": "Дуб Риволи"
+   },
+   {
+    "code": "KS-FLOORPAN-BLACK-DUB-PROVANS",
+    "title": "Дуб Прованс"
+   }
+  ]
+ },
+ {
+  "slug": "floorpan-amber",
+  "name": "Floorpan Amber",
+  "url": "https://www.kastamonuentegre.com/ru_ru/tovary/amber",
+  "kind": "Ламинат",
+  "cls": "33",
+  "about": "Amber. Элегантность и благородная атмосфера. Интерьер, в котором главенствует эстетика. Жить лучше – легко!",
+  "specs": [
+   [
+    "Толщина",
+    "10 мм"
+   ],
+   [
+    "Размер планки",
+    "1380 × 193 мм"
+   ],
+   [
+    "Фаска",
+    "С фаской"
+   ],
+   [
+    "Замок",
+    "Unilin"
+   ],
+   [
+    "Структура поверхности",
+    "Кантри / Рустикальная"
+   ],
+   [
+    "Основа",
+    "HDF (древесноволокнистая плита высокой плотности)"
+   ],
+   [
+    "В упаковке",
+    "2,131 м²"
+   ]
+  ],
+  "models": [
+   {
+    "code": "KS-FLOORPAN-AMBER-DUB-PALANGA",
+    "title": "Дуб Паланга"
+   },
+   {
+    "code": "KS-FLOORPAN-AMBER-DUB-RAUSHEN",
+    "title": "Дуб Раушен"
+   },
+   {
+    "code": "KS-FLOORPAN-AMBER-DUB-TILZIT",
+    "title": "Дуб Тильзит"
+   },
+   {
+    "code": "KS-FLOORPAN-AMBER-DUB-KENIGSBERG",
+    "title": "Дуб Кенигсберг"
+   },
+   {
+    "code": "KS-FLOORPAN-AMBER-DUB-BALTIKA",
+    "title": "Дуб Балтика"
+   },
+   {
+    "code": "KS-FLOORPAN-AMBER-DUB-NEMAN",
+    "title": "Дуб Неман"
+   },
+   {
+    "code": "KS-FLOORPAN-AMBER-DUB-KRANTS",
+    "title": "Дуб Кранц"
+   },
+   {
+    "code": "KS-FLOORPAN-AMBER-DUB-RAGNIT",
+    "title": "Дуб Рагнит"
+   },
+   {
+    "code": "KS-FLOORPAN-AMBER-DUB-VELAU",
+    "title": "Дуб Велау"
+   },
+   {
+    "code": "KS-FLOORPAN-AMBER-DUB-EFA",
+    "title": "Дуб Эфа"
+   }
+  ]
+ },
+ {
+  "slug": "sunfloor-12-33",
+  "name": "Sunfloor 12 мм 33 класс с фаской",
+  "url": "https://www.kastamonuentegre.com/ru_ru/tovary/12-mm-33-klass-s-faskoy",
+  "kind": "Ламинат",
+  "cls": "33",
+  "about": "Природные оттенки, солнечные тона, безупречное качество и бесспорная красота",
+  "specs": [
+   [
+    "Толщина",
+    "12 мм"
+   ],
+   [
+    "Размер планки",
+    "1380 × 159 мм; 1380 × 193 мм"
+   ],
+   [
+    "Фаска",
+    "С фаской"
+   ],
+   [
+    "Замок",
+    "Unilin"
+   ],
+   [
+    "Структура поверхности",
+    "Кантри / Рустикальная / Винтаж"
+   ],
+   [
+    "Основа",
+    "HDF (древесноволокнистая плита высокой плотности)"
+   ],
+   [
+    "В упаковке",
+    "1,76 м² / 1,755 м²"
+   ]
+  ],
+  "models": [
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-PALAU",
+    "title": "Дуб Палау"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-SAKHALIN",
+    "title": "Дуб Сахалин"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-DERBI",
+    "title": "Дуб Дерби"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-SAKRAMENTO",
+    "title": "Дуб Сакраменто"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-KALABRO",
+    "title": "Дуб Калабро"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-BOFORT",
+    "title": "Дуб Бофорт"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-SOSNA-TAKHO",
+    "title": "Сосна Тахо"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-TENERIFE",
+    "title": "Дуб Тенерифе"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-RODOS",
+    "title": "Дуб Родос"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-SAMORA",
+    "title": "Дуб Самора"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-ALGAMBRA",
+    "title": "Дуб Альгамбра"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-VIS",
+    "title": "Дуб Вис"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-SPLIT",
+    "title": "Дуб Сплит"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-KAPRI",
+    "title": "Дуб Капри"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-MAORI",
+    "title": "Дуб Маори"
+   },
+   {
+    "code": "KS-SUNFLOOR-12-33-DUB-RIVERA",
+    "title": "Дуб Ривьера"
+   }
+  ]
+ },
+ {
+  "slug": "sunfloor-8-32",
+  "name": "Sunfloor 8 мм 32 класс с фаской",
+  "url": "https://www.kastamonuentegre.com/ru_ru/tovary/8-mm-32-klass-s-faskoy",
+  "kind": "Ламинат",
+  "cls": "32",
+  "about": "Природные оттенки, солнечные тона, безупречное качество и бесспорная красота",
+  "specs": [
+   [
+    "Толщина",
+    "8 мм"
+   ],
+   [
+    "Размер планки",
+    "1380 × 193 мм; 1380 × 195 мм"
+   ],
+   [
+    "Фаска",
+    "С фаской"
+   ],
+   [
+    "Замок",
+    "Unilin"
+   ],
+   [
+    "Структура поверхности",
+    "Рустикальная"
+   ],
+   [
+    "Основа",
+    "HDF (древесноволокнистая плита высокой плотности)"
+   ],
+   [
+    "В упаковке",
+    "2,131 м² / 2,153 м²"
+   ]
+  ],
+  "models": [
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-MONREAL",
+    "title": "Дуб Монреаль"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-GVINEYA-SF202",
+    "title": "Дуб Гвинея"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-VYAZ-BEYKER-SF203",
+    "title": "Вяз Бейкер"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-FORVARD-SF204",
+    "title": "Дуб Форвард"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-VERMONT-SF205",
+    "title": "Дуб Вермонт"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-OSTIN-SF206",
+    "title": "Дуб Остин"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-ATLAS-GREY",
+    "title": "Дуб Атлас Грей"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-YAROSLAVL",
+    "title": "Дуб Ярославль"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-ALYASKA",
+    "title": "Дуб Аляска"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-SELIGER",
+    "title": "Дуб Селигер"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-DZHONSON",
+    "title": "Дуб Джонсон"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-SAMOA",
+    "title": "Дуб Самоа"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-GVINEYA-SF34",
+    "title": "Дуб Гвинея"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-VYAZ-BEYKER-SF36",
+    "title": "Вяз Бейкер"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-FORVARD-SF39",
+    "title": "Дуб Форвард"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-VERMONT-SF40",
+    "title": "Дуб Вермонт"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-DUB-OSTIN-SF41",
+    "title": "Дуб Остин"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-32-ATLAS-GREY",
+    "title": "Атлас Грей"
+   }
+  ]
+ },
+ {
+  "slug": "sunfloor-8-33",
+  "name": "Sunfloor 8 мм 33 класс с фаской",
+  "url": "https://www.kastamonuentegre.com/ru_ru/tovary/8-mm-33-klass-s-faskoy",
+  "kind": "Ламинат",
+  "cls": "33",
+  "about": "Природные оттенки, солнечные тона, безупречное качество и бесспорная красота",
+  "specs": [
+   [
+    "Толщина",
+    "8 мм"
+   ],
+   [
+    "Размер планки",
+    "1380 × 161 мм; 1380 × 159 мм"
+   ],
+   [
+    "Фаска",
+    "С фаской"
+   ],
+   [
+    "Замок",
+    "Unilin"
+   ],
+   [
+    "Структура поверхности",
+    "Кантри / Винтаж / Рустикальная"
+   ],
+   [
+    "Основа",
+    "HDF (древесноволокнистая плита высокой плотности)"
+   ],
+   [
+    "В упаковке",
+    "2,444 м² / 2,40 м²"
+   ]
+  ],
+  "models": [
+   {
+    "code": "KS-SUNFLOOR-8-33-YASEN-VIRDZHINIYA-SF251",
+    "title": "Ясень Вирджиния"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-DUB-ASPEN-SF253",
+    "title": "Дуб Аспен"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-DUB-BAYARD",
+    "title": "Дуб Байард"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-DUB-OKLAKHOMA",
+    "title": "Дуб Оклахома"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-DUB-ERITREYA",
+    "title": "Дуб Эритрея"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-DUB-INDIANA",
+    "title": "Дуб Индиана"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-DUB-BERLIN-PARKOVYY",
+    "title": "Дуб Берлин Парковый"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-YASEN-VIRDZHINIYA-SF51",
+    "title": "Ясень Вирджиния"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-SOSNA-TAKHO",
+    "title": "Сосна Тахо"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-DUB-ASPEN-SF54",
+    "title": "Дуб Аспен"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-DUB-ERI",
+    "title": "Дуб Эри"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-DUB-BERLIN",
+    "title": "Дуб Берлин"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-DUB-BREMEN",
+    "title": "Дуб Бремен"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-SOSNA-DAKOTA",
+    "title": "Сосна Дакота"
+   },
+   {
+    "code": "KS-SUNFLOOR-8-33-DUB-SEVERNAYA-ZVEZDA",
+    "title": "Дуб Северная Звезда"
+   }
+  ]
+ }
+]
