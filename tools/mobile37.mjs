@@ -70,6 +70,15 @@ const STEPS = [
   } },
   { name: "home-cookie", page: HOME, fresh: true }
 ];
+// floor coverings, once they are in the catalogue: the section, its first collection, the meterage calculator
+const FLOOR = ["tarkett", "laminext", "kastamonu", "aroma", "royal"].map((d) => join(site, d, "covers.json")).find((p) => existsSync(p));
+if (FLOOR) {
+  const coll = CAT + "#poly-" + Object.keys(JSON.parse(readFileSync(FLOOR, "utf8")))[0];
+  STEPS.splice(STEPS.findIndex((s) => s.name === "cat-search"), 0,
+    { name: "cat-poly", page: CAT + "#poly", full: true },
+    { name: "cat-poly-coll", page: coll, full: true },
+    { name: "cat-poly-calc", page: coll, run: () => { const i = document.querySelectorAll(".calc input"); i[0].value = "4"; i[1].value = "3,5"; i.forEach((x) => x.dispatchEvent(new Event("input", { bubbles: true }))); document.querySelector(".calc").scrollIntoView({ block: "start", behavior: "instant" }); } });
+}
 // Mastino's entrance doors, once they are in the catalogue: its first series with its models, and a door up close
 const MASTINO = join(site, "mastino", "covers.json");
 if (existsSync(MASTINO)) {
