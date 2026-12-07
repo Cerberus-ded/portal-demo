@@ -5,8 +5,10 @@
 #     door stay, the casing closes them off);
 #   - every leaf is cut to its own outline and stretched to the full height, outside on the left, inside on the right,
 #     8 px between them (16 px in l), the pair centred in the frame;
-#   - s/<code>.webp 780x800 and l/<code>.webp 1560x1600. A source smaller than l is not blown up: then l = s (780x800).
+#   - s/<code>.webp 780x800 and l/<code>.webp 1560x1600. A leaf at least 1200 tall is brought to l (a short «mini» door of
+#     TRX is about 1250), a smaller source is not blown up: then l = s (780x800).
 # Reads l/ (the biggest copy) of the factory's photos as they were made from the site, writes s/ and l/ in <out dir>.
+# The pictures in l/ may also be PNG: a photo already see-through around the doors keeps its own soft edge.
 # Made for Mastino (03.12.2026); use the same for every new factory whose photos come on a white background.
 import glob, os, sys
 import numpy as np
@@ -32,8 +34,11 @@ def background(a):
 
 
 def leaves(im):
+    # a photo that is already see-through around the door (Kova, TRX from dveri-mira.com) keeps its own edge
+    al = np.asarray(im.convert('RGBA'))[:, :, 3] if 'A' in im.getbands() or 'transparency' in im.info else None
     a = np.asarray(im.convert('RGB')).astype(np.int16)
-    bg = background(a)
+    own = al is not None and (al < 16).mean() > 0.01
+    bg = al < 16 if own else background(a)
     cols = (~bg).mean(0) > 0.02
     runs, x = [], 0
     while x < len(cols):
@@ -49,7 +54,8 @@ def leaves(im):
     for x0, x1 in runs:
         rows = np.where((~bg[:, x0:x1]).mean(1) > 0.02)[0]
         y0, y1 = rows[0], rows[-1] + 1
-        rgba = np.dstack([a[y0:y1, x0:x1].astype(np.uint8), np.where(bg[y0:y1, x0:x1], 0, 255).astype(np.uint8)])
+        mask = np.where(bg[y0:y1, x0:x1], 0, al[y0:y1, x0:x1] if own else 255).astype(np.uint8)
+        rgba = np.dstack([a[y0:y1, x0:x1].astype(np.uint8), mask])
         out.append(Image.fromarray(rgba, 'RGBA'))
     return out
 
@@ -65,12 +71,12 @@ def frame(ds, W, H, gap):
     return c
 
 
-for p in sorted(glob.glob(os.path.join(SRC, 'l', '*.webp'))):
-    name = os.path.basename(p)
+for p in sorted(glob.glob(os.path.join(SRC, 'l', '*.webp')) + glob.glob(os.path.join(SRC, 'l', '*.png'))):
+    name = os.path.splitext(os.path.basename(p))[0] + '.webp'
     im = Image.open(p)
     ds = leaves(im)
     s = frame(ds, 780, 800, 8)
-    l = frame(ds, 1560, 1600, 16) if min(d.height for d in ds) >= 1400 else s
+    l = frame(ds, 1560, 1600, 16) if min(d.height for d in ds) >= 1200 else s
     s.save(os.path.join(OUT, 's', name), 'WEBP', quality=86, method=6)
     l.save(os.path.join(OUT, 'l', name), 'WEBP', quality=86, method=6)
     print(name, len(ds), 'leaves', [d.size for d in ds], 'l', l.size)
