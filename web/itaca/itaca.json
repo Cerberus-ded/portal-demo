@@ -1,0 +1,708 @@
+[
+ {
+  "slug": "porcelain-60-60",
+  "name": "Porcelain 60×60",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x60/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60"
+   ]
+  ],
+  "size": "600×600",
+  "models": [
+   {
+    "code": "adison-pista__porcelain-60x60",
+    "title": "Adison Pista 60×60"
+   },
+   {
+    "code": "alabaster",
+    "title": "Alabaster 60×60"
+   },
+   {
+    "code": "art",
+    "title": "Art 60×60"
+   },
+   {
+    "code": "cloud-onyx",
+    "title": "Cloud Onyx 60×60"
+   },
+   {
+    "code": "cloudy-onyx-sky__porcelain-60x60",
+    "title": "Cloudy Onyx Sky 60×60"
+   },
+   {
+    "code": "crema-marfil",
+    "title": "Crema Marfil 60×60"
+   },
+   {
+    "code": "florian-blue__porcelain-60x60",
+    "title": "Florian Blue 60×60"
+   },
+   {
+    "code": "florian-grey",
+    "title": "Florian Grey 60×60"
+   },
+   {
+    "code": "florian-nero__porcelain-60x60",
+    "title": "Florian Nero 60×60"
+   },
+   {
+    "code": "golden-black__porcelain-60x60",
+    "title": "Golden Black 60×60"
+   },
+   {
+    "code": "golden-white__porcelain-60x60",
+    "title": "Golden White 60×60"
+   },
+   {
+    "code": "kendo__porcelain-60x60",
+    "title": "Kendo 60×60"
+   },
+   {
+    "code": "kendo-beige",
+    "title": "Kendo Beige 60×60"
+   },
+   {
+    "code": "new-kendo-gold__porcelain-60x60",
+    "title": "Kendo Gold 60×60"
+   },
+   {
+    "code": "melrose-2",
+    "title": "Melrose 60×60"
+   },
+   {
+    "code": "moon-onyx-grey",
+    "title": "Moon Onyx Grey 60×60"
+   },
+   {
+    "code": "moon-onyx-natural",
+    "title": "Moon Onyx Natural 60×60"
+   },
+   {
+    "code": "onyx-crema__porcelain-60x60",
+    "title": "Onyx Crema 60×60"
+   },
+   {
+    "code": "onyx-sky__porcelain-60x60",
+    "title": "Onyx Sky 60×60"
+   },
+   {
+    "code": "royal-white",
+    "title": "Royal White 60×60"
+   },
+   {
+    "code": "statuario",
+    "title": "Statuario 60×60"
+   },
+   {
+    "code": "ultra-onyx-blue",
+    "title": "Ultra Onyx Blue 60×60"
+   },
+   {
+    "code": "ultra-onyx-crema__porcelain-60x60",
+    "title": "Ultra Onyx Crema 60×60"
+   },
+   {
+    "code": "ultra-onyx-green",
+    "title": "Ultra Onyx Green 60×60"
+   },
+   {
+    "code": "ultra-onyx-grey__porcelain-60x60",
+    "title": "Ultra Onyx Grey 60×60"
+   },
+   {
+    "code": "volar-satvario__porcelain-60x60",
+    "title": "Volar Satvario 60×60"
+   }
+  ]
+ },
+ {
+  "slug": "porcelain-craft-60-120",
+  "name": "Porcelain Craft 60×120",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-craft-60x120/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-adison-dark",
+    "title": "Adison Dark 60×120"
+   },
+   {
+    "code": "craft-adison-grey",
+    "title": "Adison Grey 60×120"
+   },
+   {
+    "code": "craft-adison-gris",
+    "title": "Adison Gris 60×120"
+   },
+   {
+    "code": "craft-adison-pista",
+    "title": "Adison Pista 60×120"
+   },
+   {
+    "code": "craft-arabescato",
+    "title": "Arabescato 60×120"
+   },
+   {
+    "code": "new-craft-art-silver",
+    "title": "Art Silver 60×120"
+   },
+   {
+    "code": "new-craft-bianco-lasa",
+    "title": "Bianco Lasa 60×120"
+   },
+   {
+    "code": "craft-cloudy-onyx-sky",
+    "title": "Cloudy Onyx Sky 60×120"
+   },
+   {
+    "code": "new-craft-cosmic-grey",
+    "title": "Cosmic Grey 60×120"
+   },
+   {
+    "code": "craft-filito-rosso-dove",
+    "title": "Filito Rosso Dove 60×120"
+   },
+   {
+    "code": "craft-filito-rosso-snow",
+    "title": "Filito Rosso Snow 60×120"
+   },
+   {
+    "code": "craft-kaeba-bianco",
+    "title": "Kaeba Bianco 60×120"
+   },
+   {
+    "code": "craft-kaeba-steel",
+    "title": "Kaeba Steel 60×120"
+   },
+   {
+    "code": "craft-kendo",
+    "title": "Kendo 60×120"
+   },
+   {
+    "code": "craft-loft-dark",
+    "title": "Loft Dark 60×120"
+   },
+   {
+    "code": "craft-loft-pure",
+    "title": "Loft Pure 60×120"
+   },
+   {
+    "code": "craft-loft-silver",
+    "title": "Loft Silver 60×120"
+   },
+   {
+    "code": "craft-lozano-bianco",
+    "title": "Lozano Bianco 60×120"
+   },
+   {
+    "code": "craft-lozano-ivory",
+    "title": "Lozano Ivory 60×120"
+   },
+   {
+    "code": "craft-misty-grey",
+    "title": "Misty Grey 60×120"
+   },
+   {
+    "code": "craft-misty-silver",
+    "title": "Misty Silver 60×120"
+   },
+   {
+    "code": "craft-moon-onyx-natural",
+    "title": "Moon Onyx Natural 60×120"
+   },
+   {
+    "code": "craft-ocean-bianco",
+    "title": "Ocean Bianco 60×120"
+   },
+   {
+    "code": "craft-ocean-grey",
+    "title": "Ocean Grey 60×120"
+   },
+   {
+    "code": "craft-olga-grey",
+    "title": "Olga Grey 60×120"
+   },
+   {
+    "code": "craft-olga-silver",
+    "title": "Olga Silver 60×120"
+   },
+   {
+    "code": "craft-onyx-grey",
+    "title": "Onyx Grey 60×120"
+   },
+   {
+    "code": "craft-onyx-sky",
+    "title": "Onyx Sky 60×120"
+   },
+   {
+    "code": "craft-real-armani-crema",
+    "title": "Real Armani Crema 60×120"
+   },
+   {
+    "code": "craft-real-armani-grey",
+    "title": "Real Armani Grey 60×120"
+   },
+   {
+    "code": "craft-real-armani-light",
+    "title": "Real Armani Light 60×120"
+   },
+   {
+    "code": "craft-royal-travertino",
+    "title": "Royal Travertino 60×120"
+   },
+   {
+    "code": "craft-serena-grey",
+    "title": "Serena Grey 60×120"
+   },
+   {
+    "code": "craft-tricon-dark",
+    "title": "Tricon Dark 60×120"
+   },
+   {
+    "code": "craft-volar-satvario",
+    "title": "Volar Satvario 60×120"
+   },
+   {
+    "code": "craft-zefiro-crema",
+    "title": "Zefiro Crema 60×120"
+   },
+   {
+    "code": "craft-zefiro-grey",
+    "title": "Zefiro Grey 60×120"
+   }
+  ]
+ },
+ {
+  "slug": "porcelain-flex-lappato",
+  "name": "Porcelain Flex Lappato",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-flex-lappato/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Лаппатированная"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "flex-filito-rosso-snow",
+    "title": "Filito Rosso Snow 60×120"
+   },
+   {
+    "code": "flex-real-armani-light",
+    "title": "Real Armani Light 60×120"
+   }
+  ]
+ },
+ {
+  "slug": "porcelain-glossy-60-120",
+  "name": "Porcelain Glossy 60×120",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "adison-dark",
+    "title": "Adison Dark 60×120"
+   },
+   {
+    "code": "adison-grey",
+    "title": "Adison Grey 60×120"
+   },
+   {
+    "code": "adison-gris",
+    "title": "Adison Gris 60×120"
+   },
+   {
+    "code": "adison-pista__porcelain-60x120",
+    "title": "Adison Pista 60×120"
+   },
+   {
+    "code": "admira-blue",
+    "title": "Admira Blue 60×120"
+   },
+   {
+    "code": "alabaster-sky",
+    "title": "Alabaster Sky 60×120"
+   },
+   {
+    "code": "amazonit-aqua",
+    "title": "Amazonit Aqua 60×120"
+   },
+   {
+    "code": "amber-white",
+    "title": "Amber White 60×120"
+   },
+   {
+    "code": "arabescato",
+    "title": "Arabescato 60×120"
+   },
+   {
+    "code": "ariston-onyx-white",
+    "title": "Ariston Onyx White 60×120"
+   },
+   {
+    "code": "arizona-green",
+    "title": "Arizona Green 60×120"
+   },
+   {
+    "code": "armani-dark",
+    "title": "Armani Dark 60×120"
+   },
+   {
+    "code": "art-blue",
+    "title": "Art Blue 60×120"
+   },
+   {
+    "code": "art-silver",
+    "title": "Art Silver 60×120"
+   },
+   {
+    "code": "astonia-blue",
+    "title": "Astonia Blue 60×120"
+   },
+   {
+    "code": "new-bianco-lasa",
+    "title": "Bianco Lasa 60×120"
+   },
+   {
+    "code": "biardo-blue",
+    "title": "Biardo Blue 60×120"
+   },
+   {
+    "code": "biardo-gold",
+    "title": "Biardo Gold 60×120"
+   },
+   {
+    "code": "brazilian-blue",
+    "title": "Brazilian Blue 60×120"
+   },
+   {
+    "code": "calacatta-roma",
+    "title": "Calacatta Roma 60×120"
+   },
+   {
+    "code": "canvas-white",
+    "title": "Canvas White 60×120"
+   },
+   {
+    "code": "carrara-statuario",
+    "title": "Carrara Statuario 60×120"
+   },
+   {
+    "code": "cloudy-onyx-sky__porcelain-60x120",
+    "title": "Cloudy Onyx Sky 60×120"
+   },
+   {
+    "code": "columbia-light",
+    "title": "Columbia Light 60×120"
+   },
+   {
+    "code": "cosmic-grey",
+    "title": "Cosmic Grey 60×120"
+   },
+   {
+    "code": "crolla-blue",
+    "title": "Crolla Blue 60×120"
+   },
+   {
+    "code": "new-ethipian-white",
+    "title": "Ethipian White 60×120"
+   },
+   {
+    "code": "florentine-brown",
+    "title": "Florentine Brown 60×120"
+   },
+   {
+    "code": "florian-blue__porcelain-60x120",
+    "title": "Florian Blue 60×120"
+   },
+   {
+    "code": "florian-nero__porcelain-60x120",
+    "title": "Florian Nero 60×120"
+   },
+   {
+    "code": "golden-black__porcelain-60x120",
+    "title": "Golden Black 60×120"
+   },
+   {
+    "code": "golden-white__porcelain-60x120",
+    "title": "Golden White 60×120"
+   },
+   {
+    "code": "honey-black",
+    "title": "Honey Black 60×120"
+   },
+   {
+    "code": "hordix-pearl",
+    "title": "Hordix Pearl 60×120"
+   },
+   {
+    "code": "jordan-natural",
+    "title": "Jordan Natural 60×120"
+   },
+   {
+    "code": "kendo__porcelain-60x120",
+    "title": "Kendo 60×120"
+   },
+   {
+    "code": "new-kendo-gold__porcelain-60x120",
+    "title": "Kendo Gold 60×120"
+   },
+   {
+    "code": "ligni-cloud-white",
+    "title": "Ligni Cloud White 60×120"
+   },
+   {
+    "code": "lucido-grey",
+    "title": "Lucido Grey 60×120"
+   },
+   {
+    "code": "lucido-gris",
+    "title": "Lucido Gris 60×120"
+   },
+   {
+    "code": "melrose",
+    "title": "Melrose 60×120"
+   },
+   {
+    "code": "misty-grey",
+    "title": "Misty Grey 60×120"
+   },
+   {
+    "code": "misty-silver",
+    "title": "Misty Silver 60×120"
+   },
+   {
+    "code": "monolith",
+    "title": "Monolith 60×120"
+   },
+   {
+    "code": "moon-onyx-grey-2",
+    "title": "Moon Onyx Grey 60×120"
+   },
+   {
+    "code": "moon-onyx-natural-2",
+    "title": "Moon Onyx Natural 60×120"
+   },
+   {
+    "code": "natrolite-2",
+    "title": "Natrolite 60×120"
+   },
+   {
+    "code": "natrolite-grey",
+    "title": "Natrolite Grey 60×120"
+   },
+   {
+    "code": "nester-black",
+    "title": "Nester Black 60×120"
+   },
+   {
+    "code": "nester-white",
+    "title": "Nester White 60×120"
+   },
+   {
+    "code": "onyx-crema__porcelain-60x120",
+    "title": "Onyx Crema 60×120"
+   },
+   {
+    "code": "onyx-grey",
+    "title": "Onyx Grey 60×120"
+   },
+   {
+    "code": "onyx-sky__porcelain-60x120",
+    "title": "Onyx Sky 60×120"
+   },
+   {
+    "code": "paramas-grey",
+    "title": "Paramas Grey 60×120"
+   },
+   {
+    "code": "rainbow-black",
+    "title": "Rainbow Black 60×120"
+   },
+   {
+    "code": "riyadh-onyx",
+    "title": "Riyadh Onyx 60×120"
+   },
+   {
+    "code": "roman-versalles-natural",
+    "title": "Roman Versalles Natural 60×120"
+   },
+   {
+    "code": "royal-ultra-onyx-blue",
+    "title": "Royal Ultra Onyx Blue 60×120"
+   },
+   {
+    "code": "royal-ultra-onyx-grey",
+    "title": "Royal Ultra Onyx Grey 60×120"
+   },
+   {
+    "code": "super-white",
+    "title": "Super White 60×120"
+   },
+   {
+    "code": "tenax-blue",
+    "title": "Tenax Blue 60×120"
+   },
+   {
+    "code": "ultra-onyx-crema__porcelain-60x120",
+    "title": "Ultra Onyx Crema 60×120"
+   },
+   {
+    "code": "ultra-onyx-grey__porcelain-60x120",
+    "title": "Ultra Onyx Grey 60×120"
+   },
+   {
+    "code": "venetian-blue",
+    "title": "Venetian Blue 60×120"
+   },
+   {
+    "code": "venetian-grey",
+    "title": "Venetian Grey 60×120"
+   },
+   {
+    "code": "volar-satvario__porcelain-60x120",
+    "title": "Volar Satvario 60×120"
+   },
+   {
+    "code": "volcano",
+    "title": "Volcano 60×120"
+   },
+   {
+    "code": "zendros",
+    "title": "Zendros 60×120"
+   }
+  ]
+ },
+ {
+  "slug": "porcelain-punch",
+  "name": "Porcelain Punch",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-punch/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "punch-royal-granito",
+    "title": "Royal Granito 60×120"
+   },
+   {
+    "code": "punch-royal-white",
+    "title": "Royal White 60×120"
+   },
+   {
+    "code": "punch-scion-grey",
+    "title": "Scion Grey 60×120"
+   },
+   {
+    "code": "punch-scion-nero",
+    "title": "Scion Nero 60×120"
+   },
+   {
+    "code": "punch-zefiro-crema",
+    "title": "Zefiro Crema 60×120"
+   }
+  ]
+ },
+ {
+  "slug": "porcelain-sugar",
+  "name": "Porcelain Sugar",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-sugar/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "sugar-cloudy-onyx-sky",
+    "title": "Cloudy Onyx Sky 60×120"
+   },
+   {
+    "code": "sugar-onyx-sky",
+    "title": "Onyx Sky 60×120"
+   },
+   {
+    "code": "sugar-super-white",
+    "title": "Super White 60×120"
+   }
+  ]
+ }
+]

@@ -191,6 +191,11 @@ const loadFloor = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json"
   return { slug: c.slug, name: c.name, url: c.url || "", styles: [], coat: [], about: c.about || "", specs: head.concat(c.specs || []),
     f: { kind, cls: [...new Set(cls.split(/[^0-9]+/).filter(Boolean))] }, vars: c.models.map((m) => ({ name: m.title, code: m.code })) };
 });
+// tiles (tools/tiles_data.py from the factories' dealer files): the same as floors, a type and a surface for the filters,
+// the size of the collection's tiles (one for all its plain tiles) for the meterage calculator
+const loadTile = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => ({ slug: c.slug, name: c.name, url: c.url || "",
+  styles: [], coat: [], about: c.about || "", specs: c.specs || [], f: Object.assign({ kind: c.kind || [], surf: c.surf || [] }, c.size ? { size: c.size } : {}),
+  vars: c.models.map((m) => ({ name: m.title, code: m.code })) }));
 // the price list's pictures for the series page: every tile inlined, so the series is one request
 // old (--packs): the series' pack already built; its pictures stand in for the price list's, tile by tile in the same place,
 // and a tile whose size differs means the price list's pictures changed: that needs the owner's computer
@@ -238,7 +243,17 @@ const FACTORIES = [
   { dir: "laminext", brand: "Laminext", tag: "LAMINEXT", s: "poly", flat: true, load: loadFloor("laminext"), opt: true },
   { dir: "kastamonu", brand: "Кастамону", tag: "KASTAMONU", s: "poly", flat: true, load: loadFloor("kastamonu"), opt: true },
   { dir: "aroma", brand: "Арома", tag: "AROMA", s: "poly", flat: true, load: loadFloor("aroma"), opt: true },
-  { dir: "royal", brand: "Royal Floor", tag: "ROYAL", s: "poly", flat: true, load: loadFloor("royal"), opt: true }
+  { dir: "royal", brand: "Royal Floor", tag: "ROYAL", s: "poly", flat: true, load: loadFloor("royal"), opt: true },
+  { dir: "globaltile", brand: "Global Tile", tag: "GLOBALTILE", s: "plitka", flat: true, skip: true, load: loadTile("globaltile"), opt: true },
+  { dir: "belani", brand: "Belani", tag: "BELANI", s: "plitka", flat: true, skip: true, load: loadTile("belani"), opt: true },
+  { dir: "lbceramics", brand: "LB Ceramics", tag: "LBCERAMICS", s: "plitka", flat: true, skip: true, load: loadTile("lbceramics"), opt: true },
+  { dir: "artkera", brand: "Artkera Group", tag: "ARTKERA", s: "plitka", flat: true, skip: true, load: loadTile("artkera"), opt: true },
+  { dir: "altacera", brand: "AltaCera", tag: "ALTACERA", s: "plitka", flat: true, skip: true, load: loadTile("altacera"), opt: true },
+  { dir: "delacora", brand: "Delacora", tag: "DELACORA", s: "plitka", flat: true, skip: true, load: loadTile("delacora"), opt: true },
+  { dir: "newtrend", brand: "NewTrend", tag: "NEWTREND", s: "plitka", flat: true, skip: true, load: loadTile("newtrend"), opt: true },
+  { dir: "lcm", brand: "LCM", tag: "LCM", s: "plitka", flat: true, skip: true, load: loadTile("lcm"), opt: true },
+  { dir: "almaceramica", brand: "ALMA ceramica", tag: "ALMACERAMICA", s: "plitka", flat: true, skip: true, load: loadTile("almaceramica"), opt: true },
+  { dir: "itaca", brand: "ITACA", tag: "ITACA", s: "plitka", flat: true, skip: true, load: loadTile("itaca"), opt: true }
 ];
 
 const ITEMS = [];
