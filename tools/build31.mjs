@@ -231,6 +231,9 @@ const FACTORIES = [
   { dir: "raznye", brand: "Разные производители", tag: "RAZNYE", load: loadPdf("raznye") },
   { dir: "torex", brand: "Торекс", tag: "TOREX", s: "vhodnye", pair: true, load: loadTorex },
   { dir: "mastino", brand: "Мастино", tag: "MASTINO", s: "vhodnye", pair: true, load: loadEntry("mastino"), opt: true },
+  // Кова и TRX с сайта поставщика «Двери мира» (tools/dveri_mira.py): серия — коллекция, дверь сайта — модель с её отделкой
+  { dir: "kova", brand: "Кова", tag: "KOVA", s: "vhodnye", pair: true, load: loadEntry("kova"), opt: true },
+  { dir: "trx", brand: "TRX", tag: "TRX", s: "vhodnye", pair: true, load: loadEntry("trx"), opt: true },
   { dir: "tarkett", brand: "Таркетт", tag: "TARKETT", s: "poly", flat: true, load: loadFloor("tarkett"), opt: true },
   { dir: "laminext", brand: "Laminext", tag: "LAMINEXT", s: "poly", flat: true, load: loadFloor("laminext"), opt: true },
   { dir: "kastamonu", brand: "Кастамону", tag: "KASTAMONU", s: "poly", flat: true, load: loadFloor("kastamonu"), opt: true },
