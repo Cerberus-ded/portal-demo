@@ -268,11 +268,15 @@ if '--itaca' in ARGS:
         pre = re.sub(r'^PORCELAIN\s+', '', ser.upper()).split()[0] + ' '
         models = []
         for x in xs:
-            size = cm(x.get('format') or re.search(r'\d+\s*[xх×]\s*\d+', ser).group(0), 'cm')
+            # the series' own size first: a few photo names on the site carry another one (royal-white 60x120 in 60×60)
+            fs = re.search(r'\d+\s*[xх×]\s*\d+', ser)
+            size = cm(fs.group(0) if fs else x.get('format') or '', 'cm')
             n = x['name'].upper()
             n = n[len(pre):] if n.startswith(pre) and pre.strip() not in ('60X60', '60×60') else n
-            PHOTO.setdefault('itaca', {})[x['slug']] = ['itaca', fname(x['slug'])]
-            models.append(dict(code=x['slug'], title=' '.join(v for v in [n.title(), size] if v), kind='Керамогранит', size=size))
+            # the same design in two series: the downloads named its photo <slug>__<series> (field file)
+            code = os.path.splitext(x.get('file') or x['slug'])[0]
+            PHOTO.setdefault('itaca', {})[code] = ['itaca', fname(code)]
+            models.append(dict(code=code, title=' '.join(v for v in [n.title(), size] if v), kind='Керамогранит', size=size))
         surf = surfaces(['Глянцевая' if 'GLOSSY' in ser.upper() else '', 'Лаппатированная' if 'LAPPATO' in ser.upper() else ''])
         cols.append(collection(models, name=name, url=xs[0].get('series_url', ''), surf=surf, specs=[]))
     finish('itaca', cols)

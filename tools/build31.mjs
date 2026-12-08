@@ -241,16 +241,16 @@ const FACTORIES = [
   { dir: "kastamonu", brand: "Кастамону", tag: "KASTAMONU", s: "poly", flat: true, load: loadFloor("kastamonu"), opt: true },
   { dir: "aroma", brand: "Арома", tag: "AROMA", s: "poly", flat: true, load: loadFloor("aroma"), opt: true },
   { dir: "royal", brand: "Royal Floor", tag: "ROYAL", s: "poly", flat: true, load: loadFloor("royal"), opt: true },
-  { dir: "globaltile", brand: "Global Tile", tag: "GLOBALTILE", s: "plitka", flat: true, load: loadTile("globaltile"), opt: true },
-  { dir: "belani", brand: "Belani", tag: "BELANI", s: "plitka", flat: true, load: loadTile("belani"), opt: true },
-  { dir: "lbceramics", brand: "LB Ceramics", tag: "LBCERAMICS", s: "plitka", flat: true, load: loadTile("lbceramics"), opt: true },
-  { dir: "artkera", brand: "Artkera Group", tag: "ARTKERA", s: "plitka", flat: true, load: loadTile("artkera"), opt: true },
-  { dir: "altacera", brand: "AltaCera", tag: "ALTACERA", s: "plitka", flat: true, load: loadTile("altacera"), opt: true },
-  { dir: "delacora", brand: "Delacora", tag: "DELACORA", s: "plitka", flat: true, load: loadTile("delacora"), opt: true },
-  { dir: "newtrend", brand: "NewTrend", tag: "NEWTREND", s: "plitka", flat: true, load: loadTile("newtrend"), opt: true },
-  { dir: "lcm", brand: "LCM", tag: "LCM", s: "plitka", flat: true, load: loadTile("lcm"), opt: true },
-  { dir: "almaceramica", brand: "ALMA ceramica", tag: "ALMACERAMICA", s: "plitka", flat: true, load: loadTile("almaceramica"), opt: true },
-  { dir: "itaca", brand: "ITACA", tag: "ITACA", s: "plitka", flat: true, load: loadTile("itaca"), opt: true }
+  { dir: "globaltile", brand: "Global Tile", tag: "GLOBALTILE", s: "plitka", flat: true, skip: true, load: loadTile("globaltile"), opt: true },
+  { dir: "belani", brand: "Belani", tag: "BELANI", s: "plitka", flat: true, skip: true, load: loadTile("belani"), opt: true },
+  { dir: "lbceramics", brand: "LB Ceramics", tag: "LBCERAMICS", s: "plitka", flat: true, skip: true, load: loadTile("lbceramics"), opt: true },
+  { dir: "artkera", brand: "Artkera Group", tag: "ARTKERA", s: "plitka", flat: true, skip: true, load: loadTile("artkera"), opt: true },
+  { dir: "altacera", brand: "AltaCera", tag: "ALTACERA", s: "plitka", flat: true, skip: true, load: loadTile("altacera"), opt: true },
+  { dir: "delacora", brand: "Delacora", tag: "DELACORA", s: "plitka", flat: true, skip: true, load: loadTile("delacora"), opt: true },
+  { dir: "newtrend", brand: "NewTrend", tag: "NEWTREND", s: "plitka", flat: true, skip: true, load: loadTile("newtrend"), opt: true },
+  { dir: "lcm", brand: "LCM", tag: "LCM", s: "plitka", flat: true, skip: true, load: loadTile("lcm"), opt: true },
+  { dir: "almaceramica", brand: "ALMA ceramica", tag: "ALMACERAMICA", s: "plitka", flat: true, skip: true, load: loadTile("almaceramica"), opt: true },
+  { dir: "itaca", brand: "ITACA", tag: "ITACA", s: "plitka", flat: true, skip: true, load: loadTile("itaca"), opt: true }
 ];
 
 const ITEMS = [];
