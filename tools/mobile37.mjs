@@ -79,6 +79,16 @@ if (FLOOR) {
     { name: "cat-poly-coll", page: coll, full: true },
     { name: "cat-poly-calc", page: coll, run: () => { const i = document.querySelectorAll(".calc input"); i[0].value = "4"; i[1].value = "3,5"; i.forEach((x) => x.dispatchEvent(new Event("input", { bubbles: true }))); document.querySelector(".calc").scrollIntoView({ block: "start", behavior: "instant" }); } });
 }
+// wallpaper, once it is in the catalogue: the section, its first collection, the rolls calculator, a design up close
+const WALL = ["andrearossi", "allori", "bartalucci", "borzagi"].map((d) => join(site, d, "covers.json")).find((p) => existsSync(p));
+if (WALL) {
+  const ks = Object.keys(JSON.parse(readFileSync(WALL, "utf8"))), coll = CAT + "#oboi-" + (ks.find((k) => /ROCHE/.test(k)) || ks[0]);
+  STEPS.splice(STEPS.findIndex((s) => s.name === "cat-search"), 0,
+    { name: "cat-oboi", page: CAT + "#oboi", full: true },
+    { name: "cat-oboi-coll", page: coll, full: true },
+    { name: "cat-oboi-calc", page: coll, run: () => { const i = document.querySelectorAll(".calc input"); i[0].value = "4"; i[1].value = "3,5"; i[2].value = "2,7"; i.forEach((x) => x.dispatchEvent(new Event("input", { bubbles: true }))); document.querySelector(".calc").scrollIntoView({ block: "start", behavior: "instant" }); } },
+    { name: "cat-oboi-viewer", page: coll, run: () => document.querySelector(".model").click() });
+}
 // Mastino's entrance doors, once they are in the catalogue: its first series with its models, and a door up close
 const MASTINO = join(site, "mastino", "covers.json");
 if (existsSync(MASTINO)) {

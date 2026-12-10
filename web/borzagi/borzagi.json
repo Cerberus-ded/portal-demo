@@ -1,0 +1,2722 @@
+[
+ {
+  "slug": "ekaterina",
+  "name": "Ekaterina",
+  "url": "",
+  "about": "Изысканная классика, рельефная фактура и мягкая палитра.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Раппорт",
+    "0 см"
+   ],
+   [
+    "Стыковка",
+    "Прямая"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "RBO-EKATERINA-90140-1",
+    "title": "90140-1"
+   },
+   {
+    "code": "RBO-EKATERINA-90140-2",
+    "title": "90140-2"
+   },
+   {
+    "code": "RBO-EKATERINA-90140-3",
+    "title": "90140-3"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-1",
+    "title": "90141-1"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-2",
+    "title": "90141-2"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-3",
+    "title": "90141-3"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-4",
+    "title": "90141-4"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-5",
+    "title": "90141-5"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-6",
+    "title": "90141-6"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-7",
+    "title": "90141-7"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-8",
+    "title": "90141-8"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-9",
+    "title": "90141-9"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-10",
+    "title": "90141-10"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-11",
+    "title": "90141-11"
+   },
+   {
+    "code": "RBO-EKATERINA-90141-12",
+    "title": "90141-12"
+   },
+   {
+    "code": "RBO-EKATERINA-90142-1",
+    "title": "90142-1"
+   },
+   {
+    "code": "RBO-EKATERINA-90142-2",
+    "title": "90142-2"
+   },
+   {
+    "code": "RBO-EKATERINA-90142-3",
+    "title": "90142-3"
+   },
+   {
+    "code": "RBO-EKATERINA-90142-4",
+    "title": "90142-4"
+   },
+   {
+    "code": "RBO-EKATERINA-90142-5",
+    "title": "90142-5"
+   },
+   {
+    "code": "RBO-EKATERINA-90142-6",
+    "title": "90142-6"
+   },
+   {
+    "code": "RBO-EKATERINA-90142-7",
+    "title": "90142-7"
+   },
+   {
+    "code": "RBO-EKATERINA-90142-8",
+    "title": "90142-8"
+   },
+   {
+    "code": "RBO-EKATERINA-90142-9",
+    "title": "90142-9"
+   },
+   {
+    "code": "RBO-EKATERINA-90142-10",
+    "title": "90142-10"
+   },
+   {
+    "code": "RBO-EKATERINA-90142-11",
+    "title": "90142-11"
+   },
+   {
+    "code": "RBO-EKATERINA-90143-1",
+    "title": "90143-1"
+   },
+   {
+    "code": "RBO-EKATERINA-90143-2",
+    "title": "90143-2"
+   },
+   {
+    "code": "RBO-EKATERINA-90143-3",
+    "title": "90143-3"
+   },
+   {
+    "code": "RBO-EKATERINA-90143-4",
+    "title": "90143-4"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-1",
+    "title": "90144-1"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-2",
+    "title": "90144-2"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-3",
+    "title": "90144-3"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-4",
+    "title": "90144-4"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-5",
+    "title": "90144-5"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-6",
+    "title": "90144-6"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-7",
+    "title": "90144-7"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-8",
+    "title": "90144-8"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-9",
+    "title": "90144-9"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-10",
+    "title": "90144-10"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-11",
+    "title": "90144-11"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-12",
+    "title": "90144-12"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-13",
+    "title": "90144-13"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-14",
+    "title": "90144-14"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-15",
+    "title": "90144-15"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-16",
+    "title": "90144-16"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-17",
+    "title": "90144-17"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-18",
+    "title": "90144-18"
+   },
+   {
+    "code": "RBO-EKATERINA-90144-19",
+    "title": "90144-19"
+   },
+   {
+    "code": "RBO-EKATERINA-90145-1",
+    "title": "90145-1"
+   },
+   {
+    "code": "RBO-EKATERINA-90145-2",
+    "title": "90145-2"
+   },
+   {
+    "code": "RBO-EKATERINA-90145-3",
+    "title": "90145-3"
+   },
+   {
+    "code": "RBO-EKATERINA-90145-4",
+    "title": "90145-4"
+   },
+   {
+    "code": "RBO-EKATERINA-90145-5",
+    "title": "90145-5"
+   },
+   {
+    "code": "RBO-EKATERINA-90146-1",
+    "title": "90146-1"
+   },
+   {
+    "code": "RBO-EKATERINA-90146-2",
+    "title": "90146-2"
+   },
+   {
+    "code": "RBO-EKATERINA-90146-3",
+    "title": "90146-3"
+   },
+   {
+    "code": "RBO-EKATERINA-90146-4",
+    "title": "90146-4"
+   },
+   {
+    "code": "RBO-EKATERINA-90146-5",
+    "title": "90146-5"
+   },
+   {
+    "code": "RBO-EKATERINA-90146-6",
+    "title": "90146-6"
+   },
+   {
+    "code": "RBO-EKATERINA-90146-7",
+    "title": "90146-7"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-1",
+    "title": "90147-1"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-2",
+    "title": "90147-2"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-3",
+    "title": "90147-3"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-4",
+    "title": "90147-4"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-5",
+    "title": "90147-5"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-6",
+    "title": "90147-6"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-7",
+    "title": "90147-7"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-8",
+    "title": "90147-8"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-9",
+    "title": "90147-9"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-10",
+    "title": "90147-10"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-11",
+    "title": "90147-11"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-12",
+    "title": "90147-12"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-13",
+    "title": "90147-13"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-14",
+    "title": "90147-14"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-15",
+    "title": "90147-15"
+   },
+   {
+    "code": "RBO-EKATERINA-90147-16",
+    "title": "90147-16"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-1",
+    "title": "90148-1"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-2",
+    "title": "90148-2"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-3",
+    "title": "90148-3"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-4",
+    "title": "90148-4"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-5",
+    "title": "90148-5"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-6",
+    "title": "90148-6"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-7",
+    "title": "90148-7"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-8",
+    "title": "90148-8"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-9",
+    "title": "90148-9"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-10",
+    "title": "90148-10"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-11",
+    "title": "90148-11"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-12",
+    "title": "90148-12"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-13",
+    "title": "90148-13"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-14",
+    "title": "90148-14"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-15",
+    "title": "90148-15"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-16",
+    "title": "90148-16"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-17",
+    "title": "90148-17"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-18",
+    "title": "90148-18"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-19",
+    "title": "90148-19"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-20",
+    "title": "90148-20"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-21",
+    "title": "90148-21"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-22",
+    "title": "90148-22"
+   },
+   {
+    "code": "RBO-EKATERINA-90148-23",
+    "title": "90148-23"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "RBO-EKATERINA-90143-1"
+ },
+ {
+  "slug": "ekaterina-ii",
+  "name": "Ekaterina II",
+  "url": "",
+  "about": "Фактурные обои в сдержанной современной эстетике.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "RBO-EKATERINA-II-90149-1",
+    "title": "90149-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90149-2",
+    "title": "90149-2"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90149-3",
+    "title": "90149-3"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90149-4",
+    "title": "90149-4"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90149-5",
+    "title": "90149-5"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90149-6",
+    "title": "90149-6"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90150-1",
+    "title": "90150-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90150-2",
+    "title": "90150-2"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90150-3",
+    "title": "90150-3"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90150-4",
+    "title": "90150-4"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90150-5",
+    "title": "90150-5"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-1",
+    "title": "90151-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-2",
+    "title": "90151-2"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-3",
+    "title": "90151-3"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-4",
+    "title": "90151-4"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-5",
+    "title": "90151-5"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-6",
+    "title": "90151-6"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-7",
+    "title": "90151-7"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-8",
+    "title": "90151-8"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-9",
+    "title": "90151-9"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-10",
+    "title": "90151-10"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-11",
+    "title": "90151-11"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-12",
+    "title": "90151-12"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-13",
+    "title": "90151-13"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-14",
+    "title": "90151-14"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-15",
+    "title": "90151-15"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90151-16",
+    "title": "90151-16"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90152-1",
+    "title": "90152-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90152-2",
+    "title": "90152-2"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90152-3",
+    "title": "90152-3"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90152-4",
+    "title": "90152-4"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90152-5",
+    "title": "90152-5"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90152-6",
+    "title": "90152-6"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-1",
+    "title": "90153-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-2",
+    "title": "90153-2"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-3",
+    "title": "90153-3"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-4",
+    "title": "90153-4"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-5",
+    "title": "90153-5"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-6",
+    "title": "90153-6"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-7",
+    "title": "90153-7"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-8",
+    "title": "90153-8"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-9",
+    "title": "90153-9"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-10",
+    "title": "90153-10"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-11",
+    "title": "90153-11"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90153-12",
+    "title": "90153-12"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-1",
+    "title": "90154-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-2",
+    "title": "90154-2"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-3",
+    "title": "90154-3"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-4",
+    "title": "90154-4"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-5",
+    "title": "90154-5"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-6",
+    "title": "90154-6"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-7",
+    "title": "90154-7"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-8",
+    "title": "90154-8"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-9",
+    "title": "90154-9"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-10",
+    "title": "90154-10"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-11",
+    "title": "90154-11"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-12",
+    "title": "90154-12"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-13",
+    "title": "90154-13"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90154-14",
+    "title": "90154-14"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90155-1",
+    "title": "90155-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90155-2",
+    "title": "90155-2"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90155-3",
+    "title": "90155-3"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90155-4",
+    "title": "90155-4"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90155-5",
+    "title": "90155-5"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90155-6",
+    "title": "90155-6"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90155-7",
+    "title": "90155-7"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90155-8",
+    "title": "90155-8"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90156-1",
+    "title": "90156-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90156-2",
+    "title": "90156-2"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90156-3",
+    "title": "90156-3"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90156-4",
+    "title": "90156-4"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90156-5",
+    "title": "90156-5"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90156-6",
+    "title": "90156-6"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90156-7",
+    "title": "90156-7"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-1",
+    "title": "90157-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-2",
+    "title": "90157-2"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-3",
+    "title": "90157-3"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-4",
+    "title": "90157-4"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-5",
+    "title": "90157-5"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-6",
+    "title": "90157-6"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-7",
+    "title": "90157-7"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-8",
+    "title": "90157-8"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-9",
+    "title": "90157-9"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-10",
+    "title": "90157-10"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-11",
+    "title": "90157-11"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-12",
+    "title": "90157-12"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90157-13",
+    "title": "90157-13"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90158-1",
+    "title": "90158-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90158-2",
+    "title": "90158-2"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90158-3",
+    "title": "90158-3"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90158-4",
+    "title": "90158-4"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90158-5",
+    "title": "90158-5"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90158-6",
+    "title": "90158-6"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90158-7",
+    "title": "90158-7"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90158-8",
+    "title": "90158-8"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90158-9",
+    "title": "90158-9"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90159-1",
+    "title": "90159-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90159-2",
+    "title": "90159-2"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90160-1",
+    "title": "90160-1"
+   },
+   {
+    "code": "RBO-EKATERINA-II-90160-2",
+    "title": "90160-2"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "RBO-EKATERINA-II-90149-2"
+ },
+ {
+  "slug": "peter-i",
+  "name": "Peter I",
+  "url": "",
+  "about": "Благородная классика и изящные орнаменты с премиальной фактурой.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "RBO-PETER-I-90161-1",
+    "title": "90161-1"
+   },
+   {
+    "code": "RBO-PETER-I-90161-2",
+    "title": "90161-2"
+   },
+   {
+    "code": "RBO-PETER-I-90161-3",
+    "title": "90161-3"
+   },
+   {
+    "code": "RBO-PETER-I-90161-4",
+    "title": "90161-4"
+   },
+   {
+    "code": "RBO-PETER-I-90161-5",
+    "title": "90161-5"
+   },
+   {
+    "code": "RBO-PETER-I-90161-6",
+    "title": "90161-6"
+   },
+   {
+    "code": "RBO-PETER-I-90161-7",
+    "title": "90161-7"
+   },
+   {
+    "code": "RBO-PETER-I-90161-8",
+    "title": "90161-8"
+   },
+   {
+    "code": "RBO-PETER-I-90161-9",
+    "title": "90161-9"
+   },
+   {
+    "code": "RBO-PETER-I-90161-10",
+    "title": "90161-10"
+   },
+   {
+    "code": "RBO-PETER-I-90161-11",
+    "title": "90161-11"
+   },
+   {
+    "code": "RBO-PETER-I-90161-12",
+    "title": "90161-12"
+   },
+   {
+    "code": "RBO-PETER-I-90161-13",
+    "title": "90161-13"
+   },
+   {
+    "code": "RBO-PETER-I-90161-14",
+    "title": "90161-14"
+   },
+   {
+    "code": "RBO-PETER-I-90161-15",
+    "title": "90161-15"
+   },
+   {
+    "code": "RBO-PETER-I-90161-16",
+    "title": "90161-16"
+   },
+   {
+    "code": "RBO-PETER-I-90161-17",
+    "title": "90161-17"
+   },
+   {
+    "code": "RBO-PETER-I-90161-18",
+    "title": "90161-18"
+   },
+   {
+    "code": "RBO-PETER-I-90162-1",
+    "title": "90162-1"
+   },
+   {
+    "code": "RBO-PETER-I-90162-2",
+    "title": "90162-2"
+   },
+   {
+    "code": "RBO-PETER-I-90162-3",
+    "title": "90162-3"
+   },
+   {
+    "code": "RBO-PETER-I-90162-4",
+    "title": "90162-4"
+   },
+   {
+    "code": "RBO-PETER-I-90163-1",
+    "title": "90163-1"
+   },
+   {
+    "code": "RBO-PETER-I-90163-2",
+    "title": "90163-2"
+   },
+   {
+    "code": "RBO-PETER-I-90163-3",
+    "title": "90163-3"
+   },
+   {
+    "code": "RBO-PETER-I-90163-4",
+    "title": "90163-4"
+   },
+   {
+    "code": "RBO-PETER-I-90164-1",
+    "title": "90164-1"
+   },
+   {
+    "code": "RBO-PETER-I-90164-2",
+    "title": "90164-2"
+   },
+   {
+    "code": "RBO-PETER-I-90164-3",
+    "title": "90164-3"
+   },
+   {
+    "code": "RBO-PETER-I-90164-4",
+    "title": "90164-4"
+   },
+   {
+    "code": "RBO-PETER-I-90164-5",
+    "title": "90164-5"
+   },
+   {
+    "code": "RBO-PETER-I-90164-6",
+    "title": "90164-6"
+   },
+   {
+    "code": "RBO-PETER-I-90164-7",
+    "title": "90164-7"
+   },
+   {
+    "code": "RBO-PETER-I-90164-8",
+    "title": "90164-8"
+   },
+   {
+    "code": "RBO-PETER-I-90164-9",
+    "title": "90164-9"
+   },
+   {
+    "code": "RBO-PETER-I-90164-10",
+    "title": "90164-10"
+   },
+   {
+    "code": "RBO-PETER-I-90164-11",
+    "title": "90164-11"
+   },
+   {
+    "code": "RBO-PETER-I-90164-12",
+    "title": "90164-12"
+   },
+   {
+    "code": "RBO-PETER-I-90164-13",
+    "title": "90164-13"
+   },
+   {
+    "code": "RBO-PETER-I-90164-14",
+    "title": "90164-14"
+   },
+   {
+    "code": "RBO-PETER-I-90164-15",
+    "title": "90164-15"
+   },
+   {
+    "code": "RBO-PETER-I-90164-16",
+    "title": "90164-16"
+   },
+   {
+    "code": "RBO-PETER-I-90164-17",
+    "title": "90164-17"
+   },
+   {
+    "code": "RBO-PETER-I-90164-18",
+    "title": "90164-18"
+   },
+   {
+    "code": "RBO-PETER-I-90165-1",
+    "title": "90165-1"
+   },
+   {
+    "code": "RBO-PETER-I-90165-2",
+    "title": "90165-2"
+   },
+   {
+    "code": "RBO-PETER-I-90165-3",
+    "title": "90165-3"
+   },
+   {
+    "code": "RBO-PETER-I-90165-4",
+    "title": "90165-4"
+   },
+   {
+    "code": "RBO-PETER-I-90165-5",
+    "title": "90165-5"
+   },
+   {
+    "code": "RBO-PETER-I-90165-6",
+    "title": "90165-6"
+   },
+   {
+    "code": "RBO-PETER-I-90165-7",
+    "title": "90165-7"
+   },
+   {
+    "code": "RBO-PETER-I-90165-8",
+    "title": "90165-8"
+   },
+   {
+    "code": "RBO-PETER-I-90165-9",
+    "title": "90165-9"
+   },
+   {
+    "code": "RBO-PETER-I-90165-10",
+    "title": "90165-10"
+   },
+   {
+    "code": "RBO-PETER-I-90165-11",
+    "title": "90165-11"
+   },
+   {
+    "code": "RBO-PETER-I-90165-12",
+    "title": "90165-12"
+   },
+   {
+    "code": "RBO-PETER-I-90165-13",
+    "title": "90165-13"
+   },
+   {
+    "code": "RBO-PETER-I-90165-14",
+    "title": "90165-14"
+   },
+   {
+    "code": "RBO-PETER-I-90166-1",
+    "title": "90166-1"
+   },
+   {
+    "code": "RBO-PETER-I-90166-2",
+    "title": "90166-2"
+   },
+   {
+    "code": "RBO-PETER-I-90166-3",
+    "title": "90166-3"
+   },
+   {
+    "code": "RBO-PETER-I-90166-4",
+    "title": "90166-4"
+   },
+   {
+    "code": "RBO-PETER-I-90166-5",
+    "title": "90166-5"
+   },
+   {
+    "code": "RBO-PETER-I-90166-6",
+    "title": "90166-6"
+   },
+   {
+    "code": "RBO-PETER-I-90166-7",
+    "title": "90166-7"
+   },
+   {
+    "code": "RBO-PETER-I-90166-8",
+    "title": "90166-8"
+   },
+   {
+    "code": "RBO-PETER-I-90166-9",
+    "title": "90166-9"
+   },
+   {
+    "code": "RBO-PETER-I-90166-10",
+    "title": "90166-10"
+   },
+   {
+    "code": "RBO-PETER-I-90166-11",
+    "title": "90166-11"
+   },
+   {
+    "code": "RBO-PETER-I-90166-12",
+    "title": "90166-12"
+   },
+   {
+    "code": "RBO-PETER-I-90167-1",
+    "title": "90167-1"
+   },
+   {
+    "code": "RBO-PETER-I-90167-2",
+    "title": "90167-2"
+   },
+   {
+    "code": "RBO-PETER-I-90167-3",
+    "title": "90167-3"
+   },
+   {
+    "code": "RBO-PETER-I-90167-4",
+    "title": "90167-4"
+   },
+   {
+    "code": "RBO-PETER-I-90167-5",
+    "title": "90167-5"
+   },
+   {
+    "code": "RBO-PETER-I-90167-6",
+    "title": "90167-6"
+   },
+   {
+    "code": "RBO-PETER-I-90167-7",
+    "title": "90167-7"
+   },
+   {
+    "code": "RBO-PETER-I-90167-8",
+    "title": "90167-8"
+   },
+   {
+    "code": "RBO-PETER-I-90167-9",
+    "title": "90167-9"
+   },
+   {
+    "code": "RBO-PETER-I-90167-10",
+    "title": "90167-10"
+   },
+   {
+    "code": "RBO-PETER-I-90167-11",
+    "title": "90167-11"
+   },
+   {
+    "code": "RBO-PETER-I-90167-12",
+    "title": "90167-12"
+   },
+   {
+    "code": "RBO-PETER-I-90167-13",
+    "title": "90167-13"
+   },
+   {
+    "code": "RBO-PETER-I-90167-14",
+    "title": "90167-14"
+   },
+   {
+    "code": "RBO-PETER-I-90167-15",
+    "title": "90167-15"
+   },
+   {
+    "code": "RBO-PETER-I-90168-1",
+    "title": "90168-1"
+   },
+   {
+    "code": "RBO-PETER-I-90168-2",
+    "title": "90168-2"
+   },
+   {
+    "code": "RBO-PETER-I-90168-3",
+    "title": "90168-3"
+   },
+   {
+    "code": "RBO-PETER-I-90168-4",
+    "title": "90168-4"
+   },
+   {
+    "code": "RBO-PETER-I-90168-5",
+    "title": "90168-5"
+   },
+   {
+    "code": "RBO-PETER-I-90168-6",
+    "title": "90168-6"
+   },
+   {
+    "code": "RBO-PETER-I-90168-7",
+    "title": "90168-7"
+   },
+   {
+    "code": "RBO-PETER-I-90168-8",
+    "title": "90168-8"
+   },
+   {
+    "code": "RBO-PETER-I-90168-9",
+    "title": "90168-9"
+   },
+   {
+    "code": "RBO-PETER-I-90168-10",
+    "title": "90168-10"
+   },
+   {
+    "code": "RBO-PETER-I-90169-1",
+    "title": "90169-1"
+   },
+   {
+    "code": "RBO-PETER-I-90169-2",
+    "title": "90169-2"
+   },
+   {
+    "code": "RBO-PETER-I-90169-3",
+    "title": "90169-3"
+   },
+   {
+    "code": "RBO-PETER-I-90169-4",
+    "title": "90169-4"
+   },
+   {
+    "code": "RBO-PETER-I-90169-5",
+    "title": "90169-5"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "RBO-PETER-I-90162-1"
+ },
+ {
+  "slug": "richard-red",
+  "name": "Richard Red",
+  "url": "",
+  "about": "Однотонные дизайны и разнообразные фактуры.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "RBO-RICHARD-RED-90124-1",
+    "title": "90124-1"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90124-2",
+    "title": "90124-2"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90124-3",
+    "title": "90124-3"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90124-4",
+    "title": "90124-4"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90124-5",
+    "title": "90124-5"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-1",
+    "title": "90125-1"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-2",
+    "title": "90125-2"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-3",
+    "title": "90125-3"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-4",
+    "title": "90125-4"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-5",
+    "title": "90125-5"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-6",
+    "title": "90125-6"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-7",
+    "title": "90125-7"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-8",
+    "title": "90125-8"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-9",
+    "title": "90125-9"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-10",
+    "title": "90125-10"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-11",
+    "title": "90125-11"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-12",
+    "title": "90125-12"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-13",
+    "title": "90125-13"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-14",
+    "title": "90125-14"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-15",
+    "title": "90125-15"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-16",
+    "title": "90125-16"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-17",
+    "title": "90125-17"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-18",
+    "title": "90125-18"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-19",
+    "title": "90125-19"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-20",
+    "title": "90125-20"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-21",
+    "title": "90125-21"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-22",
+    "title": "90125-22"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-23",
+    "title": "90125-23"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-24",
+    "title": "90125-24"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90125-25",
+    "title": "90125-25"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90126-1",
+    "title": "90126-1"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90126-2",
+    "title": "90126-2"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90126-3",
+    "title": "90126-3"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90126-4",
+    "title": "90126-4"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90126-5",
+    "title": "90126-5"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-1",
+    "title": "90127-1"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-2",
+    "title": "90127-2"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-3",
+    "title": "90127-3"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-4",
+    "title": "90127-4"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-5",
+    "title": "90127-5"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-6",
+    "title": "90127-6"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-7",
+    "title": "90127-7"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-8",
+    "title": "90127-8"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-9",
+    "title": "90127-9"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-10",
+    "title": "90127-10"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-11",
+    "title": "90127-11"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-12",
+    "title": "90127-12"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-13",
+    "title": "90127-13"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-14",
+    "title": "90127-14"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-15",
+    "title": "90127-15"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-16",
+    "title": "90127-16"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-17",
+    "title": "90127-17"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-18",
+    "title": "90127-18"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-19",
+    "title": "90127-19"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-20",
+    "title": "90127-20"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-21",
+    "title": "90127-21"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-22",
+    "title": "90127-22"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90127-23",
+    "title": "90127-23"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90128-1",
+    "title": "90128-1"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90128-2",
+    "title": "90128-2"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90128-3",
+    "title": "90128-3"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90128-4",
+    "title": "90128-4"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90128-5",
+    "title": "90128-5"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-1",
+    "title": "90129-1"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-2",
+    "title": "90129-2"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-3",
+    "title": "90129-3"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-4",
+    "title": "90129-4"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-5",
+    "title": "90129-5"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-6",
+    "title": "90129-6"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-7",
+    "title": "90129-7"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-8",
+    "title": "90129-8"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-9",
+    "title": "90129-9"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-10",
+    "title": "90129-10"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-11",
+    "title": "90129-11"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-12",
+    "title": "90129-12"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-13",
+    "title": "90129-13"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-14",
+    "title": "90129-14"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-15",
+    "title": "90129-15"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-16",
+    "title": "90129-16"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-17",
+    "title": "90129-17"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-18",
+    "title": "90129-18"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-19",
+    "title": "90129-19"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-20",
+    "title": "90129-20"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-21",
+    "title": "90129-21"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90129-22",
+    "title": "90129-22"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-1",
+    "title": "90130-1"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-2",
+    "title": "90130-2"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-3",
+    "title": "90130-3"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-4",
+    "title": "90130-4"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-5",
+    "title": "90130-5"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-6",
+    "title": "90130-6"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-8",
+    "title": "90130-8"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-9",
+    "title": "90130-9"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-10",
+    "title": "90130-10"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-11",
+    "title": "90130-11"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-12",
+    "title": "90130-12"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-13",
+    "title": "90130-13"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-14",
+    "title": "90130-14"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90130-15",
+    "title": "90130-15"
+   },
+   {
+    "code": "RBO-RICHARD-RED-90136-7",
+    "title": "90136-7"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "RBO-RICHARD-RED-90128-1"
+ },
+ {
+  "slug": "roberto",
+  "name": "Roberto",
+  "url": "",
+  "about": "Выразительная фактура и лаконичные фоновые решения.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Раппорт",
+    "0 см"
+   ],
+   [
+    "Стыковка",
+    "Свободная"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "RBO-ROBERTO-90131-1",
+    "title": "90131-1"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-2",
+    "title": "90131-2"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-3",
+    "title": "90131-3"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-4",
+    "title": "90131-4"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-5",
+    "title": "90131-5"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-6",
+    "title": "90131-6"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-7",
+    "title": "90131-7"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-8",
+    "title": "90131-8"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-9",
+    "title": "90131-9"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-10",
+    "title": "90131-10"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-11",
+    "title": "90131-11"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-12",
+    "title": "90131-12"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-13",
+    "title": "90131-13"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-14",
+    "title": "90131-14"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-15",
+    "title": "90131-15"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-16",
+    "title": "90131-16"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-17",
+    "title": "90131-17"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-18",
+    "title": "90131-18"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-19",
+    "title": "90131-19"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-20",
+    "title": "90131-20"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-21",
+    "title": "90131-21"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-22",
+    "title": "90131-22"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-23",
+    "title": "90131-23"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-24",
+    "title": "90131-24"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-25",
+    "title": "90131-25"
+   },
+   {
+    "code": "RBO-ROBERTO-90131-26",
+    "title": "90131-26"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-1",
+    "title": "90132-1"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-2",
+    "title": "90132-2"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-3",
+    "title": "90132-3"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-4",
+    "title": "90132-4"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-5",
+    "title": "90132-5"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-6",
+    "title": "90132-6"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-7",
+    "title": "90132-7"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-8",
+    "title": "90132-8"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-9",
+    "title": "90132-9"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-10",
+    "title": "90132-10"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-11",
+    "title": "90132-11"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-12",
+    "title": "90132-12"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-13",
+    "title": "90132-13"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-14",
+    "title": "90132-14"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-15",
+    "title": "90132-15"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-16",
+    "title": "90132-16"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-17",
+    "title": "90132-17"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-18",
+    "title": "90132-18"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-19",
+    "title": "90132-19"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-20",
+    "title": "90132-20"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-21",
+    "title": "90132-21"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-22",
+    "title": "90132-22"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-23",
+    "title": "90132-23"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-24",
+    "title": "90132-24"
+   },
+   {
+    "code": "RBO-ROBERTO-90132-25",
+    "title": "90132-25"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-1",
+    "title": "90133-1"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-2",
+    "title": "90133-2"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-3",
+    "title": "90133-3"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-4",
+    "title": "90133-4"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-5",
+    "title": "90133-5"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-6",
+    "title": "90133-6"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-7",
+    "title": "90133-7"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-8",
+    "title": "90133-8"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-9",
+    "title": "90133-9"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-10",
+    "title": "90133-10"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-11",
+    "title": "90133-11"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-12",
+    "title": "90133-12"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-13",
+    "title": "90133-13"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-14",
+    "title": "90133-14"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-15",
+    "title": "90133-15"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-16",
+    "title": "90133-16"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-17",
+    "title": "90133-17"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-18",
+    "title": "90133-18"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-19",
+    "title": "90133-19"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-20",
+    "title": "90133-20"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-21",
+    "title": "90133-21"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-22",
+    "title": "90133-22"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-23",
+    "title": "90133-23"
+   },
+   {
+    "code": "RBO-ROBERTO-90133-24",
+    "title": "90133-24"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-1",
+    "title": "90134-1"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-2",
+    "title": "90134-2"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-3",
+    "title": "90134-3"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-4",
+    "title": "90134-4"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-5",
+    "title": "90134-5"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-6",
+    "title": "90134-6"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-7",
+    "title": "90134-7"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-8",
+    "title": "90134-8"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-9",
+    "title": "90134-9"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-10",
+    "title": "90134-10"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-11",
+    "title": "90134-11"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-12",
+    "title": "90134-12"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-13",
+    "title": "90134-13"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-14",
+    "title": "90134-14"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-15",
+    "title": "90134-15"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-16",
+    "title": "90134-16"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-17",
+    "title": "90134-17"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-18",
+    "title": "90134-18"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-19",
+    "title": "90134-19"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-20",
+    "title": "90134-20"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-21",
+    "title": "90134-21"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-22",
+    "title": "90134-22"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-23",
+    "title": "90134-23"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-24",
+    "title": "90134-24"
+   },
+   {
+    "code": "RBO-ROBERTO-90134-25",
+    "title": "90134-25"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "RBO-ROBERTO-90132-19"
+ },
+ {
+  "slug": "roberto-iv",
+  "name": "Roberto IV",
+  "url": "",
+  "about": "Современная классика, фактурные фоны и элегантные оттенки.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Плотность",
+    "286 г/м²"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "RBO-ROBERTO-IV-90135-1",
+    "title": "90135-1"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90135-2",
+    "title": "90135-2"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90135-3",
+    "title": "90135-3"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90135-4",
+    "title": "90135-4"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90135-5",
+    "title": "90135-5"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-1",
+    "title": "90136-1"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-2",
+    "title": "90136-2"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-3",
+    "title": "90136-3"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-4",
+    "title": "90136-4"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-5",
+    "title": "90136-5"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-6",
+    "title": "90136-6"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-7",
+    "title": "90136-7"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-8",
+    "title": "90136-8"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-9",
+    "title": "90136-9"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-10",
+    "title": "90136-10"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-11",
+    "title": "90136-11"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-12",
+    "title": "90136-12"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-13",
+    "title": "90136-13"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-14",
+    "title": "90136-14"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-15",
+    "title": "90136-15"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-16",
+    "title": "90136-16"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-17",
+    "title": "90136-17"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-18",
+    "title": "90136-18"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-19",
+    "title": "90136-19"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-20",
+    "title": "90136-20"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-21",
+    "title": "90136-21"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-22",
+    "title": "90136-22"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-23",
+    "title": "90136-23"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-24",
+    "title": "90136-24"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-25",
+    "title": "90136-25"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90136-26",
+    "title": "90136-26"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-1",
+    "title": "90137-1"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-2",
+    "title": "90137-2"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-3",
+    "title": "90137-3"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-4",
+    "title": "90137-4"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-5",
+    "title": "90137-5"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-6",
+    "title": "90137-6"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-7",
+    "title": "90137-7"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-8",
+    "title": "90137-8"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-9",
+    "title": "90137-9"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-10",
+    "title": "90137-10"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-11",
+    "title": "90137-11"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-12",
+    "title": "90137-12"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-13",
+    "title": "90137-13"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-14",
+    "title": "90137-14"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-15",
+    "title": "90137-15"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-16",
+    "title": "90137-16"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-17",
+    "title": "90137-17"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-18",
+    "title": "90137-18"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-19",
+    "title": "90137-19"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-20",
+    "title": "90137-20"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-21",
+    "title": "90137-21"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-22",
+    "title": "90137-22"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-23",
+    "title": "90137-23"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90137-24",
+    "title": "90137-24"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-1",
+    "title": "90138-1"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-2",
+    "title": "90138-2"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-3",
+    "title": "90138-3"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-4",
+    "title": "90138-4"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-5",
+    "title": "90138-5"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-6",
+    "title": "90138-6"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-7",
+    "title": "90138-7"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-8",
+    "title": "90138-8"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-9",
+    "title": "90138-9"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-10",
+    "title": "90138-10"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-11",
+    "title": "90138-11"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-12",
+    "title": "90138-12"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-13",
+    "title": "90138-13"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-14",
+    "title": "90138-14"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-15",
+    "title": "90138-15"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-16",
+    "title": "90138-16"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-17",
+    "title": "90138-17"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-18",
+    "title": "90138-18"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90138-19",
+    "title": "90138-19"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-1",
+    "title": "90139-1"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-2",
+    "title": "90139-2"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-3",
+    "title": "90139-3"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-4",
+    "title": "90139-4"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-5",
+    "title": "90139-5"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-6",
+    "title": "90139-6"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-7",
+    "title": "90139-7"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-8",
+    "title": "90139-8"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-9",
+    "title": "90139-9"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-10",
+    "title": "90139-10"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-11",
+    "title": "90139-11"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-12",
+    "title": "90139-12"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-13",
+    "title": "90139-13"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-14",
+    "title": "90139-14"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-15",
+    "title": "90139-15"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-16",
+    "title": "90139-16"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-17",
+    "title": "90139-17"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-18",
+    "title": "90139-18"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-19",
+    "title": "90139-19"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-20",
+    "title": "90139-20"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-21",
+    "title": "90139-21"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-22",
+    "title": "90139-22"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-23",
+    "title": "90139-23"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-24",
+    "title": "90139-24"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-25",
+    "title": "90139-25"
+   },
+   {
+    "code": "RBO-ROBERTO-IV-90139-26",
+    "title": "90139-26"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "RBO-ROBERTO-IV-90139-6"
+ }
+]

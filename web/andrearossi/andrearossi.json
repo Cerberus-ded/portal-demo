@@ -1,0 +1,9482 @@
+[
+ {
+  "slug": "arlequin",
+  "name": "Arlequin",
+  "url": "",
+  "about": "",
+  "kind": [],
+  "surf": [],
+  "specs": [],
+  "models": [
+   {
+    "code": "ARS-ARLEQUIN-54296-1",
+    "title": "54296-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54296-2",
+    "title": "54296-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54296-3",
+    "title": "54296-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54296-4",
+    "title": "54296-4"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54297-1",
+    "title": "54297-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54297-2",
+    "title": "54297-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54297-3",
+    "title": "54297-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54297-4",
+    "title": "54297-4"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54297-5",
+    "title": "54297-5"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54297-6",
+    "title": "54297-6"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54297-7",
+    "title": "54297-7"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54298-1",
+    "title": "54298-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54298-2",
+    "title": "54298-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54298-3",
+    "title": "54298-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54298-4",
+    "title": "54298-4"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54298-5",
+    "title": "54298-5"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54298-6",
+    "title": "54298-6"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54298-7",
+    "title": "54298-7"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54298-8",
+    "title": "54298-8"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54298-9",
+    "title": "54298-9"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54298-10",
+    "title": "54298-10"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54299-1",
+    "title": "54299-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54299-2",
+    "title": "54299-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54299-3",
+    "title": "54299-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54299-4",
+    "title": "54299-4"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54300-1",
+    "title": "54300-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54300-2",
+    "title": "54300-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54300-3",
+    "title": "54300-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54300-4",
+    "title": "54300-4"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54301-1",
+    "title": "54301-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54301-2",
+    "title": "54301-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54301-3",
+    "title": "54301-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54301-4",
+    "title": "54301-4"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54301-5",
+    "title": "54301-5"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54301-6",
+    "title": "54301-6"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54301-7",
+    "title": "54301-7"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54301-8",
+    "title": "54301-8"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54302-1",
+    "title": "54302-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54302-2",
+    "title": "54302-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54302-3",
+    "title": "54302-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54302-4",
+    "title": "54302-4"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54302-5",
+    "title": "54302-5"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54303-1",
+    "title": "54303-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54303-2",
+    "title": "54303-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54303-3",
+    "title": "54303-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54303-4",
+    "title": "54303-4"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54303-5",
+    "title": "54303-5"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54303-6",
+    "title": "54303-6"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54303-7",
+    "title": "54303-7"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54304-1",
+    "title": "54304-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54304-2",
+    "title": "54304-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54304-3",
+    "title": "54304-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54305-1",
+    "title": "54305-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54305-2",
+    "title": "54305-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54305-3",
+    "title": "54305-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54305-4",
+    "title": "54305-4"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54305-5",
+    "title": "54305-5"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54305-6",
+    "title": "54305-6"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54305-7",
+    "title": "54305-7"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54305-8",
+    "title": "54305-8"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54305-9",
+    "title": "54305-9"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54305-10",
+    "title": "54305-10"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54306-1",
+    "title": "54306-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54306-2",
+    "title": "54306-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54306-3",
+    "title": "54306-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54307-1",
+    "title": "54307-1"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54307-2",
+    "title": "54307-2"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54307-3",
+    "title": "54307-3"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54307-4",
+    "title": "54307-4"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54307-5",
+    "title": "54307-5"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54307-6",
+    "title": "54307-6"
+   },
+   {
+    "code": "ARS-ARLEQUIN-54307-7",
+    "title": "54307-7"
+   }
+  ],
+  "cover": "ARS-ARLEQUIN-54307-5"
+ },
+ {
+  "slug": "barbana",
+  "name": "Barbana",
+  "url": "",
+  "about": "",
+  "kind": [],
+  "surf": [],
+  "specs": [],
+  "models": [
+   {
+    "code": "ARS-BARBANA-54280-1",
+    "title": "54280-1"
+   },
+   {
+    "code": "ARS-BARBANA-54280-2",
+    "title": "54280-2"
+   },
+   {
+    "code": "ARS-BARBANA-54280-3",
+    "title": "54280-3"
+   },
+   {
+    "code": "ARS-BARBANA-54281-1",
+    "title": "54281-1"
+   },
+   {
+    "code": "ARS-BARBANA-54281-2",
+    "title": "54281-2"
+   },
+   {
+    "code": "ARS-BARBANA-54281-3",
+    "title": "54281-3"
+   },
+   {
+    "code": "ARS-BARBANA-54281-4",
+    "title": "54281-4"
+   },
+   {
+    "code": "ARS-BARBANA-54281-5",
+    "title": "54281-5"
+   },
+   {
+    "code": "ARS-BARBANA-54282-1",
+    "title": "54282-1"
+   },
+   {
+    "code": "ARS-BARBANA-54282-2",
+    "title": "54282-2"
+   },
+   {
+    "code": "ARS-BARBANA-54282-3",
+    "title": "54282-3"
+   },
+   {
+    "code": "ARS-BARBANA-54282-4",
+    "title": "54282-4"
+   },
+   {
+    "code": "ARS-BARBANA-54283-1",
+    "title": "54283-1"
+   },
+   {
+    "code": "ARS-BARBANA-54283-2",
+    "title": "54283-2"
+   },
+   {
+    "code": "ARS-BARBANA-54283-3",
+    "title": "54283-3"
+   },
+   {
+    "code": "ARS-BARBANA-54283-4",
+    "title": "54283-4"
+   },
+   {
+    "code": "ARS-BARBANA-54283-5",
+    "title": "54283-5"
+   },
+   {
+    "code": "ARS-BARBANA-54284-1",
+    "title": "54284-1"
+   },
+   {
+    "code": "ARS-BARBANA-54284-2",
+    "title": "54284-2"
+   },
+   {
+    "code": "ARS-BARBANA-54284-3",
+    "title": "54284-3"
+   },
+   {
+    "code": "ARS-BARBANA-54284-4",
+    "title": "54284-4"
+   },
+   {
+    "code": "ARS-BARBANA-54285-1",
+    "title": "54285-1"
+   },
+   {
+    "code": "ARS-BARBANA-54285-2",
+    "title": "54285-2"
+   },
+   {
+    "code": "ARS-BARBANA-54285-3",
+    "title": "54285-3"
+   },
+   {
+    "code": "ARS-BARBANA-54285-4",
+    "title": "54285-4"
+   },
+   {
+    "code": "ARS-BARBANA-54285-5",
+    "title": "54285-5"
+   },
+   {
+    "code": "ARS-BARBANA-54285-6",
+    "title": "54285-6"
+   },
+   {
+    "code": "ARS-BARBANA-54286-1",
+    "title": "54286-1"
+   },
+   {
+    "code": "ARS-BARBANA-54286-2",
+    "title": "54286-2"
+   },
+   {
+    "code": "ARS-BARBANA-54286-3",
+    "title": "54286-3"
+   },
+   {
+    "code": "ARS-BARBANA-54286-4",
+    "title": "54286-4"
+   },
+   {
+    "code": "ARS-BARBANA-54286-5",
+    "title": "54286-5"
+   },
+   {
+    "code": "ARS-BARBANA-54287-1",
+    "title": "54287-1"
+   },
+   {
+    "code": "ARS-BARBANA-54287-2",
+    "title": "54287-2"
+   },
+   {
+    "code": "ARS-BARBANA-54287-3",
+    "title": "54287-3"
+   },
+   {
+    "code": "ARS-BARBANA-54287-4",
+    "title": "54287-4"
+   },
+   {
+    "code": "ARS-BARBANA-54288-1",
+    "title": "54288-1"
+   },
+   {
+    "code": "ARS-BARBANA-54288-2",
+    "title": "54288-2"
+   },
+   {
+    "code": "ARS-BARBANA-54288-3",
+    "title": "54288-3"
+   },
+   {
+    "code": "ARS-BARBANA-54289-1",
+    "title": "54289-1"
+   },
+   {
+    "code": "ARS-BARBANA-54289-2",
+    "title": "54289-2"
+   },
+   {
+    "code": "ARS-BARBANA-54289-3",
+    "title": "54289-3"
+   },
+   {
+    "code": "ARS-BARBANA-54289-4",
+    "title": "54289-4"
+   },
+   {
+    "code": "ARS-BARBANA-54289-5",
+    "title": "54289-5"
+   },
+   {
+    "code": "ARS-BARBANA-54290-1",
+    "title": "54290-1"
+   },
+   {
+    "code": "ARS-BARBANA-54290-2",
+    "title": "54290-2"
+   },
+   {
+    "code": "ARS-BARBANA-54290-3",
+    "title": "54290-3"
+   },
+   {
+    "code": "ARS-BARBANA-54290-4",
+    "title": "54290-4"
+   },
+   {
+    "code": "ARS-BARBANA-54291-1",
+    "title": "54291-1"
+   },
+   {
+    "code": "ARS-BARBANA-54291-2",
+    "title": "54291-2"
+   },
+   {
+    "code": "ARS-BARBANA-54291-3",
+    "title": "54291-3"
+   },
+   {
+    "code": "ARS-BARBANA-54291-4",
+    "title": "54291-4"
+   },
+   {
+    "code": "ARS-BARBANA-54292-1",
+    "title": "54292-1"
+   },
+   {
+    "code": "ARS-BARBANA-54292-2",
+    "title": "54292-2"
+   },
+   {
+    "code": "ARS-BARBANA-54292-3",
+    "title": "54292-3"
+   },
+   {
+    "code": "ARS-BARBANA-54292-4",
+    "title": "54292-4"
+   },
+   {
+    "code": "ARS-BARBANA-54292-5",
+    "title": "54292-5"
+   },
+   {
+    "code": "ARS-BARBANA-54292-6",
+    "title": "54292-6"
+   },
+   {
+    "code": "ARS-BARBANA-54293-1",
+    "title": "54293-1"
+   },
+   {
+    "code": "ARS-BARBANA-54293-2",
+    "title": "54293-2"
+   },
+   {
+    "code": "ARS-BARBANA-54293-3",
+    "title": "54293-3"
+   },
+   {
+    "code": "ARS-BARBANA-54293-4",
+    "title": "54293-4"
+   },
+   {
+    "code": "ARS-BARBANA-54293-5",
+    "title": "54293-5"
+   },
+   {
+    "code": "ARS-BARBANA-54294-1",
+    "title": "54294-1"
+   },
+   {
+    "code": "ARS-BARBANA-54294-2",
+    "title": "54294-2"
+   },
+   {
+    "code": "ARS-BARBANA-54294-3",
+    "title": "54294-3"
+   },
+   {
+    "code": "ARS-BARBANA-54294-4",
+    "title": "54294-4"
+   },
+   {
+    "code": "ARS-BARBANA-54294-5",
+    "title": "54294-5"
+   },
+   {
+    "code": "ARS-BARBANA-54295-1",
+    "title": "54295-1"
+   },
+   {
+    "code": "ARS-BARBANA-54295-2",
+    "title": "54295-2"
+   },
+   {
+    "code": "ARS-BARBANA-54295-3",
+    "title": "54295-3"
+   },
+   {
+    "code": "ARS-BARBANA-54295-4",
+    "title": "54295-4"
+   }
+  ],
+  "cover": "ARS-BARBANA-54295-4"
+ },
+ {
+  "slug": "berggi",
+  "name": "Berggi",
+  "url": "",
+  "about": "Геометрические мотивы, бабочки и спокойная природная палитра.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-BERGGI-54438-1",
+    "title": "54438-1"
+   },
+   {
+    "code": "ARS-BERGGI-54438-2",
+    "title": "54438-2"
+   },
+   {
+    "code": "ARS-BERGGI-54438-3",
+    "title": "54438-3"
+   },
+   {
+    "code": "ARS-BERGGI-54438-4",
+    "title": "54438-4"
+   },
+   {
+    "code": "ARS-BERGGI-54438-5",
+    "title": "54438-5"
+   },
+   {
+    "code": "ARS-BERGGI-54438-6",
+    "title": "54438-6"
+   },
+   {
+    "code": "ARS-BERGGI-54438-7",
+    "title": "54438-7"
+   },
+   {
+    "code": "ARS-BERGGI-54438-8",
+    "title": "54438-8"
+   },
+   {
+    "code": "ARS-BERGGI-54438-9",
+    "title": "54438-9"
+   },
+   {
+    "code": "ARS-BERGGI-54438-10",
+    "title": "54438-10"
+   },
+   {
+    "code": "ARS-BERGGI-54438-11",
+    "title": "54438-11"
+   },
+   {
+    "code": "ARS-BERGGI-54438-12",
+    "title": "54438-12"
+   },
+   {
+    "code": "ARS-BERGGI-54439-1",
+    "title": "54439-1"
+   },
+   {
+    "code": "ARS-BERGGI-54439-2",
+    "title": "54439-2"
+   },
+   {
+    "code": "ARS-BERGGI-54439-3",
+    "title": "54439-3"
+   },
+   {
+    "code": "ARS-BERGGI-54439-4",
+    "title": "54439-4"
+   },
+   {
+    "code": "ARS-BERGGI-54439-5",
+    "title": "54439-5"
+   },
+   {
+    "code": "ARS-BERGGI-54439-6",
+    "title": "54439-6"
+   },
+   {
+    "code": "ARS-BERGGI-54440-1",
+    "title": "54440-1"
+   },
+   {
+    "code": "ARS-BERGGI-54440-2",
+    "title": "54440-2"
+   },
+   {
+    "code": "ARS-BERGGI-54440-3",
+    "title": "54440-3"
+   },
+   {
+    "code": "ARS-BERGGI-54440-4",
+    "title": "54440-4"
+   },
+   {
+    "code": "ARS-BERGGI-54441-1",
+    "title": "54441-1"
+   },
+   {
+    "code": "ARS-BERGGI-54441-2",
+    "title": "54441-2"
+   },
+   {
+    "code": "ARS-BERGGI-54441-3",
+    "title": "54441-3"
+   },
+   {
+    "code": "ARS-BERGGI-54441-4",
+    "title": "54441-4"
+   },
+   {
+    "code": "ARS-BERGGI-54441-5",
+    "title": "54441-5"
+   },
+   {
+    "code": "ARS-BERGGI-54442-1",
+    "title": "54442-1"
+   },
+   {
+    "code": "ARS-BERGGI-54442-2",
+    "title": "54442-2"
+   },
+   {
+    "code": "ARS-BERGGI-54442-3",
+    "title": "54442-3"
+   },
+   {
+    "code": "ARS-BERGGI-54442-4",
+    "title": "54442-4"
+   },
+   {
+    "code": "ARS-BERGGI-54442-5",
+    "title": "54442-5"
+   },
+   {
+    "code": "ARS-BERGGI-54442-6",
+    "title": "54442-6"
+   },
+   {
+    "code": "ARS-BERGGI-54443-1",
+    "title": "54443-1"
+   },
+   {
+    "code": "ARS-BERGGI-54443-2",
+    "title": "54443-2"
+   },
+   {
+    "code": "ARS-BERGGI-54443-3",
+    "title": "54443-3"
+   },
+   {
+    "code": "ARS-BERGGI-54443-4",
+    "title": "54443-4"
+   },
+   {
+    "code": "ARS-BERGGI-54443-5",
+    "title": "54443-5"
+   },
+   {
+    "code": "ARS-BERGGI-54443-6",
+    "title": "54443-6"
+   },
+   {
+    "code": "ARS-BERGGI-54444-1",
+    "title": "54444-1"
+   },
+   {
+    "code": "ARS-BERGGI-54444-2",
+    "title": "54444-2"
+   },
+   {
+    "code": "ARS-BERGGI-54444-3",
+    "title": "54444-3"
+   },
+   {
+    "code": "ARS-BERGGI-54444-4",
+    "title": "54444-4"
+   },
+   {
+    "code": "ARS-BERGGI-54444-5",
+    "title": "54444-5"
+   },
+   {
+    "code": "ARS-BERGGI-54445-1",
+    "title": "54445-1"
+   },
+   {
+    "code": "ARS-BERGGI-54445-2",
+    "title": "54445-2"
+   },
+   {
+    "code": "ARS-BERGGI-54445-3",
+    "title": "54445-3"
+   },
+   {
+    "code": "ARS-BERGGI-54445-4",
+    "title": "54445-4"
+   },
+   {
+    "code": "ARS-BERGGI-54445-5",
+    "title": "54445-5"
+   },
+   {
+    "code": "ARS-BERGGI-54445-6",
+    "title": "54445-6"
+   },
+   {
+    "code": "ARS-BERGGI-54446-1",
+    "title": "54446-1"
+   },
+   {
+    "code": "ARS-BERGGI-54446-2",
+    "title": "54446-2"
+   },
+   {
+    "code": "ARS-BERGGI-54446-3",
+    "title": "54446-3"
+   },
+   {
+    "code": "ARS-BERGGI-54446-4",
+    "title": "54446-4"
+   },
+   {
+    "code": "ARS-BERGGI-54446-5",
+    "title": "54446-5"
+   },
+   {
+    "code": "ARS-BERGGI-54447-1",
+    "title": "54447-1"
+   },
+   {
+    "code": "ARS-BERGGI-54447-2",
+    "title": "54447-2"
+   },
+   {
+    "code": "ARS-BERGGI-54447-3",
+    "title": "54447-3"
+   },
+   {
+    "code": "ARS-BERGGI-54447-4",
+    "title": "54447-4"
+   },
+   {
+    "code": "ARS-BERGGI-54447-5",
+    "title": "54447-5"
+   },
+   {
+    "code": "ARS-BERGGI-54447-6",
+    "title": "54447-6"
+   },
+   {
+    "code": "ARS-BERGGI-54447-7",
+    "title": "54447-7"
+   },
+   {
+    "code": "ARS-BERGGI-54447-8",
+    "title": "54447-8"
+   },
+   {
+    "code": "ARS-BERGGI-54447-9",
+    "title": "54447-9"
+   },
+   {
+    "code": "ARS-BERGGI-54447-10",
+    "title": "54447-10"
+   },
+   {
+    "code": "ARS-BERGGI-54448-1",
+    "title": "54448-1"
+   },
+   {
+    "code": "ARS-BERGGI-54448-2",
+    "title": "54448-2"
+   },
+   {
+    "code": "ARS-BERGGI-54448-3",
+    "title": "54448-3"
+   },
+   {
+    "code": "ARS-BERGGI-54448-4",
+    "title": "54448-4"
+   },
+   {
+    "code": "ARS-BERGGI-54448-5",
+    "title": "54448-5"
+   },
+   {
+    "code": "ARS-BERGGI-54448-6",
+    "title": "54448-6"
+   },
+   {
+    "code": "ARS-BERGGI-54448-7",
+    "title": "54448-7"
+   },
+   {
+    "code": "ARS-BERGGI-54448-8",
+    "title": "54448-8"
+   },
+   {
+    "code": "ARS-BERGGI-54448-9",
+    "title": "54448-9"
+   },
+   {
+    "code": "ARS-BERGGI-54449-1",
+    "title": "54449-1"
+   },
+   {
+    "code": "ARS-BERGGI-54449-2",
+    "title": "54449-2"
+   },
+   {
+    "code": "ARS-BERGGI-54449-3",
+    "title": "54449-3"
+   },
+   {
+    "code": "ARS-BERGGI-54449-4",
+    "title": "54449-4"
+   },
+   {
+    "code": "ARS-BERGGI-54449-5",
+    "title": "54449-5"
+   },
+   {
+    "code": "ARS-BERGGI-54450-1",
+    "title": "54450-1"
+   },
+   {
+    "code": "ARS-BERGGI-54450-2",
+    "title": "54450-2"
+   },
+   {
+    "code": "ARS-BERGGI-54450-3",
+    "title": "54450-3"
+   },
+   {
+    "code": "ARS-BERGGI-54450-4",
+    "title": "54450-4"
+   },
+   {
+    "code": "ARS-BERGGI-54450-5",
+    "title": "54450-5"
+   },
+   {
+    "code": "ARS-BERGGI-54450-6",
+    "title": "54450-6"
+   },
+   {
+    "code": "ARS-BERGGI-54450-7",
+    "title": "54450-7"
+   },
+   {
+    "code": "ARS-BERGGI-54450-8",
+    "title": "54450-8"
+   },
+   {
+    "code": "ARS-BERGGI-54451-1",
+    "title": "54451-1"
+   },
+   {
+    "code": "ARS-BERGGI-54451-2",
+    "title": "54451-2"
+   },
+   {
+    "code": "ARS-BERGGI-54451-3",
+    "title": "54451-3"
+   },
+   {
+    "code": "ARS-BERGGI-54451-4",
+    "title": "54451-4"
+   },
+   {
+    "code": "ARS-BERGGI-54451-5",
+    "title": "54451-5"
+   },
+   {
+    "code": "ARS-BERGGI-54451-6",
+    "title": "54451-6"
+   },
+   {
+    "code": "ARS-BERGGI-54451-7",
+    "title": "54451-7"
+   },
+   {
+    "code": "ARS-BERGGI-54452-1",
+    "title": "54452-1"
+   },
+   {
+    "code": "ARS-BERGGI-54452-2",
+    "title": "54452-2"
+   },
+   {
+    "code": "ARS-BERGGI-54452-3",
+    "title": "54452-3"
+   },
+   {
+    "code": "ARS-BERGGI-54452-4",
+    "title": "54452-4"
+   },
+   {
+    "code": "ARS-BERGGI-54452-5",
+    "title": "54452-5"
+   },
+   {
+    "code": "ARS-BERGGI-54452-6",
+    "title": "54452-6"
+   },
+   {
+    "code": "ARS-BERGGI-54452-7",
+    "title": "54452-7"
+   },
+   {
+    "code": "ARS-BERGGI-54452-8",
+    "title": "54452-8"
+   },
+   {
+    "code": "ARS-BERGGI-54453-1",
+    "title": "54453-1"
+   },
+   {
+    "code": "ARS-BERGGI-54453-2",
+    "title": "54453-2"
+   },
+   {
+    "code": "ARS-BERGGI-54453-3",
+    "title": "54453-3"
+   },
+   {
+    "code": "ARS-BERGGI-54453-4",
+    "title": "54453-4"
+   },
+   {
+    "code": "ARS-BERGGI-54453-5",
+    "title": "54453-5"
+   },
+   {
+    "code": "ARS-BERGGI-54453-6",
+    "title": "54453-6"
+   },
+   {
+    "code": "ARS-BERGGI-54453-7",
+    "title": "54453-7"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-BERGGI-54449-4"
+ },
+ {
+  "slug": "bocca",
+  "name": "Bocca",
+  "url": "",
+  "about": "Современная эстетика, природные фактуры и мягкая палитра.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-BOCCA-54486-1",
+    "title": "54486-1"
+   },
+   {
+    "code": "ARS-BOCCA-54486-2",
+    "title": "54486-2"
+   },
+   {
+    "code": "ARS-BOCCA-54486-3",
+    "title": "54486-3"
+   },
+   {
+    "code": "ARS-BOCCA-54486-4",
+    "title": "54486-4"
+   },
+   {
+    "code": "ARS-BOCCA-54486-5",
+    "title": "54486-5"
+   },
+   {
+    "code": "ARS-BOCCA-54486-6",
+    "title": "54486-6"
+   },
+   {
+    "code": "ARS-BOCCA-54487-1",
+    "title": "54487-1"
+   },
+   {
+    "code": "ARS-BOCCA-54487-2",
+    "title": "54487-2"
+   },
+   {
+    "code": "ARS-BOCCA-54487-3",
+    "title": "54487-3"
+   },
+   {
+    "code": "ARS-BOCCA-54487-4",
+    "title": "54487-4"
+   },
+   {
+    "code": "ARS-BOCCA-54488-1",
+    "title": "54488-1"
+   },
+   {
+    "code": "ARS-BOCCA-54488-2",
+    "title": "54488-2"
+   },
+   {
+    "code": "ARS-BOCCA-54488-3",
+    "title": "54488-3"
+   },
+   {
+    "code": "ARS-BOCCA-54488-4",
+    "title": "54488-4"
+   },
+   {
+    "code": "ARS-BOCCA-54488-5",
+    "title": "54488-5"
+   },
+   {
+    "code": "ARS-BOCCA-54488-6",
+    "title": "54488-6"
+   },
+   {
+    "code": "ARS-BOCCA-54488-7",
+    "title": "54488-7"
+   },
+   {
+    "code": "ARS-BOCCA-54488-8",
+    "title": "54488-8"
+   },
+   {
+    "code": "ARS-BOCCA-54488-9",
+    "title": "54488-9"
+   },
+   {
+    "code": "ARS-BOCCA-54488-10",
+    "title": "54488-10"
+   },
+   {
+    "code": "ARS-BOCCA-54488-11",
+    "title": "54488-11"
+   },
+   {
+    "code": "ARS-BOCCA-54488-12",
+    "title": "54488-12"
+   },
+   {
+    "code": "ARS-BOCCA-54488-13",
+    "title": "54488-13"
+   },
+   {
+    "code": "ARS-BOCCA-54488-14",
+    "title": "54488-14"
+   },
+   {
+    "code": "ARS-BOCCA-54488-15",
+    "title": "54488-15"
+   },
+   {
+    "code": "ARS-BOCCA-54488-16",
+    "title": "54488-16"
+   },
+   {
+    "code": "ARS-BOCCA-54488-17",
+    "title": "54488-17"
+   },
+   {
+    "code": "ARS-BOCCA-54489-1",
+    "title": "54489-1"
+   },
+   {
+    "code": "ARS-BOCCA-54489-2",
+    "title": "54489-2"
+   },
+   {
+    "code": "ARS-BOCCA-54489-3",
+    "title": "54489-3"
+   },
+   {
+    "code": "ARS-BOCCA-54489-4",
+    "title": "54489-4"
+   },
+   {
+    "code": "ARS-BOCCA-54489-5",
+    "title": "54489-5"
+   },
+   {
+    "code": "ARS-BOCCA-54489-6",
+    "title": "54489-6"
+   },
+   {
+    "code": "ARS-BOCCA-54489-7",
+    "title": "54489-7"
+   },
+   {
+    "code": "ARS-BOCCA-54490-1",
+    "title": "54490-1"
+   },
+   {
+    "code": "ARS-BOCCA-54490-2",
+    "title": "54490-2"
+   },
+   {
+    "code": "ARS-BOCCA-54490-3",
+    "title": "54490-3"
+   },
+   {
+    "code": "ARS-BOCCA-54490-4",
+    "title": "54490-4"
+   },
+   {
+    "code": "ARS-BOCCA-54490-5",
+    "title": "54490-5"
+   },
+   {
+    "code": "ARS-BOCCA-54490-6",
+    "title": "54490-6"
+   },
+   {
+    "code": "ARS-BOCCA-54490-7",
+    "title": "54490-7"
+   },
+   {
+    "code": "ARS-BOCCA-54490-8",
+    "title": "54490-8"
+   },
+   {
+    "code": "ARS-BOCCA-54490-9",
+    "title": "54490-9"
+   },
+   {
+    "code": "ARS-BOCCA-54490-10",
+    "title": "54490-10"
+   },
+   {
+    "code": "ARS-BOCCA-54490-11",
+    "title": "54490-11"
+   },
+   {
+    "code": "ARS-BOCCA-54490-12",
+    "title": "54490-12"
+   },
+   {
+    "code": "ARS-BOCCA-54490-13",
+    "title": "54490-13"
+   },
+   {
+    "code": "ARS-BOCCA-54490-14",
+    "title": "54490-14"
+   },
+   {
+    "code": "ARS-BOCCA-54491-1",
+    "title": "54491-1"
+   },
+   {
+    "code": "ARS-BOCCA-54491-2",
+    "title": "54491-2"
+   },
+   {
+    "code": "ARS-BOCCA-54491-3",
+    "title": "54491-3"
+   },
+   {
+    "code": "ARS-BOCCA-54491-4",
+    "title": "54491-4"
+   },
+   {
+    "code": "ARS-BOCCA-54491-5",
+    "title": "54491-5"
+   },
+   {
+    "code": "ARS-BOCCA-54491-6",
+    "title": "54491-6"
+   },
+   {
+    "code": "ARS-BOCCA-54492-1",
+    "title": "54492-1"
+   },
+   {
+    "code": "ARS-BOCCA-54492-2",
+    "title": "54492-2"
+   },
+   {
+    "code": "ARS-BOCCA-54492-3",
+    "title": "54492-3"
+   },
+   {
+    "code": "ARS-BOCCA-54492-4",
+    "title": "54492-4"
+   },
+   {
+    "code": "ARS-BOCCA-54492-5",
+    "title": "54492-5"
+   },
+   {
+    "code": "ARS-BOCCA-54492-6",
+    "title": "54492-6"
+   },
+   {
+    "code": "ARS-BOCCA-54492-7",
+    "title": "54492-7"
+   },
+   {
+    "code": "ARS-BOCCA-54492-8",
+    "title": "54492-8"
+   },
+   {
+    "code": "ARS-BOCCA-54492-9",
+    "title": "54492-9"
+   },
+   {
+    "code": "ARS-BOCCA-54492-10",
+    "title": "54492-10"
+   },
+   {
+    "code": "ARS-BOCCA-54492-11",
+    "title": "54492-11"
+   },
+   {
+    "code": "ARS-BOCCA-54492-12",
+    "title": "54492-12"
+   },
+   {
+    "code": "ARS-BOCCA-54492-13",
+    "title": "54492-13"
+   },
+   {
+    "code": "ARS-BOCCA-54492-14",
+    "title": "54492-14"
+   },
+   {
+    "code": "ARS-BOCCA-54492-15",
+    "title": "54492-15"
+   },
+   {
+    "code": "ARS-BOCCA-54492-16",
+    "title": "54492-16"
+   },
+   {
+    "code": "ARS-BOCCA-54492-17",
+    "title": "54492-17"
+   },
+   {
+    "code": "ARS-BOCCA-54492-18",
+    "title": "54492-18"
+   },
+   {
+    "code": "ARS-BOCCA-54492-19",
+    "title": "54492-19"
+   },
+   {
+    "code": "ARS-BOCCA-54493-1",
+    "title": "54493-1"
+   },
+   {
+    "code": "ARS-BOCCA-54493-2",
+    "title": "54493-2"
+   },
+   {
+    "code": "ARS-BOCCA-54493-3",
+    "title": "54493-3"
+   },
+   {
+    "code": "ARS-BOCCA-54493-4",
+    "title": "54493-4"
+   },
+   {
+    "code": "ARS-BOCCA-54493-5",
+    "title": "54493-5"
+   },
+   {
+    "code": "ARS-BOCCA-54493-6",
+    "title": "54493-6"
+   },
+   {
+    "code": "ARS-BOCCA-54494-1",
+    "title": "54494-1"
+   },
+   {
+    "code": "ARS-BOCCA-54494-2",
+    "title": "54494-2"
+   },
+   {
+    "code": "ARS-BOCCA-54494-3",
+    "title": "54494-3"
+   },
+   {
+    "code": "ARS-BOCCA-54494-4",
+    "title": "54494-4"
+   },
+   {
+    "code": "ARS-BOCCA-54494-5",
+    "title": "54494-5"
+   },
+   {
+    "code": "ARS-BOCCA-54494-6",
+    "title": "54494-6"
+   },
+   {
+    "code": "ARS-BOCCA-54494-7",
+    "title": "54494-7"
+   },
+   {
+    "code": "ARS-BOCCA-54494-8",
+    "title": "54494-8"
+   },
+   {
+    "code": "ARS-BOCCA-54494-9",
+    "title": "54494-9"
+   },
+   {
+    "code": "ARS-BOCCA-54494-10",
+    "title": "54494-10"
+   },
+   {
+    "code": "ARS-BOCCA-54494-11",
+    "title": "54494-11"
+   },
+   {
+    "code": "ARS-BOCCA-54494-12",
+    "title": "54494-12"
+   },
+   {
+    "code": "ARS-BOCCA-54494-13",
+    "title": "54494-13"
+   },
+   {
+    "code": "ARS-BOCCA-54495-1",
+    "title": "54495-1"
+   },
+   {
+    "code": "ARS-BOCCA-54495-2",
+    "title": "54495-2"
+   },
+   {
+    "code": "ARS-BOCCA-54495-3",
+    "title": "54495-3"
+   },
+   {
+    "code": "ARS-BOCCA-54495-4",
+    "title": "54495-4"
+   },
+   {
+    "code": "ARS-BOCCA-54495-5",
+    "title": "54495-5"
+   },
+   {
+    "code": "ARS-BOCCA-54495-6",
+    "title": "54495-6"
+   },
+   {
+    "code": "ARS-BOCCA-54495-7",
+    "title": "54495-7"
+   },
+   {
+    "code": "ARS-BOCCA-54495-8",
+    "title": "54495-8"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-BOCCA-54489-3"
+ },
+ {
+  "slug": "cavolli",
+  "name": "Cavolli",
+  "url": "",
+  "about": "Декоративные мотивы с насекомыми и природными деталями.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-CAVOLLI-54414-1",
+    "title": "54414-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54414-2",
+    "title": "54414-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54414-3",
+    "title": "54414-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54414-4",
+    "title": "54414-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54414-5",
+    "title": "54414-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54414-6",
+    "title": "54414-6"
+   },
+   {
+    "code": "ARS-CAVOLLI-54414-7",
+    "title": "54414-7"
+   },
+   {
+    "code": "ARS-CAVOLLI-54414-8",
+    "title": "54414-8"
+   },
+   {
+    "code": "ARS-CAVOLLI-54415-1",
+    "title": "54415-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54415-2",
+    "title": "54415-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54415-3",
+    "title": "54415-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54416-1",
+    "title": "54416-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54416-2",
+    "title": "54416-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54416-3",
+    "title": "54416-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54416-4",
+    "title": "54416-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54416-5",
+    "title": "54416-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54416-6",
+    "title": "54416-6"
+   },
+   {
+    "code": "ARS-CAVOLLI-54416-7",
+    "title": "54416-7"
+   },
+   {
+    "code": "ARS-CAVOLLI-54416-8",
+    "title": "54416-8"
+   },
+   {
+    "code": "ARS-CAVOLLI-54416-9",
+    "title": "54416-9"
+   },
+   {
+    "code": "ARS-CAVOLLI-54416-10",
+    "title": "54416-10"
+   },
+   {
+    "code": "ARS-CAVOLLI-54417-1",
+    "title": "54417-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54417-2",
+    "title": "54417-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54417-3",
+    "title": "54417-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54417-4",
+    "title": "54417-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54417-5",
+    "title": "54417-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54417-6",
+    "title": "54417-6"
+   },
+   {
+    "code": "ARS-CAVOLLI-54417-7",
+    "title": "54417-7"
+   },
+   {
+    "code": "ARS-CAVOLLI-54417-8",
+    "title": "54417-8"
+   },
+   {
+    "code": "ARS-CAVOLLI-54418-1",
+    "title": "54418-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54418-2",
+    "title": "54418-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54418-3",
+    "title": "54418-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54418-4",
+    "title": "54418-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54418-5",
+    "title": "54418-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54418-6",
+    "title": "54418-6"
+   },
+   {
+    "code": "ARS-CAVOLLI-54418-7",
+    "title": "54418-7"
+   },
+   {
+    "code": "ARS-CAVOLLI-54418-8",
+    "title": "54418-8"
+   },
+   {
+    "code": "ARS-CAVOLLI-54418-9",
+    "title": "54418-9"
+   },
+   {
+    "code": "ARS-CAVOLLI-54418-10",
+    "title": "54418-10"
+   },
+   {
+    "code": "ARS-CAVOLLI-54418-11",
+    "title": "54418-11"
+   },
+   {
+    "code": "ARS-CAVOLLI-54419-1",
+    "title": "54419-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54419-2",
+    "title": "54419-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54419-3",
+    "title": "54419-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54419-4",
+    "title": "54419-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54419-5",
+    "title": "54419-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54419-6",
+    "title": "54419-6"
+   },
+   {
+    "code": "ARS-CAVOLLI-54419-7",
+    "title": "54419-7"
+   },
+   {
+    "code": "ARS-CAVOLLI-54420-1",
+    "title": "54420-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54420-2",
+    "title": "54420-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54420-3",
+    "title": "54420-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54420-4",
+    "title": "54420-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54420-5",
+    "title": "54420-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54420-6",
+    "title": "54420-6"
+   },
+   {
+    "code": "ARS-CAVOLLI-54420-7",
+    "title": "54420-7"
+   },
+   {
+    "code": "ARS-CAVOLLI-54420-8",
+    "title": "54420-8"
+   },
+   {
+    "code": "ARS-CAVOLLI-54420-9",
+    "title": "54420-9"
+   },
+   {
+    "code": "ARS-CAVOLLI-54420-10",
+    "title": "54420-10"
+   },
+   {
+    "code": "ARS-CAVOLLI-54421-1",
+    "title": "54421-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54421-2",
+    "title": "54421-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54421-3",
+    "title": "54421-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54421-4",
+    "title": "54421-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54421-5",
+    "title": "54421-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54421-6",
+    "title": "54421-6"
+   },
+   {
+    "code": "ARS-CAVOLLI-54421-7",
+    "title": "54421-7"
+   },
+   {
+    "code": "ARS-CAVOLLI-54422-1",
+    "title": "54422-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54422-2",
+    "title": "54422-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54422-3",
+    "title": "54422-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54422-4",
+    "title": "54422-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54422-5",
+    "title": "54422-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54422-6",
+    "title": "54422-6"
+   },
+   {
+    "code": "ARS-CAVOLLI-54422-7",
+    "title": "54422-7"
+   },
+   {
+    "code": "ARS-CAVOLLI-54422-8",
+    "title": "54422-8"
+   },
+   {
+    "code": "ARS-CAVOLLI-54423-1",
+    "title": "54423-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54423-2",
+    "title": "54423-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54423-3",
+    "title": "54423-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54423-4",
+    "title": "54423-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54423-5",
+    "title": "54423-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-1",
+    "title": "54424-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-2",
+    "title": "54424-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-3",
+    "title": "54424-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-4",
+    "title": "54424-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-5",
+    "title": "54424-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-6",
+    "title": "54424-6"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-7",
+    "title": "54424-7"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-8",
+    "title": "54424-8"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-9",
+    "title": "54424-9"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-10",
+    "title": "54424-10"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-11",
+    "title": "54424-11"
+   },
+   {
+    "code": "ARS-CAVOLLI-54424-12",
+    "title": "54424-12"
+   },
+   {
+    "code": "ARS-CAVOLLI-54425-1",
+    "title": "54425-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54425-2",
+    "title": "54425-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54425-3",
+    "title": "54425-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54425-4",
+    "title": "54425-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54425-5",
+    "title": "54425-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54425-6",
+    "title": "54425-6"
+   },
+   {
+    "code": "ARS-CAVOLLI-54425-7",
+    "title": "54425-7"
+   },
+   {
+    "code": "ARS-CAVOLLI-54425-8",
+    "title": "54425-8"
+   },
+   {
+    "code": "ARS-CAVOLLI-54426-1",
+    "title": "54426-1"
+   },
+   {
+    "code": "ARS-CAVOLLI-54426-2",
+    "title": "54426-2"
+   },
+   {
+    "code": "ARS-CAVOLLI-54426-3",
+    "title": "54426-3"
+   },
+   {
+    "code": "ARS-CAVOLLI-54426-4",
+    "title": "54426-4"
+   },
+   {
+    "code": "ARS-CAVOLLI-54426-5",
+    "title": "54426-5"
+   },
+   {
+    "code": "ARS-CAVOLLI-54426-6",
+    "title": "54426-6"
+   },
+   {
+    "code": "ARS-CAVOLLI-54426-7",
+    "title": "54426-7"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-CAVOLLI-54421-1"
+ },
+ {
+  "slug": "cheradi",
+  "name": "Cheradi",
+  "url": "",
+  "about": "Лёгкие цветочные мотивы, бабочки и нежная палитра.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-CHERADI-54389-1",
+    "title": "54389-1"
+   },
+   {
+    "code": "ARS-CHERADI-54389-2",
+    "title": "54389-2"
+   },
+   {
+    "code": "ARS-CHERADI-54389-3",
+    "title": "54389-3"
+   },
+   {
+    "code": "ARS-CHERADI-54389-4",
+    "title": "54389-4"
+   },
+   {
+    "code": "ARS-CHERADI-54389-5",
+    "title": "54389-5"
+   },
+   {
+    "code": "ARS-CHERADI-54389-6",
+    "title": "54389-6"
+   },
+   {
+    "code": "ARS-CHERADI-54389-7",
+    "title": "54389-7"
+   },
+   {
+    "code": "ARS-CHERADI-54389-8",
+    "title": "54389-8"
+   },
+   {
+    "code": "ARS-CHERADI-54389-9",
+    "title": "54389-9"
+   },
+   {
+    "code": "ARS-CHERADI-54390-1",
+    "title": "54390-1"
+   },
+   {
+    "code": "ARS-CHERADI-54390-2",
+    "title": "54390-2"
+   },
+   {
+    "code": "ARS-CHERADI-54390-3",
+    "title": "54390-3"
+   },
+   {
+    "code": "ARS-CHERADI-54390-4",
+    "title": "54390-4"
+   },
+   {
+    "code": "ARS-CHERADI-54390-5",
+    "title": "54390-5"
+   },
+   {
+    "code": "ARS-CHERADI-54390-6",
+    "title": "54390-6"
+   },
+   {
+    "code": "ARS-CHERADI-54391-1",
+    "title": "54391-1"
+   },
+   {
+    "code": "ARS-CHERADI-54391-2",
+    "title": "54391-2"
+   },
+   {
+    "code": "ARS-CHERADI-54391-3",
+    "title": "54391-3"
+   },
+   {
+    "code": "ARS-CHERADI-54391-4",
+    "title": "54391-4"
+   },
+   {
+    "code": "ARS-CHERADI-54391-5",
+    "title": "54391-5"
+   },
+   {
+    "code": "ARS-CHERADI-54391-6",
+    "title": "54391-6"
+   },
+   {
+    "code": "ARS-CHERADI-54391-7",
+    "title": "54391-7"
+   },
+   {
+    "code": "ARS-CHERADI-54392-1",
+    "title": "54392-1"
+   },
+   {
+    "code": "ARS-CHERADI-54392-2",
+    "title": "54392-2"
+   },
+   {
+    "code": "ARS-CHERADI-54392-3",
+    "title": "54392-3"
+   },
+   {
+    "code": "ARS-CHERADI-54392-4",
+    "title": "54392-4"
+   },
+   {
+    "code": "ARS-CHERADI-54392-5",
+    "title": "54392-5"
+   },
+   {
+    "code": "ARS-CHERADI-54393-1",
+    "title": "54393-1"
+   },
+   {
+    "code": "ARS-CHERADI-54393-2",
+    "title": "54393-2"
+   },
+   {
+    "code": "ARS-CHERADI-54393-3",
+    "title": "54393-3"
+   },
+   {
+    "code": "ARS-CHERADI-54393-4",
+    "title": "54393-4"
+   },
+   {
+    "code": "ARS-CHERADI-54393-5",
+    "title": "54393-5"
+   },
+   {
+    "code": "ARS-CHERADI-54393-6",
+    "title": "54393-6"
+   },
+   {
+    "code": "ARS-CHERADI-54393-7",
+    "title": "54393-7"
+   },
+   {
+    "code": "ARS-CHERADI-54393-8",
+    "title": "54393-8"
+   },
+   {
+    "code": "ARS-CHERADI-54394-1",
+    "title": "54394-1"
+   },
+   {
+    "code": "ARS-CHERADI-54394-2",
+    "title": "54394-2"
+   },
+   {
+    "code": "ARS-CHERADI-54394-3",
+    "title": "54394-3"
+   },
+   {
+    "code": "ARS-CHERADI-54394-4",
+    "title": "54394-4"
+   },
+   {
+    "code": "ARS-CHERADI-54394-5",
+    "title": "54394-5"
+   },
+   {
+    "code": "ARS-CHERADI-54394-6",
+    "title": "54394-6"
+   },
+   {
+    "code": "ARS-CHERADI-54395-1",
+    "title": "54395-1"
+   },
+   {
+    "code": "ARS-CHERADI-54395-2",
+    "title": "54395-2"
+   },
+   {
+    "code": "ARS-CHERADI-54395-3",
+    "title": "54395-3"
+   },
+   {
+    "code": "ARS-CHERADI-54395-4",
+    "title": "54395-4"
+   },
+   {
+    "code": "ARS-CHERADI-54395-5",
+    "title": "54395-5"
+   },
+   {
+    "code": "ARS-CHERADI-54395-6",
+    "title": "54395-6"
+   },
+   {
+    "code": "ARS-CHERADI-54395-7",
+    "title": "54395-7"
+   },
+   {
+    "code": "ARS-CHERADI-54395-8",
+    "title": "54395-8"
+   },
+   {
+    "code": "ARS-CHERADI-54395-9",
+    "title": "54395-9"
+   },
+   {
+    "code": "ARS-CHERADI-54395-10",
+    "title": "54395-10"
+   },
+   {
+    "code": "ARS-CHERADI-54395-11",
+    "title": "54395-11"
+   },
+   {
+    "code": "ARS-CHERADI-54396-1",
+    "title": "54396-1"
+   },
+   {
+    "code": "ARS-CHERADI-54396-2",
+    "title": "54396-2"
+   },
+   {
+    "code": "ARS-CHERADI-54396-3",
+    "title": "54396-3"
+   },
+   {
+    "code": "ARS-CHERADI-54396-4",
+    "title": "54396-4"
+   },
+   {
+    "code": "ARS-CHERADI-54396-5",
+    "title": "54396-5"
+   },
+   {
+    "code": "ARS-CHERADI-54396-6",
+    "title": "54396-6"
+   },
+   {
+    "code": "ARS-CHERADI-54396-7",
+    "title": "54396-7"
+   },
+   {
+    "code": "ARS-CHERADI-54397-1",
+    "title": "54397-1"
+   },
+   {
+    "code": "ARS-CHERADI-54397-2",
+    "title": "54397-2"
+   },
+   {
+    "code": "ARS-CHERADI-54397-3",
+    "title": "54397-3"
+   },
+   {
+    "code": "ARS-CHERADI-54397-4",
+    "title": "54397-4"
+   },
+   {
+    "code": "ARS-CHERADI-54397-5",
+    "title": "54397-5"
+   },
+   {
+    "code": "ARS-CHERADI-54397-6",
+    "title": "54397-6"
+   },
+   {
+    "code": "ARS-CHERADI-54397-7",
+    "title": "54397-7"
+   },
+   {
+    "code": "ARS-CHERADI-54397-8",
+    "title": "54397-8"
+   },
+   {
+    "code": "ARS-CHERADI-54397-9",
+    "title": "54397-9"
+   },
+   {
+    "code": "ARS-CHERADI-54398-1",
+    "title": "54398-1"
+   },
+   {
+    "code": "ARS-CHERADI-54398-2",
+    "title": "54398-2"
+   },
+   {
+    "code": "ARS-CHERADI-54398-3",
+    "title": "54398-3"
+   },
+   {
+    "code": "ARS-CHERADI-54399-1",
+    "title": "54399-1"
+   },
+   {
+    "code": "ARS-CHERADI-54399-2",
+    "title": "54399-2"
+   },
+   {
+    "code": "ARS-CHERADI-54399-3",
+    "title": "54399-3"
+   },
+   {
+    "code": "ARS-CHERADI-54399-4",
+    "title": "54399-4"
+   },
+   {
+    "code": "ARS-CHERADI-54399-5",
+    "title": "54399-5"
+   },
+   {
+    "code": "ARS-CHERADI-54399-6",
+    "title": "54399-6"
+   },
+   {
+    "code": "ARS-CHERADI-54399-7",
+    "title": "54399-7"
+   },
+   {
+    "code": "ARS-CHERADI-54400-1",
+    "title": "54400-1"
+   },
+   {
+    "code": "ARS-CHERADI-54400-2",
+    "title": "54400-2"
+   },
+   {
+    "code": "ARS-CHERADI-54400-3",
+    "title": "54400-3"
+   },
+   {
+    "code": "ARS-CHERADI-54400-4",
+    "title": "54400-4"
+   },
+   {
+    "code": "ARS-CHERADI-54400-5",
+    "title": "54400-5"
+   },
+   {
+    "code": "ARS-CHERADI-54400-6",
+    "title": "54400-6"
+   },
+   {
+    "code": "ARS-CHERADI-54400-7",
+    "title": "54400-7"
+   },
+   {
+    "code": "ARS-CHERADI-54400-8",
+    "title": "54400-8"
+   },
+   {
+    "code": "ARS-CHERADI-54400-9",
+    "title": "54400-9"
+   },
+   {
+    "code": "ARS-CHERADI-54400-10",
+    "title": "54400-10"
+   },
+   {
+    "code": "ARS-CHERADI-54400-11",
+    "title": "54400-11"
+   },
+   {
+    "code": "ARS-CHERADI-54400-12",
+    "title": "54400-12"
+   },
+   {
+    "code": "ARS-CHERADI-54401-1",
+    "title": "54401-1"
+   },
+   {
+    "code": "ARS-CHERADI-54401-2",
+    "title": "54401-2"
+   },
+   {
+    "code": "ARS-CHERADI-54401-3",
+    "title": "54401-3"
+   },
+   {
+    "code": "ARS-CHERADI-54401-4",
+    "title": "54401-4"
+   },
+   {
+    "code": "ARS-CHERADI-54401-5",
+    "title": "54401-5"
+   },
+   {
+    "code": "ARS-CHERADI-54401-6",
+    "title": "54401-6"
+   },
+   {
+    "code": "ARS-CHERADI-54401-7",
+    "title": "54401-7"
+   },
+   {
+    "code": "ARS-CHERADI-54401-8",
+    "title": "54401-8"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-CHERADI-54401-8"
+ },
+ {
+  "slug": "gallinara",
+  "name": "Gallinara",
+  "url": "",
+  "about": "Металлическая геометрия, графика и мотивы бабочек.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-GALLINARA-54308-1",
+    "title": "54308-1"
+   },
+   {
+    "code": "ARS-GALLINARA-54308-2",
+    "title": "54308-2"
+   },
+   {
+    "code": "ARS-GALLINARA-54308-3",
+    "title": "54308-3"
+   },
+   {
+    "code": "ARS-GALLINARA-54308-4",
+    "title": "54308-4"
+   },
+   {
+    "code": "ARS-GALLINARA-54308-5",
+    "title": "54308-5"
+   },
+   {
+    "code": "ARS-GALLINARA-54308-6",
+    "title": "54308-6"
+   },
+   {
+    "code": "ARS-GALLINARA-54308-7",
+    "title": "54308-7"
+   },
+   {
+    "code": "ARS-GALLINARA-54309-1",
+    "title": "54309-1"
+   },
+   {
+    "code": "ARS-GALLINARA-54309-2",
+    "title": "54309-2"
+   },
+   {
+    "code": "ARS-GALLINARA-54309-3",
+    "title": "54309-3"
+   },
+   {
+    "code": "ARS-GALLINARA-54309-4",
+    "title": "54309-4"
+   },
+   {
+    "code": "ARS-GALLINARA-54309-5",
+    "title": "54309-5"
+   },
+   {
+    "code": "ARS-GALLINARA-54309-6",
+    "title": "54309-6"
+   },
+   {
+    "code": "ARS-GALLINARA-54309-7",
+    "title": "54309-7"
+   },
+   {
+    "code": "ARS-GALLINARA-54310-1",
+    "title": "54310-1"
+   },
+   {
+    "code": "ARS-GALLINARA-54310-2",
+    "title": "54310-2"
+   },
+   {
+    "code": "ARS-GALLINARA-54310-3",
+    "title": "54310-3"
+   },
+   {
+    "code": "ARS-GALLINARA-54310-4",
+    "title": "54310-4"
+   },
+   {
+    "code": "ARS-GALLINARA-54310-5",
+    "title": "54310-5"
+   },
+   {
+    "code": "ARS-GALLINARA-54310-6",
+    "title": "54310-6"
+   },
+   {
+    "code": "ARS-GALLINARA-54310-7",
+    "title": "54310-7"
+   },
+   {
+    "code": "ARS-GALLINARA-54310-8",
+    "title": "54310-8"
+   },
+   {
+    "code": "ARS-GALLINARA-54310-9",
+    "title": "54310-9"
+   },
+   {
+    "code": "ARS-GALLINARA-54310-10",
+    "title": "54310-10"
+   },
+   {
+    "code": "ARS-GALLINARA-54311-1",
+    "title": "54311-1"
+   },
+   {
+    "code": "ARS-GALLINARA-54311-2",
+    "title": "54311-2"
+   },
+   {
+    "code": "ARS-GALLINARA-54311-3",
+    "title": "54311-3"
+   },
+   {
+    "code": "ARS-GALLINARA-54311-4",
+    "title": "54311-4"
+   },
+   {
+    "code": "ARS-GALLINARA-54311-5",
+    "title": "54311-5"
+   },
+   {
+    "code": "ARS-GALLINARA-54311-6",
+    "title": "54311-6"
+   },
+   {
+    "code": "ARS-GALLINARA-54311-7",
+    "title": "54311-7"
+   },
+   {
+    "code": "ARS-GALLINARA-54312-1",
+    "title": "54312-1"
+   },
+   {
+    "code": "ARS-GALLINARA-54312-2",
+    "title": "54312-2"
+   },
+   {
+    "code": "ARS-GALLINARA-54312-3",
+    "title": "54312-3"
+   },
+   {
+    "code": "ARS-GALLINARA-54312-4",
+    "title": "54312-4"
+   },
+   {
+    "code": "ARS-GALLINARA-54312-5",
+    "title": "54312-5"
+   },
+   {
+    "code": "ARS-GALLINARA-54312-6",
+    "title": "54312-6"
+   },
+   {
+    "code": "ARS-GALLINARA-54313-1",
+    "title": "54313-1"
+   },
+   {
+    "code": "ARS-GALLINARA-54313-2",
+    "title": "54313-2"
+   },
+   {
+    "code": "ARS-GALLINARA-54313-3",
+    "title": "54313-3"
+   },
+   {
+    "code": "ARS-GALLINARA-54313-4",
+    "title": "54313-4"
+   },
+   {
+    "code": "ARS-GALLINARA-54314-1",
+    "title": "54314-1"
+   },
+   {
+    "code": "ARS-GALLINARA-54314-2",
+    "title": "54314-2"
+   },
+   {
+    "code": "ARS-GALLINARA-54314-3",
+    "title": "54314-3"
+   },
+   {
+    "code": "ARS-GALLINARA-54314-4",
+    "title": "54314-4"
+   },
+   {
+    "code": "ARS-GALLINARA-54314-5",
+    "title": "54314-5"
+   },
+   {
+    "code": "ARS-GALLINARA-54315-1",
+    "title": "54315-1"
+   },
+   {
+    "code": "ARS-GALLINARA-54315-2",
+    "title": "54315-2"
+   },
+   {
+    "code": "ARS-GALLINARA-54315-3",
+    "title": "54315-3"
+   },
+   {
+    "code": "ARS-GALLINARA-54315-4",
+    "title": "54315-4"
+   },
+   {
+    "code": "ARS-GALLINARA-54315-5",
+    "title": "54315-5"
+   },
+   {
+    "code": "ARS-GALLINARA-54315-6",
+    "title": "54315-6"
+   },
+   {
+    "code": "ARS-GALLINARA-54315-7",
+    "title": "54315-7"
+   },
+   {
+    "code": "ARS-GALLINARA-54315-8",
+    "title": "54315-8"
+   },
+   {
+    "code": "ARS-GALLINARA-54315-9",
+    "title": "54315-9"
+   },
+   {
+    "code": "ARS-GALLINARA-54316-1",
+    "title": "54316-1"
+   },
+   {
+    "code": "ARS-GALLINARA-54316-2",
+    "title": "54316-2"
+   },
+   {
+    "code": "ARS-GALLINARA-54316-3",
+    "title": "54316-3"
+   },
+   {
+    "code": "ARS-GALLINARA-54316-4",
+    "title": "54316-4"
+   },
+   {
+    "code": "ARS-GALLINARA-54316-5",
+    "title": "54316-5"
+   },
+   {
+    "code": "ARS-GALLINARA-54317-1",
+    "title": "54317-1"
+   },
+   {
+    "code": "ARS-GALLINARA-54317-2",
+    "title": "54317-2"
+   },
+   {
+    "code": "ARS-GALLINARA-54317-3",
+    "title": "54317-3"
+   },
+   {
+    "code": "ARS-GALLINARA-54317-4",
+    "title": "54317-4"
+   },
+   {
+    "code": "ARS-GALLINARA-54317-5",
+    "title": "54317-5"
+   },
+   {
+    "code": "ARS-GALLINARA-54317-6",
+    "title": "54317-6"
+   },
+   {
+    "code": "ARS-GALLINARA-54317-7",
+    "title": "54317-7"
+   },
+   {
+    "code": "ARS-GALLINARA-54317-8",
+    "title": "54317-8"
+   },
+   {
+    "code": "ARS-GALLINARA-54317-9",
+    "title": "54317-9"
+   },
+   {
+    "code": "ARS-GALLINARA-54318-1",
+    "title": "54318-1"
+   },
+   {
+    "code": "ARS-GALLINARA-54318-2",
+    "title": "54318-2"
+   },
+   {
+    "code": "ARS-GALLINARA-54318-3",
+    "title": "54318-3"
+   },
+   {
+    "code": "ARS-GALLINARA-54318-4",
+    "title": "54318-4"
+   },
+   {
+    "code": "ARS-GALLINARA-54318-5",
+    "title": "54318-5"
+   },
+   {
+    "code": "ARS-GALLINARA-54318-6",
+    "title": "54318-6"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-GALLINARA-54311-7"
+ },
+ {
+  "slug": "gavi",
+  "name": "Gavi",
+  "url": "",
+  "about": "Природные мотивы и спокойная нейтральная палитра.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-GAVI-54367-1",
+    "title": "54367-1"
+   },
+   {
+    "code": "ARS-GAVI-54367-2",
+    "title": "54367-2"
+   },
+   {
+    "code": "ARS-GAVI-54367-3",
+    "title": "54367-3"
+   },
+   {
+    "code": "ARS-GAVI-54367-4",
+    "title": "54367-4"
+   },
+   {
+    "code": "ARS-GAVI-54367-5",
+    "title": "54367-5"
+   },
+   {
+    "code": "ARS-GAVI-54367-6",
+    "title": "54367-6"
+   },
+   {
+    "code": "ARS-GAVI-54367-7",
+    "title": "54367-7"
+   },
+   {
+    "code": "ARS-GAVI-54367-8",
+    "title": "54367-8"
+   },
+   {
+    "code": "ARS-GAVI-54368-1",
+    "title": "54368-1"
+   },
+   {
+    "code": "ARS-GAVI-54368-2",
+    "title": "54368-2"
+   },
+   {
+    "code": "ARS-GAVI-54368-3",
+    "title": "54368-3"
+   },
+   {
+    "code": "ARS-GAVI-54368-4",
+    "title": "54368-4"
+   },
+   {
+    "code": "ARS-GAVI-54368-5",
+    "title": "54368-5"
+   },
+   {
+    "code": "ARS-GAVI-54369-1",
+    "title": "54369-1"
+   },
+   {
+    "code": "ARS-GAVI-54369-3",
+    "title": "54369-3"
+   },
+   {
+    "code": "ARS-GAVI-54369-4",
+    "title": "54369-4"
+   },
+   {
+    "code": "ARS-GAVI-54369-5",
+    "title": "54369-5"
+   },
+   {
+    "code": "ARS-GAVI-54369-6",
+    "title": "54369-6"
+   },
+   {
+    "code": "ARS-GAVI-54369-7",
+    "title": "54369-7"
+   },
+   {
+    "code": "ARS-GAVI-54370-1",
+    "title": "54370-1"
+   },
+   {
+    "code": "ARS-GAVI-54370-2",
+    "title": "54370-2"
+   },
+   {
+    "code": "ARS-GAVI-54370-3",
+    "title": "54370-3"
+   },
+   {
+    "code": "ARS-GAVI-54370-4",
+    "title": "54370-4"
+   },
+   {
+    "code": "ARS-GAVI-54370-5",
+    "title": "54370-5"
+   },
+   {
+    "code": "ARS-GAVI-54370-6",
+    "title": "54370-6"
+   },
+   {
+    "code": "ARS-GAVI-54370-7",
+    "title": "54370-7"
+   },
+   {
+    "code": "ARS-GAVI-54370-8",
+    "title": "54370-8"
+   },
+   {
+    "code": "ARS-GAVI-54370-9",
+    "title": "54370-9"
+   },
+   {
+    "code": "ARS-GAVI-54371-1",
+    "title": "54371-1"
+   },
+   {
+    "code": "ARS-GAVI-54371-2",
+    "title": "54371-2"
+   },
+   {
+    "code": "ARS-GAVI-54371-3",
+    "title": "54371-3"
+   },
+   {
+    "code": "ARS-GAVI-54371-4",
+    "title": "54371-4"
+   },
+   {
+    "code": "ARS-GAVI-54371-5",
+    "title": "54371-5"
+   },
+   {
+    "code": "ARS-GAVI-54372-1",
+    "title": "54372-1"
+   },
+   {
+    "code": "ARS-GAVI-54372-2",
+    "title": "54372-2"
+   },
+   {
+    "code": "ARS-GAVI-54372-3",
+    "title": "54372-3"
+   },
+   {
+    "code": "ARS-GAVI-54372-4",
+    "title": "54372-4"
+   },
+   {
+    "code": "ARS-GAVI-54372-5",
+    "title": "54372-5"
+   },
+   {
+    "code": "ARS-GAVI-54372-6",
+    "title": "54372-6"
+   },
+   {
+    "code": "ARS-GAVI-54372-7",
+    "title": "54372-7"
+   },
+   {
+    "code": "ARS-GAVI-54372-8",
+    "title": "54372-8"
+   },
+   {
+    "code": "ARS-GAVI-54372-9",
+    "title": "54372-9"
+   },
+   {
+    "code": "ARS-GAVI-54372-10",
+    "title": "54372-10"
+   },
+   {
+    "code": "ARS-GAVI-54372-11",
+    "title": "54372-11"
+   },
+   {
+    "code": "ARS-GAVI-54372-12",
+    "title": "54372-12"
+   },
+   {
+    "code": "ARS-GAVI-54373-1",
+    "title": "54373-1"
+   },
+   {
+    "code": "ARS-GAVI-54373-2",
+    "title": "54373-2"
+   },
+   {
+    "code": "ARS-GAVI-54373-3",
+    "title": "54373-3"
+   },
+   {
+    "code": "ARS-GAVI-54373-4",
+    "title": "54373-4"
+   },
+   {
+    "code": "ARS-GAVI-54373-5",
+    "title": "54373-5"
+   },
+   {
+    "code": "ARS-GAVI-54373-6",
+    "title": "54373-6"
+   },
+   {
+    "code": "ARS-GAVI-54373-7",
+    "title": "54373-7"
+   },
+   {
+    "code": "ARS-GAVI-54374-1",
+    "title": "54374-1"
+   },
+   {
+    "code": "ARS-GAVI-54374-2",
+    "title": "54374-2"
+   },
+   {
+    "code": "ARS-GAVI-54374-3",
+    "title": "54374-3"
+   },
+   {
+    "code": "ARS-GAVI-54374-4",
+    "title": "54374-4"
+   },
+   {
+    "code": "ARS-GAVI-54374-5",
+    "title": "54374-5"
+   },
+   {
+    "code": "ARS-GAVI-54375-2",
+    "title": "54375-2"
+   },
+   {
+    "code": "ARS-GAVI-54375-3",
+    "title": "54375-3"
+   },
+   {
+    "code": "ARS-GAVI-54375-4",
+    "title": "54375-4"
+   },
+   {
+    "code": "ARS-GAVI-54375-5",
+    "title": "54375-5"
+   },
+   {
+    "code": "ARS-GAVI-54375-6",
+    "title": "54375-6"
+   },
+   {
+    "code": "ARS-GAVI-54375-7",
+    "title": "54375-7"
+   },
+   {
+    "code": "ARS-GAVI-54375-8",
+    "title": "54375-8"
+   },
+   {
+    "code": "ARS-GAVI-54376-1",
+    "title": "54376-1"
+   },
+   {
+    "code": "ARS-GAVI-54376-2",
+    "title": "54376-2"
+   },
+   {
+    "code": "ARS-GAVI-54376-3",
+    "title": "54376-3"
+   },
+   {
+    "code": "ARS-GAVI-54376-4",
+    "title": "54376-4"
+   },
+   {
+    "code": "ARS-GAVI-54376-5",
+    "title": "54376-5"
+   },
+   {
+    "code": "ARS-GAVI-54377-1",
+    "title": "54377-1"
+   },
+   {
+    "code": "ARS-GAVI-54377-2",
+    "title": "54377-2"
+   },
+   {
+    "code": "ARS-GAVI-54377-3",
+    "title": "54377-3"
+   },
+   {
+    "code": "ARS-GAVI-54377-4",
+    "title": "54377-4"
+   },
+   {
+    "code": "ARS-GAVI-54377-5",
+    "title": "54377-5"
+   },
+   {
+    "code": "ARS-GAVI-54377-6",
+    "title": "54377-6"
+   },
+   {
+    "code": "ARS-GAVI-54377-7",
+    "title": "54377-7"
+   },
+   {
+    "code": "ARS-GAVI-54377-8",
+    "title": "54377-8"
+   },
+   {
+    "code": "ARS-GAVI-54377-9",
+    "title": "54377-9"
+   },
+   {
+    "code": "ARS-GAVI-54377-10",
+    "title": "54377-10"
+   },
+   {
+    "code": "ARS-GAVI-54377-11",
+    "title": "54377-11"
+   },
+   {
+    "code": "ARS-GAVI-54377-12",
+    "title": "54377-12"
+   },
+   {
+    "code": "ARS-GAVI-54378-1",
+    "title": "54378-1"
+   },
+   {
+    "code": "ARS-GAVI-54378-2",
+    "title": "54378-2"
+   },
+   {
+    "code": "ARS-GAVI-54378-3",
+    "title": "54378-3"
+   },
+   {
+    "code": "ARS-GAVI-54378-4",
+    "title": "54378-4"
+   },
+   {
+    "code": "ARS-GAVI-54378-5",
+    "title": "54378-5"
+   },
+   {
+    "code": "ARS-GAVI-54378-6",
+    "title": "54378-6"
+   },
+   {
+    "code": "ARS-GAVI-54378-7",
+    "title": "54378-7"
+   },
+   {
+    "code": "ARS-GAVI-54378-8",
+    "title": "54378-8"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-GAVI-54369-4"
+ },
+ {
+  "slug": "kids-land",
+  "name": "Kids Land",
+  "url": "",
+  "about": "Детские сюжеты и разнообразные тематические рисунки.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-KIDS-LAND-54247-1",
+    "title": "54247-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54247-2",
+    "title": "54247-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54262-1",
+    "title": "54262-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54262-2",
+    "title": "54262-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54263-1",
+    "title": "54263-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54263-2",
+    "title": "54263-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54263-3",
+    "title": "54263-3"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54263-4",
+    "title": "54263-4"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54263-5",
+    "title": "54263-5"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54263-6",
+    "title": "54263-6"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54263-7",
+    "title": "54263-7"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54263-8",
+    "title": "54263-8"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54263-9",
+    "title": "54263-9"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54263-10",
+    "title": "54263-10"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54264-1",
+    "title": "54264-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54264-2",
+    "title": "54264-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54265-1",
+    "title": "54265-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54265-2",
+    "title": "54265-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54265-3",
+    "title": "54265-3"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54266-1",
+    "title": "54266-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54266-2",
+    "title": "54266-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54267-1",
+    "title": "54267-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54267-2",
+    "title": "54267-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54268-1",
+    "title": "54268-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54268-2",
+    "title": "54268-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54269-1",
+    "title": "54269-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54269-2",
+    "title": "54269-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54269-3",
+    "title": "54269-3"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54270-1",
+    "title": "54270-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54270-2",
+    "title": "54270-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54271-1",
+    "title": "54271-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54272-1",
+    "title": "54272-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54272-2",
+    "title": "54272-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54272-3",
+    "title": "54272-3"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54272-4",
+    "title": "54272-4"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54273-1",
+    "title": "54273-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54273-2",
+    "title": "54273-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54274-1",
+    "title": "54274-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54274-2",
+    "title": "54274-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54274-3",
+    "title": "54274-3"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54275-1",
+    "title": "54275-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54275-2",
+    "title": "54275-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54276-1",
+    "title": "54276-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54277-1",
+    "title": "54277-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54277-2",
+    "title": "54277-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54278-1",
+    "title": "54278-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54278-2",
+    "title": "54278-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54278-3",
+    "title": "54278-3"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54279-1",
+    "title": "54279-1"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54279-2",
+    "title": "54279-2"
+   },
+   {
+    "code": "ARS-KIDS-LAND-54279-3",
+    "title": "54279-3"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-KIDS-LAND-54269-3"
+ },
+ {
+  "slug": "nisida",
+  "name": "Nisida",
+  "url": "",
+  "about": "",
+  "kind": [],
+  "surf": [],
+  "specs": [],
+  "models": [
+   {
+    "code": "ARS-NISIDA-54319-1",
+    "title": "54319-1"
+   },
+   {
+    "code": "ARS-NISIDA-54319-2",
+    "title": "54319-2"
+   },
+   {
+    "code": "ARS-NISIDA-54319-3",
+    "title": "54319-3"
+   },
+   {
+    "code": "ARS-NISIDA-54319-4",
+    "title": "54319-4"
+   },
+   {
+    "code": "ARS-NISIDA-54320-1",
+    "title": "54320-1"
+   },
+   {
+    "code": "ARS-NISIDA-54320-2",
+    "title": "54320-2"
+   },
+   {
+    "code": "ARS-NISIDA-54320-3",
+    "title": "54320-3"
+   },
+   {
+    "code": "ARS-NISIDA-54321-1",
+    "title": "54321-1"
+   },
+   {
+    "code": "ARS-NISIDA-54321-2",
+    "title": "54321-2"
+   },
+   {
+    "code": "ARS-NISIDA-54321-3",
+    "title": "54321-3"
+   },
+   {
+    "code": "ARS-NISIDA-54321-4",
+    "title": "54321-4"
+   },
+   {
+    "code": "ARS-NISIDA-54322-1",
+    "title": "54322-1"
+   },
+   {
+    "code": "ARS-NISIDA-54322-2",
+    "title": "54322-2"
+   },
+   {
+    "code": "ARS-NISIDA-54322-3",
+    "title": "54322-3"
+   },
+   {
+    "code": "ARS-NISIDA-54322-4",
+    "title": "54322-4"
+   },
+   {
+    "code": "ARS-NISIDA-54323-1",
+    "title": "54323-1"
+   },
+   {
+    "code": "ARS-NISIDA-54323-2",
+    "title": "54323-2"
+   },
+   {
+    "code": "ARS-NISIDA-54323-3",
+    "title": "54323-3"
+   },
+   {
+    "code": "ARS-NISIDA-54323-4",
+    "title": "54323-4"
+   },
+   {
+    "code": "ARS-NISIDA-54323-5",
+    "title": "54323-5"
+   },
+   {
+    "code": "ARS-NISIDA-54324-1",
+    "title": "54324-1"
+   },
+   {
+    "code": "ARS-NISIDA-54324-2",
+    "title": "54324-2"
+   },
+   {
+    "code": "ARS-NISIDA-54324-3",
+    "title": "54324-3"
+   },
+   {
+    "code": "ARS-NISIDA-54324-4",
+    "title": "54324-4"
+   },
+   {
+    "code": "ARS-NISIDA-54324-5",
+    "title": "54324-5"
+   },
+   {
+    "code": "ARS-NISIDA-54324-6",
+    "title": "54324-6"
+   },
+   {
+    "code": "ARS-NISIDA-54324-7",
+    "title": "54324-7"
+   },
+   {
+    "code": "ARS-NISIDA-54324-8",
+    "title": "54324-8"
+   },
+   {
+    "code": "ARS-NISIDA-54324-9",
+    "title": "54324-9"
+   },
+   {
+    "code": "ARS-NISIDA-54325-1",
+    "title": "54325-1"
+   },
+   {
+    "code": "ARS-NISIDA-54325-2",
+    "title": "54325-2"
+   },
+   {
+    "code": "ARS-NISIDA-54325-3",
+    "title": "54325-3"
+   },
+   {
+    "code": "ARS-NISIDA-54325-4",
+    "title": "54325-4"
+   },
+   {
+    "code": "ARS-NISIDA-54325-5",
+    "title": "54325-5"
+   },
+   {
+    "code": "ARS-NISIDA-54325-6",
+    "title": "54325-6"
+   },
+   {
+    "code": "ARS-NISIDA-54325-7",
+    "title": "54325-7"
+   },
+   {
+    "code": "ARS-NISIDA-54326-1",
+    "title": "54326-1"
+   },
+   {
+    "code": "ARS-NISIDA-54326-2",
+    "title": "54326-2"
+   },
+   {
+    "code": "ARS-NISIDA-54326-3",
+    "title": "54326-3"
+   },
+   {
+    "code": "ARS-NISIDA-54326-4",
+    "title": "54326-4"
+   },
+   {
+    "code": "ARS-NISIDA-54326-5",
+    "title": "54326-5"
+   },
+   {
+    "code": "ARS-NISIDA-54326-6",
+    "title": "54326-6"
+   },
+   {
+    "code": "ARS-NISIDA-54327-1",
+    "title": "54327-1"
+   },
+   {
+    "code": "ARS-NISIDA-54327-2",
+    "title": "54327-2"
+   },
+   {
+    "code": "ARS-NISIDA-54327-3",
+    "title": "54327-3"
+   },
+   {
+    "code": "ARS-NISIDA-54327-4",
+    "title": "54327-4"
+   },
+   {
+    "code": "ARS-NISIDA-54327-5",
+    "title": "54327-5"
+   },
+   {
+    "code": "ARS-NISIDA-54328-1",
+    "title": "54328-1"
+   },
+   {
+    "code": "ARS-NISIDA-54328-2",
+    "title": "54328-2"
+   },
+   {
+    "code": "ARS-NISIDA-54328-3",
+    "title": "54328-3"
+   },
+   {
+    "code": "ARS-NISIDA-54328-4",
+    "title": "54328-4"
+   },
+   {
+    "code": "ARS-NISIDA-54328-5",
+    "title": "54328-5"
+   },
+   {
+    "code": "ARS-NISIDA-54328-6",
+    "title": "54328-6"
+   },
+   {
+    "code": "ARS-NISIDA-54328-7",
+    "title": "54328-7"
+   },
+   {
+    "code": "ARS-NISIDA-54328-8",
+    "title": "54328-8"
+   },
+   {
+    "code": "ARS-NISIDA-54329-1",
+    "title": "54329-1"
+   },
+   {
+    "code": "ARS-NISIDA-54329-2",
+    "title": "54329-2"
+   },
+   {
+    "code": "ARS-NISIDA-54329-3",
+    "title": "54329-3"
+   },
+   {
+    "code": "ARS-NISIDA-54329-4",
+    "title": "54329-4"
+   },
+   {
+    "code": "ARS-NISIDA-54329-5",
+    "title": "54329-5"
+   },
+   {
+    "code": "ARS-NISIDA-54329-6",
+    "title": "54329-6"
+   },
+   {
+    "code": "ARS-NISIDA-54329-7",
+    "title": "54329-7"
+   },
+   {
+    "code": "ARS-NISIDA-54330-1",
+    "title": "54330-1"
+   },
+   {
+    "code": "ARS-NISIDA-54330-2",
+    "title": "54330-2"
+   },
+   {
+    "code": "ARS-NISIDA-54330-3",
+    "title": "54330-3"
+   },
+   {
+    "code": "ARS-NISIDA-54331-1",
+    "title": "54331-1"
+   },
+   {
+    "code": "ARS-NISIDA-54331-2",
+    "title": "54331-2"
+   },
+   {
+    "code": "ARS-NISIDA-54331-3",
+    "title": "54331-3"
+   },
+   {
+    "code": "ARS-NISIDA-54331-4",
+    "title": "54331-4"
+   },
+   {
+    "code": "ARS-NISIDA-54331-5",
+    "title": "54331-5"
+   },
+   {
+    "code": "ARS-NISIDA-54331-6",
+    "title": "54331-6"
+   },
+   {
+    "code": "ARS-NISIDA-54331-7",
+    "title": "54331-7"
+   },
+   {
+    "code": "ARS-NISIDA-54332-1",
+    "title": "54332-1"
+   },
+   {
+    "code": "ARS-NISIDA-54332-2",
+    "title": "54332-2"
+   },
+   {
+    "code": "ARS-NISIDA-54332-3",
+    "title": "54332-3"
+   }
+  ],
+  "cover": "ARS-NISIDA-54325-6"
+ },
+ {
+  "slug": "palmaria",
+  "name": "Palmaria",
+  "url": "",
+  "about": "Мягкая природная палитра и средиземноморское настроение.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-PALMARIA-54461-1",
+    "title": "54461-1"
+   },
+   {
+    "code": "ARS-PALMARIA-54461-2",
+    "title": "54461-2"
+   },
+   {
+    "code": "ARS-PALMARIA-54461-3",
+    "title": "54461-3"
+   },
+   {
+    "code": "ARS-PALMARIA-54461-4",
+    "title": "54461-4"
+   },
+   {
+    "code": "ARS-PALMARIA-54461-5",
+    "title": "54461-5"
+   },
+   {
+    "code": "ARS-PALMARIA-54461-6",
+    "title": "54461-6"
+   },
+   {
+    "code": "ARS-PALMARIA-54461-7",
+    "title": "54461-7"
+   },
+   {
+    "code": "ARS-PALMARIA-54461-8",
+    "title": "54461-8"
+   },
+   {
+    "code": "ARS-PALMARIA-54461-9",
+    "title": "54461-9"
+   },
+   {
+    "code": "ARS-PALMARIA-54461-10",
+    "title": "54461-10"
+   },
+   {
+    "code": "ARS-PALMARIA-54462-1",
+    "title": "54462-1"
+   },
+   {
+    "code": "ARS-PALMARIA-54462-2",
+    "title": "54462-2"
+   },
+   {
+    "code": "ARS-PALMARIA-54462-3",
+    "title": "54462-3"
+   },
+   {
+    "code": "ARS-PALMARIA-54462-4",
+    "title": "54462-4"
+   },
+   {
+    "code": "ARS-PALMARIA-54462-5",
+    "title": "54462-5"
+   },
+   {
+    "code": "ARS-PALMARIA-54462-6",
+    "title": "54462-6"
+   },
+   {
+    "code": "ARS-PALMARIA-54462-7",
+    "title": "54462-7"
+   },
+   {
+    "code": "ARS-PALMARIA-54462-8",
+    "title": "54462-8"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-1",
+    "title": "54463-1"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-2",
+    "title": "54463-2"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-3",
+    "title": "54463-3"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-4",
+    "title": "54463-4"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-5",
+    "title": "54463-5"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-6",
+    "title": "54463-6"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-7",
+    "title": "54463-7"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-8",
+    "title": "54463-8"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-9",
+    "title": "54463-9"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-10",
+    "title": "54463-10"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-11",
+    "title": "54463-11"
+   },
+   {
+    "code": "ARS-PALMARIA-54463-12",
+    "title": "54463-12"
+   },
+   {
+    "code": "ARS-PALMARIA-54464-1",
+    "title": "54464-1"
+   },
+   {
+    "code": "ARS-PALMARIA-54464-2",
+    "title": "54464-2"
+   },
+   {
+    "code": "ARS-PALMARIA-54464-3",
+    "title": "54464-3"
+   },
+   {
+    "code": "ARS-PALMARIA-54464-4",
+    "title": "54464-4"
+   },
+   {
+    "code": "ARS-PALMARIA-54464-5",
+    "title": "54464-5"
+   },
+   {
+    "code": "ARS-PALMARIA-54464-6",
+    "title": "54464-6"
+   },
+   {
+    "code": "ARS-PALMARIA-54464-7",
+    "title": "54464-7"
+   },
+   {
+    "code": "ARS-PALMARIA-54464-8",
+    "title": "54464-8"
+   },
+   {
+    "code": "ARS-PALMARIA-54464-9",
+    "title": "54464-9"
+   },
+   {
+    "code": "ARS-PALMARIA-54465-1",
+    "title": "54465-1"
+   },
+   {
+    "code": "ARS-PALMARIA-54465-2",
+    "title": "54465-2"
+   },
+   {
+    "code": "ARS-PALMARIA-54465-3",
+    "title": "54465-3"
+   },
+   {
+    "code": "ARS-PALMARIA-54465-4",
+    "title": "54465-4"
+   },
+   {
+    "code": "ARS-PALMARIA-54465-5",
+    "title": "54465-5"
+   },
+   {
+    "code": "ARS-PALMARIA-54465-6",
+    "title": "54465-6"
+   },
+   {
+    "code": "ARS-PALMARIA-54465-7",
+    "title": "54465-7"
+   },
+   {
+    "code": "ARS-PALMARIA-54465-8",
+    "title": "54465-8"
+   },
+   {
+    "code": "ARS-PALMARIA-54465-9",
+    "title": "54465-9"
+   },
+   {
+    "code": "ARS-PALMARIA-54466-1",
+    "title": "54466-1"
+   },
+   {
+    "code": "ARS-PALMARIA-54466-2",
+    "title": "54466-2"
+   },
+   {
+    "code": "ARS-PALMARIA-54466-3",
+    "title": "54466-3"
+   },
+   {
+    "code": "ARS-PALMARIA-54466-4",
+    "title": "54466-4"
+   },
+   {
+    "code": "ARS-PALMARIA-54466-5",
+    "title": "54466-5"
+   },
+   {
+    "code": "ARS-PALMARIA-54467-1",
+    "title": "54467-1"
+   },
+   {
+    "code": "ARS-PALMARIA-54467-2",
+    "title": "54467-2"
+   },
+   {
+    "code": "ARS-PALMARIA-54467-3",
+    "title": "54467-3"
+   },
+   {
+    "code": "ARS-PALMARIA-54467-4",
+    "title": "54467-4"
+   },
+   {
+    "code": "ARS-PALMARIA-54467-5",
+    "title": "54467-5"
+   },
+   {
+    "code": "ARS-PALMARIA-54467-6",
+    "title": "54467-6"
+   },
+   {
+    "code": "ARS-PALMARIA-54467-7",
+    "title": "54467-7"
+   },
+   {
+    "code": "ARS-PALMARIA-54467-8",
+    "title": "54467-8"
+   },
+   {
+    "code": "ARS-PALMARIA-54468-1",
+    "title": "54468-1"
+   },
+   {
+    "code": "ARS-PALMARIA-54468-2",
+    "title": "54468-2"
+   },
+   {
+    "code": "ARS-PALMARIA-54468-3",
+    "title": "54468-3"
+   },
+   {
+    "code": "ARS-PALMARIA-54468-4",
+    "title": "54468-4"
+   },
+   {
+    "code": "ARS-PALMARIA-54468-5",
+    "title": "54468-5"
+   },
+   {
+    "code": "ARS-PALMARIA-54468-6",
+    "title": "54468-6"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-1",
+    "title": "54469-1"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-2",
+    "title": "54469-2"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-3",
+    "title": "54469-3"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-4",
+    "title": "54469-4"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-5",
+    "title": "54469-5"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-6",
+    "title": "54469-6"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-7",
+    "title": "54469-7"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-8",
+    "title": "54469-8"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-9",
+    "title": "54469-9"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-10",
+    "title": "54469-10"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-11",
+    "title": "54469-11"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-12",
+    "title": "54469-12"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-13",
+    "title": "54469-13"
+   },
+   {
+    "code": "ARS-PALMARIA-54469-14",
+    "title": "54469-14"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-1",
+    "title": "54470-1"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-2",
+    "title": "54470-2"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-3",
+    "title": "54470-3"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-4",
+    "title": "54470-4"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-5",
+    "title": "54470-5"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-6",
+    "title": "54470-6"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-7",
+    "title": "54470-7"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-8",
+    "title": "54470-8"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-9",
+    "title": "54470-9"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-10",
+    "title": "54470-10"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-11",
+    "title": "54470-11"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-12",
+    "title": "54470-12"
+   },
+   {
+    "code": "ARS-PALMARIA-54470-13",
+    "title": "54470-13"
+   },
+   {
+    "code": "ARS-PALMARIA-54471-1",
+    "title": "54471-1"
+   },
+   {
+    "code": "ARS-PALMARIA-54471-2",
+    "title": "54471-2"
+   },
+   {
+    "code": "ARS-PALMARIA-54471-3",
+    "title": "54471-3"
+   },
+   {
+    "code": "ARS-PALMARIA-54471-4",
+    "title": "54471-4"
+   },
+   {
+    "code": "ARS-PALMARIA-54471-5",
+    "title": "54471-5"
+   },
+   {
+    "code": "ARS-PALMARIA-54471-6",
+    "title": "54471-6"
+   },
+   {
+    "code": "ARS-PALMARIA-54471-7",
+    "title": "54471-7"
+   },
+   {
+    "code": "ARS-PALMARIA-54471-8",
+    "title": "54471-8"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-PALMARIA-54466-5"
+ },
+ {
+  "slug": "roche",
+  "name": "Roche",
+  "url": "",
+  "about": "Натуральные текстуры и современные принты в итальянской эстетике.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-ROCHE-54506-1",
+    "title": "54506-1"
+   },
+   {
+    "code": "ARS-ROCHE-54506-2",
+    "title": "54506-2"
+   },
+   {
+    "code": "ARS-ROCHE-54507-1",
+    "title": "54507-1"
+   },
+   {
+    "code": "ARS-ROCHE-54507-2",
+    "title": "54507-2"
+   },
+   {
+    "code": "ARS-ROCHE-54507-3",
+    "title": "54507-3"
+   },
+   {
+    "code": "ARS-ROCHE-54507-4",
+    "title": "54507-4"
+   },
+   {
+    "code": "ARS-ROCHE-54507-5",
+    "title": "54507-5"
+   },
+   {
+    "code": "ARS-ROCHE-54507-6",
+    "title": "54507-6"
+   },
+   {
+    "code": "ARS-ROCHE-54507-7",
+    "title": "54507-7"
+   },
+   {
+    "code": "ARS-ROCHE-54507-8",
+    "title": "54507-8"
+   },
+   {
+    "code": "ARS-ROCHE-54507-9",
+    "title": "54507-9"
+   },
+   {
+    "code": "ARS-ROCHE-54507-10",
+    "title": "54507-10"
+   },
+   {
+    "code": "ARS-ROCHE-54507-11",
+    "title": "54507-11"
+   },
+   {
+    "code": "ARS-ROCHE-54507-12",
+    "title": "54507-12"
+   },
+   {
+    "code": "ARS-ROCHE-54508-1",
+    "title": "54508-1"
+   },
+   {
+    "code": "ARS-ROCHE-54508-2",
+    "title": "54508-2"
+   },
+   {
+    "code": "ARS-ROCHE-54508-3",
+    "title": "54508-3"
+   },
+   {
+    "code": "ARS-ROCHE-54509-1",
+    "title": "54509-1"
+   },
+   {
+    "code": "ARS-ROCHE-54509-2",
+    "title": "54509-2"
+   },
+   {
+    "code": "ARS-ROCHE-54509-3",
+    "title": "54509-3"
+   },
+   {
+    "code": "ARS-ROCHE-54509-4",
+    "title": "54509-4"
+   },
+   {
+    "code": "ARS-ROCHE-54510-1",
+    "title": "54510-1"
+   },
+   {
+    "code": "ARS-ROCHE-54510-2",
+    "title": "54510-2"
+   },
+   {
+    "code": "ARS-ROCHE-54510-3",
+    "title": "54510-3"
+   },
+   {
+    "code": "ARS-ROCHE-54510-4",
+    "title": "54510-4"
+   },
+   {
+    "code": "ARS-ROCHE-54510-5",
+    "title": "54510-5"
+   },
+   {
+    "code": "ARS-ROCHE-54510-6",
+    "title": "54510-6"
+   },
+   {
+    "code": "ARS-ROCHE-54510-7",
+    "title": "54510-7"
+   },
+   {
+    "code": "ARS-ROCHE-54511-1",
+    "title": "54511-1"
+   },
+   {
+    "code": "ARS-ROCHE-54511-2",
+    "title": "54511-2"
+   },
+   {
+    "code": "ARS-ROCHE-54511-3",
+    "title": "54511-3"
+   },
+   {
+    "code": "ARS-ROCHE-54511-4",
+    "title": "54511-4"
+   },
+   {
+    "code": "ARS-ROCHE-54511-5",
+    "title": "54511-5"
+   },
+   {
+    "code": "ARS-ROCHE-54511-6",
+    "title": "54511-6"
+   },
+   {
+    "code": "ARS-ROCHE-54511-7",
+    "title": "54511-7"
+   },
+   {
+    "code": "ARS-ROCHE-54511-8",
+    "title": "54511-8"
+   },
+   {
+    "code": "ARS-ROCHE-54512-1",
+    "title": "54512-1"
+   },
+   {
+    "code": "ARS-ROCHE-54512-2",
+    "title": "54512-2"
+   },
+   {
+    "code": "ARS-ROCHE-54512-3",
+    "title": "54512-3"
+   },
+   {
+    "code": "ARS-ROCHE-54512-4",
+    "title": "54512-4"
+   },
+   {
+    "code": "ARS-ROCHE-54512-5",
+    "title": "54512-5"
+   },
+   {
+    "code": "ARS-ROCHE-54512-6",
+    "title": "54512-6"
+   },
+   {
+    "code": "ARS-ROCHE-54512-7",
+    "title": "54512-7"
+   },
+   {
+    "code": "ARS-ROCHE-54512-8",
+    "title": "54512-8"
+   },
+   {
+    "code": "ARS-ROCHE-54512-9",
+    "title": "54512-9"
+   },
+   {
+    "code": "ARS-ROCHE-54512-10",
+    "title": "54512-10"
+   },
+   {
+    "code": "ARS-ROCHE-54512-11",
+    "title": "54512-11"
+   },
+   {
+    "code": "ARS-ROCHE-54512-12",
+    "title": "54512-12"
+   },
+   {
+    "code": "ARS-ROCHE-54512-13",
+    "title": "54512-13"
+   },
+   {
+    "code": "ARS-ROCHE-54513-1",
+    "title": "54513-1"
+   },
+   {
+    "code": "ARS-ROCHE-54513-2",
+    "title": "54513-2"
+   },
+   {
+    "code": "ARS-ROCHE-54513-3",
+    "title": "54513-3"
+   },
+   {
+    "code": "ARS-ROCHE-54513-4",
+    "title": "54513-4"
+   },
+   {
+    "code": "ARS-ROCHE-54514-1",
+    "title": "54514-1"
+   },
+   {
+    "code": "ARS-ROCHE-54514-2",
+    "title": "54514-2"
+   },
+   {
+    "code": "ARS-ROCHE-54514-3",
+    "title": "54514-3"
+   },
+   {
+    "code": "ARS-ROCHE-54515-1",
+    "title": "54515-1"
+   },
+   {
+    "code": "ARS-ROCHE-54515-2",
+    "title": "54515-2"
+   },
+   {
+    "code": "ARS-ROCHE-54515-3",
+    "title": "54515-3"
+   },
+   {
+    "code": "ARS-ROCHE-54515-4",
+    "title": "54515-4"
+   },
+   {
+    "code": "ARS-ROCHE-54515-5",
+    "title": "54515-5"
+   },
+   {
+    "code": "ARS-ROCHE-54515-6",
+    "title": "54515-6"
+   },
+   {
+    "code": "ARS-ROCHE-54515-7",
+    "title": "54515-7"
+   },
+   {
+    "code": "ARS-ROCHE-54515-8",
+    "title": "54515-8"
+   },
+   {
+    "code": "ARS-ROCHE-54515-9",
+    "title": "54515-9"
+   },
+   {
+    "code": "ARS-ROCHE-54515-10",
+    "title": "54515-10"
+   },
+   {
+    "code": "ARS-ROCHE-54515-11",
+    "title": "54515-11"
+   },
+   {
+    "code": "ARS-ROCHE-54515-12",
+    "title": "54515-12"
+   },
+   {
+    "code": "ARS-ROCHE-54515-13",
+    "title": "54515-13"
+   },
+   {
+    "code": "ARS-ROCHE-54515-14",
+    "title": "54515-14"
+   },
+   {
+    "code": "ARS-ROCHE-54515-15",
+    "title": "54515-15"
+   },
+   {
+    "code": "ARS-ROCHE-54515-16",
+    "title": "54515-16"
+   },
+   {
+    "code": "ARS-ROCHE-54515-17",
+    "title": "54515-17"
+   },
+   {
+    "code": "ARS-ROCHE-54515-18",
+    "title": "54515-18"
+   },
+   {
+    "code": "ARS-ROCHE-54515-19",
+    "title": "54515-19"
+   },
+   {
+    "code": "ARS-ROCHE-54515-20",
+    "title": "54515-20"
+   },
+   {
+    "code": "ARS-ROCHE-54515-21",
+    "title": "54515-21"
+   },
+   {
+    "code": "ARS-ROCHE-54515-22",
+    "title": "54515-22"
+   },
+   {
+    "code": "ARS-ROCHE-54516-1",
+    "title": "54516-1"
+   },
+   {
+    "code": "ARS-ROCHE-54516-2",
+    "title": "54516-2"
+   },
+   {
+    "code": "ARS-ROCHE-54516-3",
+    "title": "54516-3"
+   },
+   {
+    "code": "ARS-ROCHE-54516-4",
+    "title": "54516-4"
+   },
+   {
+    "code": "ARS-ROCHE-54516-5",
+    "title": "54516-5"
+   },
+   {
+    "code": "ARS-ROCHE-54516-6",
+    "title": "54516-6"
+   },
+   {
+    "code": "ARS-ROCHE-54516-7",
+    "title": "54516-7"
+   },
+   {
+    "code": "ARS-ROCHE-54516-8",
+    "title": "54516-8"
+   },
+   {
+    "code": "ARS-ROCHE-54516-9",
+    "title": "54516-9"
+   },
+   {
+    "code": "ARS-ROCHE-54516-10",
+    "title": "54516-10"
+   },
+   {
+    "code": "ARS-ROCHE-54517-1",
+    "title": "54517-1"
+   },
+   {
+    "code": "ARS-ROCHE-54517-2",
+    "title": "54517-2"
+   },
+   {
+    "code": "ARS-ROCHE-54517-3",
+    "title": "54517-3"
+   },
+   {
+    "code": "ARS-ROCHE-54517-4",
+    "title": "54517-4"
+   },
+   {
+    "code": "ARS-ROCHE-54517-5",
+    "title": "54517-5"
+   },
+   {
+    "code": "ARS-ROCHE-54518-1",
+    "title": "54518-1"
+   },
+   {
+    "code": "ARS-ROCHE-54518-2",
+    "title": "54518-2"
+   },
+   {
+    "code": "ARS-ROCHE-54518-3",
+    "title": "54518-3"
+   },
+   {
+    "code": "ARS-ROCHE-54518-4",
+    "title": "54518-4"
+   },
+   {
+    "code": "ARS-ROCHE-54518-5",
+    "title": "54518-5"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-ROCHE-54518-4"
+ },
+ {
+  "slug": "spectrum",
+  "name": "Spectrum",
+  "url": "",
+  "about": "",
+  "kind": [],
+  "surf": [],
+  "specs": [],
+  "models": [
+   {
+    "code": "ARS-SPECTRUM-54333-1",
+    "title": "54333-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-2",
+    "title": "54333-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-3",
+    "title": "54333-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-4",
+    "title": "54333-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-5",
+    "title": "54333-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-6",
+    "title": "54333-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-7",
+    "title": "54333-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-8",
+    "title": "54333-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-9",
+    "title": "54333-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-10",
+    "title": "54333-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-11",
+    "title": "54333-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-12",
+    "title": "54333-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-13",
+    "title": "54333-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-14",
+    "title": "54333-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-15",
+    "title": "54333-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-16",
+    "title": "54333-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-17",
+    "title": "54333-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-18",
+    "title": "54333-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-19",
+    "title": "54333-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-20",
+    "title": "54333-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-21",
+    "title": "54333-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-22",
+    "title": "54333-22"
+   },
+   {
+    "code": "ARS-SPECTRUM-54333-23",
+    "title": "54333-23"
+   },
+   {
+    "code": "ARS-SPECTRUM-54334-1",
+    "title": "54334-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-54334-2",
+    "title": "54334-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-54334-3",
+    "title": "54334-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-1",
+    "title": "54335-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-2",
+    "title": "54335-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-3",
+    "title": "54335-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-4",
+    "title": "54335-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-5",
+    "title": "54335-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-6",
+    "title": "54335-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-7",
+    "title": "54335-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-8",
+    "title": "54335-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-9",
+    "title": "54335-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-10",
+    "title": "54335-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-11",
+    "title": "54335-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-12",
+    "title": "54335-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-13",
+    "title": "54335-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-14",
+    "title": "54335-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-15",
+    "title": "54335-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-16",
+    "title": "54335-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-17",
+    "title": "54335-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-18",
+    "title": "54335-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-19",
+    "title": "54335-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-20",
+    "title": "54335-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-21",
+    "title": "54335-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-22",
+    "title": "54335-22"
+   },
+   {
+    "code": "ARS-SPECTRUM-54335-23",
+    "title": "54335-23"
+   },
+   {
+    "code": "ARS-SPECTRUM-54336-1",
+    "title": "54336-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-54336-2",
+    "title": "54336-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-54336-3",
+    "title": "54336-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-1",
+    "title": "54337-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-2",
+    "title": "54337-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-3",
+    "title": "54337-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-4",
+    "title": "54337-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-5",
+    "title": "54337-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-6",
+    "title": "54337-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-7",
+    "title": "54337-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-8",
+    "title": "54337-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-9",
+    "title": "54337-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-10",
+    "title": "54337-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-11",
+    "title": "54337-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-12",
+    "title": "54337-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-13",
+    "title": "54337-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-14",
+    "title": "54337-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-15",
+    "title": "54337-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-16",
+    "title": "54337-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-17",
+    "title": "54337-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-18",
+    "title": "54337-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-19",
+    "title": "54337-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-20",
+    "title": "54337-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-54337-21",
+    "title": "54337-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-54338-1",
+    "title": "54338-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-54338-2",
+    "title": "54338-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-54338-3",
+    "title": "54338-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-54338-4",
+    "title": "54338-4"
+   }
+  ],
+  "cover": "ARS-SPECTRUM-54336-1"
+ },
+ {
+  "slug": "spectrum-art",
+  "name": "Spectrum Art",
+  "url": "",
+  "about": "Геометрические, абстрактные и флористические мотивы в яркой палитре.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Водостойкие"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-SPECTRUM-ART-54402-1",
+    "title": "54402-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54402-2",
+    "title": "54402-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54402-3",
+    "title": "54402-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54403-1",
+    "title": "54403-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54403-2",
+    "title": "54403-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54403-3",
+    "title": "54403-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54404-1",
+    "title": "54404-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54404-2",
+    "title": "54404-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54404-3",
+    "title": "54404-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54404-4",
+    "title": "54404-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54404-5",
+    "title": "54404-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54405-1",
+    "title": "54405-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54405-2",
+    "title": "54405-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54405-3",
+    "title": "54405-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54405-4",
+    "title": "54405-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54405-5",
+    "title": "54405-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-1",
+    "title": "54406-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-2",
+    "title": "54406-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-3",
+    "title": "54406-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-4",
+    "title": "54406-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-5",
+    "title": "54406-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-6",
+    "title": "54406-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-7",
+    "title": "54406-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-8",
+    "title": "54406-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-9",
+    "title": "54406-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-10",
+    "title": "54406-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-11",
+    "title": "54406-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-12",
+    "title": "54406-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-13",
+    "title": "54406-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-14",
+    "title": "54406-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54406-15",
+    "title": "54406-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-1",
+    "title": "54407-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-2",
+    "title": "54407-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-3",
+    "title": "54407-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-4",
+    "title": "54407-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-5",
+    "title": "54407-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-6",
+    "title": "54407-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-7",
+    "title": "54407-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-8",
+    "title": "54407-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-9",
+    "title": "54407-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-10",
+    "title": "54407-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-11",
+    "title": "54407-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-12",
+    "title": "54407-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-13",
+    "title": "54407-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54407-14",
+    "title": "54407-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54408-1",
+    "title": "54408-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54408-2",
+    "title": "54408-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54408-3",
+    "title": "54408-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54408-4",
+    "title": "54408-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54408-6",
+    "title": "54408-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54408-7",
+    "title": "54408-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54408-8",
+    "title": "54408-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54408-9",
+    "title": "54408-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54409-1",
+    "title": "54409-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54409-2",
+    "title": "54409-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54409-3",
+    "title": "54409-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54409-4",
+    "title": "54409-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54409-5",
+    "title": "54409-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54409-6",
+    "title": "54409-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54409-7",
+    "title": "54409-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-1",
+    "title": "54410-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-2",
+    "title": "54410-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-3",
+    "title": "54410-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-4",
+    "title": "54410-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-5",
+    "title": "54410-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-6",
+    "title": "54410-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-7",
+    "title": "54410-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-8",
+    "title": "54410-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-9",
+    "title": "54410-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-10",
+    "title": "54410-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-11",
+    "title": "54410-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-12",
+    "title": "54410-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-13",
+    "title": "54410-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-14",
+    "title": "54410-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-15",
+    "title": "54410-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-16",
+    "title": "54410-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-17",
+    "title": "54410-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-18",
+    "title": "54410-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-19",
+    "title": "54410-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54410-20",
+    "title": "54410-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-1",
+    "title": "54411-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-2",
+    "title": "54411-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-3",
+    "title": "54411-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-4",
+    "title": "54411-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-5",
+    "title": "54411-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-6",
+    "title": "54411-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-7",
+    "title": "54411-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-8",
+    "title": "54411-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-9",
+    "title": "54411-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-10",
+    "title": "54411-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-11",
+    "title": "54411-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-12",
+    "title": "54411-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-13",
+    "title": "54411-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-14",
+    "title": "54411-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-15",
+    "title": "54411-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54411-16",
+    "title": "54411-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54412-1",
+    "title": "54412-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54412-2",
+    "title": "54412-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54412-3",
+    "title": "54412-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54412-4",
+    "title": "54412-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54412-5",
+    "title": "54412-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54412-6",
+    "title": "54412-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54413-1",
+    "title": "54413-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54413-2",
+    "title": "54413-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54413-3",
+    "title": "54413-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54413-4",
+    "title": "54413-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54413-5",
+    "title": "54413-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-ART-54413-6",
+    "title": "54413-6"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-SPECTRUM-ART-54403-2"
+ },
+ {
+  "slug": "spectrum-boom",
+  "name": "Spectrum Boom",
+  "url": "",
+  "about": "Текстильные фактуры и разнообразные акценты.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Водостойкие"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-1",
+    "title": "54480-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-2",
+    "title": "54480-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-3",
+    "title": "54480-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-4",
+    "title": "54480-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-5",
+    "title": "54480-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-6",
+    "title": "54480-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-7",
+    "title": "54480-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-8",
+    "title": "54480-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-9",
+    "title": "54480-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-10",
+    "title": "54480-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-11",
+    "title": "54480-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-12",
+    "title": "54480-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-13",
+    "title": "54480-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-14",
+    "title": "54480-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-15",
+    "title": "54480-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-16",
+    "title": "54480-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-17",
+    "title": "54480-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-18",
+    "title": "54480-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-19",
+    "title": "54480-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-20",
+    "title": "54480-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-21",
+    "title": "54480-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-22",
+    "title": "54480-22"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-23",
+    "title": "54480-23"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-24",
+    "title": "54480-24"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-25",
+    "title": "54480-25"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-26",
+    "title": "54480-26"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-27",
+    "title": "54480-27"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-28",
+    "title": "54480-28"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-29",
+    "title": "54480-29"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-30",
+    "title": "54480-30"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-31",
+    "title": "54480-31"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-32",
+    "title": "54480-32"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-33",
+    "title": "54480-33"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54480-34",
+    "title": "54480-34"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54481-1",
+    "title": "54481-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54481-2",
+    "title": "54481-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54481-3",
+    "title": "54481-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54481-4",
+    "title": "54481-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54481-5",
+    "title": "54481-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54481-6",
+    "title": "54481-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54481-7",
+    "title": "54481-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54481-8",
+    "title": "54481-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54481-9",
+    "title": "54481-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54481-10",
+    "title": "54481-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-1",
+    "title": "54482-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-2",
+    "title": "54482-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-3",
+    "title": "54482-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-4",
+    "title": "54482-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-5",
+    "title": "54482-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-6",
+    "title": "54482-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-7",
+    "title": "54482-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-8",
+    "title": "54482-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-9",
+    "title": "54482-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-10",
+    "title": "54482-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-11",
+    "title": "54482-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-12",
+    "title": "54482-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-13",
+    "title": "54482-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-14",
+    "title": "54482-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-15",
+    "title": "54482-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-16",
+    "title": "54482-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-17",
+    "title": "54482-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-18",
+    "title": "54482-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-19",
+    "title": "54482-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-20",
+    "title": "54482-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54482-21",
+    "title": "54482-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54483-1",
+    "title": "54483-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54483-2",
+    "title": "54483-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54483-3",
+    "title": "54483-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54483-4",
+    "title": "54483-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54483-5",
+    "title": "54483-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-1",
+    "title": "54484-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-2",
+    "title": "54484-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-3",
+    "title": "54484-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-4",
+    "title": "54484-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-5",
+    "title": "54484-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-6",
+    "title": "54484-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-7",
+    "title": "54484-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-8",
+    "title": "54484-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-9",
+    "title": "54484-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-10",
+    "title": "54484-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-11",
+    "title": "54484-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-12",
+    "title": "54484-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-13",
+    "title": "54484-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-14",
+    "title": "54484-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-15",
+    "title": "54484-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-16",
+    "title": "54484-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-17",
+    "title": "54484-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-18",
+    "title": "54484-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-19",
+    "title": "54484-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-20",
+    "title": "54484-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-21",
+    "title": "54484-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-22",
+    "title": "54484-22"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-23",
+    "title": "54484-23"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-24",
+    "title": "54484-24"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54484-25",
+    "title": "54484-25"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54485-1",
+    "title": "54485-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54485-2",
+    "title": "54485-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54485-3",
+    "title": "54485-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54485-4",
+    "title": "54485-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54485-5",
+    "title": "54485-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOOM-54485-6",
+    "title": "54485-6"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-SPECTRUM-BOOM-54481-10"
+ },
+ {
+  "slug": "spectrum-box",
+  "name": "Spectrum Box",
+  "url": "",
+  "about": "Продуманные сочетания оттенков для создания гармоничного интерьера.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Водостойкие"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-1",
+    "title": "54454-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-2",
+    "title": "54454-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-3",
+    "title": "54454-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-4",
+    "title": "54454-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-5",
+    "title": "54454-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-6",
+    "title": "54454-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-7",
+    "title": "54454-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-8",
+    "title": "54454-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-9",
+    "title": "54454-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-10",
+    "title": "54454-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-11",
+    "title": "54454-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-12",
+    "title": "54454-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-13",
+    "title": "54454-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-14",
+    "title": "54454-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-15",
+    "title": "54454-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-16",
+    "title": "54454-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-17",
+    "title": "54454-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-18",
+    "title": "54454-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-19",
+    "title": "54454-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-20",
+    "title": "54454-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-21",
+    "title": "54454-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-22",
+    "title": "54454-22"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-23",
+    "title": "54454-23"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-24",
+    "title": "54454-24"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54454-25",
+    "title": "54454-25"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-1",
+    "title": "54455-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-2",
+    "title": "54455-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-3",
+    "title": "54455-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-4",
+    "title": "54455-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-5",
+    "title": "54455-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-6",
+    "title": "54455-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-7",
+    "title": "54455-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-8",
+    "title": "54455-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-9",
+    "title": "54455-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-10",
+    "title": "54455-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-11",
+    "title": "54455-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-12",
+    "title": "54455-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-13",
+    "title": "54455-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-14",
+    "title": "54455-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-15",
+    "title": "54455-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-16",
+    "title": "54455-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-17",
+    "title": "54455-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-18",
+    "title": "54455-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54455-19",
+    "title": "54455-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-1",
+    "title": "54456-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-2",
+    "title": "54456-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-3",
+    "title": "54456-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-4",
+    "title": "54456-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-5",
+    "title": "54456-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-6",
+    "title": "54456-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-7",
+    "title": "54456-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-8",
+    "title": "54456-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-9",
+    "title": "54456-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-10",
+    "title": "54456-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-11",
+    "title": "54456-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54456-12",
+    "title": "54456-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-1",
+    "title": "54457-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-2",
+    "title": "54457-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-3",
+    "title": "54457-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-4",
+    "title": "54457-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-5",
+    "title": "54457-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-6",
+    "title": "54457-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-7",
+    "title": "54457-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-8",
+    "title": "54457-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-9",
+    "title": "54457-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-10",
+    "title": "54457-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-11",
+    "title": "54457-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-12",
+    "title": "54457-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-13",
+    "title": "54457-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-14",
+    "title": "54457-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54457-15",
+    "title": "54457-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-1",
+    "title": "54458-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-2",
+    "title": "54458-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-3",
+    "title": "54458-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-4",
+    "title": "54458-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-5",
+    "title": "54458-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-6",
+    "title": "54458-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-7",
+    "title": "54458-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-8",
+    "title": "54458-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-9",
+    "title": "54458-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-10",
+    "title": "54458-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-11",
+    "title": "54458-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-12",
+    "title": "54458-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-13",
+    "title": "54458-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54458-14",
+    "title": "54458-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-1",
+    "title": "54459-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-2",
+    "title": "54459-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-3",
+    "title": "54459-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-4",
+    "title": "54459-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-5",
+    "title": "54459-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-6",
+    "title": "54459-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-7",
+    "title": "54459-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-8",
+    "title": "54459-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-9",
+    "title": "54459-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-10",
+    "title": "54459-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-11",
+    "title": "54459-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-12",
+    "title": "54459-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54459-13",
+    "title": "54459-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54460-1",
+    "title": "54460-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54460-2",
+    "title": "54460-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54460-3",
+    "title": "54460-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54460-4",
+    "title": "54460-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54460-5",
+    "title": "54460-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-BOX-54460-6",
+    "title": "54460-6"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-SPECTRUM-BOX-54456-12"
+ },
+ {
+  "slug": "spectrum-just",
+  "name": "Spectrum Just",
+  "url": "",
+  "about": "Однотонные обои с фактурами под текстиль.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Водостойкие"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-1",
+    "title": "54472-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-2",
+    "title": "54472-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-3",
+    "title": "54472-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-4",
+    "title": "54472-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-5",
+    "title": "54472-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-6",
+    "title": "54472-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-7",
+    "title": "54472-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-8",
+    "title": "54472-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-9",
+    "title": "54472-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-10",
+    "title": "54472-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-11",
+    "title": "54472-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-12",
+    "title": "54472-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-13",
+    "title": "54472-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-14",
+    "title": "54472-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-15",
+    "title": "54472-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54472-16",
+    "title": "54472-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54473-1",
+    "title": "54473-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54473-2",
+    "title": "54473-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54473-3",
+    "title": "54473-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54473-4",
+    "title": "54473-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54474-1",
+    "title": "54474-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54474-2",
+    "title": "54474-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54474-3",
+    "title": "54474-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54474-4",
+    "title": "54474-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54474-5",
+    "title": "54474-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54474-6",
+    "title": "54474-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54474-7",
+    "title": "54474-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54474-8",
+    "title": "54474-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54474-9",
+    "title": "54474-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-1",
+    "title": "54475-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-2",
+    "title": "54475-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-3",
+    "title": "54475-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-4",
+    "title": "54475-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-5",
+    "title": "54475-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-6",
+    "title": "54475-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-7",
+    "title": "54475-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-8",
+    "title": "54475-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-9",
+    "title": "54475-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-10",
+    "title": "54475-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-11",
+    "title": "54475-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-12",
+    "title": "54475-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-13",
+    "title": "54475-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54475-14",
+    "title": "54475-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-1",
+    "title": "54476-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-2",
+    "title": "54476-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-3",
+    "title": "54476-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-4",
+    "title": "54476-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-5",
+    "title": "54476-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-6",
+    "title": "54476-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-7",
+    "title": "54476-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-8",
+    "title": "54476-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-9",
+    "title": "54476-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-10",
+    "title": "54476-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-11",
+    "title": "54476-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54476-12",
+    "title": "54476-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54477-1",
+    "title": "54477-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54477-2",
+    "title": "54477-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54477-3",
+    "title": "54477-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54477-4",
+    "title": "54477-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54477-5",
+    "title": "54477-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54477-6",
+    "title": "54477-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54477-7",
+    "title": "54477-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54477-8",
+    "title": "54477-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54477-9",
+    "title": "54477-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54477-10",
+    "title": "54477-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-1",
+    "title": "54478-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-2",
+    "title": "54478-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-3",
+    "title": "54478-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-4",
+    "title": "54478-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-5",
+    "title": "54478-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-6",
+    "title": "54478-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-7",
+    "title": "54478-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-8",
+    "title": "54478-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-9",
+    "title": "54478-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-10",
+    "title": "54478-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-11",
+    "title": "54478-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-12",
+    "title": "54478-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-13",
+    "title": "54478-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-14",
+    "title": "54478-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-15",
+    "title": "54478-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-16",
+    "title": "54478-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-17",
+    "title": "54478-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-18",
+    "title": "54478-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54478-19",
+    "title": "54478-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-1",
+    "title": "54479-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-2",
+    "title": "54479-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-3",
+    "title": "54479-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-4",
+    "title": "54479-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-5",
+    "title": "54479-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-6",
+    "title": "54479-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-7",
+    "title": "54479-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-8",
+    "title": "54479-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-9",
+    "title": "54479-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-10",
+    "title": "54479-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-11",
+    "title": "54479-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-12",
+    "title": "54479-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-13",
+    "title": "54479-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-JUST-54479-14",
+    "title": "54479-14"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-SPECTRUM-JUST-54479-13"
+ },
+ {
+  "slug": "spectrum-max",
+  "name": "Spectrum Max",
+  "url": "",
+  "about": "Насыщенная палитра, выразительные текстуры и смелые решения.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Водостойкие"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-SPECTRUM-MAX-54357-1",
+    "title": "54357-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54357-2",
+    "title": "54357-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54357-3",
+    "title": "54357-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54357-4",
+    "title": "54357-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54357-5",
+    "title": "54357-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54357-6",
+    "title": "54357-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54357-7",
+    "title": "54357-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54357-8",
+    "title": "54357-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54358-1",
+    "title": "54358-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54358-2",
+    "title": "54358-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54358-3",
+    "title": "54358-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54358-4",
+    "title": "54358-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54359-1",
+    "title": "54359-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54359-2",
+    "title": "54359-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54359-3",
+    "title": "54359-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54359-4",
+    "title": "54359-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54359-5",
+    "title": "54359-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54359-6",
+    "title": "54359-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54359-7",
+    "title": "54359-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54359-8",
+    "title": "54359-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54359-9",
+    "title": "54359-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54360-1",
+    "title": "54360-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54360-2",
+    "title": "54360-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54360-3",
+    "title": "54360-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54360-4",
+    "title": "54360-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54360-5",
+    "title": "54360-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54360-6",
+    "title": "54360-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54360-7",
+    "title": "54360-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-1",
+    "title": "54361-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-2",
+    "title": "54361-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-3",
+    "title": "54361-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-4",
+    "title": "54361-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-5",
+    "title": "54361-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-6",
+    "title": "54361-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-7",
+    "title": "54361-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-8",
+    "title": "54361-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-9",
+    "title": "54361-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-10",
+    "title": "54361-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-11",
+    "title": "54361-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-12",
+    "title": "54361-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54361-13",
+    "title": "54361-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54362-1",
+    "title": "54362-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54362-2",
+    "title": "54362-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54362-3",
+    "title": "54362-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54362-4",
+    "title": "54362-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54362-5",
+    "title": "54362-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54362-6",
+    "title": "54362-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54362-7",
+    "title": "54362-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54363-1",
+    "title": "54363-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54363-2",
+    "title": "54363-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54363-3",
+    "title": "54363-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54363-4",
+    "title": "54363-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-1",
+    "title": "54364-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-2",
+    "title": "54364-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-3",
+    "title": "54364-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-4",
+    "title": "54364-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-5",
+    "title": "54364-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-6",
+    "title": "54364-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-7",
+    "title": "54364-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-8",
+    "title": "54364-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-9",
+    "title": "54364-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-10",
+    "title": "54364-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-11",
+    "title": "54364-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-12",
+    "title": "54364-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-13",
+    "title": "54364-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-14",
+    "title": "54364-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-15",
+    "title": "54364-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54364-16",
+    "title": "54364-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-1",
+    "title": "54365-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-2",
+    "title": "54365-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-3",
+    "title": "54365-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-4",
+    "title": "54365-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-5",
+    "title": "54365-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-6",
+    "title": "54365-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-7",
+    "title": "54365-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-8",
+    "title": "54365-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-9",
+    "title": "54365-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-10",
+    "title": "54365-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-11",
+    "title": "54365-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-12",
+    "title": "54365-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-13",
+    "title": "54365-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-14",
+    "title": "54365-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-15",
+    "title": "54365-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-16",
+    "title": "54365-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54365-17",
+    "title": "54365-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-1",
+    "title": "54366-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-2",
+    "title": "54366-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-3",
+    "title": "54366-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-4",
+    "title": "54366-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-5",
+    "title": "54366-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-6",
+    "title": "54366-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-7",
+    "title": "54366-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-8",
+    "title": "54366-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-9",
+    "title": "54366-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-10",
+    "title": "54366-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-11",
+    "title": "54366-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-12",
+    "title": "54366-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-13",
+    "title": "54366-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-14",
+    "title": "54366-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-15",
+    "title": "54366-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-MAX-54366-16",
+    "title": "54366-16"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-SPECTRUM-MAX-54364-16"
+ },
+ {
+  "slug": "spectrum-new",
+  "name": "Spectrum New",
+  "url": "",
+  "about": "Матовые фактуры, нежные растительные мотивы и эффектные полосы.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-1",
+    "title": "54496-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-2",
+    "title": "54496-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-3",
+    "title": "54496-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-4",
+    "title": "54496-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-5",
+    "title": "54496-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-6",
+    "title": "54496-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-7",
+    "title": "54496-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-8",
+    "title": "54496-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-9",
+    "title": "54496-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-10",
+    "title": "54496-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-11",
+    "title": "54496-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-12",
+    "title": "54496-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-13",
+    "title": "54496-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-14",
+    "title": "54496-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-15",
+    "title": "54496-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-16",
+    "title": "54496-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54496-17",
+    "title": "54496-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54497-1",
+    "title": "54497-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54497-2",
+    "title": "54497-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54497-3",
+    "title": "54497-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54497-4",
+    "title": "54497-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54497-5",
+    "title": "54497-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54497-6",
+    "title": "54497-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-1",
+    "title": "54498-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-2",
+    "title": "54498-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-3",
+    "title": "54498-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-4",
+    "title": "54498-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-5",
+    "title": "54498-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-6",
+    "title": "54498-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-7",
+    "title": "54498-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-8",
+    "title": "54498-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-9",
+    "title": "54498-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-10",
+    "title": "54498-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-11",
+    "title": "54498-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-12",
+    "title": "54498-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-13",
+    "title": "54498-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54498-14",
+    "title": "54498-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54499-1",
+    "title": "54499-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54499-2",
+    "title": "54499-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54499-3",
+    "title": "54499-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54499-4",
+    "title": "54499-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54499-5",
+    "title": "54499-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-1",
+    "title": "54500-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-2",
+    "title": "54500-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-3",
+    "title": "54500-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-4",
+    "title": "54500-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-5",
+    "title": "54500-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-6",
+    "title": "54500-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-7",
+    "title": "54500-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-8",
+    "title": "54500-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-9",
+    "title": "54500-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-10",
+    "title": "54500-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-11",
+    "title": "54500-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-12",
+    "title": "54500-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-13",
+    "title": "54500-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-14",
+    "title": "54500-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-15",
+    "title": "54500-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-16",
+    "title": "54500-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-17",
+    "title": "54500-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-18",
+    "title": "54500-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-19",
+    "title": "54500-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-20",
+    "title": "54500-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-21",
+    "title": "54500-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-22",
+    "title": "54500-22"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-23",
+    "title": "54500-23"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-24",
+    "title": "54500-24"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-25",
+    "title": "54500-25"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-26",
+    "title": "54500-26"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-27",
+    "title": "54500-27"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-28",
+    "title": "54500-28"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-29",
+    "title": "54500-29"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-30",
+    "title": "54500-30"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-31",
+    "title": "54500-31"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-32",
+    "title": "54500-32"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-33",
+    "title": "54500-33"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-34",
+    "title": "54500-34"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-35",
+    "title": "54500-35"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-36",
+    "title": "54500-36"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-37",
+    "title": "54500-37"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54500-38",
+    "title": "54500-38"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54501-1",
+    "title": "54501-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54501-2",
+    "title": "54501-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54501-3",
+    "title": "54501-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54502-1",
+    "title": "54502-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54502-2",
+    "title": "54502-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54502-3",
+    "title": "54502-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54502-4",
+    "title": "54502-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54502-5",
+    "title": "54502-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54503-1",
+    "title": "54503-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54503-2",
+    "title": "54503-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54503-3",
+    "title": "54503-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54504-1",
+    "title": "54504-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54504-2",
+    "title": "54504-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54504-3",
+    "title": "54504-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54504-4",
+    "title": "54504-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54504-5",
+    "title": "54504-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54505-1",
+    "title": "54505-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54505-2",
+    "title": "54505-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54505-3",
+    "title": "54505-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54505-4",
+    "title": "54505-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-NEW-54505-5",
+    "title": "54505-5"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-SPECTRUM-NEW-54501-3"
+ },
+ {
+  "slug": "spectrum-plus",
+  "name": "Spectrum Plus",
+  "url": "",
+  "about": "Однотонные решения и сдержанная эстетика современного минимализма.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Водостойкие"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-1",
+    "title": "54351-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-2",
+    "title": "54351-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-3",
+    "title": "54351-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-4",
+    "title": "54351-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-5",
+    "title": "54351-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-6",
+    "title": "54351-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-7",
+    "title": "54351-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-8",
+    "title": "54351-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-9",
+    "title": "54351-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-10",
+    "title": "54351-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-11",
+    "title": "54351-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-12",
+    "title": "54351-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-13",
+    "title": "54351-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-14",
+    "title": "54351-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-15",
+    "title": "54351-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-16",
+    "title": "54351-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-17",
+    "title": "54351-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-18",
+    "title": "54351-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-19",
+    "title": "54351-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-20",
+    "title": "54351-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54351-21",
+    "title": "54351-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54352-1",
+    "title": "54352-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54352-2",
+    "title": "54352-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54352-3",
+    "title": "54352-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54352-4",
+    "title": "54352-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-1",
+    "title": "54353-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-2",
+    "title": "54353-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-3",
+    "title": "54353-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-4",
+    "title": "54353-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-5",
+    "title": "54353-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-6",
+    "title": "54353-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-7",
+    "title": "54353-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-8",
+    "title": "54353-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-9",
+    "title": "54353-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-10",
+    "title": "54353-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-11",
+    "title": "54353-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-12",
+    "title": "54353-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-13",
+    "title": "54353-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-14",
+    "title": "54353-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-15",
+    "title": "54353-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-16",
+    "title": "54353-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-17",
+    "title": "54353-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-18",
+    "title": "54353-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-19",
+    "title": "54353-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-20",
+    "title": "54353-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-21",
+    "title": "54353-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-22",
+    "title": "54353-22"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-23",
+    "title": "54353-23"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-24",
+    "title": "54353-24"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-25",
+    "title": "54353-25"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54353-26",
+    "title": "54353-26"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54354-1",
+    "title": "54354-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54354-2",
+    "title": "54354-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54354-3",
+    "title": "54354-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54354-4",
+    "title": "54354-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54354-5",
+    "title": "54354-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-1",
+    "title": "54355-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-2",
+    "title": "54355-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-3",
+    "title": "54355-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-4",
+    "title": "54355-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-5",
+    "title": "54355-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-6",
+    "title": "54355-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-7",
+    "title": "54355-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-8",
+    "title": "54355-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-9",
+    "title": "54355-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-10",
+    "title": "54355-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-11",
+    "title": "54355-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-12",
+    "title": "54355-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-13",
+    "title": "54355-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-14",
+    "title": "54355-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-15",
+    "title": "54355-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-16",
+    "title": "54355-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-17",
+    "title": "54355-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-18",
+    "title": "54355-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-19",
+    "title": "54355-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-20",
+    "title": "54355-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-21",
+    "title": "54355-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-22",
+    "title": "54355-22"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-23",
+    "title": "54355-23"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-24",
+    "title": "54355-24"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-25",
+    "title": "54355-25"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-26",
+    "title": "54355-26"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-27",
+    "title": "54355-27"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-28",
+    "title": "54355-28"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-29",
+    "title": "54355-29"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-30",
+    "title": "54355-30"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-31",
+    "title": "54355-31"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-32",
+    "title": "54355-32"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-33",
+    "title": "54355-33"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54355-34",
+    "title": "54355-34"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54356-1",
+    "title": "54356-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54356-2",
+    "title": "54356-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54356-3",
+    "title": "54356-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54356-4",
+    "title": "54356-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PLUS-54356-5",
+    "title": "54356-5"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-SPECTRUM-PLUS-54354-5"
+ },
+ {
+  "slug": "spectrum-pro",
+  "name": "Spectrum Pro",
+  "url": "",
+  "about": "Однотонные решения, геометрические орнаменты и выразительные фактуры.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Водостойкие"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-SPECTRUM-PRO-54379-1",
+    "title": "54379-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54379-2",
+    "title": "54379-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54379-3",
+    "title": "54379-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54379-4",
+    "title": "54379-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54379-5",
+    "title": "54379-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54379-6",
+    "title": "54379-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54379-7",
+    "title": "54379-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54379-8",
+    "title": "54379-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54379-9",
+    "title": "54379-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54379-10",
+    "title": "54379-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54379-11",
+    "title": "54379-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54380-1",
+    "title": "54380-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54380-2",
+    "title": "54380-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54380-3",
+    "title": "54380-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54380-4",
+    "title": "54380-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54380-5",
+    "title": "54380-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-1",
+    "title": "54381-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-2",
+    "title": "54381-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-3",
+    "title": "54381-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-4",
+    "title": "54381-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-5",
+    "title": "54381-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-6",
+    "title": "54381-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-7",
+    "title": "54381-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-8",
+    "title": "54381-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-9",
+    "title": "54381-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-10",
+    "title": "54381-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-11",
+    "title": "54381-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-12",
+    "title": "54381-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54381-13",
+    "title": "54381-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54382-1",
+    "title": "54382-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54382-2",
+    "title": "54382-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54382-3",
+    "title": "54382-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54382-4",
+    "title": "54382-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54382-5",
+    "title": "54382-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-1",
+    "title": "54383-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-2",
+    "title": "54383-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-3",
+    "title": "54383-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-4",
+    "title": "54383-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-5",
+    "title": "54383-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-6",
+    "title": "54383-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-7",
+    "title": "54383-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-8",
+    "title": "54383-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-9",
+    "title": "54383-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-10",
+    "title": "54383-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-11",
+    "title": "54383-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-12",
+    "title": "54383-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-13",
+    "title": "54383-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-14",
+    "title": "54383-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54383-15",
+    "title": "54383-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54384-1",
+    "title": "54384-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54384-2",
+    "title": "54384-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54384-3",
+    "title": "54384-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54384-4",
+    "title": "54384-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54384-5",
+    "title": "54384-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54384-6",
+    "title": "54384-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54384-7",
+    "title": "54384-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-1",
+    "title": "54385-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-2",
+    "title": "54385-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-3",
+    "title": "54385-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-4",
+    "title": "54385-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-5",
+    "title": "54385-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-6",
+    "title": "54385-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-7",
+    "title": "54385-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-8",
+    "title": "54385-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-9",
+    "title": "54385-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-10",
+    "title": "54385-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-11",
+    "title": "54385-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-12",
+    "title": "54385-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-13",
+    "title": "54385-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-14",
+    "title": "54385-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-15",
+    "title": "54385-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-16",
+    "title": "54385-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-17",
+    "title": "54385-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54385-18",
+    "title": "54385-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54386-1",
+    "title": "54386-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54386-2",
+    "title": "54386-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54386-3",
+    "title": "54386-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54386-4",
+    "title": "54386-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-1",
+    "title": "54387-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-2",
+    "title": "54387-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-3",
+    "title": "54387-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-4",
+    "title": "54387-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-5",
+    "title": "54387-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-6",
+    "title": "54387-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-7",
+    "title": "54387-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-8",
+    "title": "54387-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-9",
+    "title": "54387-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-10",
+    "title": "54387-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-11",
+    "title": "54387-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-12",
+    "title": "54387-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-13",
+    "title": "54387-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-14",
+    "title": "54387-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-15",
+    "title": "54387-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-16",
+    "title": "54387-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-17",
+    "title": "54387-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-18",
+    "title": "54387-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-19",
+    "title": "54387-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-20",
+    "title": "54387-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-21",
+    "title": "54387-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54387-22",
+    "title": "54387-22"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-1",
+    "title": "54388-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-2",
+    "title": "54388-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-3",
+    "title": "54388-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-4",
+    "title": "54388-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-5",
+    "title": "54388-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-6",
+    "title": "54388-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-7",
+    "title": "54388-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-8",
+    "title": "54388-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-9",
+    "title": "54388-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-10",
+    "title": "54388-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-11",
+    "title": "54388-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-12",
+    "title": "54388-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-PRO-54388-13",
+    "title": "54388-13"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-SPECTRUM-PRO-54386-1"
+ },
+ {
+  "slug": "spectrum-trend",
+  "name": "Spectrum Trend",
+  "url": "",
+  "about": "Необычные цветовые сочетания и выразительные графические элементы.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Водостойкие"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ARS-SPECTRUM-TREND-54427-1",
+    "title": "54427-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54427-2",
+    "title": "54427-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54427-3",
+    "title": "54427-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54427-4",
+    "title": "54427-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54427-5",
+    "title": "54427-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54427-6",
+    "title": "54427-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54427-7",
+    "title": "54427-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54427-8",
+    "title": "54427-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54427-9",
+    "title": "54427-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54427-10",
+    "title": "54427-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54427-11",
+    "title": "54427-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54428-1",
+    "title": "54428-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54428-2",
+    "title": "54428-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54428-3",
+    "title": "54428-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54428-4",
+    "title": "54428-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54428-5",
+    "title": "54428-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54428-6",
+    "title": "54428-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54428-7",
+    "title": "54428-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54428-8",
+    "title": "54428-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54428-9",
+    "title": "54428-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54428-10",
+    "title": "54428-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54429-1",
+    "title": "54429-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54429-2",
+    "title": "54429-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54429-3",
+    "title": "54429-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54429-4",
+    "title": "54429-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54429-5",
+    "title": "54429-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54429-6",
+    "title": "54429-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54429-7",
+    "title": "54429-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54429-8",
+    "title": "54429-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54429-9",
+    "title": "54429-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54430-1",
+    "title": "54430-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54430-2",
+    "title": "54430-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54430-3",
+    "title": "54430-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54430-4",
+    "title": "54430-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54431-1",
+    "title": "54431-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54431-2",
+    "title": "54431-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54431-3",
+    "title": "54431-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54431-4",
+    "title": "54431-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54431-5",
+    "title": "54431-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54432-1",
+    "title": "54432-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54432-2",
+    "title": "54432-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54432-3",
+    "title": "54432-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54432-4",
+    "title": "54432-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54432-5",
+    "title": "54432-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-1",
+    "title": "54433-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-2",
+    "title": "54433-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-3",
+    "title": "54433-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-4",
+    "title": "54433-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-5",
+    "title": "54433-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-6",
+    "title": "54433-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-7",
+    "title": "54433-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-8",
+    "title": "54433-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-9",
+    "title": "54433-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-10",
+    "title": "54433-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-11",
+    "title": "54433-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-12",
+    "title": "54433-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-13",
+    "title": "54433-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-14",
+    "title": "54433-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-15",
+    "title": "54433-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54433-16",
+    "title": "54433-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-1",
+    "title": "54434-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-2",
+    "title": "54434-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-3",
+    "title": "54434-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-4",
+    "title": "54434-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-5",
+    "title": "54434-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-6",
+    "title": "54434-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-7",
+    "title": "54434-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-8",
+    "title": "54434-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-9",
+    "title": "54434-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-10",
+    "title": "54434-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-11",
+    "title": "54434-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-12",
+    "title": "54434-12"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-13",
+    "title": "54434-13"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-14",
+    "title": "54434-14"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-15",
+    "title": "54434-15"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-16",
+    "title": "54434-16"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-17",
+    "title": "54434-17"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-18",
+    "title": "54434-18"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-19",
+    "title": "54434-19"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-20",
+    "title": "54434-20"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-21",
+    "title": "54434-21"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54434-22",
+    "title": "54434-22"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54435-1",
+    "title": "54435-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54435-2",
+    "title": "54435-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54435-3",
+    "title": "54435-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54435-4",
+    "title": "54435-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54435-5",
+    "title": "54435-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54435-6",
+    "title": "54435-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54435-7",
+    "title": "54435-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54435-8",
+    "title": "54435-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54435-9",
+    "title": "54435-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54436-1",
+    "title": "54436-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54436-2",
+    "title": "54436-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54436-3",
+    "title": "54436-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54436-4",
+    "title": "54436-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54436-5",
+    "title": "54436-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54436-6",
+    "title": "54436-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54436-7",
+    "title": "54436-7"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54436-8",
+    "title": "54436-8"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54436-9",
+    "title": "54436-9"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54436-10",
+    "title": "54436-10"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54436-11",
+    "title": "54436-11"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54437-1",
+    "title": "54437-1"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54437-2",
+    "title": "54437-2"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54437-3",
+    "title": "54437-3"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54437-4",
+    "title": "54437-4"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54437-5",
+    "title": "54437-5"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54437-6",
+    "title": "54437-6"
+   },
+   {
+    "code": "ARS-SPECTRUM-TREND-54437-7",
+    "title": "54437-7"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "ARS-SPECTRUM-TREND-54437-7"
+ },
+ {
+  "slug": "stromboli",
+  "name": "Stromboli",
+  "url": "",
+  "about": "",
+  "kind": [],
+  "surf": [],
+  "specs": [],
+  "models": [
+   {
+    "code": "ARS-STROMBOLI-54339-1",
+    "title": "54339-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54339-2",
+    "title": "54339-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54339-3",
+    "title": "54339-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54339-4",
+    "title": "54339-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54339-5",
+    "title": "54339-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54339-6",
+    "title": "54339-6"
+   },
+   {
+    "code": "ARS-STROMBOLI-54340-1",
+    "title": "54340-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54340-2",
+    "title": "54340-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54340-3",
+    "title": "54340-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54340-4",
+    "title": "54340-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54340-5",
+    "title": "54340-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-1",
+    "title": "54341-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-2",
+    "title": "54341-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-3",
+    "title": "54341-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-4",
+    "title": "54341-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-5",
+    "title": "54341-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-6",
+    "title": "54341-6"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-7",
+    "title": "54341-7"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-8",
+    "title": "54341-8"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-9",
+    "title": "54341-9"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-10",
+    "title": "54341-10"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-11",
+    "title": "54341-11"
+   },
+   {
+    "code": "ARS-STROMBOLI-54341-12",
+    "title": "54341-12"
+   },
+   {
+    "code": "ARS-STROMBOLI-54342-1",
+    "title": "54342-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54342-2",
+    "title": "54342-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54342-3",
+    "title": "54342-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54342-4",
+    "title": "54342-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54342-5",
+    "title": "54342-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54343-1",
+    "title": "54343-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54343-2",
+    "title": "54343-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54343-3",
+    "title": "54343-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54343-4",
+    "title": "54343-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54343-5",
+    "title": "54343-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54344-1",
+    "title": "54344-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54344-2",
+    "title": "54344-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54344-3",
+    "title": "54344-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54344-4",
+    "title": "54344-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54344-5",
+    "title": "54344-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54345-1",
+    "title": "54345-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54345-2",
+    "title": "54345-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54345-3",
+    "title": "54345-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54345-4",
+    "title": "54345-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54345-5",
+    "title": "54345-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54346-1",
+    "title": "54346-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54346-2",
+    "title": "54346-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54346-3",
+    "title": "54346-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54346-4",
+    "title": "54346-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54346-5",
+    "title": "54346-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-1",
+    "title": "54347-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-2",
+    "title": "54347-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-3",
+    "title": "54347-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-4",
+    "title": "54347-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-5",
+    "title": "54347-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-6",
+    "title": "54347-6"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-7",
+    "title": "54347-7"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-8",
+    "title": "54347-8"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-9",
+    "title": "54347-9"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-10",
+    "title": "54347-10"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-11",
+    "title": "54347-11"
+   },
+   {
+    "code": "ARS-STROMBOLI-54347-12",
+    "title": "54347-12"
+   },
+   {
+    "code": "ARS-STROMBOLI-54348-1",
+    "title": "54348-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54348-2",
+    "title": "54348-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54348-3",
+    "title": "54348-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54348-4",
+    "title": "54348-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54348-5",
+    "title": "54348-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54348-6",
+    "title": "54348-6"
+   },
+   {
+    "code": "ARS-STROMBOLI-54348-7",
+    "title": "54348-7"
+   },
+   {
+    "code": "ARS-STROMBOLI-54349-1",
+    "title": "54349-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54349-2",
+    "title": "54349-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54349-3",
+    "title": "54349-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54349-4",
+    "title": "54349-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54349-5",
+    "title": "54349-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54350-1",
+    "title": "54350-1"
+   },
+   {
+    "code": "ARS-STROMBOLI-54350-2",
+    "title": "54350-2"
+   },
+   {
+    "code": "ARS-STROMBOLI-54350-3",
+    "title": "54350-3"
+   },
+   {
+    "code": "ARS-STROMBOLI-54350-4",
+    "title": "54350-4"
+   },
+   {
+    "code": "ARS-STROMBOLI-54350-5",
+    "title": "54350-5"
+   },
+   {
+    "code": "ARS-STROMBOLI-54350-6",
+    "title": "54350-6"
+   }
+  ],
+  "cover": "ARS-STROMBOLI-54346-5"
+ }
+]

@@ -193,7 +193,8 @@ const loadFloor = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json"
 });
 // tiles (tools/tiles_data.py from the factories' dealer files): the same as floors, a type and a surface for the filters,
 // the size of the collection's tiles (one for all its plain tiles) for the meterage calculator
-const loadTile = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => ({ slug: c.slug, name: c.name, url: c.url || "",
+// cover: the code of the model on the collection's card (wallpaper: the most patterned design), else the first
+const loadTile = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => ({ slug: c.slug, name: c.name, url: c.url || "", cover: c.cover,
   styles: [], coat: [], about: c.about || "", specs: c.specs || [], f: Object.assign({ kind: c.kind || [], surf: c.surf || [] }, c.size ? { size: c.size } : {}),
   vars: c.models.map((m) => ({ name: m.title, code: m.code })) }));
 // the price list's pictures for the series page: every tile inlined, so the series is one request
@@ -253,7 +254,12 @@ const FACTORIES = [
   { dir: "newtrend", brand: "NewTrend", tag: "NEWTREND", s: "plitka", flat: true, skip: true, load: loadTile("newtrend"), opt: true },
   { dir: "lcm", brand: "LCM", tag: "LCM", s: "plitka", flat: true, skip: true, load: loadTile("lcm"), opt: true },
   { dir: "almaceramica", brand: "ALMA ceramica", tag: "ALMACERAMICA", s: "plitka", flat: true, skip: true, load: loadTile("almaceramica"), opt: true },
-  { dir: "itaca", brand: "ITACA", tag: "ITACA", s: "plitka", flat: true, skip: true, load: loadTile("itaca"), opt: true }
+  { dir: "itaca", brand: "ITACA", tag: "ITACA", s: "plitka", flat: true, skip: true, load: loadTile("itaca"), opt: true },
+  // обои поставщика «Студия 106» (tools/oboi_data.py): как плитка, f.size — размер рулона («1,06 × 10,05 м») для калькулятора рулонов
+  { dir: "andrearossi", brand: "Andrea Rossi", tag: "ANDREAROSSI", s: "oboi", flat: true, skip: true, load: loadTile("andrearossi"), opt: true },
+  { dir: "allori", brand: "Alessandro Allori", tag: "ALLORI", s: "oboi", flat: true, skip: true, load: loadTile("allori"), opt: true },
+  { dir: "bartalucci", brand: "Bernardo Bartalucci", tag: "BARTALUCCI", s: "oboi", flat: true, skip: true, load: loadTile("bartalucci"), opt: true },
+  { dir: "borzagi", brand: "Roberto Borzagi", tag: "BORZAGI", s: "oboi", flat: true, skip: true, load: loadTile("borzagi"), opt: true }
 ];
 
 const ITEMS = [];
@@ -278,7 +284,7 @@ for (const fab of FACTORIES) {
     if (!vars.length) continue;
     const f = Object.assign({ style: c.styles }, c.f || {});
     if (c.coat.length) f.coat = c.coat;
-    const item = { s: fab.s || "mezhkomnatnye", brand: fab.brand, name: c.name, code: fab.tag + "-" + slug.toUpperCase(), pack: fab.dir + "/" + slug, cover: 0, url: c.url, f, vars };
+    const item = { s: fab.s || "mezhkomnatnye", brand: fab.brand, name: c.name, code: fab.tag + "-" + slug.toUpperCase(), pack: fab.dir + "/" + slug, cover: Math.max(0, vars.findIndex((v) => v.code === c.cover)), url: c.url, f, vars };
     if (c.any) item.any = 1;
     if (fab.pair) item.pair = 1;
     if (fab.flat) item.flat = 1;
