@@ -268,7 +268,13 @@ const FACTORIES = [
   { dir: "andrearossi", brand: "Andrea Rossi", tag: "ANDREAROSSI", s: "oboi", flat: true, skip: true, load: loadTile("andrearossi"), opt: true, at: WALLS },
   { dir: "allori", brand: "Alessandro Allori", tag: "ALLORI", s: "oboi", flat: true, skip: true, load: loadTile("allori"), opt: true, at: WALLS },
   { dir: "bartalucci", brand: "Bernardo Bartalucci", tag: "BARTALUCCI", s: "oboi", flat: true, skip: true, load: loadTile("bartalucci"), opt: true, at: WALLS },
-  { dir: "borzagi", brand: "Roberto Borzagi", tag: "BORZAGI", s: "oboi", flat: true, skip: true, load: loadTile("borzagi"), opt: true, at: WALLS }
+  { dir: "borzagi", brand: "Roberto Borzagi", tag: "BORZAGI", s: "oboi", flat: true, skip: true, load: loadTile("borzagi"), opt: true, at: WALLS },
+  // обои Сургаза с surgaz.ru (tools/oboi_surgaz.py), так же в portal-media
+  { dir: "marburg", brand: "Marburg", tag: "MARBURG", s: "oboi", flat: true, skip: true, load: loadTile("marburg"), opt: true, at: WALLS },
+  { dir: "grandeco", brand: "Grandeco", tag: "GRANDECO", s: "oboi", flat: true, skip: true, load: loadTile("grandeco"), opt: true, at: WALLS },
+  { dir: "rasch", brand: "Rasch", tag: "RASCH", s: "oboi", flat: true, skip: true, load: loadTile("rasch"), opt: true, at: WALLS },
+  { dir: "artsimple", brand: "Artsimple", tag: "ARTSIMPLE", s: "oboi", flat: true, skip: true, load: loadTile("artsimple"), opt: true, at: WALLS },
+  { dir: "hygge", brand: "Hygge", tag: "HYGGE", s: "oboi", flat: true, skip: true, load: loadTile("hygge"), opt: true, at: WALLS }
 ];
 
 const ITEMS = [];

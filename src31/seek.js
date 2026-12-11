@@ -17,7 +17,7 @@ window.PortalSeek = function (o) {
     "Adelar": "аделар", "Egger": "эггер", "Laminext": "ламинекст", "Royal Floor": "роял флор ройал", "Planker": "планкер", "Royal Star": "роял стар",
     "Grandeco": "грандеко", "Marburg": "марбург", "Artsimple": "артсимпл", "Alessandro Allori": "алессандро аллори",
     "Andrea Rossi": "андреа росси", "Bernardo Bartalucci": "бернардо барталуччи", "Euro Decor": "евродекор евро декор",
-    "Rasch": "раш", "Roberto Borzagi": "роберто борзаги", "Lemark": "лемарк", "Vincea": "винчеа винсеа",
+    "Rasch": "раш", "Hygge": "хюгге хугге", "Roberto Borzagi": "роберто борзаги", "Lemark": "лемарк", "Vincea": "винчеа винсеа",
     "Aquatek": "акватек", "IDDIS": "иддис", "Azario": "азарио", "AM.PM": "ампм", "Aquanet": "акванет",
     "Ceramicanova": "керамиканова", "BLB": "блб", "Grohe": "грое гроэ", "Kaldewei": "кальдевай кальдевей",
     "Mixline": "микслайн", "Raglo": "рагло", "Roca": "рока", "Rosa": "роза", "Terminus": "терминус", "VODA": "вода",
