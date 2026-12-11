@@ -14,7 +14,9 @@ const T = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".
 // a page without its own head gets what the artifact's frame wraps it in: the phone viewport and the small reset
 const SKELETON = '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>' + String.fromCharCode(10);
 const body = (p) => { const b = readFileSync(p); if (extname(p) !== ".html") return b; const s = b.toString("utf8"); return /name="viewport"/.test(s) ? b : SKELETON + s; };
-const srv = createServer((q, r) => { const p = join(site, decodeURIComponent(q.url.split("?")[0])); if (!existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": T[extname(p)] || "application/octet-stream" }); r.end(body(p)); }).listen(0);
+// the wallpaper packs live in the repository portal-media next to the site («../portal-media/» from the pages): MEDIA or ../portal-media
+const MEDIA = process.env.MEDIA || join(site, "..", "portal-media");
+const srv = createServer((q, r) => { const u = decodeURIComponent(q.url.split("?")[0]), p = u.startsWith("/portal-media/") ? join(MEDIA, u.slice(14)) : join(site, u); if (!existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": T[extname(p)] || "application/octet-stream" }); r.end(body(p)); }).listen(0);
 const ORIGIN = "http://127.0.0.1:" + srv.address().port + "/";
 const b = await puppeteer.launch({ executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "shell", args: ["--no-sandbox"] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -78,6 +80,16 @@ if (FLOOR) {
     { name: "cat-poly", page: CAT + "#poly", full: true },
     { name: "cat-poly-coll", page: coll, full: true },
     { name: "cat-poly-calc", page: coll, run: () => { const i = document.querySelectorAll(".calc input"); i[0].value = "4"; i[1].value = "3,5"; i.forEach((x) => x.dispatchEvent(new Event("input", { bubbles: true }))); document.querySelector(".calc").scrollIntoView({ block: "start", behavior: "instant" }); } });
+}
+// wallpaper, once it is in the catalogue: the section, its first collection, the rolls calculator, a design up close
+const WALL = ["andrearossi", "allori", "bartalucci", "borzagi"].map((d) => join(MEDIA, d, "covers.json")).find((p) => existsSync(p));
+if (WALL) {
+  const ks = Object.keys(JSON.parse(readFileSync(WALL, "utf8"))), coll = CAT + "#oboi-" + (ks.find((k) => /ROCHE/.test(k)) || ks[0]);
+  STEPS.splice(STEPS.findIndex((s) => s.name === "cat-search"), 0,
+    { name: "cat-oboi", page: CAT + "#oboi", full: true },
+    { name: "cat-oboi-coll", page: coll, full: true },
+    { name: "cat-oboi-calc", page: coll, run: () => { const i = document.querySelectorAll(".calc input"); i[0].value = "4"; i[1].value = "3,5"; i[2].value = "2,7"; i.forEach((x) => x.dispatchEvent(new Event("input", { bubbles: true }))); document.querySelector(".calc").scrollIntoView({ block: "start", behavior: "instant" }); } },
+    { name: "cat-oboi-viewer", page: coll, run: () => document.querySelector(".model").click() });
 }
 // Mastino's entrance doors, once they are in the catalogue: its first series with its models, and a door up close
 const MASTINO = join(site, "mastino", "covers.json");

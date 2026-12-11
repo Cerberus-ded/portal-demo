@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
-# python -I build_demo31.py <site31 dir> <glavnaya31.src.html> <out dir>   (run from the project folder)
+# python -I build_demo31.py <site31 dir> <glavnaya31.src.html> <out dir> [<media out dir>]   (run from the project folder)
 # The client demo as a plain static site (GitHub Pages): index.html is the homepage, katalog.html the catalogue.
 # Orders, the manager's screen and the admin screen work against PortalDemo, a store in the visitor's own browser.
-import io, os, re, shutil, sys
+import io, json, os, re, shutil, sys
 
 SITE, HOME, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+# the packs of the factories kept out of the site (wallpaper, «at» in tools/build31.mjs) go here, for the repository portal-media;
+# by default the folder media next to OUT (_build/media)
+MEDIA = sys.argv[4] if len(sys.argv) > 4 else os.path.join(os.path.dirname(os.path.abspath(OUT)), 'media')
 
 
 # OUT is deleted whole before writing: never the project, a folder above it, the build it reads, one of the project's
@@ -16,11 +19,13 @@ def within(a, b):
 
 
 KEEP = ('r31', 'src31', 'web', 'tools', 'photos', '.git')
-if (any(within(p, OUT) for p in ('.', SITE, HOME))
-        or any(within(OUT, d) for d in KEEP)
-        or any(os.path.exists(os.path.join(OUT, d)) for d in ('r31', 'src31', 'web', '.git'))):
-    sys.exit('will not delete %s: it is the project, holds it or the build, or is part of it; '
-             'give the demo a folder of its own, e.g. _build/demo' % OUT)
+for o in (OUT, MEDIA):
+    if (any(within(p, o) for p in ('.', SITE, HOME))
+            or any(within(o, d) for d in KEEP)
+            or any(os.path.exists(os.path.join(o, d)) for d in ('r31', 'src31', 'web', '.git'))
+            or within(OUT, MEDIA) or within(MEDIA, OUT)):
+        sys.exit('will not delete %s: it is the project, holds it or the build, or is part of it; '
+                 'give the demo and the media folders of their own, e.g. _build/demo and _build/media' % o)
 
 CAT = 'https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih'
 R = lambda p: io.open(p, encoding='utf-8').read()
@@ -97,16 +102,19 @@ home = page(bar(home, '    <a class="protolink" href="katalog.html#zayavki">За
 if 'claude.ai' in home or 'claude.ai' in cat:
     sys.exit('a claude.ai address is left: ' + ('home' if 'claude.ai' in home else 'catalogue'))
 
-if os.path.isdir(OUT):
-    shutil.rmtree(OUT)
-os.makedirs(OUT)
+for o in (OUT, MEDIA):
+    if os.path.isdir(o):
+        shutil.rmtree(o)
+    os.makedirs(o)
 io.open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8', newline='\n').write(home)
 io.open(os.path.join(OUT, 'katalog.html'), 'w', encoding='utf-8', newline='\n').write(cat)
 
 # ---- what the pages load: the door packs, the search data, the homepage photos in both sizes ----
-# every factory folder of the build (the one with a covers.json)
+# every factory folder of the build (the one with a covers.json); one whose collections say «at» goes to MEDIA instead
+away = {str(i.get('pack', '')).split('/')[0] for i in json.load(io.open(os.path.join(SITE, 'x1', 'seek.json'), encoding='utf-8'))['items'] if i.get('at')}
 for fab in sorted(d for d in os.listdir(SITE) if os.path.isfile(os.path.join(SITE, d, 'covers.json'))):
-    shutil.copytree(os.path.join(SITE, fab), os.path.join(OUT, fab))
+    shutil.copytree(os.path.join(SITE, fab), os.path.join(MEDIA if fab in away else OUT, fab))
+io.open(os.path.join(MEDIA, '.nojekyll'), 'w').write('')
 os.makedirs(os.path.join(OUT, 'x1'))
 shutil.copyfile(os.path.join(SITE, 'x1', 'seek.json'), os.path.join(OUT, 'x1', 'seek.json'))
 used = set(re.findall(r'photos/(k-[a-z-]+-\d+\.webp)', home))
@@ -122,3 +130,5 @@ io.open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 # README.md, CLAUDE.md and .claude/ live in the repository itself: the build does not write them
 size = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(OUT) for f in fs)
 print('demo files', sum(len(fs) for _, _, fs in os.walk(OUT)), 'MB', round(size / 1e6, 1), 'photos', len(used), 'owner links removed', n, m + m2)
+msize = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(MEDIA) for f in fs)
+print('media (portal-media):', ', '.join(sorted(away)) or 'none', 'MB', round(msize / 1e6, 1))

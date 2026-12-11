@@ -48,7 +48,14 @@
         { id: "kind", label: "Тип покрытия" },
         { id: "cls", label: "Класс износостойкости" }
       ] },
-    { id: "oboi", name: "Обои и фрески", short: "Обои", intro: SOON, facets: [{ id: "brand", label: "Бренд", opts: [] }], soon: true },
+    // обои наполняются из данных поставщика (tools/oboi_data.py): без их коллекций раздел «скоро»
+    { id: "oboi", name: "Обои и фрески", short: "Обои", soonIf: true,
+      intro: "Итальянские обои Andrea Rossi, Alessandro Allori, Bernardo Bartalucci и Roberto Borzagi. Карточка показывает один дизайн коллекции, внутри все дизайны: нажмите, чтобы рассмотреть крупно. Сколько рулонов нужно на комнату, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
+      facets: [
+        { id: "brand", label: "Бренд", opts: [] },
+        { id: "kind", label: "Основа" },
+        { id: "surf", label: "Покрытие" }
+      ] },
     { id: "santehnika", name: "Сантехника и мебель для ванных", short: "Сантехника", intro: SOON, facets: [{ id: "brand", label: "Бренд", opts: [] }], soon: true }
   ];
 
@@ -93,9 +100,12 @@
   // ---- фото моделей: маленькие для сетки и большие для показа лежат пачками, по файлу на коллекцию ----
   // Так коллекция грузится одним запросом, а большие снимки только когда их открыли.
   var packs = {}, got = {};
+  // пачки, которые лежат не рядом со страницей (фото обоев — в соседнем репозитории portal-media): папка фабрики → адрес
+  var packAt = {};
+  ITEMS.forEach(function (i) { if (i.at) packAt[String(i.pack).split("/")[0]] = i.at; });
   function pack(name) {
     if (!packs[name]) {
-      packs[name] = fetch(name + ".json").then(function (r) {
+      packs[name] = fetch((packAt[name.split("/")[0]] || "") + name + ".json").then(function (r) {
         if (!r.ok) throw new Error("pack " + r.status);
         return r.json();
       }).then(function (d) { got[name] = d; return d; });
@@ -181,7 +191,9 @@
   // у полов (item.flat) вместо моделей декоры, их фото квадратные, во весь кадр
   // у плитки (s plitka, тоже flat) позиции: основная плитка, декоры, бордюры
   function tile(i) { return i.s === "plitka"; }
-  function units(i, n) { return tile(i) ? plural(n, "позиция", "позиции", "позиций") : i.flat ? plural(n, "декор", "декора", "декоров") : plural(n, "модель", "модели", "моделей"); }
+  // у обоев (s oboi, тоже flat) дизайны: рисунок обоев во весь кадр
+  function wall(i) { return i.s === "oboi"; }
+  function units(i, n) { return tile(i) ? plural(n, "позиция", "позиции", "позиций") : wall(i) ? plural(n, "дизайн", "дизайна", "дизайнов") : i.flat ? plural(n, "декор", "декора", "декоров") : plural(n, "модель", "модели", "моделей"); }
   function kindOf(i) { return [].concat((i.f && i.f.kind) || [])[0] || ""; }
   function kindRank(i) {
     for (var k = 0; k < KINDS.length; k++) if (KINDS[k][0] === kindOf(i)) return k;
@@ -1117,7 +1129,7 @@
       var item = st.item, x = item.vars[st.at], n = item.vars.length;
       name.textContent = x.name;
       sub.textContent = item.brand + (series(item) ? ", серия " : ", коллекция ") + item.name + (x.on ? " · на фото: " + x.on : "") + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
-      img.alt = (tile(item) ? "Плитка " : item.flat ? "Декор " : "Дверь ") + x.name + ", " + item.brand;
+      img.alt = (tile(item) ? "Плитка " : wall(item) ? "Обои " : item.flat ? "Декор " : "Дверь ") + x.name + ", " + item.brand;
       hint.textContent = n > 1 ? "Соседние модели: стрелки или пальцем вбок." : "";
       // пока большой снимок едет, стоит маленький
       var big = srcOf(item, st.at, "l"), small = srcOf(item, st.at, "s");
@@ -1228,10 +1240,10 @@
     var cols = el("div", item.pair ? "coll coll--pair" : "coll");
     var models = el("section", "coll__models");
     models.setAttribute("aria-labelledby", "models-h");
-    var hd = el("div", "variants__head"), h2 = text("h2", null, item.any ? "Пример дизайна" : series(item) ? "Модели серии" : tile(item) ? "Плитка коллекции" : item.flat ? "Декоры коллекции" : "Модели коллекции");
+    var hd = el("div", "variants__head"), h2 = text("h2", null, item.any ? "Пример дизайна" : series(item) ? "Модели серии" : tile(item) ? "Плитка коллекции" : wall(item) ? "Дизайны коллекции" : item.flat ? "Декоры коллекции" : "Модели коллекции");
     h2.id = "models-h";
     hd.appendChild(h2);
-    hd.appendChild(text("span", "count", item.pair ? "снаружи и изнутри, нажмите, чтобы рассмотреть" : tile(item) ? "нажмите на плитку, чтобы рассмотреть" : item.flat ? "нажмите на декор, чтобы рассмотреть" : "нажмите на дверь, чтобы рассмотреть"));
+    hd.appendChild(text("span", "count", item.pair ? "снаружи и изнутри, нажмите, чтобы рассмотреть" : tile(item) ? "нажмите на плитку, чтобы рассмотреть" : wall(item) ? "нажмите на дизайн, чтобы рассмотреть" : item.flat ? "нажмите на декор, чтобы рассмотреть" : "нажмите на дверь, чтобы рассмотреть"));
     models.appendChild(hd);
     var ul = el("ul", item.pair ? "models models--pair" : item.flat ? "models models--flat" : "models"), tiles = [];
     item.vars.forEach(function (x, i) {
@@ -1240,7 +1252,7 @@
       b.setAttribute("aria-pressed", i === selected ? "true" : "false");
       b.setAttribute("aria-label", "Рассмотреть крупно: " + x.name);
       var pic = el("span", "model__pic");
-      pic.appendChild(photo("model__img", item, i, "s", (tile(item) ? "Плитка " : item.flat ? "Декор " : "Дверь ") + x.name));
+      pic.appendChild(photo("model__img", item, i, "s", (tile(item) ? "Плитка " : wall(item) ? "Обои " : item.flat ? "Декор " : "Дверь ") + x.name));
       b.appendChild(pic);
       b.appendChild(text("span", "model__name", x.name));
       b.addEventListener("click", function () { choose(i); openViewer(item, i, form); });
@@ -1255,7 +1267,7 @@
 
     var side = el("div", "coll__side");
     var pick = el("div", "pick"), info = el("div", "pick__info");
-    var tag = text("p", "pick__tag", item.any ? "Серия " + item.name : tile(item) ? "Выбрана плитка" : item.flat ? "Выбран декор" : "Выбрана модель"), nm = text("p", "pick__name", "");
+    var tag = text("p", "pick__tag", item.any ? "Серия " + item.name : tile(item) ? "Выбрана плитка" : wall(item) ? "Выбран дизайн" : item.flat ? "Выбран декор" : "Выбрана модель"), nm = text("p", "pick__name", "");
     var fin = text("p", "pick__fin", item.brand + (item.any ? ([].concat(item.f.kind || []).indexOf("Уличные") >= 0 ? ", уличная входная дверь" : ", квартирная входная дверь") : (series(item) ? ", серия " : ", коллекция ") + item.name));
     info.appendChild(tag); info.appendChild(nm); info.appendChild(fin);
     pick.appendChild(info);
@@ -1280,7 +1292,7 @@
     pick.appendChild(act);
     side.appendChild(pick);
     // полы: сколько метров нужно на комнату (src31/calc.js); посчитанное уходит в заявку или в корзину
-    var calc = item.s === "poly" || tile(item) ? calcFor(item, function (q, note, where) {
+    var calc = item.s === "poly" || tile(item) || wall(item) ? calcFor(item, function (q, note, where) {
       if (where === "form") { form.setQty(q, note); form.focus(); return; }
       cart.push(lineOf(item, item.vars[selected], q, note));
       saveCart(); cartDone = null; renderCart();
@@ -1335,7 +1347,7 @@
     // итоговая строка у входной двери — в первую часть, к фабрике и назначению
     if (parts && !per) { tb = tb0; rowsIn = 0; }
     if (item.any) row("Дизайн", "любой на выбор, цена зависит от дизайна, по запросу");
-    else row(series(item) ? "Моделей в серии" : tile(item) ? "Позиций в коллекции" : item.flat ? "Декоров в коллекции" : "Моделей в коллекции", String(n));
+    else row(series(item) ? "Моделей в серии" : tile(item) ? "Позиций в коллекции" : wall(item) ? "Дизайнов в коллекции" : item.flat ? "Декоров в коллекции" : "Моделей в коллекции", String(n));
     specs.appendChild(parts || tbl);
     (item.specNote || []).forEach(function (s) { specs.appendChild(text("p", "specs__note", s)); });
     // что ещё можно заказать к серии, когда у фабрики нет картинок комплектации (с ними это в блоке комплектации ниже)
@@ -1382,8 +1394,8 @@
     var form = orderForm({
       key: "one",
       // полы в м²: сколько, посчитает калькулятор или менеджер
-      qty: qtyUnit(item) === "м²" ? { unit: "м²", one: false } : { unit: "шт.", one: true },
-      hint: tile(item) ? "Площадь пола или стен, какая плитка нравится, нужны ли клей, затирка и укладка" : item.flat ? "Площадь комнаты, какой декор нравится, нужны ли подложка, плинтус и укладка" : item.any ? "Размер проёма, сторона открывания, какой дизайн нравится снаружи и изнутри, нужен ли замер"
+      qty: qtyUnit(item) === "м²" ? { unit: "м²", one: false } : wall(item) ? { unit: "рулонов", one: false } : { unit: "шт.", one: true },
+      hint: tile(item) ? "Площадь пола или стен, какая плитка нравится, нужны ли клей, затирка и укладка" : wall(item) ? "Размеры комнаты, какой дизайн нравится, нужны ли клей и поклейка" : item.flat ? "Площадь комнаты, какой декор нравится, нужны ли подложка, плинтус и укладка" : item.any ? "Размер проёма, сторона открывания, какой дизайн нравится снаружи и изнутри, нужен ли замер"
         : series(item) ? "Размер проёма, сторона открывания, какая модель и цвет нравятся, нужен ли замер" : "Размер проёма, сторона открывания, покрытие и цвет, нужен ли замер",
       what: function () { return lineText(lineOf(item, item.vars[selected], null)); },
       lines: function (q, how) { return [lineOf(item, item.vars[selected], q, how)]; },

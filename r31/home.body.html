@@ -121,7 +121,7 @@
         <figure class="mat__fig"><img src="photos/k-oboi.jpg" alt="Стена с серыми обоями, столик с вазой" width="1369" height="1369" loading="lazy" sizes="(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw"></figure>
         <span class="room__body">
           <span class="room__name">Обои</span>
-          <span class="room__sub">Обои и фрески Marburg, Grandeco, Rasch, Art Simple.</span>
+          <span class="room__sub">Итальянские обои Andrea Rossi, Alessandro Allori, Bernardo Bartalucci, Roberto Borzagi.</span>
           <span class="room__fig"><b>62</b><span>коллекции</span></span>
         </span>
       </a>
@@ -268,7 +268,7 @@
       </section>
       <section>
         <h3>Обои</h3>
-        <ul><li>Marburg</li><li>Grandeco</li><li>Rasch</li><li>Art Simple</li><li>Andrea Rossi</li><li>Alesandro Alori</li><li>Bernardo Bartalucci</li><li>Roberto Borzaggi</li><li>Ортограф</li></ul>
+        <ul><li>Marburg</li><li>Grandeco</li><li>Rasch</li><li>Art Simple</li><li>Andrea Rossi</li><li>Alessandro Allori</li><li>Bernardo Bartalucci</li><li>Roberto Borzagi</li><li>Ортограф</li></ul>
       </section>
       <section>
         <h3>Сантехника</h3>
@@ -424,9 +424,10 @@
   var CAT = "https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih";
   // фото в результатах: обложки коллекций лежат по фабрикам (lord/covers.json), берём файл фабрики, когда она впервые попала в выдачу
   var covers = {};
-  function coversOf(dir) {
+  // at: где лежат пачки фабрики, если не рядом со страницей (фото обоев — в соседнем репозитории portal-media)
+  function coversOf(dir, at) {
     if (!covers[dir]) {
-      covers[dir] = fetch(dir + "/covers.json").then(function (r) { if (!r.ok) throw new Error("covers " + r.status); return r.json(); });
+      covers[dir] = fetch((at || "") + dir + "/covers.json").then(function (r) { if (!r.ok) throw new Error("covers " + r.status); return r.json(); });
       covers[dir].catch(function () { delete covers[dir]; });
     }
     return covers[dir];
@@ -435,7 +436,7 @@
     load: function () { return fetch("x1/seek.json").then(function (r) { if (!r.ok) throw new Error("seek " + r.status); return r.json(); }); },
     thumb: function (it) {
       var dir = String(it.pack || "").split("/")[0];
-      return dir ? coversOf(dir).then(function (d) { return d[it.code] || ""; }) : "";
+      return dir ? coversOf(dir, it.at).then(function (d) { return d[it.code] || ""; }) : "";
     },
     home: CAT + "#katalog",
     cuts: false,

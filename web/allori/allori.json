@@ -1,0 +1,4804 @@
+[
+ {
+  "slug": "argiano",
+  "name": "Argiano",
+  "url": "",
+  "about": "Тонкая геометрия и эффекты объёма.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Плотность",
+    "334 г/м²"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "AAL-ARGIANO-15023-1",
+    "title": "15023-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15023-2",
+    "title": "15023-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15023-3",
+    "title": "15023-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15023-4",
+    "title": "15023-4"
+   },
+   {
+    "code": "AAL-ARGIANO-15023-5",
+    "title": "15023-5"
+   },
+   {
+    "code": "AAL-ARGIANO-15023-6",
+    "title": "15023-6"
+   },
+   {
+    "code": "AAL-ARGIANO-15023-7",
+    "title": "15023-7"
+   },
+   {
+    "code": "AAL-ARGIANO-15023-8",
+    "title": "15023-8"
+   },
+   {
+    "code": "AAL-ARGIANO-15023-9",
+    "title": "15023-9"
+   },
+   {
+    "code": "AAL-ARGIANO-15023-10",
+    "title": "15023-10"
+   },
+   {
+    "code": "AAL-ARGIANO-15024-1",
+    "title": "15024-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15024-2",
+    "title": "15024-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15024-3",
+    "title": "15024-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15024-4",
+    "title": "15024-4"
+   },
+   {
+    "code": "AAL-ARGIANO-15024-5",
+    "title": "15024-5"
+   },
+   {
+    "code": "AAL-ARGIANO-15024-6",
+    "title": "15024-6"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-1",
+    "title": "15025-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-2",
+    "title": "15025-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-3",
+    "title": "15025-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-4",
+    "title": "15025-4"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-5",
+    "title": "15025-5"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-6",
+    "title": "15025-6"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-7",
+    "title": "15025-7"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-8",
+    "title": "15025-8"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-9",
+    "title": "15025-9"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-10",
+    "title": "15025-10"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-11",
+    "title": "15025-11"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-12",
+    "title": "15025-12"
+   },
+   {
+    "code": "AAL-ARGIANO-15025-13",
+    "title": "15025-13"
+   },
+   {
+    "code": "AAL-ARGIANO-15026-1",
+    "title": "15026-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15026-2",
+    "title": "15026-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15026-3",
+    "title": "15026-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15026-4",
+    "title": "15026-4"
+   },
+   {
+    "code": "AAL-ARGIANO-15026-5",
+    "title": "15026-5"
+   },
+   {
+    "code": "AAL-ARGIANO-15026-6",
+    "title": "15026-6"
+   },
+   {
+    "code": "AAL-ARGIANO-15026-7",
+    "title": "15026-7"
+   },
+   {
+    "code": "AAL-ARGIANO-15026-8",
+    "title": "15026-8"
+   },
+   {
+    "code": "AAL-ARGIANO-15026-9",
+    "title": "15026-9"
+   },
+   {
+    "code": "AAL-ARGIANO-15026-10",
+    "title": "15026-10"
+   },
+   {
+    "code": "AAL-ARGIANO-15027-1",
+    "title": "15027-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15027-2",
+    "title": "15027-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15027-3",
+    "title": "15027-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15027-4",
+    "title": "15027-4"
+   },
+   {
+    "code": "AAL-ARGIANO-15027-5",
+    "title": "15027-5"
+   },
+   {
+    "code": "AAL-ARGIANO-15027-6",
+    "title": "15027-6"
+   },
+   {
+    "code": "AAL-ARGIANO-15027-7",
+    "title": "15027-7"
+   },
+   {
+    "code": "AAL-ARGIANO-15027-8",
+    "title": "15027-8"
+   },
+   {
+    "code": "AAL-ARGIANO-15028-1",
+    "title": "15028-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15028-2",
+    "title": "15028-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15028-3",
+    "title": "15028-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15028-4",
+    "title": "15028-4"
+   },
+   {
+    "code": "AAL-ARGIANO-15028-5",
+    "title": "15028-5"
+   },
+   {
+    "code": "AAL-ARGIANO-15028-6",
+    "title": "15028-6"
+   },
+   {
+    "code": "AAL-ARGIANO-15029-1",
+    "title": "15029-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15029-2",
+    "title": "15029-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15029-3",
+    "title": "15029-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15029-4",
+    "title": "15029-4"
+   },
+   {
+    "code": "AAL-ARGIANO-15029-5",
+    "title": "15029-5"
+   },
+   {
+    "code": "AAL-ARGIANO-15029-6",
+    "title": "15029-6"
+   },
+   {
+    "code": "AAL-ARGIANO-15029-7",
+    "title": "15029-7"
+   },
+   {
+    "code": "AAL-ARGIANO-15029-8",
+    "title": "15029-8"
+   },
+   {
+    "code": "AAL-ARGIANO-15029-9",
+    "title": "15029-9"
+   },
+   {
+    "code": "AAL-ARGIANO-15029-10",
+    "title": "15029-10"
+   },
+   {
+    "code": "AAL-ARGIANO-15029-11",
+    "title": "15029-11"
+   },
+   {
+    "code": "AAL-ARGIANO-15030-1",
+    "title": "15030-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15030-2",
+    "title": "15030-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15030-3",
+    "title": "15030-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15030-4",
+    "title": "15030-4"
+   },
+   {
+    "code": "AAL-ARGIANO-15030-5",
+    "title": "15030-5"
+   },
+   {
+    "code": "AAL-ARGIANO-15030-6",
+    "title": "15030-6"
+   },
+   {
+    "code": "AAL-ARGIANO-15030-7",
+    "title": "15030-7"
+   },
+   {
+    "code": "AAL-ARGIANO-15031-1",
+    "title": "15031-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15031-2",
+    "title": "15031-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15031-3",
+    "title": "15031-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-1",
+    "title": "15032-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-2",
+    "title": "15032-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-3",
+    "title": "15032-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-4",
+    "title": "15032-4"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-5",
+    "title": "15032-5"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-6",
+    "title": "15032-6"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-7",
+    "title": "15032-7"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-8",
+    "title": "15032-8"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-9",
+    "title": "15032-9"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-10",
+    "title": "15032-10"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-11",
+    "title": "15032-11"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-12",
+    "title": "15032-12"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-13",
+    "title": "15032-13"
+   },
+   {
+    "code": "AAL-ARGIANO-15032-14",
+    "title": "15032-14"
+   },
+   {
+    "code": "AAL-ARGIANO-15033-1",
+    "title": "15033-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15033-2",
+    "title": "15033-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15033-3",
+    "title": "15033-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15033-4",
+    "title": "15033-4"
+   },
+   {
+    "code": "AAL-ARGIANO-15033-5",
+    "title": "15033-5"
+   },
+   {
+    "code": "AAL-ARGIANO-15033-6",
+    "title": "15033-6"
+   },
+   {
+    "code": "AAL-ARGIANO-15034-1",
+    "title": "15034-1"
+   },
+   {
+    "code": "AAL-ARGIANO-15034-2",
+    "title": "15034-2"
+   },
+   {
+    "code": "AAL-ARGIANO-15034-3",
+    "title": "15034-3"
+   },
+   {
+    "code": "AAL-ARGIANO-15034-4",
+    "title": "15034-4"
+   },
+   {
+    "code": "AAL-ARGIANO-15034-5",
+    "title": "15034-5"
+   },
+   {
+    "code": "AAL-ARGIANO-15034-6",
+    "title": "15034-6"
+   },
+   {
+    "code": "AAL-ARGIANO-15034-7",
+    "title": "15034-7"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "AAL-ARGIANO-15034-7"
+ },
+ {
+  "slug": "baccara",
+  "name": "Baccara",
+  "url": "",
+  "about": "Коллекция Baccara вдохновлена традициями итальянской вышивки и очарованием ручной работы. Текстурные обои с тонкой имитацией стежков переосмысливают классическое ремесло в современном, утончённом ключе. Внимание к деталям придаёт поверхностям глубину и выразительность. Baccara гармонично объединяет лаконичность современного минимализма и элегантность классического наследия, создавая интерьер с особым характером.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Плотность",
+    "299 г/м²"
+   ],
+   [
+    "Стыковка",
+    "Со смещением"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "AAL-BACCARA-3001-1",
+    "title": "3001-1"
+   },
+   {
+    "code": "AAL-BACCARA-3001-2",
+    "title": "3001-2"
+   },
+   {
+    "code": "AAL-BACCARA-3001-3",
+    "title": "3001-3"
+   },
+   {
+    "code": "AAL-BACCARA-3001-4",
+    "title": "3001-4"
+   },
+   {
+    "code": "AAL-BACCARA-3001-5",
+    "title": "3001-5"
+   },
+   {
+    "code": "AAL-BACCARA-3001-6",
+    "title": "3001-6"
+   },
+   {
+    "code": "AAL-BACCARA-3001-7",
+    "title": "3001-7"
+   },
+   {
+    "code": "AAL-BACCARA-3001-8",
+    "title": "3001-8"
+   },
+   {
+    "code": "AAL-BACCARA-3001-9",
+    "title": "3001-9"
+   },
+   {
+    "code": "AAL-BACCARA-3002-1",
+    "title": "3002-1"
+   },
+   {
+    "code": "AAL-BACCARA-3002-2",
+    "title": "3002-2"
+   },
+   {
+    "code": "AAL-BACCARA-3002-3",
+    "title": "3002-3"
+   },
+   {
+    "code": "AAL-BACCARA-3002-4",
+    "title": "3002-4"
+   },
+   {
+    "code": "AAL-BACCARA-3002-5",
+    "title": "3002-5"
+   },
+   {
+    "code": "AAL-BACCARA-3002-6",
+    "title": "3002-6"
+   },
+   {
+    "code": "AAL-BACCARA-3002-7",
+    "title": "3002-7"
+   },
+   {
+    "code": "AAL-BACCARA-3002-8",
+    "title": "3002-8"
+   },
+   {
+    "code": "AAL-BACCARA-3002-9",
+    "title": "3002-9"
+   },
+   {
+    "code": "AAL-BACCARA-3002-10",
+    "title": "3002-10"
+   },
+   {
+    "code": "AAL-BACCARA-3002-11",
+    "title": "3002-11"
+   },
+   {
+    "code": "AAL-BACCARA-3002-12",
+    "title": "3002-12"
+   },
+   {
+    "code": "AAL-BACCARA-3002-13",
+    "title": "3002-13"
+   },
+   {
+    "code": "AAL-BACCARA-3002-14",
+    "title": "3002-14"
+   },
+   {
+    "code": "AAL-BACCARA-3002-15",
+    "title": "3002-15"
+   },
+   {
+    "code": "AAL-BACCARA-3003-1",
+    "title": "3003-1"
+   },
+   {
+    "code": "AAL-BACCARA-3003-2",
+    "title": "3003-2"
+   },
+   {
+    "code": "AAL-BACCARA-3003-3",
+    "title": "3003-3"
+   },
+   {
+    "code": "AAL-BACCARA-3003-4",
+    "title": "3003-4"
+   },
+   {
+    "code": "AAL-BACCARA-3003-5",
+    "title": "3003-5"
+   },
+   {
+    "code": "AAL-BACCARA-3003-6",
+    "title": "3003-6"
+   },
+   {
+    "code": "AAL-BACCARA-3003-7",
+    "title": "3003-7"
+   },
+   {
+    "code": "AAL-BACCARA-3003-8",
+    "title": "3003-8"
+   },
+   {
+    "code": "AAL-BACCARA-3003-9",
+    "title": "3003-9"
+   },
+   {
+    "code": "AAL-BACCARA-3003-10",
+    "title": "3003-10"
+   },
+   {
+    "code": "AAL-BACCARA-3003-11",
+    "title": "3003-11"
+   },
+   {
+    "code": "AAL-BACCARA-3003-12",
+    "title": "3003-12"
+   },
+   {
+    "code": "AAL-BACCARA-3003-13",
+    "title": "3003-13"
+   },
+   {
+    "code": "AAL-BACCARA-3003-14",
+    "title": "3003-14"
+   },
+   {
+    "code": "AAL-BACCARA-3003-15",
+    "title": "3003-15"
+   },
+   {
+    "code": "AAL-BACCARA-3003-16",
+    "title": "3003-16"
+   },
+   {
+    "code": "AAL-BACCARA-3003-17",
+    "title": "3003-17"
+   },
+   {
+    "code": "AAL-BACCARA-3003-18",
+    "title": "3003-18"
+   },
+   {
+    "code": "AAL-BACCARA-3003-19",
+    "title": "3003-19"
+   },
+   {
+    "code": "AAL-BACCARA-3003-20",
+    "title": "3003-20"
+   },
+   {
+    "code": "AAL-BACCARA-3003-21",
+    "title": "3003-21"
+   },
+   {
+    "code": "AAL-BACCARA-3003-22",
+    "title": "3003-22"
+   },
+   {
+    "code": "AAL-BACCARA-3004-1",
+    "title": "3004-1"
+   },
+   {
+    "code": "AAL-BACCARA-3004-2",
+    "title": "3004-2"
+   },
+   {
+    "code": "AAL-BACCARA-3004-3",
+    "title": "3004-3"
+   },
+   {
+    "code": "AAL-BACCARA-3004-4",
+    "title": "3004-4"
+   },
+   {
+    "code": "AAL-BACCARA-3004-5",
+    "title": "3004-5"
+   },
+   {
+    "code": "AAL-BACCARA-3004-6",
+    "title": "3004-6"
+   },
+   {
+    "code": "AAL-BACCARA-3005-1",
+    "title": "3005-1"
+   },
+   {
+    "code": "AAL-BACCARA-3005-2",
+    "title": "3005-2"
+   },
+   {
+    "code": "AAL-BACCARA-3005-3",
+    "title": "3005-3"
+   },
+   {
+    "code": "AAL-BACCARA-3005-4",
+    "title": "3005-4"
+   },
+   {
+    "code": "AAL-BACCARA-3005-5",
+    "title": "3005-5"
+   },
+   {
+    "code": "AAL-BACCARA-3005-6",
+    "title": "3005-6"
+   },
+   {
+    "code": "AAL-BACCARA-3005-7",
+    "title": "3005-7"
+   },
+   {
+    "code": "AAL-BACCARA-3005-8",
+    "title": "3005-8"
+   },
+   {
+    "code": "AAL-BACCARA-3005-9",
+    "title": "3005-9"
+   },
+   {
+    "code": "AAL-BACCARA-3005-10",
+    "title": "3005-10"
+   },
+   {
+    "code": "AAL-BACCARA-3005-11",
+    "title": "3005-11"
+   },
+   {
+    "code": "AAL-BACCARA-3005-12",
+    "title": "3005-12"
+   },
+   {
+    "code": "AAL-BACCARA-3006-1",
+    "title": "3006-1"
+   },
+   {
+    "code": "AAL-BACCARA-3006-2",
+    "title": "3006-2"
+   },
+   {
+    "code": "AAL-BACCARA-3006-3",
+    "title": "3006-3"
+   },
+   {
+    "code": "AAL-BACCARA-3006-4",
+    "title": "3006-4"
+   },
+   {
+    "code": "AAL-BACCARA-3006-5",
+    "title": "3006-5"
+   },
+   {
+    "code": "AAL-BACCARA-3006-6",
+    "title": "3006-6"
+   },
+   {
+    "code": "AAL-BACCARA-3007-1",
+    "title": "3007-1"
+   },
+   {
+    "code": "AAL-BACCARA-3007-2",
+    "title": "3007-2"
+   },
+   {
+    "code": "AAL-BACCARA-3007-3",
+    "title": "3007-3"
+   },
+   {
+    "code": "AAL-BACCARA-3007-4",
+    "title": "3007-4"
+   },
+   {
+    "code": "AAL-BACCARA-3007-5",
+    "title": "3007-5"
+   },
+   {
+    "code": "AAL-BACCARA-3007-6",
+    "title": "3007-6"
+   },
+   {
+    "code": "AAL-BACCARA-3007-7",
+    "title": "3007-7"
+   },
+   {
+    "code": "AAL-BACCARA-3007-8",
+    "title": "3007-8"
+   },
+   {
+    "code": "AAL-BACCARA-3007-9",
+    "title": "3007-9"
+   },
+   {
+    "code": "AAL-BACCARA-3007-10",
+    "title": "3007-10"
+   },
+   {
+    "code": "AAL-BACCARA-3008-1",
+    "title": "3008-1"
+   },
+   {
+    "code": "AAL-BACCARA-3008-2",
+    "title": "3008-2"
+   },
+   {
+    "code": "AAL-BACCARA-3008-3",
+    "title": "3008-3"
+   },
+   {
+    "code": "AAL-BACCARA-3008-4",
+    "title": "3008-4"
+   },
+   {
+    "code": "AAL-BACCARA-3008-5",
+    "title": "3008-5"
+   },
+   {
+    "code": "AAL-BACCARA-3009-1",
+    "title": "3009-1"
+   },
+   {
+    "code": "AAL-BACCARA-3009-2",
+    "title": "3009-2"
+   },
+   {
+    "code": "AAL-BACCARA-3009-3",
+    "title": "3009-3"
+   },
+   {
+    "code": "AAL-BACCARA-3009-4",
+    "title": "3009-4"
+   },
+   {
+    "code": "AAL-BACCARA-3009-5",
+    "title": "3009-5"
+   },
+   {
+    "code": "AAL-BACCARA-3009-6",
+    "title": "3009-6"
+   },
+   {
+    "code": "AAL-BACCARA-3010-1",
+    "title": "3010-1"
+   },
+   {
+    "code": "AAL-BACCARA-3010-2",
+    "title": "3010-2"
+   },
+   {
+    "code": "AAL-BACCARA-3010-3",
+    "title": "3010-3"
+   },
+   {
+    "code": "AAL-BACCARA-3010-4",
+    "title": "3010-4"
+   },
+   {
+    "code": "AAL-BACCARA-3010-5",
+    "title": "3010-5"
+   },
+   {
+    "code": "AAL-BACCARA-3010-6",
+    "title": "3010-6"
+   },
+   {
+    "code": "AAL-BACCARA-3010-7",
+    "title": "3010-7"
+   },
+   {
+    "code": "AAL-BACCARA-3010-8",
+    "title": "3010-8"
+   },
+   {
+    "code": "AAL-BACCARA-3010-9",
+    "title": "3010-9"
+   },
+   {
+    "code": "AAL-BACCARA-3010-10",
+    "title": "3010-10"
+   },
+   {
+    "code": "AAL-BACCARA-3010-11",
+    "title": "3010-11"
+   },
+   {
+    "code": "AAL-BACCARA-3010-12",
+    "title": "3010-12"
+   },
+   {
+    "code": "AAL-BACCARA-3010-13",
+    "title": "3010-13"
+   },
+   {
+    "code": "AAL-BACCARA-3010-14",
+    "title": "3010-14"
+   },
+   {
+    "code": "AAL-BACCARA-3011-1",
+    "title": "3011-1"
+   },
+   {
+    "code": "AAL-BACCARA-3011-2",
+    "title": "3011-2"
+   },
+   {
+    "code": "AAL-BACCARA-3011-3",
+    "title": "3011-3"
+   },
+   {
+    "code": "AAL-BACCARA-3011-4",
+    "title": "3011-4"
+   },
+   {
+    "code": "AAL-BACCARA-3011-5",
+    "title": "3011-5"
+   },
+   {
+    "code": "AAL-BACCARA-3011-6",
+    "title": "3011-6"
+   },
+   {
+    "code": "AAL-BACCARA-3011-7",
+    "title": "3011-7"
+   },
+   {
+    "code": "AAL-BACCARA-3011-8",
+    "title": "3011-8"
+   },
+   {
+    "code": "AAL-BACCARA-3011-9",
+    "title": "3011-9"
+   },
+   {
+    "code": "AAL-BACCARA-3011-10",
+    "title": "3011-10"
+   },
+   {
+    "code": "AAL-BACCARA-3011-11",
+    "title": "3011-11"
+   },
+   {
+    "code": "AAL-BACCARA-3011-12",
+    "title": "3011-12"
+   },
+   {
+    "code": "AAL-BACCARA-3011-13",
+    "title": "3011-13"
+   },
+   {
+    "code": "AAL-BACCARA-3011-14",
+    "title": "3011-14"
+   },
+   {
+    "code": "AAL-BACCARA-3011-15",
+    "title": "3011-15"
+   },
+   {
+    "code": "AAL-BACCARA-3011-16",
+    "title": "3011-16"
+   },
+   {
+    "code": "AAL-BACCARA-3011-17",
+    "title": "3011-17"
+   },
+   {
+    "code": "AAL-BACCARA-3011-18",
+    "title": "3011-18"
+   },
+   {
+    "code": "AAL-BACCARA-3011-19",
+    "title": "3011-19"
+   },
+   {
+    "code": "AAL-BACCARA-3011-20",
+    "title": "3011-20"
+   },
+   {
+    "code": "AAL-BACCARA-3011-21",
+    "title": "3011-21"
+   },
+   {
+    "code": "AAL-BACCARA-3011-22",
+    "title": "3011-22"
+   },
+   {
+    "code": "AAL-BACCARA-3011-23",
+    "title": "3011-23"
+   },
+   {
+    "code": "AAL-BACCARA-3011-24",
+    "title": "3011-24"
+   },
+   {
+    "code": "AAL-BACCARA-3011-25",
+    "title": "3011-25"
+   },
+   {
+    "code": "AAL-BACCARA-3011-26",
+    "title": "3011-26"
+   },
+   {
+    "code": "AAL-BACCARA-3011-27",
+    "title": "3011-27"
+   },
+   {
+    "code": "AAL-BACCARA-3011-28",
+    "title": "3011-28"
+   },
+   {
+    "code": "AAL-BACCARA-3011-29",
+    "title": "3011-29"
+   },
+   {
+    "code": "AAL-BACCARA-3011-30",
+    "title": "3011-30"
+   },
+   {
+    "code": "AAL-BACCARA-3011-31",
+    "title": "3011-31"
+   },
+   {
+    "code": "AAL-BACCARA-3011-32",
+    "title": "3011-32"
+   },
+   {
+    "code": "AAL-BACCARA-3011-33",
+    "title": "3011-33"
+   },
+   {
+    "code": "AAL-BACCARA-3011-34",
+    "title": "3011-34"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "AAL-BACCARA-3004-3"
+ },
+ {
+  "slug": "berti",
+  "name": "Berti",
+  "url": "",
+  "about": "Текстильные фактуры и геометрические акценты",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "AAL-BERTI-15035-1",
+    "title": "15035-1"
+   },
+   {
+    "code": "AAL-BERTI-15035-2",
+    "title": "15035-2"
+   },
+   {
+    "code": "AAL-BERTI-15035-3",
+    "title": "15035-3"
+   },
+   {
+    "code": "AAL-BERTI-15035-4",
+    "title": "15035-4"
+   },
+   {
+    "code": "AAL-BERTI-15035-5",
+    "title": "15035-5"
+   },
+   {
+    "code": "AAL-BERTI-15035-6",
+    "title": "15035-6"
+   },
+   {
+    "code": "AAL-BERTI-15035-7",
+    "title": "15035-7"
+   },
+   {
+    "code": "AAL-BERTI-15036-1",
+    "title": "15036-1"
+   },
+   {
+    "code": "AAL-BERTI-15036-2",
+    "title": "15036-2"
+   },
+   {
+    "code": "AAL-BERTI-15036-3",
+    "title": "15036-3"
+   },
+   {
+    "code": "AAL-BERTI-15036-4",
+    "title": "15036-4"
+   },
+   {
+    "code": "AAL-BERTI-15036-5",
+    "title": "15036-5"
+   },
+   {
+    "code": "AAL-BERTI-15036-6",
+    "title": "15036-6"
+   },
+   {
+    "code": "AAL-BERTI-15037-1",
+    "title": "15037-1"
+   },
+   {
+    "code": "AAL-BERTI-15037-2",
+    "title": "15037-2"
+   },
+   {
+    "code": "AAL-BERTI-15037-3",
+    "title": "15037-3"
+   },
+   {
+    "code": "AAL-BERTI-15037-4",
+    "title": "15037-4"
+   },
+   {
+    "code": "AAL-BERTI-15037-5",
+    "title": "15037-5"
+   },
+   {
+    "code": "AAL-BERTI-15037-6",
+    "title": "15037-6"
+   },
+   {
+    "code": "AAL-BERTI-15038-1",
+    "title": "15038-1"
+   },
+   {
+    "code": "AAL-BERTI-15038-2",
+    "title": "15038-2"
+   },
+   {
+    "code": "AAL-BERTI-15038-3",
+    "title": "15038-3"
+   },
+   {
+    "code": "AAL-BERTI-15038-4",
+    "title": "15038-4"
+   },
+   {
+    "code": "AAL-BERTI-15038-5",
+    "title": "15038-5"
+   },
+   {
+    "code": "AAL-BERTI-15038-6",
+    "title": "15038-6"
+   },
+   {
+    "code": "AAL-BERTI-15038-7",
+    "title": "15038-7"
+   },
+   {
+    "code": "AAL-BERTI-15038-8",
+    "title": "15038-8"
+   },
+   {
+    "code": "AAL-BERTI-15038-9",
+    "title": "15038-9"
+   },
+   {
+    "code": "AAL-BERTI-15039-1",
+    "title": "15039-1"
+   },
+   {
+    "code": "AAL-BERTI-15039-2",
+    "title": "15039-2"
+   },
+   {
+    "code": "AAL-BERTI-15039-3",
+    "title": "15039-3"
+   },
+   {
+    "code": "AAL-BERTI-15039-4",
+    "title": "15039-4"
+   },
+   {
+    "code": "AAL-BERTI-15039-5",
+    "title": "15039-5"
+   },
+   {
+    "code": "AAL-BERTI-15040-1",
+    "title": "15040-1"
+   },
+   {
+    "code": "AAL-BERTI-15040-2",
+    "title": "15040-2"
+   },
+   {
+    "code": "AAL-BERTI-15040-3",
+    "title": "15040-3"
+   },
+   {
+    "code": "AAL-BERTI-15040-4",
+    "title": "15040-4"
+   },
+   {
+    "code": "AAL-BERTI-15040-5",
+    "title": "15040-5"
+   },
+   {
+    "code": "AAL-BERTI-15040-6",
+    "title": "15040-6"
+   },
+   {
+    "code": "AAL-BERTI-15040-7",
+    "title": "15040-7"
+   },
+   {
+    "code": "AAL-BERTI-15040-8",
+    "title": "15040-8"
+   },
+   {
+    "code": "AAL-BERTI-15040-9",
+    "title": "15040-9"
+   },
+   {
+    "code": "AAL-BERTI-15040-10",
+    "title": "15040-10"
+   },
+   {
+    "code": "AAL-BERTI-15040-11",
+    "title": "15040-11"
+   },
+   {
+    "code": "AAL-BERTI-15040-12",
+    "title": "15040-12"
+   },
+   {
+    "code": "AAL-BERTI-15041-1",
+    "title": "15041-1"
+   },
+   {
+    "code": "AAL-BERTI-15041-2",
+    "title": "15041-2"
+   },
+   {
+    "code": "AAL-BERTI-15041-3",
+    "title": "15041-3"
+   },
+   {
+    "code": "AAL-BERTI-15041-4",
+    "title": "15041-4"
+   },
+   {
+    "code": "AAL-BERTI-15041-5",
+    "title": "15041-5"
+   },
+   {
+    "code": "AAL-BERTI-15041-6",
+    "title": "15041-6"
+   },
+   {
+    "code": "AAL-BERTI-15042-1",
+    "title": "15042-1"
+   },
+   {
+    "code": "AAL-BERTI-15042-2",
+    "title": "15042-2"
+   },
+   {
+    "code": "AAL-BERTI-15042-3",
+    "title": "15042-3"
+   },
+   {
+    "code": "AAL-BERTI-15042-4",
+    "title": "15042-4"
+   },
+   {
+    "code": "AAL-BERTI-15042-5",
+    "title": "15042-5"
+   },
+   {
+    "code": "AAL-BERTI-15042-6",
+    "title": "15042-6"
+   },
+   {
+    "code": "AAL-BERTI-15042-7",
+    "title": "15042-7"
+   },
+   {
+    "code": "AAL-BERTI-15042-8",
+    "title": "15042-8"
+   },
+   {
+    "code": "AAL-BERTI-15042-9",
+    "title": "15042-9"
+   },
+   {
+    "code": "AAL-BERTI-15042-10",
+    "title": "15042-10"
+   },
+   {
+    "code": "AAL-BERTI-15042-11",
+    "title": "15042-11"
+   },
+   {
+    "code": "AAL-BERTI-15042-12",
+    "title": "15042-12"
+   },
+   {
+    "code": "AAL-BERTI-15043-1",
+    "title": "15043-1"
+   },
+   {
+    "code": "AAL-BERTI-15043-2",
+    "title": "15043-2"
+   },
+   {
+    "code": "AAL-BERTI-15043-3",
+    "title": "15043-3"
+   },
+   {
+    "code": "AAL-BERTI-15043-4",
+    "title": "15043-4"
+   },
+   {
+    "code": "AAL-BERTI-15043-5",
+    "title": "15043-5"
+   },
+   {
+    "code": "AAL-BERTI-15044-1",
+    "title": "15044-1"
+   },
+   {
+    "code": "AAL-BERTI-15044-2",
+    "title": "15044-2"
+   },
+   {
+    "code": "AAL-BERTI-15044-3",
+    "title": "15044-3"
+   },
+   {
+    "code": "AAL-BERTI-15044-4",
+    "title": "15044-4"
+   },
+   {
+    "code": "AAL-BERTI-15044-5",
+    "title": "15044-5"
+   },
+   {
+    "code": "AAL-BERTI-15044-6",
+    "title": "15044-6"
+   },
+   {
+    "code": "AAL-BERTI-15044-7",
+    "title": "15044-7"
+   },
+   {
+    "code": "AAL-BERTI-15044-8",
+    "title": "15044-8"
+   },
+   {
+    "code": "AAL-BERTI-15044-9",
+    "title": "15044-9"
+   },
+   {
+    "code": "AAL-BERTI-15044-10",
+    "title": "15044-10"
+   },
+   {
+    "code": "AAL-BERTI-15044-11",
+    "title": "15044-11"
+   },
+   {
+    "code": "AAL-BERTI-15044-12",
+    "title": "15044-12"
+   },
+   {
+    "code": "AAL-BERTI-15045-1",
+    "title": "15045-1"
+   },
+   {
+    "code": "AAL-BERTI-15045-2",
+    "title": "15045-2"
+   },
+   {
+    "code": "AAL-BERTI-15045-3",
+    "title": "15045-3"
+   },
+   {
+    "code": "AAL-BERTI-15045-4",
+    "title": "15045-4"
+   },
+   {
+    "code": "AAL-BERTI-15045-5",
+    "title": "15045-5"
+   },
+   {
+    "code": "AAL-BERTI-15046-1",
+    "title": "15046-1"
+   },
+   {
+    "code": "AAL-BERTI-15046-2",
+    "title": "15046-2"
+   },
+   {
+    "code": "AAL-BERTI-15046-3",
+    "title": "15046-3"
+   },
+   {
+    "code": "AAL-BERTI-15046-4",
+    "title": "15046-4"
+   },
+   {
+    "code": "AAL-BERTI-15046-5",
+    "title": "15046-5"
+   },
+   {
+    "code": "AAL-BERTI-15046-6",
+    "title": "15046-6"
+   },
+   {
+    "code": "AAL-BERTI-15046-7",
+    "title": "15046-7"
+   },
+   {
+    "code": "AAL-BERTI-15046-8",
+    "title": "15046-8"
+   },
+   {
+    "code": "AAL-BERTI-15046-9",
+    "title": "15046-9"
+   },
+   {
+    "code": "AAL-BERTI-15046-10",
+    "title": "15046-10"
+   },
+   {
+    "code": "AAL-BERTI-15047-1",
+    "title": "15047-1"
+   },
+   {
+    "code": "AAL-BERTI-15047-2",
+    "title": "15047-2"
+   },
+   {
+    "code": "AAL-BERTI-15047-3",
+    "title": "15047-3"
+   },
+   {
+    "code": "AAL-BERTI-15047-4",
+    "title": "15047-4"
+   },
+   {
+    "code": "AAL-BERTI-15047-5",
+    "title": "15047-5"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "AAL-BERTI-15047-5"
+ },
+ {
+  "slug": "bodega",
+  "name": "Bodega",
+  "url": "",
+  "about": "Матовые поверхности и фактурные полосы.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "AAL-BODEGA-2401-1",
+    "title": "2401-1"
+   },
+   {
+    "code": "AAL-BODEGA-2401-2",
+    "title": "2401-2"
+   },
+   {
+    "code": "AAL-BODEGA-2401-3",
+    "title": "2401-3"
+   },
+   {
+    "code": "AAL-BODEGA-2401-4",
+    "title": "2401-4"
+   },
+   {
+    "code": "AAL-BODEGA-2401-5",
+    "title": "2401-5"
+   },
+   {
+    "code": "AAL-BODEGA-2402-1",
+    "title": "2402-1"
+   },
+   {
+    "code": "AAL-BODEGA-2402-2",
+    "title": "2402-2"
+   },
+   {
+    "code": "AAL-BODEGA-2402-3",
+    "title": "2402-3"
+   },
+   {
+    "code": "AAL-BODEGA-2402-4",
+    "title": "2402-4"
+   },
+   {
+    "code": "AAL-BODEGA-2402-6",
+    "title": "2402-6"
+   },
+   {
+    "code": "AAL-BODEGA-2402-7",
+    "title": "2402-7"
+   },
+   {
+    "code": "AAL-BODEGA-2402-8",
+    "title": "2402-8"
+   },
+   {
+    "code": "AAL-BODEGA-2402-9",
+    "title": "2402-9"
+   },
+   {
+    "code": "AAL-BODEGA-2402-10",
+    "title": "2402-10"
+   },
+   {
+    "code": "AAL-BODEGA-2403-1",
+    "title": "2403-1"
+   },
+   {
+    "code": "AAL-BODEGA-2403-2",
+    "title": "2403-2"
+   },
+   {
+    "code": "AAL-BODEGA-2403-3",
+    "title": "2403-3"
+   },
+   {
+    "code": "AAL-BODEGA-2403-6",
+    "title": "2403-6"
+   },
+   {
+    "code": "AAL-BODEGA-2403-7",
+    "title": "2403-7"
+   },
+   {
+    "code": "AAL-BODEGA-2404-1",
+    "title": "2404-1"
+   },
+   {
+    "code": "AAL-BODEGA-2404-2",
+    "title": "2404-2"
+   },
+   {
+    "code": "AAL-BODEGA-2404-3",
+    "title": "2404-3"
+   },
+   {
+    "code": "AAL-BODEGA-2404-4",
+    "title": "2404-4"
+   },
+   {
+    "code": "AAL-BODEGA-2404-6",
+    "title": "2404-6"
+   },
+   {
+    "code": "AAL-BODEGA-2404-7",
+    "title": "2404-7"
+   },
+   {
+    "code": "AAL-BODEGA-2404-8",
+    "title": "2404-8"
+   },
+   {
+    "code": "AAL-BODEGA-2404-9",
+    "title": "2404-9"
+   },
+   {
+    "code": "AAL-BODEGA-2404-10",
+    "title": "2404-10"
+   },
+   {
+    "code": "AAL-BODEGA-2404-11",
+    "title": "2404-11"
+   },
+   {
+    "code": "AAL-BODEGA-2405-1",
+    "title": "2405-1"
+   },
+   {
+    "code": "AAL-BODEGA-2405-2",
+    "title": "2405-2"
+   },
+   {
+    "code": "AAL-BODEGA-2405-3",
+    "title": "2405-3"
+   },
+   {
+    "code": "AAL-BODEGA-2405-4",
+    "title": "2405-4"
+   },
+   {
+    "code": "AAL-BODEGA-2405-5",
+    "title": "2405-5"
+   },
+   {
+    "code": "AAL-BODEGA-2405-6",
+    "title": "2405-6"
+   },
+   {
+    "code": "AAL-BODEGA-2405-7",
+    "title": "2405-7"
+   },
+   {
+    "code": "AAL-BODEGA-2406-1",
+    "title": "2406-1"
+   },
+   {
+    "code": "AAL-BODEGA-2406-2",
+    "title": "2406-2"
+   },
+   {
+    "code": "AAL-BODEGA-2406-4",
+    "title": "2406-4"
+   },
+   {
+    "code": "AAL-BODEGA-2406-6",
+    "title": "2406-6"
+   },
+   {
+    "code": "AAL-BODEGA-2406-7",
+    "title": "2406-7"
+   },
+   {
+    "code": "AAL-BODEGA-2406-8",
+    "title": "2406-8"
+   },
+   {
+    "code": "AAL-BODEGA-2406-9",
+    "title": "2406-9"
+   },
+   {
+    "code": "AAL-BODEGA-2406-10",
+    "title": "2406-10"
+   },
+   {
+    "code": "AAL-BODEGA-2406-11",
+    "title": "2406-11"
+   },
+   {
+    "code": "AAL-BODEGA-2407-1",
+    "title": "2407-1"
+   },
+   {
+    "code": "AAL-BODEGA-2407-2",
+    "title": "2407-2"
+   },
+   {
+    "code": "AAL-BODEGA-2407-3",
+    "title": "2407-3"
+   },
+   {
+    "code": "AAL-BODEGA-2407-6",
+    "title": "2407-6"
+   },
+   {
+    "code": "AAL-BODEGA-2407-7",
+    "title": "2407-7"
+   },
+   {
+    "code": "AAL-BODEGA-2408-1",
+    "title": "2408-1"
+   },
+   {
+    "code": "AAL-BODEGA-2408-2",
+    "title": "2408-2"
+   },
+   {
+    "code": "AAL-BODEGA-2408-3",
+    "title": "2408-3"
+   },
+   {
+    "code": "AAL-BODEGA-2408-6",
+    "title": "2408-6"
+   },
+   {
+    "code": "AAL-BODEGA-2408-7",
+    "title": "2408-7"
+   },
+   {
+    "code": "AAL-BODEGA-2409-1",
+    "title": "2409-1"
+   },
+   {
+    "code": "AAL-BODEGA-2409-2",
+    "title": "2409-2"
+   },
+   {
+    "code": "AAL-BODEGA-2409-3",
+    "title": "2409-3"
+   },
+   {
+    "code": "AAL-BODEGA-2409-6",
+    "title": "2409-6"
+   },
+   {
+    "code": "AAL-BODEGA-2409-7",
+    "title": "2409-7"
+   },
+   {
+    "code": "AAL-BODEGA-2701-1",
+    "title": "2701-1"
+   },
+   {
+    "code": "AAL-BODEGA-2701-6",
+    "title": "2701-6"
+   },
+   {
+    "code": "AAL-BODEGA-2701-7",
+    "title": "2701-7"
+   },
+   {
+    "code": "AAL-BODEGA-2701-8",
+    "title": "2701-8"
+   },
+   {
+    "code": "AAL-BODEGA-2702-6",
+    "title": "2702-6"
+   },
+   {
+    "code": "AAL-BODEGA-2702-7",
+    "title": "2702-7"
+   },
+   {
+    "code": "AAL-BODEGA-2702-8",
+    "title": "2702-8"
+   },
+   {
+    "code": "AAL-BODEGA-2702-9",
+    "title": "2702-9"
+   },
+   {
+    "code": "AAL-BODEGA-2702-10",
+    "title": "2702-10"
+   },
+   {
+    "code": "AAL-BODEGA-2702-11",
+    "title": "2702-11"
+   },
+   {
+    "code": "AAL-BODEGA-95002-1",
+    "title": "95002-1"
+   },
+   {
+    "code": "AAL-BODEGA-95002-4",
+    "title": "95002-4"
+   },
+   {
+    "code": "AAL-BODEGA-95002-5",
+    "title": "95002-5"
+   },
+   {
+    "code": "AAL-BODEGA-95002-6",
+    "title": "95002-6"
+   },
+   {
+    "code": "AAL-BODEGA-95002-7",
+    "title": "95002-7"
+   },
+   {
+    "code": "AAL-BODEGA-95002-8",
+    "title": "95002-8"
+   },
+   {
+    "code": "AAL-BODEGA-95002-9",
+    "title": "95002-9"
+   },
+   {
+    "code": "AAL-BODEGA-95002-10",
+    "title": "95002-10"
+   },
+   {
+    "code": "AAL-BODEGA-95002-11",
+    "title": "95002-11"
+   },
+   {
+    "code": "AAL-BODEGA-95002-12",
+    "title": "95002-12"
+   },
+   {
+    "code": "AAL-BODEGA-95002-13",
+    "title": "95002-13"
+   },
+   {
+    "code": "AAL-BODEGA-95002-14",
+    "title": "95002-14"
+   },
+   {
+    "code": "AAL-BODEGA-95002-15",
+    "title": "95002-15"
+   },
+   {
+    "code": "AAL-BODEGA-95002-16",
+    "title": "95002-16"
+   },
+   {
+    "code": "AAL-BODEGA-95002-17",
+    "title": "95002-17"
+   },
+   {
+    "code": "AAL-BODEGA-95002-19",
+    "title": "95002-19"
+   },
+   {
+    "code": "AAL-BODEGA-95002-20",
+    "title": "95002-20"
+   },
+   {
+    "code": "AAL-BODEGA-95002-21",
+    "title": "95002-21"
+   },
+   {
+    "code": "AAL-BODEGA-95002-22",
+    "title": "95002-22"
+   },
+   {
+    "code": "AAL-BODEGA-95002-23",
+    "title": "95002-23"
+   },
+   {
+    "code": "AAL-BODEGA-95002-24",
+    "title": "95002-24"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "AAL-BODEGA-2401-5"
+ },
+ {
+  "slug": "bodega-grand",
+  "name": "Bodega Grand",
+  "url": "",
+  "about": "Декоративные фактуры с эффектом штукатурки.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "AAL-BODEGA-GRAND-95002-25",
+    "title": "95002-25"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-26",
+    "title": "95002-26"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-27",
+    "title": "95002-27"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-28",
+    "title": "95002-28"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-29",
+    "title": "95002-29"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-30",
+    "title": "95002-30"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-31",
+    "title": "95002-31"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-32",
+    "title": "95002-32"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-33",
+    "title": "95002-33"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-34",
+    "title": "95002-34"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-35",
+    "title": "95002-35"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-36",
+    "title": "95002-36"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-37",
+    "title": "95002-37"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95002-38",
+    "title": "95002-38"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95010-1",
+    "title": "95010-1"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95010-2",
+    "title": "95010-2"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95010-3",
+    "title": "95010-3"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95010-4",
+    "title": "95010-4"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95010-5",
+    "title": "95010-5"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95010-6",
+    "title": "95010-6"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95010-7",
+    "title": "95010-7"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95010-8",
+    "title": "95010-8"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95010-9",
+    "title": "95010-9"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95010-10",
+    "title": "95010-10"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95010-11",
+    "title": "95010-11"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-1",
+    "title": "95011-1"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-2",
+    "title": "95011-2"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-3",
+    "title": "95011-3"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-4",
+    "title": "95011-4"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-5",
+    "title": "95011-5"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-6",
+    "title": "95011-6"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-7",
+    "title": "95011-7"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-8",
+    "title": "95011-8"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-9",
+    "title": "95011-9"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-10",
+    "title": "95011-10"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-11",
+    "title": "95011-11"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-12",
+    "title": "95011-12"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-13",
+    "title": "95011-13"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-14",
+    "title": "95011-14"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-15",
+    "title": "95011-15"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-16",
+    "title": "95011-16"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-17",
+    "title": "95011-17"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-18",
+    "title": "95011-18"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-19",
+    "title": "95011-19"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-20",
+    "title": "95011-20"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-21",
+    "title": "95011-21"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-22",
+    "title": "95011-22"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-23",
+    "title": "95011-23"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-24",
+    "title": "95011-24"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-25",
+    "title": "95011-25"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-26",
+    "title": "95011-26"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-27",
+    "title": "95011-27"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-28",
+    "title": "95011-28"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-29",
+    "title": "95011-29"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95011-30",
+    "title": "95011-30"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-1",
+    "title": "95014-1"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-2",
+    "title": "95014-2"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-3",
+    "title": "95014-3"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-4",
+    "title": "95014-4"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-5",
+    "title": "95014-5"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-6",
+    "title": "95014-6"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-7",
+    "title": "95014-7"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-8",
+    "title": "95014-8"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-9",
+    "title": "95014-9"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-10",
+    "title": "95014-10"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-11",
+    "title": "95014-11"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-12",
+    "title": "95014-12"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-13",
+    "title": "95014-13"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-14",
+    "title": "95014-14"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-15",
+    "title": "95014-15"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-16",
+    "title": "95014-16"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-17",
+    "title": "95014-17"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-18",
+    "title": "95014-18"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-19",
+    "title": "95014-19"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-20",
+    "title": "95014-20"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-21",
+    "title": "95014-21"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-22",
+    "title": "95014-22"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-23",
+    "title": "95014-23"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-24",
+    "title": "95014-24"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-25",
+    "title": "95014-25"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-26",
+    "title": "95014-26"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-27",
+    "title": "95014-27"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-28",
+    "title": "95014-28"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-29",
+    "title": "95014-29"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-30",
+    "title": "95014-30"
+   },
+   {
+    "code": "AAL-BODEGA-GRAND-95014-31",
+    "title": "95014-31"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "AAL-BODEGA-GRAND-95011-24"
+ },
+ {
+  "slug": "breeze",
+  "name": "Breeze",
+  "url": "",
+  "about": "Тропические растения и экзотические животные.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Водостойкие"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "AAL-BREEZE-2201-1",
+    "title": "2201-1"
+   },
+   {
+    "code": "AAL-BREEZE-2201-2",
+    "title": "2201-2"
+   },
+   {
+    "code": "AAL-BREEZE-2201-3",
+    "title": "2201-3"
+   },
+   {
+    "code": "AAL-BREEZE-2201-4",
+    "title": "2201-4"
+   },
+   {
+    "code": "AAL-BREEZE-2201-5",
+    "title": "2201-5"
+   },
+   {
+    "code": "AAL-BREEZE-2201-6",
+    "title": "2201-6"
+   },
+   {
+    "code": "AAL-BREEZE-2201-7",
+    "title": "2201-7"
+   },
+   {
+    "code": "AAL-BREEZE-2201-8",
+    "title": "2201-8"
+   },
+   {
+    "code": "AAL-BREEZE-2201-9",
+    "title": "2201-9"
+   },
+   {
+    "code": "AAL-BREEZE-2202-1",
+    "title": "2202-1"
+   },
+   {
+    "code": "AAL-BREEZE-2202-2",
+    "title": "2202-2"
+   },
+   {
+    "code": "AAL-BREEZE-2202-3",
+    "title": "2202-3"
+   },
+   {
+    "code": "AAL-BREEZE-2202-4",
+    "title": "2202-4"
+   },
+   {
+    "code": "AAL-BREEZE-2202-5",
+    "title": "2202-5"
+   },
+   {
+    "code": "AAL-BREEZE-2202-8",
+    "title": "2202-8"
+   },
+   {
+    "code": "AAL-BREEZE-2202-9",
+    "title": "2202-9"
+   },
+   {
+    "code": "AAL-BREEZE-2202-10",
+    "title": "2202-10"
+   },
+   {
+    "code": "AAL-BREEZE-2202-11",
+    "title": "2202-11"
+   },
+   {
+    "code": "AAL-BREEZE-2203-1",
+    "title": "2203-1"
+   },
+   {
+    "code": "AAL-BREEZE-2203-2",
+    "title": "2203-2"
+   },
+   {
+    "code": "AAL-BREEZE-2203-3",
+    "title": "2203-3"
+   },
+   {
+    "code": "AAL-BREEZE-2203-6",
+    "title": "2203-6"
+   },
+   {
+    "code": "AAL-BREEZE-2203-7",
+    "title": "2203-7"
+   },
+   {
+    "code": "AAL-BREEZE-2203-8",
+    "title": "2203-8"
+   },
+   {
+    "code": "AAL-BREEZE-2203-9",
+    "title": "2203-9"
+   },
+   {
+    "code": "AAL-BREEZE-2204-1",
+    "title": "2204-1"
+   },
+   {
+    "code": "AAL-BREEZE-2204-2",
+    "title": "2204-2"
+   },
+   {
+    "code": "AAL-BREEZE-2204-4",
+    "title": "2204-4"
+   },
+   {
+    "code": "AAL-BREEZE-2204-5",
+    "title": "2204-5"
+   },
+   {
+    "code": "AAL-BREEZE-2204-6",
+    "title": "2204-6"
+   },
+   {
+    "code": "AAL-BREEZE-2204-8",
+    "title": "2204-8"
+   },
+   {
+    "code": "AAL-BREEZE-2205-1",
+    "title": "2205-1"
+   },
+   {
+    "code": "AAL-BREEZE-2205-2",
+    "title": "2205-2"
+   },
+   {
+    "code": "AAL-BREEZE-2205-3",
+    "title": "2205-3"
+   },
+   {
+    "code": "AAL-BREEZE-2205-4",
+    "title": "2205-4"
+   },
+   {
+    "code": "AAL-BREEZE-2205-5",
+    "title": "2205-5"
+   },
+   {
+    "code": "AAL-BREEZE-2205-7",
+    "title": "2205-7"
+   },
+   {
+    "code": "AAL-BREEZE-2205-8",
+    "title": "2205-8"
+   },
+   {
+    "code": "AAL-BREEZE-2205-9",
+    "title": "2205-9"
+   },
+   {
+    "code": "AAL-BREEZE-2205-10",
+    "title": "2205-10"
+   },
+   {
+    "code": "AAL-BREEZE-2206-1",
+    "title": "2206-1"
+   },
+   {
+    "code": "AAL-BREEZE-2206-2",
+    "title": "2206-2"
+   },
+   {
+    "code": "AAL-BREEZE-2206-4",
+    "title": "2206-4"
+   },
+   {
+    "code": "AAL-BREEZE-2206-5",
+    "title": "2206-5"
+   },
+   {
+    "code": "AAL-BREEZE-2206-6",
+    "title": "2206-6"
+   },
+   {
+    "code": "AAL-BREEZE-2206-7",
+    "title": "2206-7"
+   },
+   {
+    "code": "AAL-BREEZE-2206-8",
+    "title": "2206-8"
+   },
+   {
+    "code": "AAL-BREEZE-2207-1",
+    "title": "2207-1"
+   },
+   {
+    "code": "AAL-BREEZE-2207-2",
+    "title": "2207-2"
+   },
+   {
+    "code": "AAL-BREEZE-2207-3",
+    "title": "2207-3"
+   },
+   {
+    "code": "AAL-BREEZE-2207-6",
+    "title": "2207-6"
+   },
+   {
+    "code": "AAL-BREEZE-2207-7",
+    "title": "2207-7"
+   },
+   {
+    "code": "AAL-BREEZE-2208-1",
+    "title": "2208-1"
+   },
+   {
+    "code": "AAL-BREEZE-2208-2",
+    "title": "2208-2"
+   },
+   {
+    "code": "AAL-BREEZE-2208-3",
+    "title": "2208-3"
+   },
+   {
+    "code": "AAL-BREEZE-2208-4",
+    "title": "2208-4"
+   },
+   {
+    "code": "AAL-BREEZE-2208-5",
+    "title": "2208-5"
+   },
+   {
+    "code": "AAL-BREEZE-2208-7",
+    "title": "2208-7"
+   },
+   {
+    "code": "AAL-BREEZE-2208-8",
+    "title": "2208-8"
+   },
+   {
+    "code": "AAL-BREEZE-2208-9",
+    "title": "2208-9"
+   },
+   {
+    "code": "AAL-BREEZE-2209-1",
+    "title": "2209-1"
+   },
+   {
+    "code": "AAL-BREEZE-2209-2",
+    "title": "2209-2"
+   },
+   {
+    "code": "AAL-BREEZE-2209-3",
+    "title": "2209-3"
+   },
+   {
+    "code": "AAL-BREEZE-2209-4",
+    "title": "2209-4"
+   },
+   {
+    "code": "AAL-BREEZE-2209-6",
+    "title": "2209-6"
+   },
+   {
+    "code": "AAL-BREEZE-2209-7",
+    "title": "2209-7"
+   },
+   {
+    "code": "AAL-BREEZE-2210-1",
+    "title": "2210-1"
+   },
+   {
+    "code": "AAL-BREEZE-2210-4",
+    "title": "2210-4"
+   },
+   {
+    "code": "AAL-BREEZE-2210-5",
+    "title": "2210-5"
+   },
+   {
+    "code": "AAL-BREEZE-2210-6",
+    "title": "2210-6"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "AAL-BREEZE-2206-2"
+ },
+ {
+  "slug": "bruni",
+  "name": "Bruni",
+  "url": "",
+  "about": "Матовые фоны и мягкая природная палитра.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Плотность",
+    "327 г/м²"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "AAL-BRUNI-1001-1",
+    "title": "1001-1"
+   },
+   {
+    "code": "AAL-BRUNI-1001-2",
+    "title": "1001-2"
+   },
+   {
+    "code": "AAL-BRUNI-1001-3",
+    "title": "1001-3"
+   },
+   {
+    "code": "AAL-BRUNI-1001-4",
+    "title": "1001-4"
+   },
+   {
+    "code": "AAL-BRUNI-1001-5",
+    "title": "1001-5"
+   },
+   {
+    "code": "AAL-BRUNI-1001-6",
+    "title": "1001-6"
+   },
+   {
+    "code": "AAL-BRUNI-1001-7",
+    "title": "1001-7"
+   },
+   {
+    "code": "AAL-BRUNI-1002-01",
+    "title": "1002-01"
+   },
+   {
+    "code": "AAL-BRUNI-1002-02",
+    "title": "1002-02"
+   },
+   {
+    "code": "AAL-BRUNI-1002-03",
+    "title": "1002-03"
+   },
+   {
+    "code": "AAL-BRUNI-1002-04",
+    "title": "1002-04"
+   },
+   {
+    "code": "AAL-BRUNI-1002-05",
+    "title": "1002-05"
+   },
+   {
+    "code": "AAL-BRUNI-1002-06",
+    "title": "1002-06"
+   },
+   {
+    "code": "AAL-BRUNI-1002-07",
+    "title": "1002-07"
+   },
+   {
+    "code": "AAL-BRUNI-1002-08",
+    "title": "1002-08"
+   },
+   {
+    "code": "AAL-BRUNI-1002-09",
+    "title": "1002-09"
+   },
+   {
+    "code": "AAL-BRUNI-1002-10",
+    "title": "1002-10"
+   },
+   {
+    "code": "AAL-BRUNI-1002-11",
+    "title": "1002-11"
+   },
+   {
+    "code": "AAL-BRUNI-1002-12",
+    "title": "1002-12"
+   },
+   {
+    "code": "AAL-BRUNI-1002-13",
+    "title": "1002-13"
+   },
+   {
+    "code": "AAL-BRUNI-1002-14",
+    "title": "1002-14"
+   },
+   {
+    "code": "AAL-BRUNI-1002-15",
+    "title": "1002-15"
+   },
+   {
+    "code": "AAL-BRUNI-1002-16",
+    "title": "1002-16"
+   },
+   {
+    "code": "AAL-BRUNI-1002-17",
+    "title": "1002-17"
+   },
+   {
+    "code": "AAL-BRUNI-1002-18",
+    "title": "1002-18"
+   },
+   {
+    "code": "AAL-BRUNI-1002-19",
+    "title": "1002-19"
+   },
+   {
+    "code": "AAL-BRUNI-1002-20",
+    "title": "1002-20"
+   },
+   {
+    "code": "AAL-BRUNI-1002-21",
+    "title": "1002-21"
+   },
+   {
+    "code": "AAL-BRUNI-1002-22",
+    "title": "1002-22"
+   },
+   {
+    "code": "AAL-BRUNI-1002-23",
+    "title": "1002-23"
+   },
+   {
+    "code": "AAL-BRUNI-1002-24",
+    "title": "1002-24"
+   },
+   {
+    "code": "AAL-BRUNI-1002-25",
+    "title": "1002-25"
+   },
+   {
+    "code": "AAL-BRUNI-1002-26",
+    "title": "1002-26"
+   },
+   {
+    "code": "AAL-BRUNI-1002-27",
+    "title": "1002-27"
+   },
+   {
+    "code": "AAL-BRUNI-1002-28",
+    "title": "1002-28"
+   },
+   {
+    "code": "AAL-BRUNI-1002-29",
+    "title": "1002-29"
+   },
+   {
+    "code": "AAL-BRUNI-1002-30",
+    "title": "1002-30"
+   },
+   {
+    "code": "AAL-BRUNI-1002-31",
+    "title": "1002-31"
+   },
+   {
+    "code": "AAL-BRUNI-1002-32",
+    "title": "1002-32"
+   },
+   {
+    "code": "AAL-BRUNI-1002-33",
+    "title": "1002-33"
+   },
+   {
+    "code": "AAL-BRUNI-1002-34",
+    "title": "1002-34"
+   },
+   {
+    "code": "AAL-BRUNI-1002-35",
+    "title": "1002-35"
+   },
+   {
+    "code": "AAL-BRUNI-1002-36",
+    "title": "1002-36"
+   },
+   {
+    "code": "AAL-BRUNI-1002-37",
+    "title": "1002-37"
+   },
+   {
+    "code": "AAL-BRUNI-1002-38",
+    "title": "1002-38"
+   },
+   {
+    "code": "AAL-BRUNI-1002-39",
+    "title": "1002-39"
+   },
+   {
+    "code": "AAL-BRUNI-1002-40",
+    "title": "1002-40"
+   },
+   {
+    "code": "AAL-BRUNI-1002-41",
+    "title": "1002-41"
+   },
+   {
+    "code": "AAL-BRUNI-1002-42",
+    "title": "1002-42"
+   },
+   {
+    "code": "AAL-BRUNI-1002-43",
+    "title": "1002-43"
+   },
+   {
+    "code": "AAL-BRUNI-1002-44",
+    "title": "1002-44"
+   },
+   {
+    "code": "AAL-BRUNI-1002-45",
+    "title": "1002-45"
+   },
+   {
+    "code": "AAL-BRUNI-1002-46",
+    "title": "1002-46"
+   },
+   {
+    "code": "AAL-BRUNI-1003-1",
+    "title": "1003-1"
+   },
+   {
+    "code": "AAL-BRUNI-1003-2",
+    "title": "1003-2"
+   },
+   {
+    "code": "AAL-BRUNI-1003-3",
+    "title": "1003-3"
+   },
+   {
+    "code": "AAL-BRUNI-1003-4",
+    "title": "1003-4"
+   },
+   {
+    "code": "AAL-BRUNI-1003-5",
+    "title": "1003-5"
+   },
+   {
+    "code": "AAL-BRUNI-1003-6",
+    "title": "1003-6"
+   },
+   {
+    "code": "AAL-BRUNI-1003-7",
+    "title": "1003-7"
+   },
+   {
+    "code": "AAL-BRUNI-1003-8",
+    "title": "1003-8"
+   },
+   {
+    "code": "AAL-BRUNI-1003-9",
+    "title": "1003-9"
+   },
+   {
+    "code": "AAL-BRUNI-1003-10",
+    "title": "1003-10"
+   },
+   {
+    "code": "AAL-BRUNI-1003-11",
+    "title": "1003-11"
+   },
+   {
+    "code": "AAL-BRUNI-1003-12",
+    "title": "1003-12"
+   },
+   {
+    "code": "AAL-BRUNI-1003-13",
+    "title": "1003-13"
+   },
+   {
+    "code": "AAL-BRUNI-1003-14",
+    "title": "1003-14"
+   },
+   {
+    "code": "AAL-BRUNI-1004-1",
+    "title": "1004-1"
+   },
+   {
+    "code": "AAL-BRUNI-1004-2",
+    "title": "1004-2"
+   },
+   {
+    "code": "AAL-BRUNI-1004-3",
+    "title": "1004-3"
+   },
+   {
+    "code": "AAL-BRUNI-1004-4",
+    "title": "1004-4"
+   },
+   {
+    "code": "AAL-BRUNI-1004-5",
+    "title": "1004-5"
+   },
+   {
+    "code": "AAL-BRUNI-1004-6",
+    "title": "1004-6"
+   },
+   {
+    "code": "AAL-BRUNI-1004-7",
+    "title": "1004-7"
+   },
+   {
+    "code": "AAL-BRUNI-1004-8",
+    "title": "1004-8"
+   },
+   {
+    "code": "AAL-BRUNI-1004-9",
+    "title": "1004-9"
+   },
+   {
+    "code": "AAL-BRUNI-1004-10",
+    "title": "1004-10"
+   },
+   {
+    "code": "AAL-BRUNI-1004-11",
+    "title": "1004-11"
+   },
+   {
+    "code": "AAL-BRUNI-1004-12",
+    "title": "1004-12"
+   },
+   {
+    "code": "AAL-BRUNI-1004-13",
+    "title": "1004-13"
+   },
+   {
+    "code": "AAL-BRUNI-1004-14",
+    "title": "1004-14"
+   },
+   {
+    "code": "AAL-BRUNI-1004-15",
+    "title": "1004-15"
+   },
+   {
+    "code": "AAL-BRUNI-1004-16",
+    "title": "1004-16"
+   },
+   {
+    "code": "AAL-BRUNI-1004-17",
+    "title": "1004-17"
+   },
+   {
+    "code": "AAL-BRUNI-1005-1",
+    "title": "1005-1"
+   },
+   {
+    "code": "AAL-BRUNI-1005-2",
+    "title": "1005-2"
+   },
+   {
+    "code": "AAL-BRUNI-1005-3",
+    "title": "1005-3"
+   },
+   {
+    "code": "AAL-BRUNI-1005-4",
+    "title": "1005-4"
+   },
+   {
+    "code": "AAL-BRUNI-1005-5",
+    "title": "1005-5"
+   },
+   {
+    "code": "AAL-BRUNI-1005-6",
+    "title": "1005-6"
+   },
+   {
+    "code": "AAL-BRUNI-1005-7",
+    "title": "1005-7"
+   },
+   {
+    "code": "AAL-BRUNI-1005-8",
+    "title": "1005-8"
+   },
+   {
+    "code": "AAL-BRUNI-1005-9",
+    "title": "1005-9"
+   },
+   {
+    "code": "AAL-BRUNI-1005-10",
+    "title": "1005-10"
+   },
+   {
+    "code": "AAL-BRUNI-1005-11",
+    "title": "1005-11"
+   },
+   {
+    "code": "AAL-BRUNI-1005-12",
+    "title": "1005-12"
+   },
+   {
+    "code": "AAL-BRUNI-1005-13",
+    "title": "1005-13"
+   },
+   {
+    "code": "AAL-BRUNI-1005-14",
+    "title": "1005-14"
+   },
+   {
+    "code": "AAL-BRUNI-1005-15",
+    "title": "1005-15"
+   },
+   {
+    "code": "AAL-BRUNI-1005-16",
+    "title": "1005-16"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "AAL-BRUNI-1002-19"
+ },
+ {
+  "slug": "four-seasons",
+  "name": "Four Seasons",
+  "url": "",
+  "about": "Растительные мотивы и геометрия в пастельных тонах.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Раппорт",
+    "53 см"
+   ],
+   [
+    "Влагостойкость",
+    "Водостойкие"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "AAL-FOUR-SEASONS-1601-1",
+    "title": "1601-1"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1601-2",
+    "title": "1601-2"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1601-3",
+    "title": "1601-3"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1601-4",
+    "title": "1601-4"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1601-5",
+    "title": "1601-5"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1601-6",
+    "title": "1601-6"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1601-7",
+    "title": "1601-7"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1601-8",
+    "title": "1601-8"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1602-1",
+    "title": "1602-1"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1602-2",
+    "title": "1602-2"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1602-3",
+    "title": "1602-3"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1602-4",
+    "title": "1602-4"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1602-5",
+    "title": "1602-5"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1602-6",
+    "title": "1602-6"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1602-7",
+    "title": "1602-7"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1602-8",
+    "title": "1602-8"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1602-9",
+    "title": "1602-9"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1603-1",
+    "title": "1603-1"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1603-2",
+    "title": "1603-2"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1603-3",
+    "title": "1603-3"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1603-4",
+    "title": "1603-4"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1603-5",
+    "title": "1603-5"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1603-6",
+    "title": "1603-6"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1603-7",
+    "title": "1603-7"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1603-8",
+    "title": "1603-8"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1604-1",
+    "title": "1604-1"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1604-2",
+    "title": "1604-2"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1604-3",
+    "title": "1604-3"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1604-4",
+    "title": "1604-4"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1604-5",
+    "title": "1604-5"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1604-6",
+    "title": "1604-6"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1604-7",
+    "title": "1604-7"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1605-1",
+    "title": "1605-1"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1605-2",
+    "title": "1605-2"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1605-3",
+    "title": "1605-3"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1605-4",
+    "title": "1605-4"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1605-5",
+    "title": "1605-5"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1605-6",
+    "title": "1605-6"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1605-7",
+    "title": "1605-7"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1606-1",
+    "title": "1606-1"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1606-2",
+    "title": "1606-2"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1606-3",
+    "title": "1606-3"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1606-4",
+    "title": "1606-4"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1606-5",
+    "title": "1606-5"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1606-6",
+    "title": "1606-6"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1606-7",
+    "title": "1606-7"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1606-8",
+    "title": "1606-8"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1607-1",
+    "title": "1607-1"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1607-2",
+    "title": "1607-2"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1607-3",
+    "title": "1607-3"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1607-4",
+    "title": "1607-4"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1607-5",
+    "title": "1607-5"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1607-6",
+    "title": "1607-6"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1607-7",
+    "title": "1607-7"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-1",
+    "title": "1608-1"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-2",
+    "title": "1608-2"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-3",
+    "title": "1608-3"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-4",
+    "title": "1608-4"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-5",
+    "title": "1608-5"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-6",
+    "title": "1608-6"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-7",
+    "title": "1608-7"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-8",
+    "title": "1608-8"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-9",
+    "title": "1608-9"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-10",
+    "title": "1608-10"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-11",
+    "title": "1608-11"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-12",
+    "title": "1608-12"
+   },
+   {
+    "code": "AAL-FOUR-SEASONS-1608-13",
+    "title": "1608-13"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "AAL-FOUR-SEASONS-1601-8"
+ },
+ {
+  "slug": "giorgio",
+  "name": "Giorgio",
+  "url": "",
+  "about": "Объёмные узоры с эффектом вышивки.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Плотность",
+    "325 г/м²"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "AAL-GIORGIO-1001-1",
+    "title": "1001-1"
+   },
+   {
+    "code": "AAL-GIORGIO-1001-2",
+    "title": "1001-2"
+   },
+   {
+    "code": "AAL-GIORGIO-1001-3",
+    "title": "1001-3"
+   },
+   {
+    "code": "AAL-GIORGIO-1001-4",
+    "title": "1001-4"
+   },
+   {
+    "code": "AAL-GIORGIO-1001-5",
+    "title": "1001-5"
+   },
+   {
+    "code": "AAL-GIORGIO-1001-6",
+    "title": "1001-6"
+   },
+   {
+    "code": "AAL-GIORGIO-1001-7",
+    "title": "1001-7"
+   },
+   {
+    "code": "AAL-GIORGIO-1001-8",
+    "title": "1001-8"
+   },
+   {
+    "code": "AAL-GIORGIO-1001-9",
+    "title": "1001-9"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-1",
+    "title": "1002-1"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-2",
+    "title": "1002-2"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-3",
+    "title": "1002-3"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-4",
+    "title": "1002-4"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-5",
+    "title": "1002-5"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-6",
+    "title": "1002-6"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-7",
+    "title": "1002-7"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-8",
+    "title": "1002-8"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-9",
+    "title": "1002-9"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-10",
+    "title": "1002-10"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-11",
+    "title": "1002-11"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-12",
+    "title": "1002-12"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-13",
+    "title": "1002-13"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-14",
+    "title": "1002-14"
+   },
+   {
+    "code": "AAL-GIORGIO-1002-15",
+    "title": "1002-15"
+   },
+   {
+    "code": "AAL-GIORGIO-1003-1",
+    "title": "1003-1"
+   },
+   {
+    "code": "AAL-GIORGIO-1003-2",
+    "title": "1003-2"
+   },
+   {
+    "code": "AAL-GIORGIO-1003-3",
+    "title": "1003-3"
+   },
+   {
+    "code": "AAL-GIORGIO-1003-4",
+    "title": "1003-4"
+   },
+   {
+    "code": "AAL-GIORGIO-1003-5",
+    "title": "1003-5"
+   },
+   {
+    "code": "AAL-GIORGIO-1003-6",
+    "title": "1003-6"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-1",
+    "title": "1004-1"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-2",
+    "title": "1004-2"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-3",
+    "title": "1004-3"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-4",
+    "title": "1004-4"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-5",
+    "title": "1004-5"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-6",
+    "title": "1004-6"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-7",
+    "title": "1004-7"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-8",
+    "title": "1004-8"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-9",
+    "title": "1004-9"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-10",
+    "title": "1004-10"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-11",
+    "title": "1004-11"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-12",
+    "title": "1004-12"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-13",
+    "title": "1004-13"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-14",
+    "title": "1004-14"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-15",
+    "title": "1004-15"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-16",
+    "title": "1004-16"
+   },
+   {
+    "code": "AAL-GIORGIO-1004-17",
+    "title": "1004-17"
+   },
+   {
+    "code": "AAL-GIORGIO-1005-1",
+    "title": "1005-1"
+   },
+   {
+    "code": "AAL-GIORGIO-1005-2",
+    "title": "1005-2"
+   },
+   {
+    "code": "AAL-GIORGIO-1005-3",
+    "title": "1005-3"
+   },
+   {
+    "code": "AAL-GIORGIO-1005-4",
+    "title": "1005-4"
+   },
+   {
+    "code": "AAL-GIORGIO-1005-5",
+    "title": "1005-5"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-1",
+    "title": "1006-1"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-2",
+    "title": "1006-2"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-3",
+    "title": "1006-3"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-4",
+    "title": "1006-4"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-5",
+    "title": "1006-5"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-6",
+    "title": "1006-6"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-7",
+    "title": "1006-7"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-8",
+    "title": "1006-8"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-9",
+    "title": "1006-9"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-10",
+    "title": "1006-10"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-11",
+    "title": "1006-11"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-12",
+    "title": "1006-12"
+   },
+   {
+    "code": "AAL-GIORGIO-1006-13",
+    "title": "1006-13"
+   },
+   {
+    "code": "AAL-GIORGIO-1007-1",
+    "title": "1007-1"
+   },
+   {
+    "code": "AAL-GIORGIO-1007-2",
+    "title": "1007-2"
+   },
+   {
+    "code": "AAL-GIORGIO-1007-3",
+    "title": "1007-3"
+   },
+   {
+    "code": "AAL-GIORGIO-1007-4",
+    "title": "1007-4"
+   },
+   {
+    "code": "AAL-GIORGIO-1008-1",
+    "title": "1008-1"
+   },
+   {
+    "code": "AAL-GIORGIO-1008-2",
+    "title": "1008-2"
+   },
+   {
+    "code": "AAL-GIORGIO-1008-3",
+    "title": "1008-3"
+   },
+   {
+    "code": "AAL-GIORGIO-1008-4",
+    "title": "1008-4"
+   },
+   {
+    "code": "AAL-GIORGIO-1008-5",
+    "title": "1008-5"
+   },
+   {
+    "code": "AAL-GIORGIO-1008-6",
+    "title": "1008-6"
+   },
+   {
+    "code": "AAL-GIORGIO-1008-7",
+    "title": "1008-7"
+   },
+   {
+    "code": "AAL-GIORGIO-1008-8",
+    "title": "1008-8"
+   },
+   {
+    "code": "AAL-GIORGIO-1008-9",
+    "title": "1008-9"
+   },
+   {
+    "code": "AAL-GIORGIO-1008-10",
+    "title": "1008-10"
+   },
+   {
+    "code": "AAL-GIORGIO-1008-11",
+    "title": "1008-11"
+   },
+   {
+    "code": "AAL-GIORGIO-1009-1",
+    "title": "1009-1"
+   },
+   {
+    "code": "AAL-GIORGIO-1009-2",
+    "title": "1009-2"
+   },
+   {
+    "code": "AAL-GIORGIO-1009-3",
+    "title": "1009-3"
+   },
+   {
+    "code": "AAL-GIORGIO-1009-4",
+    "title": "1009-4"
+   },
+   {
+    "code": "AAL-GIORGIO-1009-5",
+    "title": "1009-5"
+   },
+   {
+    "code": "AAL-GIORGIO-1009-6",
+    "title": "1009-6"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-1",
+    "title": "1010-1"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-2",
+    "title": "1010-2"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-3",
+    "title": "1010-3"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-4",
+    "title": "1010-4"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-5",
+    "title": "1010-5"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-6",
+    "title": "1010-6"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-7",
+    "title": "1010-7"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-8",
+    "title": "1010-8"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-9",
+    "title": "1010-9"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-10",
+    "title": "1010-10"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-11",
+    "title": "1010-11"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-12",
+    "title": "1010-12"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-13",
+    "title": "1010-13"
+   },
+   {
+    "code": "AAL-GIORGIO-1010-14",
+    "title": "1010-14"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "AAL-GIORGIO-1005-3"
+ },
+ {
+  "slug": "rebecca",
+  "name": "Rebecca",
+  "url": "",
+  "about": "Природные фактуры, цветы и изящные бабочки.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "AAL-REBECCA-15001-1",
+    "title": "15001-1"
+   },
+   {
+    "code": "AAL-REBECCA-15001-2",
+    "title": "15001-2"
+   },
+   {
+    "code": "AAL-REBECCA-15001-3",
+    "title": "15001-3"
+   },
+   {
+    "code": "AAL-REBECCA-15001-4",
+    "title": "15001-4"
+   },
+   {
+    "code": "AAL-REBECCA-15001-5",
+    "title": "15001-5"
+   },
+   {
+    "code": "AAL-REBECCA-15001-6",
+    "title": "15001-6"
+   },
+   {
+    "code": "AAL-REBECCA-15001-7",
+    "title": "15001-7"
+   },
+   {
+    "code": "AAL-REBECCA-15001-8",
+    "title": "15001-8"
+   },
+   {
+    "code": "AAL-REBECCA-15001-9",
+    "title": "15001-9"
+   },
+   {
+    "code": "AAL-REBECCA-15001-10",
+    "title": "15001-10"
+   },
+   {
+    "code": "AAL-REBECCA-15002-1",
+    "title": "15002-1"
+   },
+   {
+    "code": "AAL-REBECCA-15002-2",
+    "title": "15002-2"
+   },
+   {
+    "code": "AAL-REBECCA-15002-3",
+    "title": "15002-3"
+   },
+   {
+    "code": "AAL-REBECCA-15002-4",
+    "title": "15002-4"
+   },
+   {
+    "code": "AAL-REBECCA-15002-5",
+    "title": "15002-5"
+   },
+   {
+    "code": "AAL-REBECCA-15002-6",
+    "title": "15002-6"
+   },
+   {
+    "code": "AAL-REBECCA-15002-7",
+    "title": "15002-7"
+   },
+   {
+    "code": "AAL-REBECCA-15002-8",
+    "title": "15002-8"
+   },
+   {
+    "code": "AAL-REBECCA-15003-1",
+    "title": "15003-1"
+   },
+   {
+    "code": "AAL-REBECCA-15003-2",
+    "title": "15003-2"
+   },
+   {
+    "code": "AAL-REBECCA-15003-3",
+    "title": "15003-3"
+   },
+   {
+    "code": "AAL-REBECCA-15003-4",
+    "title": "15003-4"
+   },
+   {
+    "code": "AAL-REBECCA-15003-5",
+    "title": "15003-5"
+   },
+   {
+    "code": "AAL-REBECCA-15003-6",
+    "title": "15003-6"
+   },
+   {
+    "code": "AAL-REBECCA-15003-7",
+    "title": "15003-7"
+   },
+   {
+    "code": "AAL-REBECCA-15003-8",
+    "title": "15003-8"
+   },
+   {
+    "code": "AAL-REBECCA-15003-9",
+    "title": "15003-9"
+   },
+   {
+    "code": "AAL-REBECCA-15003-10",
+    "title": "15003-10"
+   },
+   {
+    "code": "AAL-REBECCA-15004-1",
+    "title": "15004-1"
+   },
+   {
+    "code": "AAL-REBECCA-15004-2",
+    "title": "15004-2"
+   },
+   {
+    "code": "AAL-REBECCA-15004-3",
+    "title": "15004-3"
+   },
+   {
+    "code": "AAL-REBECCA-15004-4",
+    "title": "15004-4"
+   },
+   {
+    "code": "AAL-REBECCA-15004-5",
+    "title": "15004-5"
+   },
+   {
+    "code": "AAL-REBECCA-15004-6",
+    "title": "15004-6"
+   },
+   {
+    "code": "AAL-REBECCA-15005-1",
+    "title": "15005-1"
+   },
+   {
+    "code": "AAL-REBECCA-15005-2",
+    "title": "15005-2"
+   },
+   {
+    "code": "AAL-REBECCA-15005-3",
+    "title": "15005-3"
+   },
+   {
+    "code": "AAL-REBECCA-15005-4",
+    "title": "15005-4"
+   },
+   {
+    "code": "AAL-REBECCA-15005-5",
+    "title": "15005-5"
+   },
+   {
+    "code": "AAL-REBECCA-15005-6",
+    "title": "15005-6"
+   },
+   {
+    "code": "AAL-REBECCA-15005-7",
+    "title": "15005-7"
+   },
+   {
+    "code": "AAL-REBECCA-15005-8",
+    "title": "15005-8"
+   },
+   {
+    "code": "AAL-REBECCA-15006-1",
+    "title": "15006-1"
+   },
+   {
+    "code": "AAL-REBECCA-15006-2",
+    "title": "15006-2"
+   },
+   {
+    "code": "AAL-REBECCA-15006-3",
+    "title": "15006-3"
+   },
+   {
+    "code": "AAL-REBECCA-15006-4",
+    "title": "15006-4"
+   },
+   {
+    "code": "AAL-REBECCA-15006-5",
+    "title": "15006-5"
+   },
+   {
+    "code": "AAL-REBECCA-15006-6",
+    "title": "15006-6"
+   },
+   {
+    "code": "AAL-REBECCA-15006-7",
+    "title": "15006-7"
+   },
+   {
+    "code": "AAL-REBECCA-15006-8",
+    "title": "15006-8"
+   },
+   {
+    "code": "AAL-REBECCA-15006-9",
+    "title": "15006-9"
+   },
+   {
+    "code": "AAL-REBECCA-15007-1",
+    "title": "15007-1"
+   },
+   {
+    "code": "AAL-REBECCA-15007-2",
+    "title": "15007-2"
+   },
+   {
+    "code": "AAL-REBECCA-15007-3",
+    "title": "15007-3"
+   },
+   {
+    "code": "AAL-REBECCA-15007-4",
+    "title": "15007-4"
+   },
+   {
+    "code": "AAL-REBECCA-15007-5",
+    "title": "15007-5"
+   },
+   {
+    "code": "AAL-REBECCA-15007-6",
+    "title": "15007-6"
+   },
+   {
+    "code": "AAL-REBECCA-15007-7",
+    "title": "15007-7"
+   },
+   {
+    "code": "AAL-REBECCA-15007-8",
+    "title": "15007-8"
+   },
+   {
+    "code": "AAL-REBECCA-15007-9",
+    "title": "15007-9"
+   },
+   {
+    "code": "AAL-REBECCA-15007-10",
+    "title": "15007-10"
+   },
+   {
+    "code": "AAL-REBECCA-15007-11",
+    "title": "15007-11"
+   },
+   {
+    "code": "AAL-REBECCA-15007-12",
+    "title": "15007-12"
+   },
+   {
+    "code": "AAL-REBECCA-15007-13",
+    "title": "15007-13"
+   },
+   {
+    "code": "AAL-REBECCA-15007-14",
+    "title": "15007-14"
+   },
+   {
+    "code": "AAL-REBECCA-15007-15",
+    "title": "15007-15"
+   },
+   {
+    "code": "AAL-REBECCA-15007-16",
+    "title": "15007-16"
+   },
+   {
+    "code": "AAL-REBECCA-15007-17",
+    "title": "15007-17"
+   },
+   {
+    "code": "AAL-REBECCA-15007-18",
+    "title": "15007-18"
+   },
+   {
+    "code": "AAL-REBECCA-15007-19",
+    "title": "15007-19"
+   },
+   {
+    "code": "AAL-REBECCA-15008-1",
+    "title": "15008-1"
+   },
+   {
+    "code": "AAL-REBECCA-15008-2",
+    "title": "15008-2"
+   },
+   {
+    "code": "AAL-REBECCA-15008-3",
+    "title": "15008-3"
+   },
+   {
+    "code": "AAL-REBECCA-15008-4",
+    "title": "15008-4"
+   },
+   {
+    "code": "AAL-REBECCA-15008-5",
+    "title": "15008-5"
+   },
+   {
+    "code": "AAL-REBECCA-15008-6",
+    "title": "15008-6"
+   },
+   {
+    "code": "AAL-REBECCA-15008-7",
+    "title": "15008-7"
+   },
+   {
+    "code": "AAL-REBECCA-15008-8",
+    "title": "15008-8"
+   },
+   {
+    "code": "AAL-REBECCA-15008-9",
+    "title": "15008-9"
+   },
+   {
+    "code": "AAL-REBECCA-15009-1",
+    "title": "15009-1"
+   },
+   {
+    "code": "AAL-REBECCA-15009-2",
+    "title": "15009-2"
+   },
+   {
+    "code": "AAL-REBECCA-15009-3",
+    "title": "15009-3"
+   },
+   {
+    "code": "AAL-REBECCA-15009-4",
+    "title": "15009-4"
+   },
+   {
+    "code": "AAL-REBECCA-15009-6",
+    "title": "15009-6"
+   },
+   {
+    "code": "AAL-REBECCA-15009-7",
+    "title": "15009-7"
+   },
+   {
+    "code": "AAL-REBECCA-15009-8",
+    "title": "15009-8"
+   },
+   {
+    "code": "AAL-REBECCA-15009-9",
+    "title": "15009-9"
+   },
+   {
+    "code": "AAL-REBECCA-15009-10",
+    "title": "15009-10"
+   },
+   {
+    "code": "AAL-REBECCA-15010-1",
+    "title": "15010-1"
+   },
+   {
+    "code": "AAL-REBECCA-15010-2",
+    "title": "15010-2"
+   },
+   {
+    "code": "AAL-REBECCA-15010-3",
+    "title": "15010-3"
+   },
+   {
+    "code": "AAL-REBECCA-15010-4",
+    "title": "15010-4"
+   },
+   {
+    "code": "AAL-REBECCA-15010-5",
+    "title": "15010-5"
+   },
+   {
+    "code": "AAL-REBECCA-15010-6",
+    "title": "15010-6"
+   },
+   {
+    "code": "AAL-REBECCA-15010-7",
+    "title": "15010-7"
+   },
+   {
+    "code": "AAL-REBECCA-15010-8",
+    "title": "15010-8"
+   },
+   {
+    "code": "AAL-REBECCA-15010-9",
+    "title": "15010-9"
+   },
+   {
+    "code": "AAL-REBECCA-15010-10",
+    "title": "15010-10"
+   },
+   {
+    "code": "AAL-REBECCA-15010-11",
+    "title": "15010-11"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "AAL-REBECCA-15008-9"
+ },
+ {
+  "slug": "rossa",
+  "name": "Rossa",
+  "url": "",
+  "about": "Нежные оттенки, цветочные мотивы и геометрия.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "AAL-ROSSA-15011-1",
+    "title": "15011-1"
+   },
+   {
+    "code": "AAL-ROSSA-15011-2",
+    "title": "15011-2"
+   },
+   {
+    "code": "AAL-ROSSA-15011-3",
+    "title": "15011-3"
+   },
+   {
+    "code": "AAL-ROSSA-15011-4",
+    "title": "15011-4"
+   },
+   {
+    "code": "AAL-ROSSA-15012-1",
+    "title": "15012-1"
+   },
+   {
+    "code": "AAL-ROSSA-15012-2",
+    "title": "15012-2"
+   },
+   {
+    "code": "AAL-ROSSA-15012-3",
+    "title": "15012-3"
+   },
+   {
+    "code": "AAL-ROSSA-15013-1",
+    "title": "15013-1"
+   },
+   {
+    "code": "AAL-ROSSA-15013-2",
+    "title": "15013-2"
+   },
+   {
+    "code": "AAL-ROSSA-15013-3",
+    "title": "15013-3"
+   },
+   {
+    "code": "AAL-ROSSA-15013-4",
+    "title": "15013-4"
+   },
+   {
+    "code": "AAL-ROSSA-15013-5",
+    "title": "15013-5"
+   },
+   {
+    "code": "AAL-ROSSA-15013-6",
+    "title": "15013-6"
+   },
+   {
+    "code": "AAL-ROSSA-15013-7",
+    "title": "15013-7"
+   },
+   {
+    "code": "AAL-ROSSA-15013-8",
+    "title": "15013-8"
+   },
+   {
+    "code": "AAL-ROSSA-15013-9",
+    "title": "15013-9"
+   },
+   {
+    "code": "AAL-ROSSA-15014-1",
+    "title": "15014-1"
+   },
+   {
+    "code": "AAL-ROSSA-15014-2",
+    "title": "15014-2"
+   },
+   {
+    "code": "AAL-ROSSA-15014-3",
+    "title": "15014-3"
+   },
+   {
+    "code": "AAL-ROSSA-15014-4",
+    "title": "15014-4"
+   },
+   {
+    "code": "AAL-ROSSA-15014-5",
+    "title": "15014-5"
+   },
+   {
+    "code": "AAL-ROSSA-15014-6",
+    "title": "15014-6"
+   },
+   {
+    "code": "AAL-ROSSA-15014-7",
+    "title": "15014-7"
+   },
+   {
+    "code": "AAL-ROSSA-15014-8",
+    "title": "15014-8"
+   },
+   {
+    "code": "AAL-ROSSA-15014-9",
+    "title": "15014-9"
+   },
+   {
+    "code": "AAL-ROSSA-15014-10",
+    "title": "15014-10"
+   },
+   {
+    "code": "AAL-ROSSA-15014-11",
+    "title": "15014-11"
+   },
+   {
+    "code": "AAL-ROSSA-15015-1",
+    "title": "15015-1"
+   },
+   {
+    "code": "AAL-ROSSA-15015-2",
+    "title": "15015-2"
+   },
+   {
+    "code": "AAL-ROSSA-15015-3",
+    "title": "15015-3"
+   },
+   {
+    "code": "AAL-ROSSA-15015-4",
+    "title": "15015-4"
+   },
+   {
+    "code": "AAL-ROSSA-15015-5",
+    "title": "15015-5"
+   },
+   {
+    "code": "AAL-ROSSA-15015-6",
+    "title": "15015-6"
+   },
+   {
+    "code": "AAL-ROSSA-15015-7",
+    "title": "15015-7"
+   },
+   {
+    "code": "AAL-ROSSA-15015-8",
+    "title": "15015-8"
+   },
+   {
+    "code": "AAL-ROSSA-15016-1",
+    "title": "15016-1"
+   },
+   {
+    "code": "AAL-ROSSA-15016-2",
+    "title": "15016-2"
+   },
+   {
+    "code": "AAL-ROSSA-15016-3",
+    "title": "15016-3"
+   },
+   {
+    "code": "AAL-ROSSA-15016-4",
+    "title": "15016-4"
+   },
+   {
+    "code": "AAL-ROSSA-15016-5",
+    "title": "15016-5"
+   },
+   {
+    "code": "AAL-ROSSA-15016-6",
+    "title": "15016-6"
+   },
+   {
+    "code": "AAL-ROSSA-15016-7",
+    "title": "15016-7"
+   },
+   {
+    "code": "AAL-ROSSA-15016-8",
+    "title": "15016-8"
+   },
+   {
+    "code": "AAL-ROSSA-15016-9",
+    "title": "15016-9"
+   },
+   {
+    "code": "AAL-ROSSA-15016-10",
+    "title": "15016-10"
+   },
+   {
+    "code": "AAL-ROSSA-15016-11",
+    "title": "15016-11"
+   },
+   {
+    "code": "AAL-ROSSA-15016-12",
+    "title": "15016-12"
+   },
+   {
+    "code": "AAL-ROSSA-15016-13",
+    "title": "15016-13"
+   },
+   {
+    "code": "AAL-ROSSA-15016-15",
+    "title": "15016-15"
+   },
+   {
+    "code": "AAL-ROSSA-15017-1",
+    "title": "15017-1"
+   },
+   {
+    "code": "AAL-ROSSA-15017-2",
+    "title": "15017-2"
+   },
+   {
+    "code": "AAL-ROSSA-15017-3",
+    "title": "15017-3"
+   },
+   {
+    "code": "AAL-ROSSA-15017-4",
+    "title": "15017-4"
+   },
+   {
+    "code": "AAL-ROSSA-15017-5",
+    "title": "15017-5"
+   },
+   {
+    "code": "AAL-ROSSA-15017-6",
+    "title": "15017-6"
+   },
+   {
+    "code": "AAL-ROSSA-15017-7",
+    "title": "15017-7"
+   },
+   {
+    "code": "AAL-ROSSA-15017-8",
+    "title": "15017-8"
+   },
+   {
+    "code": "AAL-ROSSA-15017-9",
+    "title": "15017-9"
+   },
+   {
+    "code": "AAL-ROSSA-15018-1",
+    "title": "15018-1"
+   },
+   {
+    "code": "AAL-ROSSA-15018-2",
+    "title": "15018-2"
+   },
+   {
+    "code": "AAL-ROSSA-15018-3",
+    "title": "15018-3"
+   },
+   {
+    "code": "AAL-ROSSA-15018-4",
+    "title": "15018-4"
+   },
+   {
+    "code": "AAL-ROSSA-15018-5",
+    "title": "15018-5"
+   },
+   {
+    "code": "AAL-ROSSA-15018-6",
+    "title": "15018-6"
+   },
+   {
+    "code": "AAL-ROSSA-15018-7",
+    "title": "15018-7"
+   },
+   {
+    "code": "AAL-ROSSA-15018-8",
+    "title": "15018-8"
+   },
+   {
+    "code": "AAL-ROSSA-15018-9",
+    "title": "15018-9"
+   },
+   {
+    "code": "AAL-ROSSA-15019-1",
+    "title": "15019-1"
+   },
+   {
+    "code": "AAL-ROSSA-15019-2",
+    "title": "15019-2"
+   },
+   {
+    "code": "AAL-ROSSA-15019-3",
+    "title": "15019-3"
+   },
+   {
+    "code": "AAL-ROSSA-15019-4",
+    "title": "15019-4"
+   },
+   {
+    "code": "AAL-ROSSA-15019-5",
+    "title": "15019-5"
+   },
+   {
+    "code": "AAL-ROSSA-15019-6",
+    "title": "15019-6"
+   },
+   {
+    "code": "AAL-ROSSA-15019-7",
+    "title": "15019-7"
+   },
+   {
+    "code": "AAL-ROSSA-15019-8",
+    "title": "15019-8"
+   },
+   {
+    "code": "AAL-ROSSA-15019-9",
+    "title": "15019-9"
+   },
+   {
+    "code": "AAL-ROSSA-15019-10",
+    "title": "15019-10"
+   },
+   {
+    "code": "AAL-ROSSA-15020-1",
+    "title": "15020-1"
+   },
+   {
+    "code": "AAL-ROSSA-15020-2",
+    "title": "15020-2"
+   },
+   {
+    "code": "AAL-ROSSA-15020-3",
+    "title": "15020-3"
+   },
+   {
+    "code": "AAL-ROSSA-15020-4",
+    "title": "15020-4"
+   },
+   {
+    "code": "AAL-ROSSA-15020-5",
+    "title": "15020-5"
+   },
+   {
+    "code": "AAL-ROSSA-15020-6",
+    "title": "15020-6"
+   },
+   {
+    "code": "AAL-ROSSA-15020-7",
+    "title": "15020-7"
+   },
+   {
+    "code": "AAL-ROSSA-15021-1",
+    "title": "15021-1"
+   },
+   {
+    "code": "AAL-ROSSA-15021-2",
+    "title": "15021-2"
+   },
+   {
+    "code": "AAL-ROSSA-15021-3",
+    "title": "15021-3"
+   },
+   {
+    "code": "AAL-ROSSA-15021-4",
+    "title": "15021-4"
+   },
+   {
+    "code": "AAL-ROSSA-15021-5",
+    "title": "15021-5"
+   },
+   {
+    "code": "AAL-ROSSA-15021-6",
+    "title": "15021-6"
+   },
+   {
+    "code": "AAL-ROSSA-15021-7",
+    "title": "15021-7"
+   },
+   {
+    "code": "AAL-ROSSA-15021-8",
+    "title": "15021-8"
+   },
+   {
+    "code": "AAL-ROSSA-15021-9",
+    "title": "15021-9"
+   },
+   {
+    "code": "AAL-ROSSA-15021-10",
+    "title": "15021-10"
+   },
+   {
+    "code": "AAL-ROSSA-15021-11",
+    "title": "15021-11"
+   },
+   {
+    "code": "AAL-ROSSA-15021-13",
+    "title": "15021-13"
+   },
+   {
+    "code": "AAL-ROSSA-15021-14",
+    "title": "15021-14"
+   },
+   {
+    "code": "AAL-ROSSA-15022-1",
+    "title": "15022-1"
+   },
+   {
+    "code": "AAL-ROSSA-15022-2",
+    "title": "15022-2"
+   },
+   {
+    "code": "AAL-ROSSA-15022-3",
+    "title": "15022-3"
+   },
+   {
+    "code": "AAL-ROSSA-15022-4",
+    "title": "15022-4"
+   },
+   {
+    "code": "AAL-ROSSA-15022-5",
+    "title": "15022-5"
+   },
+   {
+    "code": "AAL-ROSSA-15022-6",
+    "title": "15022-6"
+   },
+   {
+    "code": "AAL-ROSSA-15022-7",
+    "title": "15022-7"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "AAL-ROSSA-15022-7"
+ }
+]

@@ -9,6 +9,8 @@
 // root), the packs come out the same, and only the pages, the search data and the texts change. A door photo that is there
 // as a source (web/<factory>/s/<code>.webp and l/<code>.webp) is taken from the source instead, so a new factory's photos can
 // be put in web/ and built in the cloud. A model with a photo in neither stops the build.
+// --media <dir>: where the packs of the factories kept out of the site live (wallpaper: the repository portal-media, next to
+// this one; at in FACTORIES), for --packs; by default ../portal-media beside the --packs folder.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, copyFileSync, rmSync, realpathSync } from "node:fs";
 import { join, resolve, sep, relative, isAbsolute } from "node:path";
 const root = process.argv[2];
@@ -16,7 +18,9 @@ const R = (p) => readFileSync(join(root, p), "utf8");
 const flag = process.argv.indexOf("--packs");
 const PACKS = flag > 0 ? process.argv[flag + 1] : null;
 if (flag > 0 && !PACKS) throw new Error("--packs: name the folder with the built packs, the repository root: --packs .");
-const OUT = (process.argv[3] && process.argv[3] !== "--packs" ? process.argv[3] : null) || join(root, "site31");
+const OUT = (process.argv[3] && !process.argv[3].startsWith("--") ? process.argv[3] : null) || join(root, "site31");
+const mflag = process.argv.indexOf("--media");
+const MEDIA = mflag > 0 ? process.argv[mflag + 1] : PACKS && existsSync(join(PACKS, "..", "portal-media")) ? join(PACKS, "..", "portal-media") : null;
 // the out dir is deleted whole first: never the project, a dir above it, one of its source dirs or a dir inside one,
 // nor any dir that holds sources or git (the door photos in web/ exist only on the owner's computer)
 const real = (p) => { const r = resolve(p); let x; try { x = realpathSync.native(r); } catch (e) { x = r; } return process.platform === "win32" ? x.toLowerCase() : x; };
@@ -31,9 +35,10 @@ if (PACKS) {
   if (!existsSync(join(PACKS, "lord", "covers.json"))) throw new Error("--packs " + PACKS + ": no built packs there (lord/covers.json)");
 }
 const packCache = new Map();
-// a pack already built, {} when there is none
+// a pack already built, {} when there is none; a factory kept out of the site (at) has its packs in --media
 const oldPack = (p) => {
-  if (!packCache.has(p)) packCache.set(p, existsSync(join(PACKS, p)) ? JSON.parse(readFileSync(join(PACKS, p), "utf8")) : {});
+  const base = FACTORIES.some((f) => f.at && f.dir === p.split("/")[0]) ? MEDIA : PACKS;
+  if (!packCache.has(p)) packCache.set(p, base && existsSync(join(base, p)) ? JSON.parse(readFileSync(join(base, p), "utf8")) : {});
   return packCache.get(p);
 };
 if (existsSync(OUT)) rmSync(OUT, { recursive: true });
@@ -193,7 +198,8 @@ const loadFloor = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json"
 });
 // tiles (tools/tiles_data.py from the factories' dealer files): the same as floors, a type and a surface for the filters,
 // the size of the collection's tiles (one for all its plain tiles) for the meterage calculator
-const loadTile = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => ({ slug: c.slug, name: c.name, url: c.url || "",
+// cover: the code of the model on the collection's card (wallpaper: the most patterned design), else the first
+const loadTile = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => ({ slug: c.slug, name: c.name, url: c.url || "", cover: c.cover,
   styles: [], coat: [], about: c.about || "", specs: c.specs || [], f: Object.assign({ kind: c.kind || [], surf: c.surf || [] }, c.size ? { size: c.size } : {}),
   vars: c.models.map((m) => ({ name: m.title, code: m.code })) }));
 // the price list's pictures for the series page: every tile inlined, so the series is one request
@@ -227,6 +233,10 @@ function kitPack(kit, old) {
 // pair: the photos show the door outside and inside side by side (entrance doors), the cards are wide
 // flat: square photos of a floor decor, edge to edge
 // opt: a factory whose data is still being gathered; with no web/<dir>/<dir>.json it is left out, said aloud at build time
+// at: the factory's packs are not beside the pages but at this address (cat.js and the homepage fetch them from there);
+//   wallpaper photos live in the repository portal-media, published next to this one on GitHub Pages, so the site stays under
+//   Pages' 1 GB. build_demo31.py writes such packs to a folder of their own (_build/media), not into the site
+const WALLS = "../portal-media/";
 const FACTORIES = [
   { dir: "lord", brand: "Лорд", tag: "LORD", load: loadLord },
   { dir: "zodchij", brand: "Зодчий", tag: "ZODCHIJ", load: loadZod },
@@ -253,7 +263,12 @@ const FACTORIES = [
   { dir: "newtrend", brand: "NewTrend", tag: "NEWTREND", s: "plitka", flat: true, skip: true, load: loadTile("newtrend"), opt: true },
   { dir: "lcm", brand: "LCM", tag: "LCM", s: "plitka", flat: true, skip: true, load: loadTile("lcm"), opt: true },
   { dir: "almaceramica", brand: "ALMA ceramica", tag: "ALMACERAMICA", s: "plitka", flat: true, skip: true, load: loadTile("almaceramica"), opt: true },
-  { dir: "itaca", brand: "ITACA", tag: "ITACA", s: "plitka", flat: true, skip: true, load: loadTile("itaca"), opt: true }
+  { dir: "itaca", brand: "ITACA", tag: "ITACA", s: "plitka", flat: true, skip: true, load: loadTile("itaca"), opt: true },
+  // обои поставщика «Студия 106» (tools/oboi_data.py): как плитка, f.size — размер рулона («1,06 × 10,05 м») для калькулятора рулонов
+  { dir: "andrearossi", brand: "Andrea Rossi", tag: "ANDREAROSSI", s: "oboi", flat: true, skip: true, load: loadTile("andrearossi"), opt: true, at: WALLS },
+  { dir: "allori", brand: "Alessandro Allori", tag: "ALLORI", s: "oboi", flat: true, skip: true, load: loadTile("allori"), opt: true, at: WALLS },
+  { dir: "bartalucci", brand: "Bernardo Bartalucci", tag: "BARTALUCCI", s: "oboi", flat: true, skip: true, load: loadTile("bartalucci"), opt: true, at: WALLS },
+  { dir: "borzagi", brand: "Roberto Borzagi", tag: "BORZAGI", s: "oboi", flat: true, skip: true, load: loadTile("borzagi"), opt: true, at: WALLS }
 ];
 
 const ITEMS = [];
@@ -278,10 +293,11 @@ for (const fab of FACTORIES) {
     if (!vars.length) continue;
     const f = Object.assign({ style: c.styles }, c.f || {});
     if (c.coat.length) f.coat = c.coat;
-    const item = { s: fab.s || "mezhkomnatnye", brand: fab.brand, name: c.name, code: fab.tag + "-" + slug.toUpperCase(), pack: fab.dir + "/" + slug, cover: 0, url: c.url, f, vars };
+    const item = { s: fab.s || "mezhkomnatnye", brand: fab.brand, name: c.name, code: fab.tag + "-" + slug.toUpperCase(), pack: fab.dir + "/" + slug, cover: Math.max(0, vars.findIndex((v) => v.code === c.cover)), url: c.url, f, vars };
     if (c.any) item.any = 1;
     if (fab.pair) item.pair = 1;
     if (fab.flat) item.flat = 1;
+    if (fab.at) item.at = fab.at;
     const own = ABOUT[item.code];
     if (own) aboutUsed.add(item.code);
     if (own || c.about) item.about = own || c.about;
@@ -378,7 +394,7 @@ const drop = (o) => { for (const k of Object.keys(o)) if (o[k] == null || o[k] =
 W("x1/seek.json", JSON.stringify({ F, chips: {},
   sections: SECTIONS.map((s) => ({ id: s.id, name: s.name, short: s.short, facets: s.facets.map((f) => drop({ id: f.id, label: f.label, opts: f.opts || null })) })),
   // pack: the factory's folder, where the homepage's search finds the collection's cover (lord/covers.json)
-  items: ITEMS.map((i) => drop({ s: i.s, brand: i.brand, name: i.name, code: i.code, pack: i.pack, f: i.f, vars: i.vars.map((v) => ({ name: v.name, code: v.code, fin: v.fin })) })) }));
+  items: ITEMS.map((i) => drop({ s: i.s, brand: i.brand, name: i.name, code: i.code, pack: i.pack, at: i.at, f: i.f, vars: i.vars.map((v) => ({ name: v.name, code: v.code, fin: v.fin })) })) }));
 
 // ---- the homepage: its catalogue menu and the counts on its section cards ----
 const count = (id) => ITEMS.filter((x) => x.s === id).length;

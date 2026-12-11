@@ -1,0 +1,2300 @@
+[
+ {
+  "slug": "abruzzo",
+  "name": "Abruzzo",
+  "url": "",
+  "about": "Элегантная неоклассика и текстильные фактуры.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Флизелин"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Флизелин"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "BBA-ABRUZZO-5104-1",
+    "title": "5104-1"
+   },
+   {
+    "code": "BBA-ABRUZZO-5104-2",
+    "title": "5104-2"
+   },
+   {
+    "code": "BBA-ABRUZZO-5104-3",
+    "title": "5104-3"
+   },
+   {
+    "code": "BBA-ABRUZZO-5104-4",
+    "title": "5104-4"
+   },
+   {
+    "code": "BBA-ABRUZZO-5104-5",
+    "title": "5104-5"
+   },
+   {
+    "code": "BBA-ABRUZZO-5104-6",
+    "title": "5104-6"
+   },
+   {
+    "code": "BBA-ABRUZZO-5105-1",
+    "title": "5105-1"
+   },
+   {
+    "code": "BBA-ABRUZZO-5105-2",
+    "title": "5105-2"
+   },
+   {
+    "code": "BBA-ABRUZZO-5105-3",
+    "title": "5105-3"
+   },
+   {
+    "code": "BBA-ABRUZZO-5105-4",
+    "title": "5105-4"
+   },
+   {
+    "code": "BBA-ABRUZZO-5105-5",
+    "title": "5105-5"
+   },
+   {
+    "code": "BBA-ABRUZZO-5105-6",
+    "title": "5105-6"
+   },
+   {
+    "code": "BBA-ABRUZZO-5106-1",
+    "title": "5106-1"
+   },
+   {
+    "code": "BBA-ABRUZZO-5106-2",
+    "title": "5106-2"
+   },
+   {
+    "code": "BBA-ABRUZZO-5106-3",
+    "title": "5106-3"
+   },
+   {
+    "code": "BBA-ABRUZZO-5106-4",
+    "title": "5106-4"
+   },
+   {
+    "code": "BBA-ABRUZZO-5106-5",
+    "title": "5106-5"
+   },
+   {
+    "code": "BBA-ABRUZZO-5106-6",
+    "title": "5106-6"
+   },
+   {
+    "code": "BBA-ABRUZZO-5106-7",
+    "title": "5106-7"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-1",
+    "title": "5107-1"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-2",
+    "title": "5107-2"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-3",
+    "title": "5107-3"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-4",
+    "title": "5107-4"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-5",
+    "title": "5107-5"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-6",
+    "title": "5107-6"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-7",
+    "title": "5107-7"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-8",
+    "title": "5107-8"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-9",
+    "title": "5107-9"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-10",
+    "title": "5107-10"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-11",
+    "title": "5107-11"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-12",
+    "title": "5107-12"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-13",
+    "title": "5107-13"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-14",
+    "title": "5107-14"
+   },
+   {
+    "code": "BBA-ABRUZZO-5107-15",
+    "title": "5107-15"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-1",
+    "title": "5108-1"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-2",
+    "title": "5108-2"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-3",
+    "title": "5108-3"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-4",
+    "title": "5108-4"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-5",
+    "title": "5108-5"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-6",
+    "title": "5108-6"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-7",
+    "title": "5108-7"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-8",
+    "title": "5108-8"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-9",
+    "title": "5108-9"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-10",
+    "title": "5108-10"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-11",
+    "title": "5108-11"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-12",
+    "title": "5108-12"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-13",
+    "title": "5108-13"
+   },
+   {
+    "code": "BBA-ABRUZZO-5108-14",
+    "title": "5108-14"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-1",
+    "title": "5109-1"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-2",
+    "title": "5109-2"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-3",
+    "title": "5109-3"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-4",
+    "title": "5109-4"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-5",
+    "title": "5109-5"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-6",
+    "title": "5109-6"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-7",
+    "title": "5109-7"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-8",
+    "title": "5109-8"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-9",
+    "title": "5109-9"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-10",
+    "title": "5109-10"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-11",
+    "title": "5109-11"
+   },
+   {
+    "code": "BBA-ABRUZZO-5109-12",
+    "title": "5109-12"
+   },
+   {
+    "code": "BBA-ABRUZZO-5110-1",
+    "title": "5110-1"
+   },
+   {
+    "code": "BBA-ABRUZZO-5110-2",
+    "title": "5110-2"
+   },
+   {
+    "code": "BBA-ABRUZZO-5110-3",
+    "title": "5110-3"
+   },
+   {
+    "code": "BBA-ABRUZZO-5110-4",
+    "title": "5110-4"
+   },
+   {
+    "code": "BBA-ABRUZZO-5110-5",
+    "title": "5110-5"
+   },
+   {
+    "code": "BBA-ABRUZZO-5110-6",
+    "title": "5110-6"
+   },
+   {
+    "code": "BBA-ABRUZZO-5111-1",
+    "title": "5111-1"
+   },
+   {
+    "code": "BBA-ABRUZZO-5111-2",
+    "title": "5111-2"
+   },
+   {
+    "code": "BBA-ABRUZZO-5111-3",
+    "title": "5111-3"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-1",
+    "title": "5112-1"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-2",
+    "title": "5112-2"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-3",
+    "title": "5112-3"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-4",
+    "title": "5112-4"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-5",
+    "title": "5112-5"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-6",
+    "title": "5112-6"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-7",
+    "title": "5112-7"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-8",
+    "title": "5112-8"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-9",
+    "title": "5112-9"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-10",
+    "title": "5112-10"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-11",
+    "title": "5112-11"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-12",
+    "title": "5112-12"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-13",
+    "title": "5112-13"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-14",
+    "title": "5112-14"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-15",
+    "title": "5112-15"
+   },
+   {
+    "code": "BBA-ABRUZZO-5112-16",
+    "title": "5112-16"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-1",
+    "title": "5113-1"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-2",
+    "title": "5113-2"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-3",
+    "title": "5113-3"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-4",
+    "title": "5113-4"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-5",
+    "title": "5113-5"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-6",
+    "title": "5113-6"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-7",
+    "title": "5113-7"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-8",
+    "title": "5113-8"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-9",
+    "title": "5113-9"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-10",
+    "title": "5113-10"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-11",
+    "title": "5113-11"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-12",
+    "title": "5113-12"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-13",
+    "title": "5113-13"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-14",
+    "title": "5113-14"
+   },
+   {
+    "code": "BBA-ABRUZZO-5113-15",
+    "title": "5113-15"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "BBA-ABRUZZO-5110-3"
+ },
+ {
+  "slug": "artadi",
+  "name": "Artadi",
+  "url": "",
+  "about": "Коллекция Artadi сосредоточена на однотонных обоях с выразительной фактурой. В дизайнах встречаются имитации ткани, декоративной штукатурки и окрашенной поверхности. Здесь главным декоративным элементом становится не рисунок, а сочетание оттенка и текстуры. Такие полотна можно использовать как самостоятельное оформление стен или сочетать с обоями с более активным принтом. Коллекция подойдёт для интерьеров, где нужен спокойный фон с заметной фактурой. Материал - винил на флизелиновой основе.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "BBA-ARTADI-84287-1",
+    "title": "84287-1"
+   },
+   {
+    "code": "BBA-ARTADI-84287-2",
+    "title": "84287-2"
+   },
+   {
+    "code": "BBA-ARTADI-84287-3",
+    "title": "84287-3"
+   },
+   {
+    "code": "BBA-ARTADI-84287-4",
+    "title": "84287-4"
+   },
+   {
+    "code": "BBA-ARTADI-84287-5",
+    "title": "84287-5"
+   },
+   {
+    "code": "BBA-ARTADI-84287-6",
+    "title": "84287-6"
+   },
+   {
+    "code": "BBA-ARTADI-84287-7",
+    "title": "84287-7"
+   },
+   {
+    "code": "BBA-ARTADI-84287-8",
+    "title": "84287-8"
+   },
+   {
+    "code": "BBA-ARTADI-84287-9",
+    "title": "84287-9"
+   },
+   {
+    "code": "BBA-ARTADI-84287-10",
+    "title": "84287-10"
+   },
+   {
+    "code": "BBA-ARTADI-84287-11",
+    "title": "84287-11"
+   },
+   {
+    "code": "BBA-ARTADI-84287-12",
+    "title": "84287-12"
+   },
+   {
+    "code": "BBA-ARTADI-84287-13",
+    "title": "84287-13"
+   },
+   {
+    "code": "BBA-ARTADI-84288-1",
+    "title": "84288-1"
+   },
+   {
+    "code": "BBA-ARTADI-84288-2",
+    "title": "84288-2"
+   },
+   {
+    "code": "BBA-ARTADI-84288-3",
+    "title": "84288-3"
+   },
+   {
+    "code": "BBA-ARTADI-84288-4",
+    "title": "84288-4"
+   },
+   {
+    "code": "BBA-ARTADI-84288-5",
+    "title": "84288-5"
+   },
+   {
+    "code": "BBA-ARTADI-84288-6",
+    "title": "84288-6"
+   },
+   {
+    "code": "BBA-ARTADI-84288-7",
+    "title": "84288-7"
+   },
+   {
+    "code": "BBA-ARTADI-84288-8",
+    "title": "84288-8"
+   },
+   {
+    "code": "BBA-ARTADI-84288-9",
+    "title": "84288-9"
+   },
+   {
+    "code": "BBA-ARTADI-84288-10",
+    "title": "84288-10"
+   },
+   {
+    "code": "BBA-ARTADI-84288-11",
+    "title": "84288-11"
+   },
+   {
+    "code": "BBA-ARTADI-84288-12",
+    "title": "84288-12"
+   },
+   {
+    "code": "BBA-ARTADI-84288-13",
+    "title": "84288-13"
+   },
+   {
+    "code": "BBA-ARTADI-84288-14",
+    "title": "84288-14"
+   },
+   {
+    "code": "BBA-ARTADI-84288-15",
+    "title": "84288-15"
+   },
+   {
+    "code": "BBA-ARTADI-84288-16",
+    "title": "84288-16"
+   },
+   {
+    "code": "BBA-ARTADI-84288-17",
+    "title": "84288-17"
+   },
+   {
+    "code": "BBA-ARTADI-84288-18",
+    "title": "84288-18"
+   },
+   {
+    "code": "BBA-ARTADI-84288-19",
+    "title": "84288-19"
+   },
+   {
+    "code": "BBA-ARTADI-84288-20",
+    "title": "84288-20"
+   },
+   {
+    "code": "BBA-ARTADI-84288-21",
+    "title": "84288-21"
+   },
+   {
+    "code": "BBA-ARTADI-84288-22",
+    "title": "84288-22"
+   },
+   {
+    "code": "BBA-ARTADI-84288-23",
+    "title": "84288-23"
+   },
+   {
+    "code": "BBA-ARTADI-84288-24",
+    "title": "84288-24"
+   },
+   {
+    "code": "BBA-ARTADI-84288-25",
+    "title": "84288-25"
+   },
+   {
+    "code": "BBA-ARTADI-84288-26",
+    "title": "84288-26"
+   },
+   {
+    "code": "BBA-ARTADI-84288-27",
+    "title": "84288-27"
+   },
+   {
+    "code": "BBA-ARTADI-84288-28",
+    "title": "84288-28"
+   },
+   {
+    "code": "BBA-ARTADI-84288-29",
+    "title": "84288-29"
+   },
+   {
+    "code": "BBA-ARTADI-84288-30",
+    "title": "84288-30"
+   },
+   {
+    "code": "BBA-ARTADI-84288-31",
+    "title": "84288-31"
+   },
+   {
+    "code": "BBA-ARTADI-84288-32",
+    "title": "84288-32"
+   },
+   {
+    "code": "BBA-ARTADI-84288-33",
+    "title": "84288-33"
+   },
+   {
+    "code": "BBA-ARTADI-84288-34",
+    "title": "84288-34"
+   },
+   {
+    "code": "BBA-ARTADI-84288-35",
+    "title": "84288-35"
+   },
+   {
+    "code": "BBA-ARTADI-84288-36",
+    "title": "84288-36"
+   },
+   {
+    "code": "BBA-ARTADI-84289-1",
+    "title": "84289-1"
+   },
+   {
+    "code": "BBA-ARTADI-84289-2",
+    "title": "84289-2"
+   },
+   {
+    "code": "BBA-ARTADI-84289-3",
+    "title": "84289-3"
+   },
+   {
+    "code": "BBA-ARTADI-84289-4",
+    "title": "84289-4"
+   },
+   {
+    "code": "BBA-ARTADI-84289-5",
+    "title": "84289-5"
+   },
+   {
+    "code": "BBA-ARTADI-84289-6",
+    "title": "84289-6"
+   },
+   {
+    "code": "BBA-ARTADI-84290-1",
+    "title": "84290-1"
+   },
+   {
+    "code": "BBA-ARTADI-84290-2",
+    "title": "84290-2"
+   },
+   {
+    "code": "BBA-ARTADI-84290-3",
+    "title": "84290-3"
+   },
+   {
+    "code": "BBA-ARTADI-84290-4",
+    "title": "84290-4"
+   },
+   {
+    "code": "BBA-ARTADI-84290-5",
+    "title": "84290-5"
+   },
+   {
+    "code": "BBA-ARTADI-84290-6",
+    "title": "84290-6"
+   },
+   {
+    "code": "BBA-ARTADI-84290-7",
+    "title": "84290-7"
+   },
+   {
+    "code": "BBA-ARTADI-84290-8",
+    "title": "84290-8"
+   },
+   {
+    "code": "BBA-ARTADI-84290-9",
+    "title": "84290-9"
+   },
+   {
+    "code": "BBA-ARTADI-84290-10",
+    "title": "84290-10"
+   },
+   {
+    "code": "BBA-ARTADI-84290-11",
+    "title": "84290-11"
+   },
+   {
+    "code": "BBA-ARTADI-84290-12",
+    "title": "84290-12"
+   },
+   {
+    "code": "BBA-ARTADI-84290-13",
+    "title": "84290-13"
+   },
+   {
+    "code": "BBA-ARTADI-84290-14",
+    "title": "84290-14"
+   },
+   {
+    "code": "BBA-ARTADI-84291-1",
+    "title": "84291-1"
+   },
+   {
+    "code": "BBA-ARTADI-84291-2",
+    "title": "84291-2"
+   },
+   {
+    "code": "BBA-ARTADI-84291-3",
+    "title": "84291-3"
+   },
+   {
+    "code": "BBA-ARTADI-84291-4",
+    "title": "84291-4"
+   },
+   {
+    "code": "BBA-ARTADI-84291-5",
+    "title": "84291-5"
+   },
+   {
+    "code": "BBA-ARTADI-84291-6",
+    "title": "84291-6"
+   },
+   {
+    "code": "BBA-ARTADI-84291-7",
+    "title": "84291-7"
+   },
+   {
+    "code": "BBA-ARTADI-84291-8",
+    "title": "84291-8"
+   },
+   {
+    "code": "BBA-ARTADI-84291-9",
+    "title": "84291-9"
+   },
+   {
+    "code": "BBA-ARTADI-84291-10",
+    "title": "84291-10"
+   },
+   {
+    "code": "BBA-ARTADI-84291-11",
+    "title": "84291-11"
+   },
+   {
+    "code": "BBA-ARTADI-84291-12",
+    "title": "84291-12"
+   },
+   {
+    "code": "BBA-ARTADI-84291-13",
+    "title": "84291-13"
+   },
+   {
+    "code": "BBA-ARTADI-84291-14",
+    "title": "84291-14"
+   },
+   {
+    "code": "BBA-ARTADI-84291-15",
+    "title": "84291-15"
+   },
+   {
+    "code": "BBA-ARTADI-84291-16",
+    "title": "84291-16"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "BBA-ARTADI-84287-2"
+ },
+ {
+  "slug": "barros",
+  "name": "Barros",
+  "url": "",
+  "about": "",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "BBA-BARROS-84292-1",
+    "title": "84292-1"
+   },
+   {
+    "code": "BBA-BARROS-84292-2",
+    "title": "84292-2"
+   },
+   {
+    "code": "BBA-BARROS-84292-3",
+    "title": "84292-3"
+   },
+   {
+    "code": "BBA-BARROS-84292-4",
+    "title": "84292-4"
+   },
+   {
+    "code": "BBA-BARROS-84292-5",
+    "title": "84292-5"
+   },
+   {
+    "code": "BBA-BARROS-84292-6",
+    "title": "84292-6"
+   },
+   {
+    "code": "BBA-BARROS-84293-1",
+    "title": "84293-1"
+   },
+   {
+    "code": "BBA-BARROS-84293-2",
+    "title": "84293-2"
+   },
+   {
+    "code": "BBA-BARROS-84293-3",
+    "title": "84293-3"
+   },
+   {
+    "code": "BBA-BARROS-84293-4",
+    "title": "84293-4"
+   },
+   {
+    "code": "BBA-BARROS-84293-5",
+    "title": "84293-5"
+   },
+   {
+    "code": "BBA-BARROS-84293-6",
+    "title": "84293-6"
+   },
+   {
+    "code": "BBA-BARROS-84293-7",
+    "title": "84293-7"
+   },
+   {
+    "code": "BBA-BARROS-84293-8",
+    "title": "84293-8"
+   },
+   {
+    "code": "BBA-BARROS-84293-9",
+    "title": "84293-9"
+   },
+   {
+    "code": "BBA-BARROS-84293-10",
+    "title": "84293-10"
+   },
+   {
+    "code": "BBA-BARROS-84293-11",
+    "title": "84293-11"
+   },
+   {
+    "code": "BBA-BARROS-84293-12",
+    "title": "84293-12"
+   },
+   {
+    "code": "BBA-BARROS-84293-13",
+    "title": "84293-13"
+   },
+   {
+    "code": "BBA-BARROS-84293-14",
+    "title": "84293-14"
+   },
+   {
+    "code": "BBA-BARROS-84293-15",
+    "title": "84293-15"
+   },
+   {
+    "code": "BBA-BARROS-84293-16",
+    "title": "84293-16"
+   },
+   {
+    "code": "BBA-BARROS-84293-17",
+    "title": "84293-17"
+   },
+   {
+    "code": "BBA-BARROS-84294-1",
+    "title": "84294-1"
+   },
+   {
+    "code": "BBA-BARROS-84294-2",
+    "title": "84294-2"
+   },
+   {
+    "code": "BBA-BARROS-84294-3",
+    "title": "84294-3"
+   },
+   {
+    "code": "BBA-BARROS-84294-4",
+    "title": "84294-4"
+   },
+   {
+    "code": "BBA-BARROS-84294-5",
+    "title": "84294-5"
+   },
+   {
+    "code": "BBA-BARROS-84294-6",
+    "title": "84294-6"
+   },
+   {
+    "code": "BBA-BARROS-84294-7",
+    "title": "84294-7"
+   },
+   {
+    "code": "BBA-BARROS-84295-1",
+    "title": "84295-1"
+   },
+   {
+    "code": "BBA-BARROS-84295-2",
+    "title": "84295-2"
+   },
+   {
+    "code": "BBA-BARROS-84295-3",
+    "title": "84295-3"
+   },
+   {
+    "code": "BBA-BARROS-84295-4",
+    "title": "84295-4"
+   },
+   {
+    "code": "BBA-BARROS-84295-5",
+    "title": "84295-5"
+   },
+   {
+    "code": "BBA-BARROS-84295-6",
+    "title": "84295-6"
+   },
+   {
+    "code": "BBA-BARROS-84296-1",
+    "title": "84296-1"
+   },
+   {
+    "code": "BBA-BARROS-84296-2",
+    "title": "84296-2"
+   },
+   {
+    "code": "BBA-BARROS-84296-3",
+    "title": "84296-3"
+   },
+   {
+    "code": "BBA-BARROS-84296-4",
+    "title": "84296-4"
+   },
+   {
+    "code": "BBA-BARROS-84296-5",
+    "title": "84296-5"
+   },
+   {
+    "code": "BBA-BARROS-84296-6",
+    "title": "84296-6"
+   },
+   {
+    "code": "BBA-BARROS-84296-7",
+    "title": "84296-7"
+   },
+   {
+    "code": "BBA-BARROS-84296-8",
+    "title": "84296-8"
+   },
+   {
+    "code": "BBA-BARROS-84296-9",
+    "title": "84296-9"
+   },
+   {
+    "code": "BBA-BARROS-84296-10",
+    "title": "84296-10"
+   },
+   {
+    "code": "BBA-BARROS-84296-11",
+    "title": "84296-11"
+   },
+   {
+    "code": "BBA-BARROS-84296-12",
+    "title": "84296-12"
+   },
+   {
+    "code": "BBA-BARROS-84296-13",
+    "title": "84296-13"
+   },
+   {
+    "code": "BBA-BARROS-84296-14",
+    "title": "84296-14"
+   },
+   {
+    "code": "BBA-BARROS-84297-1",
+    "title": "84297-1"
+   },
+   {
+    "code": "BBA-BARROS-84297-2",
+    "title": "84297-2"
+   },
+   {
+    "code": "BBA-BARROS-84297-3",
+    "title": "84297-3"
+   },
+   {
+    "code": "BBA-BARROS-84297-4",
+    "title": "84297-4"
+   },
+   {
+    "code": "BBA-BARROS-84297-5",
+    "title": "84297-5"
+   },
+   {
+    "code": "BBA-BARROS-84297-6",
+    "title": "84297-6"
+   },
+   {
+    "code": "BBA-BARROS-84297-7",
+    "title": "84297-7"
+   },
+   {
+    "code": "BBA-BARROS-84298-1",
+    "title": "84298-1"
+   },
+   {
+    "code": "BBA-BARROS-84298-2",
+    "title": "84298-2"
+   },
+   {
+    "code": "BBA-BARROS-84298-3",
+    "title": "84298-3"
+   },
+   {
+    "code": "BBA-BARROS-84298-4",
+    "title": "84298-4"
+   },
+   {
+    "code": "BBA-BARROS-84298-5",
+    "title": "84298-5"
+   },
+   {
+    "code": "BBA-BARROS-84298-6",
+    "title": "84298-6"
+   },
+   {
+    "code": "BBA-BARROS-84298-7",
+    "title": "84298-7"
+   },
+   {
+    "code": "BBA-BARROS-84298-8",
+    "title": "84298-8"
+   },
+   {
+    "code": "BBA-BARROS-84298-9",
+    "title": "84298-9"
+   },
+   {
+    "code": "BBA-BARROS-84298-10",
+    "title": "84298-10"
+   },
+   {
+    "code": "BBA-BARROS-84298-11",
+    "title": "84298-11"
+   },
+   {
+    "code": "BBA-BARROS-84299-1",
+    "title": "84299-1"
+   },
+   {
+    "code": "BBA-BARROS-84299-2",
+    "title": "84299-2"
+   },
+   {
+    "code": "BBA-BARROS-84299-3",
+    "title": "84299-3"
+   },
+   {
+    "code": "BBA-BARROS-84299-4",
+    "title": "84299-4"
+   },
+   {
+    "code": "BBA-BARROS-84299-5",
+    "title": "84299-5"
+   },
+   {
+    "code": "BBA-BARROS-84299-6",
+    "title": "84299-6"
+   },
+   {
+    "code": "BBA-BARROS-84299-7",
+    "title": "84299-7"
+   },
+   {
+    "code": "BBA-BARROS-84299-8",
+    "title": "84299-8"
+   },
+   {
+    "code": "BBA-BARROS-84299-9",
+    "title": "84299-9"
+   },
+   {
+    "code": "BBA-BARROS-84299-10",
+    "title": "84299-10"
+   },
+   {
+    "code": "BBA-BARROS-84299-11",
+    "title": "84299-11"
+   },
+   {
+    "code": "BBA-BARROS-84299-12",
+    "title": "84299-12"
+   },
+   {
+    "code": "BBA-BARROS-84299-13",
+    "title": "84299-13"
+   },
+   {
+    "code": "BBA-BARROS-84299-14",
+    "title": "84299-14"
+   },
+   {
+    "code": "BBA-BARROS-84299-15",
+    "title": "84299-15"
+   },
+   {
+    "code": "BBA-BARROS-84299-16",
+    "title": "84299-16"
+   },
+   {
+    "code": "BBA-BARROS-84299-17",
+    "title": "84299-17"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "BBA-BARROS-84297-7"
+ },
+ {
+  "slug": "cesara",
+  "name": "Cesara",
+  "url": "",
+  "about": "",
+  "kind": [],
+  "surf": [],
+  "specs": [],
+  "models": [
+   {
+    "code": "BBA-CESARA-5008-1",
+    "title": "5008-1"
+   },
+   {
+    "code": "BBA-CESARA-5008-2",
+    "title": "5008-2"
+   },
+   {
+    "code": "BBA-CESARA-5008-3",
+    "title": "5008-3"
+   },
+   {
+    "code": "BBA-CESARA-5008-4",
+    "title": "5008-4"
+   },
+   {
+    "code": "BBA-CESARA-5008-5",
+    "title": "5008-5"
+   },
+   {
+    "code": "BBA-CESARA-5008-6",
+    "title": "5008-6"
+   },
+   {
+    "code": "BBA-CESARA-5009-1",
+    "title": "5009-1"
+   },
+   {
+    "code": "BBA-CESARA-5009-2",
+    "title": "5009-2"
+   },
+   {
+    "code": "BBA-CESARA-5009-3",
+    "title": "5009-3"
+   },
+   {
+    "code": "BBA-CESARA-5009-4",
+    "title": "5009-4"
+   },
+   {
+    "code": "BBA-CESARA-5009-5",
+    "title": "5009-5"
+   },
+   {
+    "code": "BBA-CESARA-5009-6",
+    "title": "5009-6"
+   },
+   {
+    "code": "BBA-CESARA-5010-1",
+    "title": "5010-1"
+   },
+   {
+    "code": "BBA-CESARA-5010-2",
+    "title": "5010-2"
+   },
+   {
+    "code": "BBA-CESARA-5010-3",
+    "title": "5010-3"
+   },
+   {
+    "code": "BBA-CESARA-5010-4",
+    "title": "5010-4"
+   },
+   {
+    "code": "BBA-CESARA-5010-5",
+    "title": "5010-5"
+   },
+   {
+    "code": "BBA-CESARA-5010-6",
+    "title": "5010-6"
+   },
+   {
+    "code": "BBA-CESARA-5011-1",
+    "title": "5011-1"
+   },
+   {
+    "code": "BBA-CESARA-5011-2",
+    "title": "5011-2"
+   },
+   {
+    "code": "BBA-CESARA-5011-3",
+    "title": "5011-3"
+   },
+   {
+    "code": "BBA-CESARA-5011-4",
+    "title": "5011-4"
+   },
+   {
+    "code": "BBA-CESARA-5011-5",
+    "title": "5011-5"
+   },
+   {
+    "code": "BBA-CESARA-5011-6",
+    "title": "5011-6"
+   },
+   {
+    "code": "BBA-CESARA-5011-7",
+    "title": "5011-7"
+   },
+   {
+    "code": "BBA-CESARA-5012-1",
+    "title": "5012-1"
+   },
+   {
+    "code": "BBA-CESARA-5012-2",
+    "title": "5012-2"
+   },
+   {
+    "code": "BBA-CESARA-5012-3",
+    "title": "5012-3"
+   },
+   {
+    "code": "BBA-CESARA-5012-4",
+    "title": "5012-4"
+   },
+   {
+    "code": "BBA-CESARA-5012-5",
+    "title": "5012-5"
+   },
+   {
+    "code": "BBA-CESARA-5012-6",
+    "title": "5012-6"
+   },
+   {
+    "code": "BBA-CESARA-5012-7",
+    "title": "5012-7"
+   },
+   {
+    "code": "BBA-CESARA-5012-8",
+    "title": "5012-8"
+   },
+   {
+    "code": "BBA-CESARA-5013-1",
+    "title": "5013-1"
+   },
+   {
+    "code": "BBA-CESARA-5013-2",
+    "title": "5013-2"
+   },
+   {
+    "code": "BBA-CESARA-5013-3",
+    "title": "5013-3"
+   },
+   {
+    "code": "BBA-CESARA-5013-4",
+    "title": "5013-4"
+   },
+   {
+    "code": "BBA-CESARA-5014-1",
+    "title": "5014-1"
+   },
+   {
+    "code": "BBA-CESARA-5014-2",
+    "title": "5014-2"
+   },
+   {
+    "code": "BBA-CESARA-5014-3",
+    "title": "5014-3"
+   },
+   {
+    "code": "BBA-CESARA-5015-1",
+    "title": "5015-1"
+   },
+   {
+    "code": "BBA-CESARA-5015-2",
+    "title": "5015-2"
+   }
+  ],
+  "cover": "BBA-CESARA-5008-5"
+ },
+ {
+  "slug": "coco-art",
+  "name": "Coco Art",
+  "url": "",
+  "about": "Сдержанная элегантность в серо-бежевой палитре.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "BBA-COCO-ART-5095-1",
+    "title": "5095-1"
+   },
+   {
+    "code": "BBA-COCO-ART-5095-2",
+    "title": "5095-2"
+   },
+   {
+    "code": "BBA-COCO-ART-5095-3",
+    "title": "5095-3"
+   },
+   {
+    "code": "BBA-COCO-ART-5095-4",
+    "title": "5095-4"
+   },
+   {
+    "code": "BBA-COCO-ART-5095-6",
+    "title": "5095-6"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-1",
+    "title": "5096-1"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-2",
+    "title": "5096-2"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-3",
+    "title": "5096-3"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-4",
+    "title": "5096-4"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-5",
+    "title": "5096-5"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-6",
+    "title": "5096-6"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-7",
+    "title": "5096-7"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-8",
+    "title": "5096-8"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-9",
+    "title": "5096-9"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-10",
+    "title": "5096-10"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-11",
+    "title": "5096-11"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-12",
+    "title": "5096-12"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-13",
+    "title": "5096-13"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-14",
+    "title": "5096-14"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-15",
+    "title": "5096-15"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-16",
+    "title": "5096-16"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-17",
+    "title": "5096-17"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-18",
+    "title": "5096-18"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-19",
+    "title": "5096-19"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-20",
+    "title": "5096-20"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-21",
+    "title": "5096-21"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-22",
+    "title": "5096-22"
+   },
+   {
+    "code": "BBA-COCO-ART-5096-23",
+    "title": "5096-23"
+   },
+   {
+    "code": "BBA-COCO-ART-5097-1",
+    "title": "5097-1"
+   },
+   {
+    "code": "BBA-COCO-ART-5097-2",
+    "title": "5097-2"
+   },
+   {
+    "code": "BBA-COCO-ART-5097-3",
+    "title": "5097-3"
+   },
+   {
+    "code": "BBA-COCO-ART-5097-4",
+    "title": "5097-4"
+   },
+   {
+    "code": "BBA-COCO-ART-5097-5",
+    "title": "5097-5"
+   },
+   {
+    "code": "BBA-COCO-ART-5098-1",
+    "title": "5098-1"
+   },
+   {
+    "code": "BBA-COCO-ART-5098-2",
+    "title": "5098-2"
+   },
+   {
+    "code": "BBA-COCO-ART-5098-3",
+    "title": "5098-3"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-1",
+    "title": "5099-1"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-2",
+    "title": "5099-2"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-3",
+    "title": "5099-3"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-4",
+    "title": "5099-4"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-5",
+    "title": "5099-5"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-6",
+    "title": "5099-6"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-7",
+    "title": "5099-7"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-8",
+    "title": "5099-8"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-9",
+    "title": "5099-9"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-10",
+    "title": "5099-10"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-11",
+    "title": "5099-11"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-12",
+    "title": "5099-12"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-13",
+    "title": "5099-13"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-14",
+    "title": "5099-14"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-15",
+    "title": "5099-15"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-16",
+    "title": "5099-16"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-17",
+    "title": "5099-17"
+   },
+   {
+    "code": "BBA-COCO-ART-5099-18",
+    "title": "5099-18"
+   },
+   {
+    "code": "BBA-COCO-ART-5100-1",
+    "title": "5100-1"
+   },
+   {
+    "code": "BBA-COCO-ART-5100-2",
+    "title": "5100-2"
+   },
+   {
+    "code": "BBA-COCO-ART-5100-3",
+    "title": "5100-3"
+   },
+   {
+    "code": "BBA-COCO-ART-5100-4",
+    "title": "5100-4"
+   },
+   {
+    "code": "BBA-COCO-ART-5100-5",
+    "title": "5100-5"
+   },
+   {
+    "code": "BBA-COCO-ART-5100-6",
+    "title": "5100-6"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-1",
+    "title": "5101-1"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-2",
+    "title": "5101-2"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-3",
+    "title": "5101-3"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-4",
+    "title": "5101-4"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-5",
+    "title": "5101-5"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-6",
+    "title": "5101-6"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-7",
+    "title": "5101-7"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-8",
+    "title": "5101-8"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-9",
+    "title": "5101-9"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-10",
+    "title": "5101-10"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-11",
+    "title": "5101-11"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-12",
+    "title": "5101-12"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-13",
+    "title": "5101-13"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-14",
+    "title": "5101-14"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-15",
+    "title": "5101-15"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-16",
+    "title": "5101-16"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-17",
+    "title": "5101-17"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-18",
+    "title": "5101-18"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-19",
+    "title": "5101-19"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-20",
+    "title": "5101-20"
+   },
+   {
+    "code": "BBA-COCO-ART-5101-21",
+    "title": "5101-21"
+   },
+   {
+    "code": "BBA-COCO-ART-5102-1",
+    "title": "5102-1"
+   },
+   {
+    "code": "BBA-COCO-ART-5102-2",
+    "title": "5102-2"
+   },
+   {
+    "code": "BBA-COCO-ART-5102-3",
+    "title": "5102-3"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-1",
+    "title": "5103-1"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-2",
+    "title": "5103-2"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-3",
+    "title": "5103-3"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-4",
+    "title": "5103-4"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-5",
+    "title": "5103-5"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-6",
+    "title": "5103-6"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-7",
+    "title": "5103-7"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-8",
+    "title": "5103-8"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-9",
+    "title": "5103-9"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-10",
+    "title": "5103-10"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-11",
+    "title": "5103-11"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-12",
+    "title": "5103-12"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-13",
+    "title": "5103-13"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-14",
+    "title": "5103-14"
+   },
+   {
+    "code": "BBA-COCO-ART-5103-15",
+    "title": "5103-15"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "BBA-COCO-ART-5096-8"
+ },
+ {
+  "slug": "gaga",
+  "name": "Gaga",
+  "url": "",
+  "about": "Фактура штукатурки и природные минеральные разводы.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Размер рулона",
+    "1,06 × 10,05 м"
+   ],
+   [
+    "Основа",
+    "Флизелин"
+   ],
+   [
+    "Покрытие",
+    "Винил"
+   ],
+   [
+    "Технология",
+    "Горячее тиснение"
+   ],
+   [
+    "Влагостойкость",
+    "Моющиеся"
+   ],
+   [
+    "Светостойкость",
+    "Очень хорошая светостойкость"
+   ],
+   [
+    "Нанесение клея",
+    "Клей наносится на стену"
+   ],
+   [
+    "Страна",
+    "Корея"
+   ]
+  ],
+  "models": [
+   {
+    "code": "BBA-GAGA-84282-1",
+    "title": "84282-1"
+   },
+   {
+    "code": "BBA-GAGA-84282-2",
+    "title": "84282-2"
+   },
+   {
+    "code": "BBA-GAGA-84282-3",
+    "title": "84282-3"
+   },
+   {
+    "code": "BBA-GAGA-84282-4",
+    "title": "84282-4"
+   },
+   {
+    "code": "BBA-GAGA-84282-5",
+    "title": "84282-5"
+   },
+   {
+    "code": "BBA-GAGA-84282-6",
+    "title": "84282-6"
+   },
+   {
+    "code": "BBA-GAGA-84282-7",
+    "title": "84282-7"
+   },
+   {
+    "code": "BBA-GAGA-84282-8",
+    "title": "84282-8"
+   },
+   {
+    "code": "BBA-GAGA-84282-9",
+    "title": "84282-9"
+   },
+   {
+    "code": "BBA-GAGA-84282-10",
+    "title": "84282-10"
+   },
+   {
+    "code": "BBA-GAGA-84282-11",
+    "title": "84282-11"
+   },
+   {
+    "code": "BBA-GAGA-84282-12",
+    "title": "84282-12"
+   },
+   {
+    "code": "BBA-GAGA-84282-13",
+    "title": "84282-13"
+   },
+   {
+    "code": "BBA-GAGA-84282-14",
+    "title": "84282-14"
+   },
+   {
+    "code": "BBA-GAGA-84282-15",
+    "title": "84282-15"
+   },
+   {
+    "code": "BBA-GAGA-84282-16",
+    "title": "84282-16"
+   },
+   {
+    "code": "BBA-GAGA-84282-17",
+    "title": "84282-17"
+   },
+   {
+    "code": "BBA-GAGA-84282-18",
+    "title": "84282-18"
+   },
+   {
+    "code": "BBA-GAGA-84282-19",
+    "title": "84282-19"
+   },
+   {
+    "code": "BBA-GAGA-84282-20",
+    "title": "84282-20"
+   },
+   {
+    "code": "BBA-GAGA-84282-21",
+    "title": "84282-21"
+   },
+   {
+    "code": "BBA-GAGA-84282-22",
+    "title": "84282-22"
+   },
+   {
+    "code": "BBA-GAGA-84282-23",
+    "title": "84282-23"
+   },
+   {
+    "code": "BBA-GAGA-84282-24",
+    "title": "84282-24"
+   },
+   {
+    "code": "BBA-GAGA-84282-25",
+    "title": "84282-25"
+   },
+   {
+    "code": "BBA-GAGA-84282-26",
+    "title": "84282-26"
+   },
+   {
+    "code": "BBA-GAGA-84282-27",
+    "title": "84282-27"
+   },
+   {
+    "code": "BBA-GAGA-84282-28",
+    "title": "84282-28"
+   },
+   {
+    "code": "BBA-GAGA-84282-29",
+    "title": "84282-29"
+   },
+   {
+    "code": "BBA-GAGA-84283-1",
+    "title": "84283-1"
+   },
+   {
+    "code": "BBA-GAGA-84283-2",
+    "title": "84283-2"
+   },
+   {
+    "code": "BBA-GAGA-84283-3",
+    "title": "84283-3"
+   },
+   {
+    "code": "BBA-GAGA-84283-4",
+    "title": "84283-4"
+   },
+   {
+    "code": "BBA-GAGA-84283-5",
+    "title": "84283-5"
+   },
+   {
+    "code": "BBA-GAGA-84283-6",
+    "title": "84283-6"
+   },
+   {
+    "code": "BBA-GAGA-84283-7",
+    "title": "84283-7"
+   },
+   {
+    "code": "BBA-GAGA-84283-8",
+    "title": "84283-8"
+   },
+   {
+    "code": "BBA-GAGA-84283-9",
+    "title": "84283-9"
+   },
+   {
+    "code": "BBA-GAGA-84283-10",
+    "title": "84283-10"
+   },
+   {
+    "code": "BBA-GAGA-84283-11",
+    "title": "84283-11"
+   },
+   {
+    "code": "BBA-GAGA-84283-12",
+    "title": "84283-12"
+   },
+   {
+    "code": "BBA-GAGA-84283-13",
+    "title": "84283-13"
+   },
+   {
+    "code": "BBA-GAGA-84283-14",
+    "title": "84283-14"
+   },
+   {
+    "code": "BBA-GAGA-84283-15",
+    "title": "84283-15"
+   },
+   {
+    "code": "BBA-GAGA-84283-16",
+    "title": "84283-16"
+   },
+   {
+    "code": "BBA-GAGA-84283-17",
+    "title": "84283-17"
+   },
+   {
+    "code": "BBA-GAGA-84283-18",
+    "title": "84283-18"
+   },
+   {
+    "code": "BBA-GAGA-84283-19",
+    "title": "84283-19"
+   },
+   {
+    "code": "BBA-GAGA-84283-21",
+    "title": "84283-21"
+   },
+   {
+    "code": "BBA-GAGA-84283-22",
+    "title": "84283-22"
+   },
+   {
+    "code": "BBA-GAGA-84283-23",
+    "title": "84283-23"
+   },
+   {
+    "code": "BBA-GAGA-84283-24",
+    "title": "84283-24"
+   },
+   {
+    "code": "BBA-GAGA-84283-25",
+    "title": "84283-25"
+   },
+   {
+    "code": "BBA-GAGA-84284-1",
+    "title": "84284-1"
+   },
+   {
+    "code": "BBA-GAGA-84284-2",
+    "title": "84284-2"
+   },
+   {
+    "code": "BBA-GAGA-84284-3",
+    "title": "84284-3"
+   },
+   {
+    "code": "BBA-GAGA-84284-4",
+    "title": "84284-4"
+   },
+   {
+    "code": "BBA-GAGA-84284-5",
+    "title": "84284-5"
+   },
+   {
+    "code": "BBA-GAGA-84284-6",
+    "title": "84284-6"
+   },
+   {
+    "code": "BBA-GAGA-84284-7",
+    "title": "84284-7"
+   },
+   {
+    "code": "BBA-GAGA-84284-8",
+    "title": "84284-8"
+   },
+   {
+    "code": "BBA-GAGA-84284-9",
+    "title": "84284-9"
+   },
+   {
+    "code": "BBA-GAGA-84284-10",
+    "title": "84284-10"
+   },
+   {
+    "code": "BBA-GAGA-84284-11",
+    "title": "84284-11"
+   },
+   {
+    "code": "BBA-GAGA-84284-13",
+    "title": "84284-13"
+   },
+   {
+    "code": "BBA-GAGA-84284-14",
+    "title": "84284-14"
+   },
+   {
+    "code": "BBA-GAGA-84284-15",
+    "title": "84284-15"
+   },
+   {
+    "code": "BBA-GAGA-84284-16",
+    "title": "84284-16"
+   },
+   {
+    "code": "BBA-GAGA-84284-17",
+    "title": "84284-17"
+   },
+   {
+    "code": "BBA-GAGA-84284-18",
+    "title": "84284-18"
+   },
+   {
+    "code": "BBA-GAGA-84284-19",
+    "title": "84284-19"
+   },
+   {
+    "code": "BBA-GAGA-84284-20",
+    "title": "84284-20"
+   },
+   {
+    "code": "BBA-GAGA-84284-21",
+    "title": "84284-21"
+   },
+   {
+    "code": "BBA-GAGA-84284-22",
+    "title": "84284-22"
+   },
+   {
+    "code": "BBA-GAGA-84284-23",
+    "title": "84284-23"
+   },
+   {
+    "code": "BBA-GAGA-84284-24",
+    "title": "84284-24"
+   },
+   {
+    "code": "BBA-GAGA-84285-1",
+    "title": "84285-1"
+   },
+   {
+    "code": "BBA-GAGA-84285-2",
+    "title": "84285-2"
+   },
+   {
+    "code": "BBA-GAGA-84285-3",
+    "title": "84285-3"
+   },
+   {
+    "code": "BBA-GAGA-84285-4",
+    "title": "84285-4"
+   },
+   {
+    "code": "BBA-GAGA-84285-5",
+    "title": "84285-5"
+   },
+   {
+    "code": "BBA-GAGA-84285-6",
+    "title": "84285-6"
+   },
+   {
+    "code": "BBA-GAGA-84285-7",
+    "title": "84285-7"
+   },
+   {
+    "code": "BBA-GAGA-84285-8",
+    "title": "84285-8"
+   },
+   {
+    "code": "BBA-GAGA-84285-9",
+    "title": "84285-9"
+   },
+   {
+    "code": "BBA-GAGA-84285-10",
+    "title": "84285-10"
+   },
+   {
+    "code": "BBA-GAGA-84285-11",
+    "title": "84285-11"
+   },
+   {
+    "code": "BBA-GAGA-84285-12",
+    "title": "84285-12"
+   },
+   {
+    "code": "BBA-GAGA-84285-13",
+    "title": "84285-13"
+   },
+   {
+    "code": "BBA-GAGA-84285-14",
+    "title": "84285-14"
+   },
+   {
+    "code": "BBA-GAGA-84285-15",
+    "title": "84285-15"
+   },
+   {
+    "code": "BBA-GAGA-84285-16",
+    "title": "84285-16"
+   },
+   {
+    "code": "BBA-GAGA-84285-17",
+    "title": "84285-17"
+   },
+   {
+    "code": "BBA-GAGA-84286-1",
+    "title": "84286-1"
+   },
+   {
+    "code": "BBA-GAGA-84286-2",
+    "title": "84286-2"
+   },
+   {
+    "code": "BBA-GAGA-84286-3",
+    "title": "84286-3"
+   },
+   {
+    "code": "BBA-GAGA-84286-4",
+    "title": "84286-4"
+   },
+   {
+    "code": "BBA-GAGA-84286-5",
+    "title": "84286-5"
+   }
+  ],
+  "size": "1,06 × 10,05 м",
+  "cover": "BBA-GAGA-84285-7"
+ }
+]
