@@ -82,7 +82,7 @@ if (FLOOR) {
     { name: "cat-poly-calc", page: coll, run: () => { const i = document.querySelectorAll(".calc input"); i[0].value = "4"; i[1].value = "3,5"; i.forEach((x) => x.dispatchEvent(new Event("input", { bubbles: true }))); document.querySelector(".calc").scrollIntoView({ block: "start", behavior: "instant" }); } });
 }
 // wallpaper, once it is in the catalogue: the section, its first collection, the rolls calculator, a design up close
-const WALL = ["andrearossi", "allori", "bartalucci", "borzagi"].map((d) => join(MEDIA, d, "covers.json")).find((p) => existsSync(p));
+const WALL = ["andrearossi", "allori", "bartalucci", "borzagi", "marburg", "grandeco", "rasch", "artsimple", "hygge"].map((d) => join(MEDIA, d, "covers.json")).find((p) => existsSync(p));
 if (WALL) {
   const ks = Object.keys(JSON.parse(readFileSync(WALL, "utf8"))), coll = CAT + "#oboi-" + (ks.find((k) => /ROCHE/.test(k)) || ks[0]);
   STEPS.splice(STEPS.findIndex((s) => s.name === "cat-search"), 0,
