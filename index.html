@@ -1928,9 +1928,10 @@ window.PortalCookieDoc = "katalog.html#cookie";
   var CAT = "katalog.html";
   // фото в результатах: обложки коллекций лежат по фабрикам (lord/covers.json), берём файл фабрики, когда она впервые попала в выдачу
   var covers = {};
-  function coversOf(dir) {
+  // at: где лежат пачки фабрики, если не рядом со страницей (фото обоев — в соседнем репозитории portal-media)
+  function coversOf(dir, at) {
     if (!covers[dir]) {
-      covers[dir] = fetch(dir + "/covers.json").then(function (r) { if (!r.ok) throw new Error("covers " + r.status); return r.json(); });
+      covers[dir] = fetch((at || "") + dir + "/covers.json").then(function (r) { if (!r.ok) throw new Error("covers " + r.status); return r.json(); });
       covers[dir].catch(function () { delete covers[dir]; });
     }
     return covers[dir];
@@ -1939,7 +1940,7 @@ window.PortalCookieDoc = "katalog.html#cookie";
     load: function () { return fetch("x1/seek.json").then(function (r) { if (!r.ok) throw new Error("seek " + r.status); return r.json(); }); },
     thumb: function (it) {
       var dir = String(it.pack || "").split("/")[0];
-      return dir ? coversOf(dir).then(function (d) { return d[it.code] || ""; }) : "";
+      return dir ? coversOf(dir, it.at).then(function (d) { return d[it.code] || ""; }) : "";
     },
     home: CAT + "#katalog",
     cuts: false,

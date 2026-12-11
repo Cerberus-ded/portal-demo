@@ -100,9 +100,12 @@
   // ---- фото моделей: маленькие для сетки и большие для показа лежат пачками, по файлу на коллекцию ----
   // Так коллекция грузится одним запросом, а большие снимки только когда их открыли.
   var packs = {}, got = {};
+  // пачки, которые лежат не рядом со страницей (фото обоев — в соседнем репозитории portal-media): папка фабрики → адрес
+  var packAt = {};
+  ITEMS.forEach(function (i) { if (i.at) packAt[String(i.pack).split("/")[0]] = i.at; });
   function pack(name) {
     if (!packs[name]) {
-      packs[name] = fetch(name + ".json").then(function (r) {
+      packs[name] = fetch((packAt[name.split("/")[0]] || "") + name + ".json").then(function (r) {
         if (!r.ok) throw new Error("pack " + r.status);
         return r.json();
       }).then(function (d) { got[name] = d; return d; });

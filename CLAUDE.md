@@ -13,6 +13,7 @@
 | `index.html`, `katalog.html` | Собранные страницы, их отдаёт GitHub Pages | Нет, это результат сборки |
 | `lord/`, `zodchij/`, `andora/`, `chameleon/`, `adema/`, `raznye/`, `torex/`, `mastino/`, `kova/`, `trx/`, полы: `tarkett/`, `laminext/`, `kastamonu/`, `aroma/`, `royal/` | Пакеты фото по фабрикам: `covers.json` (обложки коллекций), `s-<коллекция>.json` (мелкие фото), `l-<коллекция>.json` (крупные), у Торекса ещё `k-<серия>.json` (комплектация), у Мастино `colors.json` (цвета серий). Фото лежат внутри как base64 WebP | Нет, собираются |
 | `x1/seek.json` | Данные поиска для главной | Нет, собирается |
+| Репозиторий `Cerberus-ded/portal-media` | Пакеты фото обоев (`andrearossi/`, `allori/`, `bartalucci/`, `borzagi/`): без них сайт перерос бы 1 ГБ GitHub Pages. Свой GitHub Pages, страницы берут их по адресу `../portal-media/` (поле `at` у фабрики в `tools/build31.mjs`). Держать папкой рядом с проектом | Нет, собираются |
 | `photos/` | Фото главной в двух размерах (`k-*-<ширина>.webp`) | Да, это исходник и результат одновременно |
 | `fonts/` | Шрифты сайта (Cormorant Garamond и Manrope, кириллица и латиница, лицензия SIL OFL). Грузятся с самого сайта, не с Google: адрес посетителя никуда не уходит до согласия на cookie | Да, это исходник и результат одновременно |
 | `r31/` | Исходники страниц: `home.body.html`, `cat.body.html`, `cat.js` (приложение каталога), `*.head.html` (title, description, Open Graph, разметка LocalBusiness), `legal.json` (реквизиты салона и номер Метрики), `about.json` (описания коллекций от салона вместо текстов фабрик, ключ — код коллекции) | Да |
@@ -35,6 +36,9 @@ python -I tools/build_demo31.py _build/site31 _build/glavnaya31.src.html _build/
 # иначе пакеты удалённых и переименованных коллекций останутся на сайте и в git; затем скопировать сборку
 for d in */; do [ -f "${d}covers.json" ] && rm -r "$d"; done; rm -rf x1
 cp -r _build/demo/. .
+# фото обоев сборка пишет в _build/media: это репозиторий portal-media, он лежит рядом с проектом
+for d in ../portal-media/*/; do [ -f "${d}covers.json" ] && rm -r "$d"; done
+cp -r _build/media/. ../portal-media/
 ```
 
 `build31.mjs` и `build_demo31.py` удаляют папку вывода целиком перед записью. Корень проекта, папку выше него и папку с исходниками
@@ -49,8 +53,10 @@ python -I tools/build_demo31.py _build/site31 _build/glavnaya31.src.html _build/
 # сборка читает пакеты из корня, поэтому старые пакеты убирать только после неё, затем перенести как выше
 for d in */; do [ -f "${d}covers.json" ] && rm -r "$d"; done; rm -rf x1
 cp -r _build/demo/. .                           # пакеты фото выйдут байт в байт такими же, git покажет только страницы и x1/seek.json
+for d in ../portal-media/*/; do [ -f "${d}covers.json" ] && rm -r "$d"; done; cp -r _build/media/. ../portal-media/
 ```
 
+Старые пакеты обоев сборка в этом режиме берёт из `../portal-media` рядом с `--packs` (или из папки `--media <папка>`).
 В этом режиме меняются страницы, тексты, данные коллекций и поиск, но не фото. Исключение: если фото модели лежит исходником
 в `web/<фабрика>/s/<код>.webp` и `l/<код>.webp`, сборка берёт его оттуда, а не из пакета. Так можно собрать в облаке новую фабрику,
 когда её фото положили в `web/` (в git они не попадают). Если модели нет ни в собранных пакетах, ни в `web/`, сборка остановится
