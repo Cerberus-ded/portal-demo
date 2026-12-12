@@ -207,7 +207,7 @@ const tileSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const loadTile = (dir) => () => { const I = existsSync(join(root, "web", dir, "interiors.json")) ? JSON.parse(R("web/" + dir + "/interiors.json")) : {};
   return JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => ({ slug: c.slug, name: c.name, url: c.url || "", cover: c.cover,
   styles: [], coat: [], about: c.about || "", specs: c.specs || [], f: Object.assign({ kind: c.kind || [], surf: c.surf || [] }, c.size ? { size: c.size } : {}),
-  interior: I[tileSlug(c.slug)] || "",
+  interior: I[tileSlug(c.slug)] || "", tour: c.tour || "",
   vars: c.models.map((m) => { const v = { name: m.title, code: m.code }; if (m.kind) { v.k = m.kind; v.a = m.art !== undefined ? m.art : m.code; } if (m.size) v.z = m.size; return v; }) })); };
 // the price list's pictures for the series page: every tile inlined, so the series is one request
 // old (--packs): the series' pack already built; its pictures stand in for the price list's, tile by tile in the same place,
@@ -289,6 +289,10 @@ const ITEMS = [];
 const ABOUT = existsSync(join(root, "r31/about.json")) ? JSON.parse(R("r31/about.json")) : {};
 delete ABOUT._;
 const aboutUsed = new Set();
+// 3D-туры и примерочные фабрик (web/tours.json, собраны с сайтов фабрик): код коллекции → {url, kind: tour | panorama | fitting};
+// у плитки Artkera Group тур лежит в её данных (tour), этот файл его дополняет
+const TOURS = existsSync(join(root, "web/tours.json")) ? JSON.parse(R("web/tours.json")) : {};
+delete TOURS._;
 const b64 = (p) => "data:image/webp;base64," + readFileSync(p).toString("base64");
 let packBytes = 0, files = 0;
 for (const fab of FACTORIES) {
@@ -331,6 +335,9 @@ for (const fab of FACTORIES) {
     if (own || c.about) item.about = own || c.about;
     if (c.specs.length) item.specs = c.specs;
     if (c.more && c.more.length) item.more = c.more;
+    if (c.tour) item.tour = c.tour; // 3D-тур фабрики по коллекции (Artkera Group), кнопка на странице коллекции
+    const t3 = TOURS[item.code];
+    if (t3 && t3.url) { if (t3.kind === "fitting") item.fit = t3.url; else item.tour = t3.url; }
     if (c.note) item.specNote = [c.note];
     if (c.kit) {
       item.kit = 1;

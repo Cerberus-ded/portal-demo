@@ -1,0 +1,663 @@
+{
+ "_": "3D-туры и примерочные фабрик по коллекциям (12.12.2026, собраны с сайтов фабрик на ПК владельца): код коллекции → url, kind (tour, panorama — 3D-интерьер; fitting — примерочная). Читает tools/build31.mjs",
+ "GLOBALTILE-ADANI": {
+  "url": "https://global-tile.ru/panorama/?ID=7006",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-AGIDEL": {
+  "url": "https://global-tile.ru/panorama/?ID=8139",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-AGRA": {
+  "url": "https://global-tile.ru/panorama/?ID=6627",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ALPIYSKOE-DEREVO": {
+  "url": "https://global-tile.ru/panorama/?ID=8130",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-AMALIYA": {
+  "url": "https://global-tile.ru/panorama/?ID=8895",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-AMBANI": {
+  "url": "https://global-tile.ru/panorama/?ID=8941",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-AMBRA": {
+  "url": "https://global-tile.ru/panorama/?ID=8944",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ANGREN": {
+  "url": "https://global-tile.ru/panorama/?ID=8799",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ANIMA": {
+  "url": "https://global-tile.ru/panorama/?ID=5405",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ARIANA": {
+  "url": "https://global-tile.ru/panorama/?ID=5750",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ATLANT": {
+  "url": "https://global-tile.ru/panorama/?ID=3245",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ATLAS": {
+  "url": "https://global-tile.ru/panorama/?ID=9414",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-BALTIK": {
+  "url": "https://global-tile.ru/panorama/?ID=7800",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-BISKOTTI": {
+  "url": "https://global-tile.ru/panorama/?ID=7938",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-BIZARR": {
+  "url": "https://global-tile.ru/panorama/?ID=4488",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-BLISS": {
+  "url": "https://global-tile.ru/panorama/?ID=4093",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-BOREAL": {
+  "url": "https://global-tile.ru/panorama/?ID=3241",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-BREMEN": {
+  "url": "https://global-tile.ru/panorama/?ID=7816",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-BRIZ": {
+  "url": "https://global-tile.ru/panorama/?ID=9417",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-BUDUSCHEE": {
+  "url": "https://global-tile.ru/panorama/?ID=4703",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-BUHARA": {
+  "url": "https://global-tile.ru/panorama/?ID=8773",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-CHEPPO-MILANO": {
+  "url": "https://global-tile.ru/panorama/?ID=9262",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-DANIYA": {
+  "url": "https://global-tile.ru/panorama/?ID=7808",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-DOMINIKA": {
+  "url": "https://global-tile.ru/panorama/?ID=7742",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-DUET": {
+  "url": "https://global-tile.ru/panorama/?ID=8921",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-DYMKA": {
+  "url": "https://global-tile.ru/panorama/?ID=4473",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-EKSHN": {
+  "url": "https://global-tile.ru/panorama/?ID=4696",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-EKSPRESS": {
+  "url": "https://global-tile.ru/panorama/?ID=8930",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ELEGIYA": {
+  "url": "https://global-tile.ru/panorama/?ID=9418",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ENKANTO": {
+  "url": "https://global-tile.ru/panorama/?ID=4106",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ESKADA": {
+  "url": "https://global-tile.ru/panorama/?ID=6638",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ESMERALDA": {
+  "url": "https://global-tile.ru/panorama/?ID=6400",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ESPLANADA": {
+  "url": "https://global-tile.ru/panorama/?ID=7694",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ETNA": {
+  "url": "https://global-tile.ru/panorama/?ID=9412",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-FAVORITO": {
+  "url": "https://global-tile.ru/panorama/?ID=8178",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-FERGANA": {
+  "url": "https://global-tile.ru/panorama/?ID=8789",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-FIGARO": {
+  "url": "https://global-tile.ru/panorama/?ID=8950",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-FLORIDA": {
+  "url": "https://global-tile.ru/panorama/?ID=5463",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-FONTANEDO": {
+  "url": "https://global-tile.ru/panorama/?ID=6833",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-FORD": {
+  "url": "https://global-tile.ru/panorama/?ID=7795",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-FORUM": {
+  "url": "https://global-tile.ru/panorama/?ID=8920",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-FREYYA": {
+  "url": "https://global-tile.ru/panorama/?ID=6406",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-GAMBURG": {
+  "url": "https://global-tile.ru/panorama/?ID=7814",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-GARMONIYA": {
+  "url": "https://global-tile.ru/panorama/?ID=5921",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-GELIOS": {
+  "url": "https://global-tile.ru/panorama/?ID=7656",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-GLAMUR": {
+  "url": "https://global-tile.ru/panorama/?ID=8911",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-GOTLAND": {
+  "url": "https://global-tile.ru/panorama/?ID=7793",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-HARIZMA": {
+  "url": "https://global-tile.ru/panorama/?ID=7939",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-HIT": {
+  "url": "https://global-tile.ru/panorama/?ID=5460",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-HIVA": {
+  "url": "https://global-tile.ru/panorama/?ID=8772",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-IDEAL": {
+  "url": "https://global-tile.ru/panorama/?ID=7698",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-INFINIUM": {
+  "url": "https://global-tile.ru/panorama/?ID=8021",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ISFAHAN": {
+  "url": "https://global-tile.ru/panorama/?ID=6639",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ISPANIKA": {
+  "url": "https://global-tile.ru/panorama/?ID=9322",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KALAKATTA-IMPERIAL": {
+  "url": "https://global-tile.ru/panorama/?ID=5746",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KAMELIYA": {
+  "url": "https://global-tile.ru/panorama/?ID=9394",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KAMLIN": {
+  "url": "https://global-tile.ru/panorama/?ID=5319",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KANBERRA": {
+  "url": "https://global-tile.ru/panorama/?ID=6635",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KARINA": {
+  "url": "https://global-tile.ru/panorama/?ID=6630",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KASHEMIR": {
+  "url": "https://global-tile.ru/panorama/?ID=9239",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KLAYPEDA": {
+  "url": "https://global-tile.ru/panorama/?ID=7807",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KOLAN": {
+  "url": "https://global-tile.ru/panorama/?ID=5215",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KOROLEVA": {
+  "url": "https://global-tile.ru/panorama/?ID=8928",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KORONA": {
+  "url": "https://global-tile.ru/panorama/?ID=5456",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KOSTA-RIKA": {
+  "url": "https://global-tile.ru/panorama/?ID=8946",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-KRISTALL": {
+  "url": "https://global-tile.ru/panorama/?ID=5761",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-LAVINA": {
+  "url": "https://global-tile.ru/panorama/?ID=6641",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-LIMBO": {
+  "url": "https://global-tile.ru/panorama/?ID=8906",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-LUNNYY-SVET": {
+  "url": "https://global-tile.ru/panorama/?ID=5752",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-MAGMA": {
+  "url": "https://global-tile.ru/panorama/?ID=8909",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-MAGNOLIYA": {
+  "url": "https://global-tile.ru/panorama/?ID=9398",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-MAKSIMUS": {
+  "url": "https://global-tile.ru/panorama/?ID=5754",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-MARGILAN": {
+  "url": "https://global-tile.ru/panorama/?ID=8777",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-MARMOLES": {
+  "url": "https://global-tile.ru/panorama/?ID=5759",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-MECHTA": {
+  "url": "https://global-tile.ru/panorama/?ID=8935",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-MERIGOLD": {
+  "url": "https://global-tile.ru/panorama/?ID=6798",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-MILLER-ONIKS": {
+  "url": "https://global-tile.ru/panorama/?ID=4586",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-MONTANA": {
+  "url": "https://global-tile.ru/panorama/?ID=8957",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-MRAMOR": {
+  "url": "https://global-tile.ru/panorama/?ID=4094",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-MUAR": {
+  "url": "https://global-tile.ru/panorama/?ID=9233",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-NAMANGAN": {
+  "url": "https://global-tile.ru/panorama/?ID=8796",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-NARVA": {
+  "url": "https://global-tile.ru/panorama/?ID=7811",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-NIOBA": {
+  "url": "https://global-tile.ru/panorama/?ID=6405",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-NORS": {
+  "url": "https://global-tile.ru/panorama/?ID=4651",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-NOSTRUM": {
+  "url": "https://global-tile.ru/panorama/?ID=4888",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-NYUTON": {
+  "url": "https://global-tile.ru/panorama/?ID=5760",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ONEGA": {
+  "url": "https://global-tile.ru/panorama/?ID=5751",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ORINDA": {
+  "url": "https://global-tile.ru/panorama/?ID=5216",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-PATAGONIYA": {
+  "url": "https://global-tile.ru/panorama/?ID=8948",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-PEMONT": {
+  "url": "https://global-tile.ru/panorama/?ID=5287",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-PERVOTSVET": {
+  "url": "https://global-tile.ru/panorama/?ID=7733",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-PRINTSESSA": {
+  "url": "https://global-tile.ru/panorama/?ID=5756",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-RELAKS": {
+  "url": "https://global-tile.ru/panorama/?ID=8960",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-SALSA": {
+  "url": "https://global-tile.ru/panorama/?ID=8142",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-SAMARKAND": {
+  "url": "https://global-tile.ru/panorama/?ID=8781",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-SAVANNA": {
+  "url": "https://global-tile.ru/panorama/?ID=8962",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-SHANTI": {
+  "url": "https://global-tile.ru/panorama/?ID=7700",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-SHELK": {
+  "url": "https://global-tile.ru/panorama/?ID=9237",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-SIGMA": {
+  "url": "https://global-tile.ru/panorama/?ID=4999",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-SKALA": {
+  "url": "https://global-tile.ru/panorama/?ID=8891",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-SOPRANO": {
+  "url": "https://global-tile.ru/panorama/?ID=8918",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-STATUARIO-ELIT": {
+  "url": "https://global-tile.ru/panorama/?ID=4489",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-SUDBA": {
+  "url": "https://global-tile.ru/panorama/?ID=8132",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-TARTU": {
+  "url": "https://global-tile.ru/panorama/?ID=7812",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-TERME": {
+  "url": "https://global-tile.ru/panorama/?ID=3341",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-TRAVERTIN-ROMANO": {
+  "url": "https://global-tile.ru/panorama/?ID=9252",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-TRAVERTIN-TIVOLI": {
+  "url": "https://global-tile.ru/panorama/?ID=9242",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-TYULPAN": {
+  "url": "https://global-tile.ru/panorama/?ID=5267",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-URBAN": {
+  "url": "https://global-tile.ru/panorama/?ID=4210",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-UYUT": {
+  "url": "https://global-tile.ru/panorama/?ID=5457",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VAYB": {
+  "url": "https://global-tile.ru/panorama/?ID=4123",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VECHNOST": {
+  "url": "https://global-tile.ru/panorama/?ID=6643",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VEK": {
+  "url": "https://global-tile.ru/panorama/?ID=7690",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VERANO": {
+  "url": "https://global-tile.ru/panorama/?ID=6858",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VERESK": {
+  "url": "https://global-tile.ru/panorama/?ID=9406",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VESNA": {
+  "url": "https://global-tile.ru/panorama/?ID=4701",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VITALITI": {
+  "url": "https://global-tile.ru/panorama/?ID=8900",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VOLNA": {
+  "url": "https://global-tile.ru/panorama/?ID=6493",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VUAL": {
+  "url": "https://global-tile.ru/panorama/?ID=9410",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VUDI": {
+  "url": "https://global-tile.ru/panorama/?ID=8903",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VUDSTOK": {
+  "url": "https://global-tile.ru/panorama/?ID=5748",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-VYBORG": {
+  "url": "https://global-tile.ru/panorama/?ID=7817",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-YANTAR": {
+  "url": "https://global-tile.ru/panorama/?ID=9416",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ZAMOROZHENNYY-SAD": {
+  "url": "https://global-tile.ru/panorama/?ID=7813",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ZHAKKARD": {
+  "url": "https://global-tile.ru/panorama/?ID=9409",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ZHEMCHUG": {
+  "url": "https://global-tile.ru/panorama/?ID=6642",
+  "kind": "panorama"
+ },
+ "GLOBALTILE-ZVEZDA": {
+  "url": "https://global-tile.ru/panorama/?ID=4109",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-ALBERVUD": {
+  "url": "https://3d.lb-ceramics.ru/collections/Al%CA%B9bervud/Kuxnya?room=3",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-ASPEN": {
+  "url": "https://3d.lb-ceramics.ru/collections/Aspen/Bol%CA%B9shaya_vannaya?room=17",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-BLISS": {
+  "url": "https://3d.lb-ceramics.ru/collections/Bliss/Bol%CA%B9shaya_vannaya?room=30",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-BLYUM": {
+  "url": "https://3d.lb-ceramics.ru/collections/Blyum/Bol%CA%B9shaya_vannaya?room=37",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-DIKKENS": {
+  "url": "https://3d.lb-ceramics.ru/collections/Dikkens/Bol%CA%B9shaya_vannaya?room=103",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-DZHORDANO": {
+  "url": "https://3d.lb-ceramics.ru/collections/Dzhordano/Bol%CA%B9shaya_vannaya?room=73",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-EKZYUPERI": {
+  "url": "https://3d.lb-ceramics.ru/collections/E%CA%B9kzyuperi/Bol%CA%B9shaya_vannaya?room=329",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-ELZAS": {
+  "url": "https://3d.lb-ceramics.ru/collections/E%CA%B9l%CA%B9zas/Kuxnya-gostinaya?room=349",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-GROZA": {
+  "url": "https://3d.lb-ceramics.ru/collections/Groza/Bol%CA%B9shaya_vannaya?room=65",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-INEY": {
+  "url": "https://3d.lb-ceramics.ru/collections/Inej/Bol%CA%B9shaya_vannaya?room=124",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-IPANEMA": {
+  "url": "https://lb-ceramics.ru/showPano.php?pano=38706/large-bathroom/376",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-KARRARA-NOVA": {
+  "url": "https://3d.lb-ceramics.ru/collections/Karrara_Nova/Kuxnya-gostinaya?room=137",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-KIPLING": {
+  "url": "https://3d.lb-ceramics.ru/collections/Kipling/Bol%CA%B9shaya_vannaya?room=144",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-LOKIVUD": {
+  "url": "https://lb-ceramics.ru/showPano.php?pano=43569/hallway/538",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-MIRABELLO": {
+  "url": "https://3d.lb-ceramics.ru/collections/Mirabello/Bol%CA%B9shaya_vannaya?room=179",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-OKLEND": {
+  "url": "https://3d.lb-ceramics.ru/collections/Oklend/Kuxnya-gostinaya?room=212",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-OTTEPEL": {
+  "url": "https://3d.lb-ceramics.ru/collections/Ottepel%CA%B9/Bol%CA%B9shaya_vannaya?room=219",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-POLDEN": {
+  "url": "https://3d.lb-ceramics.ru/collections/Polden%CA%B9/Bol%CA%B9shaya_vannaya?room=227",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-RERIH": {
+  "url": "https://3d.lb-ceramics.ru/collections/Re%CA%B9rix/Bol%CA%B9shaya_vannaya?room=240",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-SHEDOU": {
+  "url": "https://3d.lb-ceramics.ru/collections/SHe%CA%B9dou/Kuxnya?room=313",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-SHPITSBERGEN": {
+  "url": "https://3d.lb-ceramics.ru/collections/SHpiczbergen/Prixozhaya?room=306",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-SHVARTS": {
+  "url": "https://3d.lb-ceramics.ru/collections/SHvarcz/Bol%CA%B9shaya_vannaya?room=288",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-SUMERKI": {
+  "url": "https://3d.lb-ceramics.ru/collections/Sumerki/Bol%CA%B9shaya_vannaya?room=255",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-TITAN": {
+  "url": "https://3d.lb-ceramics.ru/collections/Titan/Prixozhaya?room=262",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-TREVERS": {
+  "url": "https://3d.lb-ceramics.ru/collections/Tre%CA%B9vers/Bol%CA%B9shaya_vannaya?room=270",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-VINTAZH-VUD": {
+  "url": "https://3d.lb-ceramics.ru/collections/Vintazh_Vud/Balkon?room=47",
+  "kind": "panorama"
+ },
+ "LBCERAMICS-YANSSON": {
+  "url": "https://3d.lb-ceramics.ru/collections/YAnsson/Bol%CA%B9shaya_vannaya?room=364",
+  "kind": "panorama"
+ },
+ "TARKETT-BASS-HOUSE": {
+  "url": "https://artdesigner.tarkett.ru/",
+  "kind": "fitting"
+ },
+ "TARKETT-BLACKWOOD": {
+  "url": "https://artdesigner.tarkett.ru/",
+  "kind": "fitting"
+ },
+ "TARKETT-BLUES": {
+  "url": "https://artdesigner.tarkett.ru/",
+  "kind": "fitting"
+ },
+ "TARKETT-DEEP-HOUSE": {
+  "url": "https://artdesigner.tarkett.ru/",
+  "kind": "fitting"
+ },
+ "TARKETT-ELEMENT-CLICK": {
+  "url": "https://artdesigner.tarkett.ru/",
+  "kind": "fitting"
+ },
+ "TARKETT-GLAMROCK": {
+  "url": "https://artdesigner.tarkett.ru/",
+  "kind": "fitting"
+ },
+ "TARKETT-GROOVE": {
+  "url": "https://artdesigner.tarkett.ru/",
+  "kind": "fitting"
+ },
+ "TARKETT-LOUNGE": {
+  "url": "https://artdesigner.tarkett.ru/",
+  "kind": "fitting"
+ },
+ "TARKETT-LOUNGE-DIGI-EDITION": {
+  "url": "https://artdesigner.tarkett.ru/",
+  "kind": "fitting"
+ },
+ "TARKETT-NEW-AGE": {
+  "url": "https://artdesigner.tarkett.ru/",
+  "kind": "fitting"
+ },
+ "TARKETT-PROGRESSIVE-HOUSE": {
+  "url": "https://artdesigner.tarkett.ru/",
+  "kind": "fitting"
+ }
+}

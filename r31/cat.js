@@ -1247,6 +1247,14 @@
       hero.appendChild(photo("detail__hero-img", item, item.cover || 0, "c", "Интерьер с плиткой " + item.name + ", " + item.brand));
       box.appendChild(hero);
     }
+    // 3D-тур фабрики: комната с этой коллекцией, которую можно повернуть; примерочная: своя комната с этой дверью или полом.
+    // Открываются на сайте фабрики, в новой вкладке
+    [[item.tour, "Посмотреть в 3D-интерьере ↗"], [item.fit, "Примерить в интерьере ↗"]].forEach(function (t) {
+      if (!t[0]) return;
+      var a = text("a", "btn btn--outline detail__tour", t[1]);
+      a.href = t[0]; a.target = "_blank"; a.rel = "noopener";
+      box.appendChild(a);
+    });
 
     // входная дверь (item.pair): фото рядом с заявкой, характеристики и цвета ниже во всю ширину, колонками,
     // чтобы страница серии не тянулась узкой лентой (просьба владельца 03.12.2026)

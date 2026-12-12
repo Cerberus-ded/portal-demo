@@ -582,6 +582,7 @@
     "R11"
    ]
   ],
+  "tour": "https://artkera.ru/sites/default/files//3d-tours/Greiny/Greiny.html",
   "models": [
    {
     "code": "60120GRY15M",
@@ -1944,6 +1945,7 @@
     "R11"
    ]
   ],
+  "tour": "https://artkera.ru/sites/default/files//3d-tours/Porfido_Carrara/Porfido_Carrara.html",
   "models": [
    {
     "code": "60120PFC15M",
@@ -2061,6 +2063,7 @@
     "R11"
    ]
   ],
+  "tour": "https://artkera.ru/sites/default/files//3d-tours/Pure_Marble/Pure_Marble.html",
   "models": [
    {
     "code": "GP60120PUR00M",
@@ -2382,14 +2385,14 @@
  {
   "slug": "titanium",
   "name": "Титаниум",
-  "url": "",
+  "url": "https://artkera.ru/collections/Titanium",
   "kind": [
    "Керамогранит"
   ],
   "surf": [
    "Матовая"
   ],
-  "about": "",
+  "about": "Коллекция Titanium — это благородство фактуры камня кварцита и возможности для стильных интерьеров. Три универсальных цвета керамогранита: White, Gris и Graphite производятся в двух популярных форматах 600x600 и 600x1200 мм с матовой поверхностью. Все цвета комбинируются между собой, а также могут использоваться как базовое оформление интерьера. В сочетании с деревом и интересными деталями в интерьере коллекция Titanium придаст помещению индивидуальность, характер и стиль.",
   "specs": [
    [
     "Тип",

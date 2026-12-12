@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# python -I tiles_data.py <project dir> [--gt <xlsx>] [--artkera <dir with the two xlsx>] [--lb <zone1 csv>] [--itaca <itaca.json>] [--map <out json>]
+# python -I tiles_data.py <project dir> [--gt <xlsx>] [--artkera <dir with the two xlsx>] [--pages <interiors report.json>] [--lb <zone1 csv>] [--itaca <itaca.json>] [--map <out json>]
 # Tile collections for the catalogue's «Плитка» section from what the factories give their dealers (07.12.2026, via the salon):
 #   Global Tile and Belani: the dealer's xlsx (status Out = no longer made: left out); Artkera Group's six brands: the two xlsx of
 #   artkera.ru → Партнерам → Контент для загрузки; LB Ceramics: lb-ceramics.ru/bitrix/catalog_export/zone1_d4j.csv;
@@ -95,6 +95,8 @@ def collection(models, **kw):
     head = [['Тип', ', '.join(kinds)]] + ([['Формат, см', ', '.join(sorted(sizes, key=lambda s: [float(v.replace(',', '.')) for v in s.split('×')]))]] if sizes else [])
     c = OrderedDict(slug='', name=kw['name'], url=kw.get('url', ''), kind=kinds, surf=kw.get('surf', []), about=kw.get('about', ''),
                     specs=head + [r for r in kw.get('specs', []) if r[1]])
+    if kw.get('tour'):
+        c['tour'] = kw['tour']  # the factory's 3D tour of the collection (Artkera Group)
     base = uniq(m.get('size') for m in models if m['kind'] != 'Декор и бордюр')
     if len(base) == 1:
         c['size'] = mm(base[0])
@@ -190,6 +192,10 @@ if '--artkera' in ARGS:
     T = rows(glob.glob(os.path.join(A, '*Плитки.xlsx'))[0])
     BR = OrderedDict([('Artkera Group', 'artkera'), ('AltaCera', 'altacera'), ('NewTrend', 'newtrend'), ('Delacora', 'delacora'), ('LCM', 'lcm'),
                       ('ALMA ceramica', 'almaceramica')])
+    page = lambda c: str(c['Интерьеры']).split('#')[0].rstrip('/')
+    # --pages: the downloads' report of the interiors ({"<dir>/<slug>": {"page": the collection's page}}), checked on artkera.ru
+    PAGES = {k: v['page'].split('#')[0].rstrip('/') for k, v in json.load(open(ARGS['--pages'], encoding='utf-8')).items()
+             if 'artkera.ru/collections/' in (v.get('page') or '')} if '--pages' in ARGS else {}
     info = {}  # article → the collection rows (description, link) that list it
     for c in C:
         for a in re.split(r'[\s,;]+', str(c.get('Состав коллекции') or '').strip()):
@@ -216,15 +222,23 @@ if '--artkera' in ARGS:
             models.append(dict(code=a, title=' '.join(v for v in [rus(t.get('Наименование')), size] if v), kind=k, size=size,
                                type=k if k != 'Декор и бордюр' else typ or k))
             rowsc += [c for c in info.get(a, []) if c.get('Бренд') and b in str(c['Бренд']) and c not in rowsc]
-        about = max((str(c.get('Описание') or '').strip() for c in rowsc), key=len, default='')
-        url = next((str(c['Интерьеры']).split('#')[0] for c in rowsc if c.get('Интерьеры')), '')
+        # a tile shared by several collections lists them all, so the page, text and 3D tour come from the collection's own row:
+        # the one whose page is the collection's page on artkera.ru as checked on the site (--pages), else the one with its name;
+        # the xlsx has a few wrong links (Джаст → Islandia), and another collection's text is worse than none
+        own = [c for c in rowsc if rus(c.get('Наименование')).lower() == rus(cn).lower()]
+        url = PAGES.get(d + '/' + slugify(rus(cn)), '') or next((page(c) for c in own + rowsc if c.get('Интерьеры')), '')
+        mine = [c for c in C if c.get('Интерьеры') and page(c).lower() == url.lower()] or own
+        about = max((str(c.get('Описание') or '').strip() for c in mine), key=len, default='')
+        tour = next((str(c['3D-тур']).strip() for c in mine if c.get('3D-тур')), '')
+        if tour and url.rsplit('/', 1)[-1].split('-')[0].lower() not in tour.lower():  # a tour of another collection (Special Marmo → Soul)
+            tour = ''
         tv = list(ts.values())
         specs = [['Поверхность', ', '.join(uniq(t.get('Поверхность') for t in tv))],
                  ['Рельеф', 'Есть' if any(str(t.get('Рельеф') or '') == 'Да' for t in tv) else ''],
                  ['Ректификация', 'Да' if any(str(t.get('Ректификация') or '') == 'Да' for t in tv) else ''],
                  ['Класс износостойкости (PEI)', ', '.join(uniq(t.get('Класс износостойкости') for t in tv))],
                  ['Противоскольжение', ', '.join(uniq(t.get('Коэффициент противоскольжения') for t in tv))]]
-        out.setdefault(d, []).append(collection(models, name=rus(cn), url=url, about=about, surf=surfaces(t.get('Поверхность') for t in tv), specs=specs))
+        out.setdefault(d, []).append(collection(models, name=rus(cn), url=url, about=about, tour=tour, surf=surfaces(t.get('Поверхность') for t in tv), specs=specs))
     for d, cols in out.items():
         finish(d, cols)
 
