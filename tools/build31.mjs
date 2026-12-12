@@ -204,9 +204,16 @@ const loadFloor = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json"
 // сам снимок web/<dir>/i/<slug>.webp, tools/tile_interior.py), он идёт на карточку коллекции отдельным файлом <dir>/i/<slug>.webp,
 // а не в пачку: обложки пачками грузятся все сразу, а интерьер — когда карточка видна
 const tileSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+// формат для фильтра «Размер, см»: размеры основной плитки коллекции (без декоров и бордюров), меньшая сторона первой,
+// 24,9 и 24,6 → 25, 60,2 → 60, 41,8 → 42: как формат называют в салоне (60×60, 30×60, 60×120)
+const BASE = new Set(["Керамогранит", "Настенная плитка", "Напольная плитка"]);
+const cm = (x) => { const m5 = Math.round(x / 5) * 5; return Math.abs(x - m5) <= 0.7 ? m5 : Math.round(x); };
+const fmtOf = (models) => [...new Set(models.filter((m) => BASE.has(m.kind) && m.size).map((m) => {
+  const n = m.size.replace(/,/g, ".").split(/[×x*]/).map((t) => cm(parseFloat(t))).filter((t) => t > 0).sort((a, b) => a - b);
+  return n.length === 2 ? n[0] + "×" + n[1] : ""; }).filter(Boolean))];
 const loadTile = (dir) => () => { const I = existsSync(join(root, "web", dir, "interiors.json")) ? JSON.parse(R("web/" + dir + "/interiors.json")) : {};
   return JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => ({ slug: c.slug, name: c.name, url: c.url || "", cover: c.cover,
-  styles: [], coat: [], about: c.about || "", specs: c.specs || [], f: Object.assign({ kind: c.kind || [], surf: c.surf || [] }, c.size ? { size: c.size } : {}),
+  styles: [], coat: [], about: c.about || "", specs: c.specs || [], f: Object.assign({ kind: c.kind || [], surf: c.surf || [], fmt: fmtOf(c.models) }, c.size ? { size: c.size } : {}),
   interior: I[tileSlug(c.slug)] || "", tour: c.tour || "",
   vars: c.models.map((m) => { const v = { name: m.title, code: m.code }; if (m.kind) { v.k = m.kind; v.a = m.art !== undefined ? m.art : m.code; } if (m.size) v.z = m.size; return v; }) })); };
 // the price list's pictures for the series page: every tile inlined, so the series is one request
@@ -358,7 +365,8 @@ for (const fab of FACTORIES) {
         + " (put web/" + fab.dir + "/s/" + v.code + ".webp and l/ to build it here, or build on the owner's computer)");
       s[v.code] = oldS()[v.code]; l[v.code] = oldL()[v.code];
     }
-    covers[item.code] = s[vars[item.cover].code];
+    // у плитки с интерьером обложка — сам интерьер (<dir>/i/<slug>.webp), в covers.json её нет: этот файл каталог грузит целиком сразу
+    if (!item.ci) covers[item.code] = s[vars[item.cover].code];
     // the series' colours (colour ids): outside metal (the MP variant), outside panel (PP), inside panel
     if (c.fin) item.fin = { m: c.fin.m, p: c.fin.p, i: c.fin.i };
     for (const [k, d] of [["s-" + slug, s], ["l-" + slug, l]]) {
@@ -429,7 +437,7 @@ const drop = (o) => { for (const k of Object.keys(o)) if (o[k] == null || o[k] =
 W("x1/seek.json", JSON.stringify({ F, chips: {},
   sections: SECTIONS.map((s) => ({ id: s.id, name: s.name, short: s.short, facets: s.facets.map((f) => drop({ id: f.id, label: f.label, opts: f.opts || null })) })),
   // pack: the factory's folder, where the homepage's search finds the collection's cover (lord/covers.json)
-  items: ITEMS.map((i) => drop({ s: i.s, brand: i.brand, name: i.name, code: i.code, pack: i.pack, at: i.at, f: i.f, vars: i.vars.map((v) => ({ name: v.name, code: v.code, fin: v.fin })) })) }));
+  items: ITEMS.map((i) => drop({ s: i.s, brand: i.brand, name: i.name, code: i.code, pack: i.pack, at: i.at, ci: i.ci, f: i.f, vars: i.vars.map((v) => ({ name: v.name, code: v.code, fin: v.fin })) })) }));
 
 // ---- the homepage: its catalogue menu and the counts on its section cards ----
 const count = (id) => ITEMS.filter((x) => x.s === id).length;

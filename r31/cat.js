@@ -37,6 +37,8 @@
       intro: "Керамогранит и керамическая плитка брендов Global Tile, Belani, LB Ceramics, Artkera Group, AltaCera, Delacora, NewTrend, LCM, ALMA ceramica и ITACA. На карточке коллекция в интерьере, внутри все позиции: основная плитка, декоры и бордюры, каждая в пропорциях своего размера, с типом и артикулом. Нажмите на плитку, чтобы рассмотреть крупно. Сколько метров нужно на пол или стены, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
       facets: [
         { id: "brand", label: "Бренд", opts: [] },
+        // формат основной плитки (60×60, 30×60, 60×120), по возрастанию сторон
+        { id: "fmt", label: "Размер, см", num: true },
         { id: "kind", label: "Тип" },
         { id: "surf", label: "Поверхность" }
       ] },
@@ -167,6 +169,11 @@
     var seen = [];
     pool().forEach(function (i) {
       valuesOf(i, facet).forEach(function (val) { if (seen.indexOf(val) < 0) seen.push(val); });
+    });
+    // размеры «20×60»: по меньшей стороне, потом по большей, а не как попались
+    if (facet.num) seen.sort(function (a, b) {
+      var x = a.split("×").map(Number), y = b.split("×").map(Number);
+      return x[0] - y[0] || x[1] - y[1];
     });
     return seen;
   }
@@ -1129,6 +1136,8 @@
     d.appendChild(bar);
     document.body.appendChild(d);
 
+    var fit = fitTo(img, stage, d);
+
     var st = { item: null, at: 0 };
     function paint() {
       var item = st.item, x = item.vars[st.at], n = item.vars.length;
@@ -1189,12 +1198,62 @@
       st.item = item; st.at = at; st.form = form;
       paint();
       if (!d.open) d.showModal();
+      fit();
       shut.focus();
       // соседние большие снимки заранее
       if (!item.vars[at].prod) pack(where(item, at, "l").name).catch(function () {});
     };
     st.el = d;
     return st;
+  }
+  // снимок во всю сцену с сохранением пропорций: мелкий исходник растягивается (не больше чем втрое),
+  // а не стоит маркой посреди экрана; пустое место вокруг остаётся сценой, клик по нему закрывает
+  function fitTo(img, stage, d) {
+    function fit() {
+      var w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h || !d.open) return;
+      var cs = getComputedStyle(stage);
+      var aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var k = Math.min(aw / w, ah / h, 3);
+      if (!(k > 0)) return;
+      img.style.width = Math.floor(w * k) + "px";
+      img.style.height = Math.floor(h * k) + "px";
+    }
+    img.addEventListener("load", fit);
+    window.addEventListener("resize", fit);
+    return fit;
+  }
+
+  // интерьер коллекции плитки на весь экран: закрывается кнопкой, Esc или нажатием на снимок
+  var intBox = null;
+  function openInterior(item, src) {
+    if (!intBox) {
+      var d = el("dialog", "viewer viewer--int"), stage = el("div", "viewer__stage"), img = el("img", "viewer__img");
+      d.setAttribute("aria-label", "Интерьер крупно");
+      img.decoding = "async";
+      stage.appendChild(img);
+      d.appendChild(stage);
+      var bar = el("div", "viewer__bar"), what = el("div", "viewer__what");
+      var name = text("p", "viewer__name", ""), sub = text("p", "viewer__sub", "");
+      what.appendChild(name); what.appendChild(sub); bar.appendChild(what);
+      var acts = el("div", "viewer__acts"), shut = text("button", "viewer__btn", "Закрыть");
+      shut.type = "button";
+      acts.appendChild(shut); bar.appendChild(acts); d.appendChild(bar);
+      document.body.appendChild(d);
+      var fit = fitTo(img, stage, d);
+      shut.addEventListener("click", function () { d.close(); });
+      d.addEventListener("click", function (ev) { if (ev.target === d || ev.target === stage || ev.target === img) d.close(); });
+      intBox = { d: d, img: img, name: name, sub: sub, shut: shut, fit: fit };
+    }
+    intBox.name.textContent = "Коллекция " + item.name + " в интерьере";
+    intBox.sub.textContent = item.brand;
+    intBox.img.alt = "Интерьер с плиткой " + item.name + ", " + item.brand;
+    intBox.img.style.width = intBox.img.style.height = "";
+    intBox.img.src = src;
+    if (!intBox.d.open) intBox.d.showModal();
+    intBox.fit();
+    intBox.shut.focus();
   }
   function openViewer(item, i, form) {
     if (!viewer) viewer = buildViewer();
@@ -1243,8 +1302,15 @@
     box.appendChild(top);
     // плитка: сначала интерьер коллекции, как она смотрится в комнате, ниже каждая плитка в своих пропорциях
     if (item.ci) {
-      var hero = el("figure", "detail__hero");
-      hero.appendChild(photo("detail__hero-img", item, item.cover || 0, "c", "Интерьер с плиткой " + item.name + ", " + item.brand));
+      // нажатие открывает интерьер на весь экран, как на сайтах фабрик
+      var hero = el("figure", "detail__hero"), zoom = el("button", "detail__hero-btn");
+      zoom.type = "button";
+      zoom.setAttribute("aria-label", "Открыть интерьер крупно");
+      var heroImg = photo("detail__hero-img", item, item.cover || 0, "c", "Интерьер с плиткой " + item.name + ", " + item.brand);
+      zoom.appendChild(heroImg);
+      zoom.appendChild(text("span", "detail__hero-zoom", "⤢ Крупно"));
+      zoom.addEventListener("click", function () { openInterior(item, heroImg.currentSrc || heroImg.src); });
+      hero.appendChild(zoom);
       box.appendChild(hero);
     }
     // 3D-тур фабрики: комната с этой коллекцией, которую можно повернуть; примерочная: своя комната с этой дверью или полом.

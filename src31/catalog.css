@@ -823,6 +823,10 @@ mark.legal-fill { background: color-mix(in oklab, var(--color-accent) 22%, trans
 }
 .detail__hero { margin: var(--space-lg) 0 0; aspect-ratio: 16 / 9; max-height: 560px; width: 100%; overflow: hidden; background: var(--color-leaf-ground); border-radius: var(--radius-card); }
 .detail__hero-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.detail__hero-btn { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.detail__hero-btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.detail__hero-zoom { position: absolute; right: var(--space-sm); bottom: var(--space-sm); padding: var(--space-3xs) var(--space-xs); border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font-size: var(--text-xs); line-height: 1.6; pointer-events: none; }
+.viewer--int .viewer__img { cursor: zoom-out; }
 .detail__tour { margin-top: var(--space-sm); width: fit-content; max-width: 100%; }
 .models--tile { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 @media (max-width: 720px) { .models--tile { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
