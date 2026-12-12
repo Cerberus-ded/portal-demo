@@ -435,7 +435,9 @@
   window.PortalSeek({
     load: function () { return fetch("x1/seek.json").then(function (r) { if (!r.ok) throw new Error("seek " + r.status); return r.json(); }); },
     thumb: function (it) {
-      var dir = String(it.pack || "").split("/")[0];
+      var p = String(it.pack || "").split("/"), dir = p[0];
+      // у плитки обложка коллекции — интерьер отдельным файлом
+      if (it.ci && p[1]) return (it.at || "") + dir + "/i/" + p[1] + ".webp";
       return dir ? coversOf(dir, it.at).then(function (d) { return d[it.code] || ""; }) : "";
     },
     home: CAT + "#katalog",

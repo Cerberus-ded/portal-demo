@@ -1,5 +1,5 @@
 {
- "_": "3D-туры и примерочные фабрик по коллекциям (12.12.2026, собраны с сайтов фабрик на ПК владельца): код коллекции → url, kind (tour, panorama — 3D-интерьер; fitting — примерочная). Читает tools/build31.mjs",
+ "_": "код коллекции → 3D-тур фабрики (kind panorama) или примерочная (fitting); url \"\" — у фабрики тур не об этой коллекции, кнопки нет. Сверено с сайтами фабрик 12.12.2026",
  "GLOBALTILE-ADANI": {
   "url": "https://global-tile.ru/panorama/?ID=7006",
   "kind": "panorama"
@@ -617,47 +617,159 @@
   "kind": "panorama"
  },
  "TARKETT-BASS-HOUSE": {
-  "url": "https://artdesigner.tarkett.ru/",
+  "url": "https://artdesigner.esignserver3.com/item.do?method=select&key=257056000",
   "kind": "fitting"
  },
  "TARKETT-BLACKWOOD": {
-  "url": "https://artdesigner.tarkett.ru/",
+  "url": "https://artdesigner.esignserver3.com/item.do?method=select&key=277029000",
   "kind": "fitting"
  },
  "TARKETT-BLUES": {
-  "url": "https://artdesigner.tarkett.ru/",
+  "url": "https://artdesigner.esignserver3.com/item.do?method=select&key=257012000",
   "kind": "fitting"
  },
  "TARKETT-DEEP-HOUSE": {
-  "url": "https://artdesigner.tarkett.ru/",
+  "url": "https://artdesigner.esignserver3.com/item.do?method=select&key=257025008",
   "kind": "fitting"
  },
  "TARKETT-ELEMENT-CLICK": {
-  "url": "https://artdesigner.tarkett.ru/",
+  "url": "https://artdesigner.esignserver3.com/item.do?method=select&key=277018008",
   "kind": "fitting"
  },
  "TARKETT-GLAMROCK": {
-  "url": "https://artdesigner.tarkett.ru/",
+  "url": "https://artdesigner.esignserver3.com/item.do?method=select&key=257075000",
   "kind": "fitting"
  },
  "TARKETT-GROOVE": {
-  "url": "https://artdesigner.tarkett.ru/",
+  "url": "https://artdesigner.esignserver3.com/item.do?method=select&key=277031000",
   "kind": "fitting"
  },
  "TARKETT-LOUNGE": {
-  "url": "https://artdesigner.tarkett.ru/",
+  "url": "https://artdesigner.esignserver3.com/item.do?method=select&key=230345017",
   "kind": "fitting"
  },
  "TARKETT-LOUNGE-DIGI-EDITION": {
-  "url": "https://artdesigner.tarkett.ru/",
+  "url": "https://artdesigner.esignserver3.com/item.do?method=select&key=230345047",
   "kind": "fitting"
  },
  "TARKETT-NEW-AGE": {
-  "url": "https://artdesigner.tarkett.ru/",
+  "url": "https://artdesigner.esignserver3.com/item.do?method=select&key=230179003",
   "kind": "fitting"
  },
  "TARKETT-PROGRESSIVE-HOUSE": {
-  "url": "https://artdesigner.tarkett.ru/",
+  "url": "https://artdesigner.esignserver3.com/item.do?method=select&key=277007018",
   "kind": "fitting"
+ },
+ "ARTKERA-MIKROTSEMENT": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Microcement/Microcement.html",
+  "kind": "panorama"
+ },
+ "ARTKERA-TITANIUM": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Titanium/Titanium.html",
+  "kind": "panorama"
+ },
+ "ALTACERA-ATLANTIK": {
+  "url": "",
+  "kind": "panorama",
+  "why": "ссылка взята со страницы коллекции Байрон; коллекции «Атлантик» на artkera.ru нет, у нас в ней только бордюр Сворд 1,3×50"
+ },
+ "ALTACERA-INTERNI-GOLD": {
+  "url": "",
+  "kind": "panorama",
+  "why": "тур со страницы Интерни, на ней только серые позиции, в туре серый мрамор (смотрел картинки тура); «Интерни бежевый» фабрика показывает только как компаньон в к"
+ },
+ "ALTACERA-NAPOLI": {
+  "url": "",
+  "kind": "panorama",
+  "why": "ссылка взята со страницы коллекции Байрон; коллекции «Наполи» на artkera.ru нет, у нас в ней Блюз темный 60×60 и Сворд"
+ },
+ "ALTACERA-PION-KREMA": {
+  "url": "",
+  "kind": "panorama",
+  "why": "ссылка со страницы коллекции, но тур сделан на Flash Player; других туров у коллекции нет"
+ },
+ "DELACORA-VALTER": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Walter/Walter.html",
+  "kind": "panorama"
+ },
+ "DELACORA-KARAKUM": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Karakum/Karakum.html",
+  "kind": "panorama"
+ },
+ "DELACORA-KARRARA-TSERSEY": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Carrara_Cersei/Carrara_Cersei.html",
+  "kind": "panorama"
+ },
+ "DELACORA-NEPAL": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Nepal/Nepal.html",
+  "kind": "panorama"
+ },
+ "DELACORA-SISHEL": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Seashell/Seashell.html",
+  "kind": "panorama"
+ },
+ "DELACORA-HROM": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Chrome/Chrome.html",
+  "kind": "panorama"
+ },
+ "NEWTREND-VALTER": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Walter/Walter.html",
+  "kind": "panorama"
+ },
+ "NEWTREND-VAU": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Wow/Wow.html",
+  "kind": "panorama"
+ },
+ "NEWTREND-KARAKUM": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Karakum/Karakum.html",
+  "kind": "panorama"
+ },
+ "NEWTREND-KOSMO": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Cosmo/Cosmo.html",
+  "kind": "panorama"
+ },
+ "NEWTREND-NEPAL": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Nepal/Nepal.html",
+  "kind": "panorama"
+ },
+ "NEWTREND-SISHEL": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Seashell/Seashell.html",
+  "kind": "panorama"
+ },
+ "LCM-AMERIKAN-KALAKATTA": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/American_Calacatta/American_Calacatta.html",
+  "kind": "panorama"
+ },
+ "LCM-ARGENTA": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Argenta/Argenta.html",
+  "kind": "panorama"
+ },
+ "LCM-AYAKS": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Ajax/Ajax.html",
+  "kind": "panorama"
+ },
+ "LCM-BLYUMARIN": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Blumarin/Blumarin.html",
+  "kind": "panorama"
+ },
+ "LCM-VANDEFUL": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Wonderful/Wonderful.html",
+  "kind": "panorama"
+ },
+ "LCM-VAU": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Wow/Wow.html",
+  "kind": "panorama"
+ },
+ "LCM-KALAKATTA-LUNA": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Calacatta_Luna/Calacatta_Luna.html",
+  "kind": "panorama"
+ },
+ "ALMACERAMICA-DISKAVER": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Discover_249x500/Discover_249x500.html",
+  "kind": "panorama"
+ },
+ "ALMACERAMICA-SHARP": {
+  "url": "https://artkera.ru/sites/default/files/3d-tours/Sharp/Sharp.html",
+  "kind": "panorama"
  }
 }
