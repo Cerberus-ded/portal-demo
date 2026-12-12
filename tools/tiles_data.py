@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-# python -I tiles_data.py <project dir> [--gt <xlsx>] [--artkera <dir with the two xlsx>] [--lb <zone1 csv>] [--itaca <itaca.json>] [--map <out json>]
+# python -I tiles_data.py <project dir> [--gt <xlsx>] [--artkera <dir with the two xlsx>] [--pages <interiors report.json>] [--lb <zone1 csv>] [--itaca <itaca.json>] [--map <out json>]
 # Tile collections for the catalogue's «Плитка» section from what the factories give their dealers (07.12.2026, via the salon):
 #   Global Tile and Belani: the dealer's xlsx (status Out = no longer made: left out); Artkera Group's six brands: the two xlsx of
 #   artkera.ru → Партнерам → Контент для загрузки; LB Ceramics: lb-ceramics.ru/bitrix/catalog_export/zone1_d4j.csv;
 #   ITACA: azzoceramics.com, gathered into itaca.json. The price columns are never read: the site shows no prices.
-# Writes web/<dir>/<dir>.json the way the floors are: [{slug, name, url, kind [], surf [], about, specs [[k, v]], size?, models [{code, title}]}].
+# Writes web/<dir>/<dir>.json the way the floors are: [{slug, name, url, kind [], surf [], about, specs [[k, v]], size?, models [{code, title, kind, size, art?}]}].
 # --map: code → the name of the photo file the downloads saved (src/<dir>/<file>.jpg), for tiles_photos.py.
 import csv, glob, json, os, re, sys
 from collections import OrderedDict
@@ -95,10 +95,15 @@ def collection(models, **kw):
     head = [['Тип', ', '.join(kinds)]] + ([['Формат, см', ', '.join(sorted(sizes, key=lambda s: [float(v.replace(',', '.')) for v in s.split('×')]))]] if sizes else [])
     c = OrderedDict(slug='', name=kw['name'], url=kw.get('url', ''), kind=kinds, surf=kw.get('surf', []), about=kw.get('about', ''),
                     specs=head + [r for r in kw.get('specs', []) if r[1]])
+    if kw.get('tour'):
+        c['tour'] = kw['tour']  # the factory's 3D tour of the collection (Artkera Group)
     base = uniq(m.get('size') for m in models if m['kind'] != 'Декор и бордюр')
     if len(base) == 1:
         c['size'] = mm(base[0])
-    c['models'] = [OrderedDict(code=m['code'], title=m['title'], art=m.get('art', m['code'])) for m in models]
+    # each position's own type (the source's word: «Бордюр», «Панно»), size in cm (its photo is cut to it, tools/tile_style.py)
+    # and article for the tile list; art only where it is not the code
+    c['models'] = [OrderedDict(code=m['code'], title=m['title'], kind=m.get('type') or m['kind'], size=m.get('size', ''),
+                               art=m.get('art', m['code'])) for m in models]
     return c
 
 
@@ -115,9 +120,10 @@ def finish(dirname, cols):
         for t, ms in titles.items():
             if len(ms) > 1:
                 for m in ms:
-                    m['title'] = t + ', арт. ' + m.pop('art', m['code'])
+                    m['title'] = t + ', арт. ' + m.get('art', m['code'])
         for m in c['models']:
-            m.pop('art', None)
+            if m.get('art') == m['code']:
+                m.pop('art')
     d = os.path.join(ROOT, 'web', dirname)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, dirname + '.json'), 'w', encoding='utf-8') as f:
@@ -186,6 +192,10 @@ if '--artkera' in ARGS:
     T = rows(glob.glob(os.path.join(A, '*Плитки.xlsx'))[0])
     BR = OrderedDict([('Artkera Group', 'artkera'), ('AltaCera', 'altacera'), ('NewTrend', 'newtrend'), ('Delacora', 'delacora'), ('LCM', 'lcm'),
                       ('ALMA ceramica', 'almaceramica')])
+    page = lambda c: str(c['Интерьеры']).split('#')[0].rstrip('/')
+    # --pages: the downloads' report of the interiors ({"<dir>/<slug>": {"page": the collection's page}}), checked on artkera.ru
+    PAGES = {k: v['page'].split('#')[0].rstrip('/') for k, v in json.load(open(ARGS['--pages'], encoding='utf-8')).items()
+             if 'artkera.ru/collections/' in (v.get('page') or '')} if '--pages' in ARGS else {}
     info = {}  # article → the collection rows (description, link) that list it
     for c in C:
         for a in re.split(r'[\s,;]+', str(c.get('Состав коллекции') or '').strip()):
@@ -208,17 +218,27 @@ if '--artkera' in ARGS:
             k = KIND.get(str(t.get('Тип') or '').strip().lower(), 'Декор и бордюр')
             size = cm(t.get('Формат, вxш, мм'))
             PHOTO.setdefault(d, {})[a] = ['artkera', fname(a)]
-            models.append(dict(code=a, title=' '.join(v for v in [rus(t.get('Наименование')), size] if v), kind=k, size=size))
+            typ = str(t.get('Тип') or '').strip().capitalize()
+            models.append(dict(code=a, title=' '.join(v for v in [rus(t.get('Наименование')), size] if v), kind=k, size=size,
+                               type=k if k != 'Декор и бордюр' else typ or k))
             rowsc += [c for c in info.get(a, []) if c.get('Бренд') and b in str(c['Бренд']) and c not in rowsc]
-        about = max((str(c.get('Описание') or '').strip() for c in rowsc), key=len, default='')
-        url = next((str(c['Интерьеры']).split('#')[0] for c in rowsc if c.get('Интерьеры')), '')
+        # a tile shared by several collections lists them all, so the page, text and 3D tour come from the collection's own row:
+        # the one whose page is the collection's page on artkera.ru as checked on the site (--pages), else the one with its name;
+        # the xlsx has a few wrong links (Джаст → Islandia), and another collection's text is worse than none
+        own = [c for c in rowsc if rus(c.get('Наименование')).lower() == rus(cn).lower()]
+        url = PAGES.get(d + '/' + slugify(rus(cn)), '') or next((page(c) for c in own + rowsc if c.get('Интерьеры')), '')
+        mine = [c for c in C if c.get('Интерьеры') and page(c).lower() == url.lower()] or own
+        about = max((str(c.get('Описание') or '').strip() for c in mine), key=len, default='')
+        tour = next((str(c['3D-тур']).strip() for c in mine if c.get('3D-тур')), '')
+        if tour and url.rsplit('/', 1)[-1].split('-')[0].lower() not in tour.lower():  # a tour of another collection (Special Marmo → Soul)
+            tour = ''
         tv = list(ts.values())
         specs = [['Поверхность', ', '.join(uniq(t.get('Поверхность') for t in tv))],
                  ['Рельеф', 'Есть' if any(str(t.get('Рельеф') or '') == 'Да' for t in tv) else ''],
                  ['Ректификация', 'Да' if any(str(t.get('Ректификация') or '') == 'Да' for t in tv) else ''],
                  ['Класс износостойкости (PEI)', ', '.join(uniq(t.get('Класс износостойкости') for t in tv))],
                  ['Противоскольжение', ', '.join(uniq(t.get('Коэффициент противоскольжения') for t in tv))]]
-        out.setdefault(d, []).append(collection(models, name=rus(cn), url=url, about=about, surf=surfaces(t.get('Поверхность') for t in tv), specs=specs))
+        out.setdefault(d, []).append(collection(models, name=rus(cn), url=url, about=about, tour=tour, surf=surfaces(t.get('Поверхность') for t in tv), specs=specs))
     for d, cols in out.items():
         finish(d, cols)
 
@@ -243,7 +263,7 @@ if '--lb' in ARGS:
             n = re.sub(r'\d+(?:[.,]\d+)?\s*[xх×]\s*\d+(?:[.,]\d+)?', size, n)
             title = re.sub(r'\s+', ' ', n).strip()
             PHOTO.setdefault('lbceramics', {})[x['ID']] = ['lb', fname(x['ID'])]
-            models.append(dict(code=x['ID'], title=title, kind=kind, size=size))
+            models.append(dict(code=x['ID'], title=title, kind=kind, size=size, art=(x.get('Артикул') or x['ID']).strip()))
         url = re.sub(r'[^/]+/?$', '', xs[0].get('URL') or '')
         specs = [['Поверхность', ', '.join(uniq(x.get('Тип поверхности') for x in xs))],
                  ['Эффект', ', '.join(uniq(x.get('Декоративный эффект поверхности') for x in xs))],
@@ -276,7 +296,7 @@ if '--itaca' in ARGS:
             # the same design in two series: the downloads named its photo <slug>__<series> (field file)
             code = os.path.splitext(x.get('file') or x['slug'])[0]
             PHOTO.setdefault('itaca', {})[code] = ['itaca', fname(code)]
-            models.append(dict(code=code, title=' '.join(v for v in [n.title(), size] if v), kind='Керамогранит', size=size))
+            models.append(dict(code=code, title=' '.join(v for v in [n.title(), size] if v), kind='Керамогранит', size=size, art=''))  # no article: code is the design's slug
         surf = surfaces(['Глянцевая' if 'GLOSSY' in ser.upper() else '', 'Лаппатированная' if 'LAPPATO' in ser.upper() else ''])
         cols.append(collection(models, name=name, url=xs[0].get('series_url', ''), surf=surf, specs=[]))
     finish('itaca', cols)

@@ -34,7 +34,7 @@
       ] },
     // плитка тоже наполняется из данных (tools/tiles_data.py): без её коллекций раздел «скоро»
     { id: "plitka", name: "Плитка", short: "Плитка", soonIf: true,
-      intro: "Керамогранит и керамическая плитка брендов Global Tile, Belani, LB Ceramics, Artkera Group, AltaCera, Delacora, NewTrend, LCM, ALMA ceramica и ITACA. Карточка показывает одну плитку коллекции, внутри все позиции: основная плитка, декоры и бордюры, нажмите, чтобы рассмотреть крупно. Сколько метров нужно на пол или стены, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
+      intro: "Керамогранит и керамическая плитка брендов Global Tile, Belani, LB Ceramics, Artkera Group, AltaCera, Delacora, NewTrend, LCM, ALMA ceramica и ITACA. На карточке коллекция в интерьере, внутри все позиции: основная плитка, декоры и бордюры, каждая в пропорциях своего размера, с типом и артикулом. Нажмите на плитку, чтобы рассмотреть крупно. Сколько метров нужно на пол или стены, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
       facets: [
         { id: "brand", label: "Бренд", opts: [] },
         { id: "kind", label: "Тип" },
@@ -118,6 +118,8 @@
     var x = item.vars[vi] || item.vars[0];
     if (x.prod) return { url: x.prod };
     var p = String(item.pack || "/").split("/");
+    // у коллекции плитки на обложке интерьер: отдельный файл, грузится, когда карточка видна
+    if (size === "c" && item.ci) return { url: (item.at || "") + p[0] + "/i/" + p[1] + ".webp", lazy: true };
     if (size === "c") return { name: p[0] + "/covers", key: item.code };
     return { name: p[0] + "/" + size + "-" + p[1], key: x.code };
   }
@@ -135,7 +137,7 @@
     var img = el("img", cls), w = where(item, vi, size);
     img.alt = alt || "";
     img.decoding = "async";
-    if (w.url) { img.src = w.url; return img; }
+    if (w.url) { if (w.lazy) img.loading = "lazy"; img.src = w.url; return img; }
     if (item.vars[vi] && item.vars[vi].none) { img.setAttribute("data-none", "1"); return img; }
     img.setAttribute("data-pack", w.name);
     img.setAttribute("data-key", w.key);
@@ -428,7 +430,7 @@
       if (!n) { soon.push(s); return; }
       var lead = items.filter(function (x) { return x.code === LEAD[s.id]; })[0] || items[0];
       var card = el("article", "card card--sec lift");
-      var pic = el("div", "pic");
+      var pic = el("div", lead.ci ? "pic pic--int" : "pic");
       pic.appendChild(photo("pic__img", lead, lead.cover || 0, "c", lead.name + ", " + lead.brand));
       card.appendChild(pic);
       var body = el("div", "card__body"), h = el("h2"), link = text("a", "card__link", s.short);
@@ -590,6 +592,8 @@
     grid.classList.toggle("grid--pair", list.some(function (x) { return x.pair; }));
     // полы: квадратные декоры, на телефоне по два в ряд
     grid.classList.toggle("grid--flat", list.length > 0 && list.every(function (x) { return x.flat; }));
+    // плитка: карточка коллекции — интерьер во всю ширину, на телефоне по одной в ряд, как у фабрик
+    grid.classList.toggle("grid--tile", list.length > 0 && list.every(tile));
     var lastBrand = null, lastKind = null;
     list.forEach(function (item) {
       if (sortBy === "brand" && item.brand !== lastBrand) {
@@ -610,9 +614,10 @@
         sub.appendChild(text("span", null, inKind + " " + plural(inKind, "серия", "серии", "серий")));
         grid.appendChild(sub);
       }
-      var card = el("article", item.pair ? "card card--pair lift" : item.flat ? "card card--flat lift" : "card lift");
+      var card = el("article", item.pair ? "card card--pair lift" : tile(item) ? "card card--flat card--tile lift" : item.flat ? "card card--flat lift" : "card lift");
       card.setAttribute("data-id", itemId(item));
-      var pic = el("div", "pic");
+      // без интерьера на карточке плитка коллекции в своих пропорциях
+      var pic = el("div", item.ci ? "pic pic--int" : tile(item) ? "pic pic--tile" : "pic");
       pic.appendChild(photo("pic__img", item, item.cover || 0, "c", item.vars[item.cover || 0].name + ", " + item.brand));
       card.appendChild(pic);
       var body = el("div", "card__body");
@@ -1128,7 +1133,9 @@
     function paint() {
       var item = st.item, x = item.vars[st.at], n = item.vars.length;
       name.textContent = x.name;
-      sub.textContent = item.brand + (series(item) ? ", серия " : ", коллекция ") + item.name + (x.on ? " · на фото: " + x.on : "") + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
+      sub.textContent = item.brand + (series(item) ? ", серия " : ", коллекция ") + item.name + (x.on ? " · на фото: " + x.on : "")
+        + (tile(item) ? [x.k, x.a ? "арт. " + x.a : "", x.z ? x.z + " см" : ""].filter(Boolean).map(function (t) { return " · " + t; }).join("") : "")
+        + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
       img.alt = (tile(item) ? "Плитка " : wall(item) ? "Обои " : item.flat ? "Декор " : "Дверь ") + x.name + ", " + item.brand;
       hint.textContent = n > 1 ? "Соседние модели: стрелки или пальцем вбок." : "";
       // пока большой снимок едет, стоит маленький
@@ -1234,6 +1241,20 @@
     top.appendChild(tt);
     top.appendChild(text("p", null, item.any ? "Дизайн любой на выбор · цена по запросу" : n + " " + units(item, n) + " · цена по запросу"));
     box.appendChild(top);
+    // плитка: сначала интерьер коллекции, как она смотрится в комнате, ниже каждая плитка в своих пропорциях
+    if (item.ci) {
+      var hero = el("figure", "detail__hero");
+      hero.appendChild(photo("detail__hero-img", item, item.cover || 0, "c", "Интерьер с плиткой " + item.name + ", " + item.brand));
+      box.appendChild(hero);
+    }
+    // 3D-тур фабрики: комната с этой коллекцией, которую можно повернуть; примерочная: своя комната с этой дверью или полом.
+    // Открываются на сайте фабрики, в новой вкладке
+    [[item.tour, "Посмотреть в 3D-интерьере ↗"], [item.fit, "Примерить в интерьере ↗"]].forEach(function (t) {
+      if (!t[0]) return;
+      var a = text("a", "btn btn--outline detail__tour", t[1]);
+      a.href = t[0]; a.target = "_blank"; a.rel = "noopener";
+      box.appendChild(a);
+    });
 
     // входная дверь (item.pair): фото рядом с заявкой, характеристики и цвета ниже во всю ширину, колонками,
     // чтобы страница серии не тянулась узкой лентой (просьба владельца 03.12.2026)
@@ -1245,16 +1266,29 @@
     hd.appendChild(h2);
     hd.appendChild(text("span", "count", item.pair ? "снаружи и изнутри, нажмите, чтобы рассмотреть" : tile(item) ? "нажмите на плитку, чтобы рассмотреть" : wall(item) ? "нажмите на дизайн, чтобы рассмотреть" : item.flat ? "нажмите на декор, чтобы рассмотреть" : "нажмите на дверь, чтобы рассмотреть"));
     models.appendChild(hd);
-    var ul = el("ul", item.pair ? "models models--pair" : item.flat ? "models models--flat" : "models"), tiles = [];
+    var ul = el("ul", item.pair ? "models models--pair" : tile(item) ? "models models--tile" : item.flat ? "models models--flat" : "models"), tiles = [];
     item.vars.forEach(function (x, i) {
-      var li = el("li"), b = el("button", item.pair ? "model model--pair" : "model");
+      var li = el("li"), b = el("button", item.pair ? "model model--pair" : tile(item) ? "model model--tile" : "model");
       b.type = "button";
       b.setAttribute("aria-pressed", i === selected ? "true" : "false");
       b.setAttribute("aria-label", "Рассмотреть крупно: " + x.name);
       var pic = el("span", "model__pic");
       pic.appendChild(photo("model__img", item, i, "s", (tile(item) ? "Плитка " : wall(item) ? "Обои " : item.flat ? "Декор " : "Дверь ") + x.name));
       b.appendChild(pic);
-      b.appendChild(text("span", "model__name", x.name));
+      // у плитки артикул стоит строкой ниже, в названии он лишний
+      b.appendChild(text("span", "model__name", tile(item) && x.a ? x.name.replace(/, арт\. .*$/, "") : x.name));
+      // плитка: тип, артикул и размер под фото, как в каталогах фабрик
+      if (tile(item)) {
+        var facts = el("span", "model__facts");
+        [["Тип", x.k], ["Артикул", x.a], ["Размер", x.z ? x.z + " см" : ""]].forEach(function (r) {
+          if (!r[1]) return;
+          var row = el("span", "model__fact");
+          row.appendChild(text("span", null, r[0]));
+          row.appendChild(text("span", null, r[1]));
+          facts.appendChild(row);
+        });
+        b.appendChild(facts);
+      }
       b.addEventListener("click", function () { choose(i); openViewer(item, i, form); });
       li.appendChild(b);
       ul.appendChild(li);

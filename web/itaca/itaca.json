@@ -22,107 +22,185 @@
   "models": [
    {
     "code": "adison-pista__porcelain-60x60",
-    "title": "Adison Pista 60×60"
+    "title": "Adison Pista 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "alabaster",
-    "title": "Alabaster 60×60"
+    "title": "Alabaster 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "art",
-    "title": "Art 60×60"
+    "title": "Art 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "cloud-onyx",
-    "title": "Cloud Onyx 60×60"
+    "title": "Cloud Onyx 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "cloudy-onyx-sky__porcelain-60x60",
-    "title": "Cloudy Onyx Sky 60×60"
+    "title": "Cloudy Onyx Sky 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "crema-marfil",
-    "title": "Crema Marfil 60×60"
+    "title": "Crema Marfil 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "florian-blue__porcelain-60x60",
-    "title": "Florian Blue 60×60"
+    "title": "Florian Blue 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "florian-grey",
-    "title": "Florian Grey 60×60"
+    "title": "Florian Grey 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "florian-nero__porcelain-60x60",
-    "title": "Florian Nero 60×60"
+    "title": "Florian Nero 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "golden-black__porcelain-60x60",
-    "title": "Golden Black 60×60"
+    "title": "Golden Black 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "golden-white__porcelain-60x60",
-    "title": "Golden White 60×60"
+    "title": "Golden White 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "kendo__porcelain-60x60",
-    "title": "Kendo 60×60"
+    "title": "Kendo 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "kendo-beige",
-    "title": "Kendo Beige 60×60"
+    "title": "Kendo Beige 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "new-kendo-gold__porcelain-60x60",
-    "title": "Kendo Gold 60×60"
+    "title": "Kendo Gold 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "melrose-2",
-    "title": "Melrose 60×60"
+    "title": "Melrose 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "moon-onyx-grey",
-    "title": "Moon Onyx Grey 60×60"
+    "title": "Moon Onyx Grey 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "moon-onyx-natural",
-    "title": "Moon Onyx Natural 60×60"
+    "title": "Moon Onyx Natural 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "onyx-crema__porcelain-60x60",
-    "title": "Onyx Crema 60×60"
+    "title": "Onyx Crema 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "onyx-sky__porcelain-60x60",
-    "title": "Onyx Sky 60×60"
+    "title": "Onyx Sky 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "royal-white",
-    "title": "Royal White 60×60"
+    "title": "Royal White 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "statuario",
-    "title": "Statuario 60×60"
+    "title": "Statuario 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "ultra-onyx-blue",
-    "title": "Ultra Onyx Blue 60×60"
+    "title": "Ultra Onyx Blue 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "ultra-onyx-crema__porcelain-60x60",
-    "title": "Ultra Onyx Crema 60×60"
+    "title": "Ultra Onyx Crema 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "ultra-onyx-green",
-    "title": "Ultra Onyx Green 60×60"
+    "title": "Ultra Onyx Green 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "ultra-onyx-grey__porcelain-60x60",
-    "title": "Ultra Onyx Grey 60×60"
+    "title": "Ultra Onyx Grey 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    },
    {
     "code": "volar-satvario__porcelain-60x60",
-    "title": "Volar Satvario 60×60"
+    "title": "Volar Satvario 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
    }
   ]
  },
@@ -149,151 +227,262 @@
   "models": [
    {
     "code": "craft-adison-dark",
-    "title": "Adison Dark 60×120"
+    "title": "Adison Dark 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-adison-grey",
-    "title": "Adison Grey 60×120"
+    "title": "Adison Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-adison-gris",
-    "title": "Adison Gris 60×120"
+    "title": "Adison Gris 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-adison-pista",
-    "title": "Adison Pista 60×120"
+    "title": "Adison Pista 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-arabescato",
-    "title": "Arabescato 60×120"
+    "title": "Arabescato 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "new-craft-art-silver",
-    "title": "Art Silver 60×120"
+    "title": "Art Silver 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "new-craft-bianco-lasa",
-    "title": "Bianco Lasa 60×120"
+    "title": "Bianco Lasa 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-cloudy-onyx-sky",
-    "title": "Cloudy Onyx Sky 60×120"
+    "title": "Cloudy Onyx Sky 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "new-craft-cosmic-grey",
-    "title": "Cosmic Grey 60×120"
+    "title": "Cosmic Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-filito-rosso-dove",
-    "title": "Filito Rosso Dove 60×120"
+    "title": "Filito Rosso Dove 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-filito-rosso-snow",
-    "title": "Filito Rosso Snow 60×120"
+    "title": "Filito Rosso Snow 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-kaeba-bianco",
-    "title": "Kaeba Bianco 60×120"
+    "title": "Kaeba Bianco 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-kaeba-steel",
-    "title": "Kaeba Steel 60×120"
+    "title": "Kaeba Steel 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-kendo",
-    "title": "Kendo 60×120"
+    "title": "Kendo 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-loft-dark",
-    "title": "Loft Dark 60×120"
+    "title": "Loft Dark 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-loft-pure",
-    "title": "Loft Pure 60×120"
+    "title": "Loft Pure 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-loft-silver",
-    "title": "Loft Silver 60×120"
+    "title": "Loft Silver 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-lozano-bianco",
-    "title": "Lozano Bianco 60×120"
+    "title": "Lozano Bianco 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-lozano-ivory",
-    "title": "Lozano Ivory 60×120"
+    "title": "Lozano Ivory 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-misty-grey",
-    "title": "Misty Grey 60×120"
+    "title": "Misty Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-misty-silver",
-    "title": "Misty Silver 60×120"
+    "title": "Misty Silver 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-moon-onyx-natural",
-    "title": "Moon Onyx Natural 60×120"
+    "title": "Moon Onyx Natural 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-ocean-bianco",
-    "title": "Ocean Bianco 60×120"
+    "title": "Ocean Bianco 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-ocean-grey",
-    "title": "Ocean Grey 60×120"
+    "title": "Ocean Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-olga-grey",
-    "title": "Olga Grey 60×120"
+    "title": "Olga Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-olga-silver",
-    "title": "Olga Silver 60×120"
+    "title": "Olga Silver 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-onyx-grey",
-    "title": "Onyx Grey 60×120"
+    "title": "Onyx Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-onyx-sky",
-    "title": "Onyx Sky 60×120"
+    "title": "Onyx Sky 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-real-armani-crema",
-    "title": "Real Armani Crema 60×120"
+    "title": "Real Armani Crema 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-real-armani-grey",
-    "title": "Real Armani Grey 60×120"
+    "title": "Real Armani Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-real-armani-light",
-    "title": "Real Armani Light 60×120"
+    "title": "Real Armani Light 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-royal-travertino",
-    "title": "Royal Travertino 60×120"
+    "title": "Royal Travertino 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-serena-grey",
-    "title": "Serena Grey 60×120"
+    "title": "Serena Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-tricon-dark",
-    "title": "Tricon Dark 60×120"
+    "title": "Tricon Dark 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-volar-satvario",
-    "title": "Volar Satvario 60×120"
+    "title": "Volar Satvario 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-zefiro-crema",
-    "title": "Zefiro Crema 60×120"
+    "title": "Zefiro Crema 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "craft-zefiro-grey",
-    "title": "Zefiro Grey 60×120"
+    "title": "Zefiro Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    }
   ]
  },
@@ -322,11 +511,17 @@
   "models": [
    {
     "code": "flex-filito-rosso-snow",
-    "title": "Filito Rosso Snow 60×120"
+    "title": "Filito Rosso Snow 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "flex-real-armani-light",
-    "title": "Real Armani Light 60×120"
+    "title": "Real Armani Light 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    }
   ]
  },
@@ -355,275 +550,479 @@
   "models": [
    {
     "code": "adison-dark",
-    "title": "Adison Dark 60×120"
+    "title": "Adison Dark 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "adison-grey",
-    "title": "Adison Grey 60×120"
+    "title": "Adison Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "adison-gris",
-    "title": "Adison Gris 60×120"
+    "title": "Adison Gris 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "adison-pista__porcelain-60x120",
-    "title": "Adison Pista 60×120"
+    "title": "Adison Pista 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "admira-blue",
-    "title": "Admira Blue 60×120"
+    "title": "Admira Blue 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "alabaster-sky",
-    "title": "Alabaster Sky 60×120"
+    "title": "Alabaster Sky 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "amazonit-aqua",
-    "title": "Amazonit Aqua 60×120"
+    "title": "Amazonit Aqua 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "amber-white",
-    "title": "Amber White 60×120"
+    "title": "Amber White 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "arabescato",
-    "title": "Arabescato 60×120"
+    "title": "Arabescato 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "ariston-onyx-white",
-    "title": "Ariston Onyx White 60×120"
+    "title": "Ariston Onyx White 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "arizona-green",
-    "title": "Arizona Green 60×120"
+    "title": "Arizona Green 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "armani-dark",
-    "title": "Armani Dark 60×120"
+    "title": "Armani Dark 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "art-blue",
-    "title": "Art Blue 60×120"
+    "title": "Art Blue 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "art-silver",
-    "title": "Art Silver 60×120"
+    "title": "Art Silver 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "astonia-blue",
-    "title": "Astonia Blue 60×120"
+    "title": "Astonia Blue 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "new-bianco-lasa",
-    "title": "Bianco Lasa 60×120"
+    "title": "Bianco Lasa 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "biardo-blue",
-    "title": "Biardo Blue 60×120"
+    "title": "Biardo Blue 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "biardo-gold",
-    "title": "Biardo Gold 60×120"
+    "title": "Biardo Gold 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "brazilian-blue",
-    "title": "Brazilian Blue 60×120"
+    "title": "Brazilian Blue 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "calacatta-roma",
-    "title": "Calacatta Roma 60×120"
+    "title": "Calacatta Roma 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "canvas-white",
-    "title": "Canvas White 60×120"
+    "title": "Canvas White 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "carrara-statuario",
-    "title": "Carrara Statuario 60×120"
+    "title": "Carrara Statuario 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "cloudy-onyx-sky__porcelain-60x120",
-    "title": "Cloudy Onyx Sky 60×120"
+    "title": "Cloudy Onyx Sky 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "columbia-light",
-    "title": "Columbia Light 60×120"
+    "title": "Columbia Light 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "cosmic-grey",
-    "title": "Cosmic Grey 60×120"
+    "title": "Cosmic Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "crolla-blue",
-    "title": "Crolla Blue 60×120"
+    "title": "Crolla Blue 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "new-ethipian-white",
-    "title": "Ethipian White 60×120"
+    "title": "Ethipian White 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "florentine-brown",
-    "title": "Florentine Brown 60×120"
+    "title": "Florentine Brown 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "florian-blue__porcelain-60x120",
-    "title": "Florian Blue 60×120"
+    "title": "Florian Blue 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "florian-nero__porcelain-60x120",
-    "title": "Florian Nero 60×120"
+    "title": "Florian Nero 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "golden-black__porcelain-60x120",
-    "title": "Golden Black 60×120"
+    "title": "Golden Black 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "golden-white__porcelain-60x120",
-    "title": "Golden White 60×120"
+    "title": "Golden White 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "honey-black",
-    "title": "Honey Black 60×120"
+    "title": "Honey Black 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "hordix-pearl",
-    "title": "Hordix Pearl 60×120"
+    "title": "Hordix Pearl 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "jordan-natural",
-    "title": "Jordan Natural 60×120"
+    "title": "Jordan Natural 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "kendo__porcelain-60x120",
-    "title": "Kendo 60×120"
+    "title": "Kendo 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "new-kendo-gold__porcelain-60x120",
-    "title": "Kendo Gold 60×120"
+    "title": "Kendo Gold 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "ligni-cloud-white",
-    "title": "Ligni Cloud White 60×120"
+    "title": "Ligni Cloud White 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "lucido-grey",
-    "title": "Lucido Grey 60×120"
+    "title": "Lucido Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "lucido-gris",
-    "title": "Lucido Gris 60×120"
+    "title": "Lucido Gris 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "melrose",
-    "title": "Melrose 60×120"
+    "title": "Melrose 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "misty-grey",
-    "title": "Misty Grey 60×120"
+    "title": "Misty Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "misty-silver",
-    "title": "Misty Silver 60×120"
+    "title": "Misty Silver 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "monolith",
-    "title": "Monolith 60×120"
+    "title": "Monolith 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "moon-onyx-grey-2",
-    "title": "Moon Onyx Grey 60×120"
+    "title": "Moon Onyx Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "moon-onyx-natural-2",
-    "title": "Moon Onyx Natural 60×120"
+    "title": "Moon Onyx Natural 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "natrolite-2",
-    "title": "Natrolite 60×120"
+    "title": "Natrolite 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "natrolite-grey",
-    "title": "Natrolite Grey 60×120"
+    "title": "Natrolite Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "nester-black",
-    "title": "Nester Black 60×120"
+    "title": "Nester Black 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "nester-white",
-    "title": "Nester White 60×120"
+    "title": "Nester White 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "onyx-crema__porcelain-60x120",
-    "title": "Onyx Crema 60×120"
+    "title": "Onyx Crema 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "onyx-grey",
-    "title": "Onyx Grey 60×120"
+    "title": "Onyx Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "onyx-sky__porcelain-60x120",
-    "title": "Onyx Sky 60×120"
+    "title": "Onyx Sky 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "paramas-grey",
-    "title": "Paramas Grey 60×120"
+    "title": "Paramas Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "rainbow-black",
-    "title": "Rainbow Black 60×120"
+    "title": "Rainbow Black 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "riyadh-onyx",
-    "title": "Riyadh Onyx 60×120"
+    "title": "Riyadh Onyx 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "roman-versalles-natural",
-    "title": "Roman Versalles Natural 60×120"
+    "title": "Roman Versalles Natural 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "royal-ultra-onyx-blue",
-    "title": "Royal Ultra Onyx Blue 60×120"
+    "title": "Royal Ultra Onyx Blue 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "royal-ultra-onyx-grey",
-    "title": "Royal Ultra Onyx Grey 60×120"
+    "title": "Royal Ultra Onyx Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "super-white",
-    "title": "Super White 60×120"
+    "title": "Super White 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "tenax-blue",
-    "title": "Tenax Blue 60×120"
+    "title": "Tenax Blue 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "ultra-onyx-crema__porcelain-60x120",
-    "title": "Ultra Onyx Crema 60×120"
+    "title": "Ultra Onyx Crema 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "ultra-onyx-grey__porcelain-60x120",
-    "title": "Ultra Onyx Grey 60×120"
+    "title": "Ultra Onyx Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "venetian-blue",
-    "title": "Venetian Blue 60×120"
+    "title": "Venetian Blue 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "venetian-grey",
-    "title": "Venetian Grey 60×120"
+    "title": "Venetian Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "volar-satvario__porcelain-60x120",
-    "title": "Volar Satvario 60×120"
+    "title": "Volar Satvario 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "volcano",
-    "title": "Volcano 60×120"
+    "title": "Volcano 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "zendros",
-    "title": "Zendros 60×120"
+    "title": "Zendros 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    }
   ]
  },
@@ -650,23 +1049,38 @@
   "models": [
    {
     "code": "punch-royal-granito",
-    "title": "Royal Granito 60×120"
+    "title": "Royal Granito 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "punch-royal-white",
-    "title": "Royal White 60×120"
+    "title": "Royal White 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "punch-scion-grey",
-    "title": "Scion Grey 60×120"
+    "title": "Scion Grey 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "punch-scion-nero",
-    "title": "Scion Nero 60×120"
+    "title": "Scion Nero 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "punch-zefiro-crema",
-    "title": "Zefiro Crema 60×120"
+    "title": "Zefiro Crema 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    }
   ]
  },
@@ -693,15 +1107,24 @@
   "models": [
    {
     "code": "sugar-cloudy-onyx-sky",
-    "title": "Cloudy Onyx Sky 60×120"
+    "title": "Cloudy Onyx Sky 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "sugar-onyx-sky",
-    "title": "Onyx Sky 60×120"
+    "title": "Onyx Sky 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "sugar-super-white",
-    "title": "Super White 60×120"
+    "title": "Super White 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    }
   ]
  }
