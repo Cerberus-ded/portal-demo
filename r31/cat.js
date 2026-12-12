@@ -123,6 +123,8 @@
     // у коллекции плитки на обложке интерьер: отдельный файл, грузится, когда карточка видна
     if (size === "c" && item.ci) return { url: (item.at || "") + p[0] + "/i/" + p[1] + ".webp", lazy: true };
     if (size === "c") return { name: p[0] + "/covers", key: item.code };
+    // компаньон плитки из другой коллекции: его фото в пачке той коллекции (x.p)
+    if (x.p) p = x.p.split("/");
     return { name: p[0] + "/" + size + "-" + p[1], key: x.code };
   }
   // папки фабрик: обложки всех коллекций нужны сразу, сетке и поиску
@@ -1143,7 +1145,7 @@
       var item = st.item, x = item.vars[st.at], n = item.vars.length;
       name.textContent = x.name;
       sub.textContent = item.brand + (series(item) ? ", серия " : ", коллекция ") + item.name + (x.on ? " · на фото: " + x.on : "")
-        + (tile(item) ? [x.k, x.a ? "арт. " + x.a : "", x.z ? x.z + " см" : ""].filter(Boolean).map(function (t) { return " · " + t; }).join("") : "")
+        + (tile(item) ? [x.k, x.a ? "арт. " + x.a : "", x.z ? x.z + " см" : "", x.o ? "из коллекции " + x.o : ""].filter(Boolean).map(function (t) { return " · " + t; }).join("") : "")
         + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
       img.alt = (tile(item) ? "Плитка " : wall(item) ? "Обои " : item.flat ? "Декор " : "Дверь ") + x.name + ", " + item.brand;
       hint.textContent = n > 1 ? "Соседние модели: стрелки или пальцем вбок." : "";
@@ -1346,7 +1348,7 @@
       // плитка: тип, артикул и размер под фото, как в каталогах фабрик
       if (tile(item)) {
         var facts = el("span", "model__facts");
-        [["Тип", x.k], ["Артикул", x.a], ["Размер", x.z ? x.z + " см" : ""]].forEach(function (r) {
+        [["Тип", x.k], ["Артикул", x.a], ["Размер", x.z ? x.z + " см" : ""], ["Коллекция", x.o]].forEach(function (r) {
           if (!r[1]) return;
           var row = el("span", "model__fact");
           row.appendChild(text("span", null, r[0]));
