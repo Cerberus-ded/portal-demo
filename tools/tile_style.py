@@ -2,21 +2,24 @@
 # python -I tile_style.py <web/<dir>> <src folder> [--new] [<code> ...]     (--new: only the positions with no s/l yet)
 # Tile photos for the tile list (12.12.2026): each position's face in the proportions of its size (30×60, 20×120, 60×60), not a square.
 # Reads <web dir>/<dir>.json (models: code, size «60×120» cm, art?), takes the factory's photo <src>/<code or art>.jpg|png|webp
-# and writes <web dir>/s/<code>.webp (long side 480, the list) and l/<code>.webp (long side 1200, the enlarged view).
+# and writes <web dir>/s/<code>.webp (long side 720, the list: sharp on a phone's dense screen) and l/<code>.webp
+# (long side 1200, the enlarged view); the list's WebP quality 85, a light marble's fine veins blur at less (owner, 12.12.2026),
+# the enlarged view's 80: it is big enough, and the site must stay under GitHub Pages' 1 GB.
 #   - the photo's whole frame already in the size's proportions (within 8%): taken as it is, so a white marble keeps its edges;
 #   - else a plain border round it (the colour of the corners) is cut off, if that leaves the right proportions;
 #   - else the face is cut to the size's proportions from the centre (a texture shot, a few faces side by side);
 #   - the tile keeps the factory's orientation (a landscape photo stays landscape), a small photo is not blown up for l.
 # The rest of the catalogue's style holds: the face fills the frame, no margins. Prints what it did with each photo.
 import glob, json, os, re, sys
+import io
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageCms
 
 D, SRC = sys.argv[1].rstrip('/\\'), sys.argv[2]
 NEW = '--new' in sys.argv
 ONLY = set(a for a in sys.argv[3:] if a != '--new')
 NAME = os.path.basename(D)
-S, L = 480, 1200
+S, L, QS, QL = 720, 1200, 85, 80
 for k in 's', 'l':
     os.makedirs(os.path.join(D, k), exist_ok=True)
 
@@ -25,8 +28,25 @@ def fname(code):
     return re.sub(r'[/\\:*?"<>| ]', '_', code)
 
 
+SRGB = ImageCms.createProfile('sRGB')
+
+
+def srgb(im):
+    # a photo in Adobe RGB shows washed out once its profile is dropped: its colours into sRGB first
+    icc = im.info.get('icc_profile')
+    if not icc or im.mode not in ('RGB', 'RGBA'):
+        return im
+    try:
+        src = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+        if 'srgb' in ImageCms.getProfileDescription(src).lower():
+            return im
+        return ImageCms.profileToProfile(im, src, SRGB, outputMode=im.mode)
+    except Exception:
+        return im
+
+
 def flat(im):
-    im = im.convert('RGBA')
+    im = srgb(im).convert('RGBA')
     bg = Image.new('RGBA', im.size, (255, 255, 255, 255))
     bg.alpha_composite(im)
     return bg.convert('RGB')
@@ -95,6 +115,6 @@ for c in cols:
             else:
                 im, how = cut(t if t is not None and t.width * t.height > im.width * im.height / 3 else im, want), 'cut'
         s, l = scaled(im, want, S), scaled(im, want, L)
-        s.save(os.path.join(D, 's', m['code'] + '.webp'), 'WEBP', quality=80, method=4)
-        l.save(os.path.join(D, 'l', m['code'] + '.webp'), 'WEBP', quality=80, method=4)
+        s.save(os.path.join(D, 's', m['code'] + '.webp'), 'WEBP', quality=QS, method=4)
+        l.save(os.path.join(D, 'l', m['code'] + '.webp'), 'WEBP', quality=QL, method=4)
         print(m['code'], m['size'], how, s.size, l.size, flush=True)

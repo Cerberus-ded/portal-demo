@@ -199,16 +199,23 @@ const loadFloor = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json"
 // tiles (tools/tiles_data.py from the factories' dealer files): the same as floors, a type and a surface for the filters,
 // the size of the collection's tiles (one for all its plain tiles) for the meterage calculator
 // cover: the code of the model on the collection's card (wallpaper: the most patterned design), else the first
-// плитка: у позиции тип, артикул и размер (k, a, z) для списка плиток (артикул — код позиции, если art не сказан, art "" — артикула нет);
+// плитка: у позиции тип, артикул, размер и коллекция компаньона (k, a, z, o: from, tools/tile_compose.py) для списка плиток (артикул — код позиции, если art не сказан, art "" — артикула нет);
 // у коллекции интерьер (web/<dir>/interiors.json: код коллекции → откуда снимок,
 // сам снимок web/<dir>/i/<slug>.webp, tools/tile_interior.py), он идёт на карточку коллекции отдельным файлом <dir>/i/<slug>.webp,
 // а не в пачку: обложки пачками грузятся все сразу, а интерьер — когда карточка видна
 const tileSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+// формат для фильтра «Размер, см»: размеры основной плитки коллекции (без декоров и бордюров), меньшая сторона первой,
+// 24,9 и 24,6 → 25, 60,2 → 60, 41,8 → 42: как формат называют в салоне (60×60, 30×60, 60×120)
+const BASE = new Set(["Керамогранит", "Настенная плитка", "Напольная плитка"]);
+const cm = (x) => { const m5 = Math.round(x / 5) * 5; return Math.abs(x - m5) <= 0.7 ? m5 : Math.round(x); };
+const fmtOf = (models) => [...new Set(models.filter((m) => BASE.has(m.kind) && m.size && !m.from).map((m) => {
+  const n = m.size.replace(/,/g, ".").split(/[×x*]/).map((t) => cm(parseFloat(t))).filter((t) => t > 0).sort((a, b) => a - b);
+  return n.length === 2 ? n[0] + "×" + n[1] : ""; }).filter(Boolean))];
 const loadTile = (dir) => () => { const I = existsSync(join(root, "web", dir, "interiors.json")) ? JSON.parse(R("web/" + dir + "/interiors.json")) : {};
   return JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => ({ slug: c.slug, name: c.name, url: c.url || "", cover: c.cover,
-  styles: [], coat: [], about: c.about || "", specs: c.specs || [], f: Object.assign({ kind: c.kind || [], surf: c.surf || [] }, c.size ? { size: c.size } : {}),
+  styles: [], coat: [], about: c.about || "", specs: c.specs || [], f: Object.assign({ kind: c.kind || [], surf: c.surf || [], fmt: fmtOf(c.models) }, c.size ? { size: c.size } : {}),
   interior: I[tileSlug(c.slug)] || "", tour: c.tour || "",
-  vars: c.models.map((m) => { const v = { name: m.title, code: m.code }; if (m.kind) { v.k = m.kind; v.a = m.art !== undefined ? m.art : m.code; } if (m.size) v.z = m.size; return v; }) })); };
+  vars: c.models.map((m) => { const v = { name: m.title, code: m.code }; if (m.kind) { v.k = m.kind; v.a = m.art !== undefined ? m.art : m.code; } if (m.size) v.z = m.size; if (m.from) v.o = m.from; if (m.pk) v.p = m.pk; return v; }) })); };
 // the price list's pictures for the series page: every tile inlined, so the series is one request
 // old (--packs): the series' pack already built; its pictures stand in for the price list's, tile by tile in the same place,
 // and a tile whose size differs means the price list's pictures changed: that needs the owner's computer
@@ -304,14 +311,16 @@ for (const fab of FACTORIES) {
     const oldS = () => oldPack(fab.dir + "/s-" + slug + ".json"), oldL = () => oldPack(fab.dir + "/l-" + slug + ".json");
     const srcS = (v) => join(root, "web", fab.dir, "s", v.code + ".webp"), srcL = (v) => join(root, "web", fab.dir, "l", v.code + ".webp");
     const fromSrc = (v) => existsSync(srcS(v)) && existsSync(srcL(v));
-    const has = (v) => fromSrc(v) || (!!PACKS && !!(oldS()[v.code] && oldL()[v.code]));
+    // компаньон плитки (v.p): фото в пачке его коллекции, она собирается в этом же проходе
+    const has = (v) => !!v.p || fromSrc(v) || (!!PACKS && !!(oldS()[v.code] && oldL()[v.code]));
     if (fab.skip) c.vars.filter((v) => !has(v)).forEach((v) => console.log("left out, no photo:", fab.brand, c.name, v.name, v.code));
     const vars = c.vars.filter((v) => !fab.skip || has(v)).map((v) => {
       const o = { name: v.name, code: v.code, fin: "none" };
-      for (const k of ["on", "k", "a", "z"]) if (v[k]) o[k] = v[k];
+      for (const k of ["on", "k", "a", "z", "o", "p"]) if (v[k]) o[k] = v[k];
       return o;
     });
-    if (!vars.length) continue;
+    // коллекция, у которой нет своих позиций с фото, а есть только компаньоны, на сайт не идёт
+    if (!vars.some((v) => !v.p)) continue;
     const f = Object.assign({ style: c.styles }, c.f || {});
     if (c.coat.length) f.coat = c.coat;
     const item = { s: fab.s || "mezhkomnatnye", brand: fab.brand, name: c.name, code: fab.tag + "-" + slug.toUpperCase(), pack: fab.dir + "/" + slug, cover: Math.max(0, vars.findIndex((v) => v.code === c.cover)), url: c.url, f, vars };
@@ -337,7 +346,8 @@ for (const fab of FACTORIES) {
     if (c.more && c.more.length) item.more = c.more;
     if (c.tour) item.tour = c.tour; // 3D-тур фабрики по коллекции (Artkera Group), кнопка на странице коллекции
     const t3 = TOURS[item.code];
-    if (t3 && t3.url) { if (t3.kind === "fitting") item.fit = t3.url; else item.tour = t3.url; }
+    // запись в web/tours.json главнее тура из данных фабрики; url "" — тур не об этой коллекции, кнопки нет
+    if (t3) { delete item.tour; if (t3.url) { if (t3.kind === "fitting") item.fit = t3.url; else item.tour = t3.url; } }
     if (c.note) item.specNote = [c.note];
     if (c.kit) {
       item.kit = 1;
@@ -352,13 +362,15 @@ for (const fab of FACTORIES) {
     ITEMS.push(item);
     const s = {}, l = {};
     for (const v of vars) {
+      if (v.p) continue;
       if (fromSrc(v)) { s[v.code] = b64(srcS(v)); l[v.code] = b64(srcL(v)); continue; }
       if (!PACKS) throw new Error("no photo " + fab.dir + " " + c.slug + " " + v.code);
       if (!has(v)) throw new Error("no photo in the built packs " + fab.dir + " " + c.slug + " " + v.code
         + " (put web/" + fab.dir + "/s/" + v.code + ".webp and l/ to build it here, or build on the owner's computer)");
       s[v.code] = oldS()[v.code]; l[v.code] = oldL()[v.code];
     }
-    covers[item.code] = s[vars[item.cover].code];
+    // у плитки с интерьером обложка — сам интерьер (<dir>/i/<slug>.webp), в covers.json её нет: этот файл каталог грузит целиком сразу
+    if (!item.ci) covers[item.code] = s[vars[item.cover].code];
     // the series' colours (colour ids): outside metal (the MP variant), outside panel (PP), inside panel
     if (c.fin) item.fin = { m: c.fin.m, p: c.fin.p, i: c.fin.i };
     for (const [k, d] of [["s-" + slug, s], ["l-" + slug, l]]) {
@@ -385,6 +397,10 @@ for (const fab of FACTORIES) {
 }
 const aboutLost = Object.keys(ABOUT).filter((k) => !aboutUsed.has(k));
 if (aboutLost.length) throw new Error("r31/about.json: no such collection " + aboutLost.join(", "));
+// компаньон плитки, чья коллекция не собралась или собралась без его фото, не показывается (иначе пустая карточка)
+const BUILT = new Map(ITEMS.map((i) => [i.pack, new Set(i.vars.filter((v) => !v.p).map((v) => v.code))]));
+for (const i of ITEMS) i.vars = i.vars.filter((v) => !v.p || (BUILT.get(v.p) || new Set()).has(v.code)
+  || (console.log("left out, companion photo not built:", i.brand, i.name, v.code, v.p), false));
 const codes = ITEMS.map((i) => i.code);
 if (new Set(codes).size !== codes.length) throw new Error("duplicate collection codes");
 for (const fab of FACTORIES) {
@@ -429,7 +445,7 @@ const drop = (o) => { for (const k of Object.keys(o)) if (o[k] == null || o[k] =
 W("x1/seek.json", JSON.stringify({ F, chips: {},
   sections: SECTIONS.map((s) => ({ id: s.id, name: s.name, short: s.short, facets: s.facets.map((f) => drop({ id: f.id, label: f.label, opts: f.opts || null })) })),
   // pack: the factory's folder, where the homepage's search finds the collection's cover (lord/covers.json)
-  items: ITEMS.map((i) => drop({ s: i.s, brand: i.brand, name: i.name, code: i.code, pack: i.pack, at: i.at, f: i.f, vars: i.vars.map((v) => ({ name: v.name, code: v.code, fin: v.fin })) })) }));
+  items: ITEMS.map((i) => drop({ s: i.s, brand: i.brand, name: i.name, code: i.code, pack: i.pack, at: i.at, ci: i.ci, f: i.f, vars: i.vars.map((v) => ({ name: v.name, code: v.code, fin: v.fin })) })) }));
 
 // ---- the homepage: its catalogue menu and the counts on its section cards ----
 const count = (id) => ITEMS.filter((x) => x.s === id).length;
