@@ -319,7 +319,8 @@ for (const fab of FACTORIES) {
       for (const k of ["on", "k", "a", "z", "o", "p"]) if (v[k]) o[k] = v[k];
       return o;
     });
-    if (!vars.length) continue;
+    // коллекция, у которой нет своих позиций с фото, а есть только компаньоны, на сайт не идёт
+    if (!vars.some((v) => !v.p)) continue;
     const f = Object.assign({ style: c.styles }, c.f || {});
     if (c.coat.length) f.coat = c.coat;
     const item = { s: fab.s || "mezhkomnatnye", brand: fab.brand, name: c.name, code: fab.tag + "-" + slug.toUpperCase(), pack: fab.dir + "/" + slug, cover: Math.max(0, vars.findIndex((v) => v.code === c.cover)), url: c.url, f, vars };
