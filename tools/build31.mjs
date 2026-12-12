@@ -199,9 +199,16 @@ const loadFloor = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json"
 // tiles (tools/tiles_data.py from the factories' dealer files): the same as floors, a type and a surface for the filters,
 // the size of the collection's tiles (one for all its plain tiles) for the meterage calculator
 // cover: the code of the model on the collection's card (wallpaper: the most patterned design), else the first
-const loadTile = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => ({ slug: c.slug, name: c.name, url: c.url || "", cover: c.cover,
+// плитка: у позиции тип, артикул и размер (k, a, z) для списка плиток (артикул — код позиции, если art не сказан, art "" — артикула нет);
+// у коллекции интерьер (web/<dir>/interiors.json: код коллекции → откуда снимок,
+// сам снимок web/<dir>/i/<slug>.webp, tools/tile_interior.py), он идёт на карточку коллекции отдельным файлом <dir>/i/<slug>.webp,
+// а не в пачку: обложки пачками грузятся все сразу, а интерьер — когда карточка видна
+const tileSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const loadTile = (dir) => () => { const I = existsSync(join(root, "web", dir, "interiors.json")) ? JSON.parse(R("web/" + dir + "/interiors.json")) : {};
+  return JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => ({ slug: c.slug, name: c.name, url: c.url || "", cover: c.cover,
   styles: [], coat: [], about: c.about || "", specs: c.specs || [], f: Object.assign({ kind: c.kind || [], surf: c.surf || [] }, c.size ? { size: c.size } : {}),
-  vars: c.models.map((m) => ({ name: m.title, code: m.code })) }));
+  interior: I[tileSlug(c.slug)] || "",
+  vars: c.models.map((m) => { const v = { name: m.title, code: m.code }; if (m.kind) { v.k = m.kind; v.a = m.art !== undefined ? m.art : m.code; } if (m.size) v.z = m.size; return v; }) })); };
 // the price list's pictures for the series page: every tile inlined, so the series is one request
 // old (--packs): the series' pack already built; its pictures stand in for the price list's, tile by tile in the same place,
 // and a tile whose size differs means the price list's pictures changed: that needs the owner's computer
@@ -295,7 +302,11 @@ for (const fab of FACTORIES) {
     const fromSrc = (v) => existsSync(srcS(v)) && existsSync(srcL(v));
     const has = (v) => fromSrc(v) || (!!PACKS && !!(oldS()[v.code] && oldL()[v.code]));
     if (fab.skip) c.vars.filter((v) => !has(v)).forEach((v) => console.log("left out, no photo:", fab.brand, c.name, v.name, v.code));
-    const vars = c.vars.filter((v) => !fab.skip || has(v)).map((v) => { const o = { name: v.name, code: v.code, fin: "none" }; if (v.on) o.on = v.on; return o; });
+    const vars = c.vars.filter((v) => !fab.skip || has(v)).map((v) => {
+      const o = { name: v.name, code: v.code, fin: "none" };
+      for (const k of ["on", "k", "a", "z"]) if (v[k]) o[k] = v[k];
+      return o;
+    });
     if (!vars.length) continue;
     const f = Object.assign({ style: c.styles }, c.f || {});
     if (c.coat.length) f.coat = c.coat;
@@ -304,6 +315,17 @@ for (const fab of FACTORIES) {
     if (fab.pair) item.pair = 1;
     if (fab.flat) item.flat = 1;
     if (fab.at) item.at = fab.at;
+    // интерьер коллекции: из web/<dir>/i/ или, при --packs, уже собранный файл рядом с пачками
+    if (c.interior) {
+      const rel = fab.dir + "/i/" + slug + ".webp", src = join(root, "web", fab.dir, "i", slug + ".webp");
+      const was = PACKS ? join(fab.at ? MEDIA || "" : PACKS, rel) : "";
+      const from = existsSync(src) ? src : was && existsSync(was) ? was : null;
+      if (!from) throw new Error("no interior " + rel + (PACKS ? " (put web/" + fab.dir + "/i/" + slug + ".webp)" : ""));
+      mkdirSync(join(OUT, fab.dir, "i"), { recursive: true });
+      copyFileSync(from, join(OUT, rel));
+      packBytes += readFileSync(from).length; files++;
+      item.ci = 1;
+    }
     const own = ABOUT[item.code];
     if (own) aboutUsed.add(item.code);
     if (own || c.about) item.about = own || c.about;

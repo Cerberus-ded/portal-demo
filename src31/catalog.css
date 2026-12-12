@@ -809,6 +809,30 @@ mark.legal-fill { background: color-mix(in oklab, var(--color-accent) 22%, trans
 .models--flat .model__pic { aspect-ratio: 1 / 1; }
 @media (max-width: 720px) { .grid.grid--flat { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-sm); } }
 .model--pair .model__pic { aspect-ratio: 1560 / 1600; }
+/* плитка (12.12.2026, по образцу каталогов фабрик): карточка коллекции — интерьер во весь кадр, на телефоне по одной в ряд;
+   без интерьера на карточке плитка в своих пропорциях на подложке. В коллекции каждая плитка в пропорциях своего размера
+   (30×60, 20×120, 60×60), под ней тип, артикул и размер */
+.grid.grid--tile { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+@media (max-width: 560px) { .grid.grid--flat.grid--tile { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+.card--tile .pic { aspect-ratio: 4 / 3; }
+.pic.pic--int { padding: 0; }
+.pic--int .pic__img, .card--flat .pic--int .pic__img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.card--flat .pic.pic--tile { padding: var(--space-lg); }
+.card--flat .pic--tile .pic__img, .models--tile .model__img {
+  width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.2)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.1));
+}
+.detail__hero { margin: var(--space-lg) 0 0; aspect-ratio: 16 / 9; max-height: 560px; width: 100%; overflow: hidden; background: var(--color-leaf-ground); border-radius: var(--radius-card); }
+.detail__hero-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.models--tile { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+@media (max-width: 720px) { .models--tile { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.model--tile { align-content: start; text-align: left; }
+.model--tile .model__pic { aspect-ratio: 4 / 3; align-items: center; padding: var(--space-xs); }
+.model--tile .model__name { overflow-wrap: anywhere; }
+.model__facts { display: grid; gap: var(--space-3xs); font-size: var(--text-xs); line-height: 1.35; }
+.model__fact { display: flex; flex-wrap: wrap; gap: 0 var(--space-2xs); }
+.model__fact span:first-child { color: var(--color-mat-ink-2); }
+.model__fact span:first-child::after { content: ":"; }
+.model__fact span:last-child { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 /* цвета отделки серии Торекс: квадратики с цветом и названием, как в прайсе салона; ничего не нажимается */
 .fins { display: grid; gap: var(--space-sm); margin-top: var(--space-xl); }
 .fins__note { font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); max-width: 62ch; }
