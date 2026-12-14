@@ -84,7 +84,9 @@ if (FLOOR) {
 // wallpaper, once it is in the catalogue: the section, its first collection, the rolls calculator, a design up close
 const WALL = ["andrearossi", "allori", "bartalucci", "borzagi", "marburg", "grandeco", "rasch", "artsimple", "hygge"].map((d) => join(MEDIA, d, "covers.json")).find((p) => existsSync(p));
 if (WALL) {
-  const ks = Object.keys(JSON.parse(readFileSync(WALL, "utf8"))), coll = CAT + "#oboi-" + (ks.find((k) => /ROCHE/.test(k)) || ks[0]);
+  // коды коллекций из поиска: у коллекции с обложкой каталога (ci: 2) её нет в covers.json
+  const ks = JSON.parse(readFileSync(join(site, "x1", "seek.json"), "utf8")).items.filter((i) => i.s === "oboi").map((i) => i.code);
+  const coll = CAT + "#oboi-" + (ks.find((k) => /ROCHE/.test(k)) || ks[0]);
   STEPS.splice(STEPS.findIndex((s) => s.name === "cat-search"), 0,
     { name: "cat-oboi", page: CAT + "#oboi", full: true },
     { name: "cat-oboi-coll", page: coll, full: true },

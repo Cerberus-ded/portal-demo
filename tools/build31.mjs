@@ -202,7 +202,9 @@ const loadFloor = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json"
 // плитка: у позиции тип, артикул, размер и коллекция компаньона (k, a, z, o: from, tools/tile_compose.py) для списка плиток (артикул — код позиции, если art не сказан, art "" — артикула нет);
 // у коллекции интерьер (web/<dir>/interiors.json: код коллекции → откуда снимок,
 // сам снимок web/<dir>/i/<slug>.webp, tools/tile_interior.py), он идёт на карточку коллекции отдельным файлом <dir>/i/<slug>.webp,
-// а не в пачку: обложки пачками грузятся все сразу, а интерьер — когда карточка видна
+// а не в пачку: обложки пачками грузятся все сразу, а интерьер — когда карточка видна.
+// У обоев на этом месте обложка каталога (альбома) коллекции, как её показывают в салоне: web/<dir>/books.json
+// (код коллекции → откуда снимок, tools/oboi_covers.py), снимок тот же web/<dir>/i/<slug>.webp; у такой коллекции ci: 2
 const tileSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 // формат для фильтра «Размер, см»: размеры основной плитки коллекции (без декоров и бордюров), меньшая сторона первой,
 // 24,9 и 24,6 → 25, 60,2 → 60, 41,8 → 42: как формат называют в салоне (60×60, 30×60, 60×120)
@@ -212,9 +214,10 @@ const fmtOf = (models) => [...new Set(models.filter((m) => BASE.has(m.kind) && m
   const n = m.size.replace(/,/g, ".").split(/[×x*]/).map((t) => cm(parseFloat(t))).filter((t) => t > 0).sort((a, b) => a - b);
   return n.length === 2 ? n[0] + "×" + n[1] : ""; }).filter(Boolean))];
 const loadTile = (dir) => () => { const I = existsSync(join(root, "web", dir, "interiors.json")) ? JSON.parse(R("web/" + dir + "/interiors.json")) : {};
+  const B = existsSync(join(root, "web", dir, "books.json")) ? JSON.parse(R("web/" + dir + "/books.json")) : {};
   return JSON.parse(R("web/" + dir + "/" + dir + ".json")).map((c) => ({ slug: c.slug, name: c.name, url: c.url || "", cover: c.cover,
   styles: [], coat: [], about: c.about || "", specs: c.specs || [], f: Object.assign({ kind: c.kind || [], surf: c.surf || [], fmt: fmtOf(c.models) }, c.size ? { size: c.size } : {}),
-  interior: I[tileSlug(c.slug)] || "", tour: c.tour || "",
+  interior: B[tileSlug(c.slug)] || I[tileSlug(c.slug)] || "", book: !!B[tileSlug(c.slug)], tour: c.tour || "",
   vars: c.models.map((m) => { const v = { name: m.title, code: m.code }; if (m.kind) { v.k = m.kind; v.a = m.art !== undefined ? m.art : m.code; } if (m.size) v.z = m.size; if (m.from) v.o = m.from; if (m.pk) v.p = m.pk; return v; }) })); };
 // the price list's pictures for the series page: every tile inlined, so the series is one request
 // old (--packs): the series' pack already built; its pictures stand in for the price list's, tile by tile in the same place,
@@ -337,7 +340,8 @@ for (const fab of FACTORIES) {
       mkdirSync(join(OUT, fab.dir, "i"), { recursive: true });
       copyFileSync(from, join(OUT, rel));
       packBytes += readFileSync(from).length; files++;
-      item.ci = 1;
+      // 1 — интерьер (во всю карточку), 2 — обложка каталога обоев (целиком, на светлом поле)
+      item.ci = c.book ? 2 : 1;
     }
     const own = ABOUT[item.code];
     if (own) aboutUsed.add(item.code);

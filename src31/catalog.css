@@ -817,6 +817,9 @@ mark.legal-fill { background: color-mix(in oklab, var(--color-accent) 22%, trans
 .card--tile .pic { aspect-ratio: 4 / 3; }
 .pic.pic--int { padding: 0; }
 .pic--int .pic__img, .card--flat .pic--int .pic__img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* обои: обложка каталога коллекции целиком, как альбом на полке салона (owner, 14.12.2026) */
+.pic.pic--book, .card--flat .pic.pic--book { padding: var(--space-md); }
+.pic--book .pic__img, .card--flat .pic--book .pic__img { width: 100%; height: 100%; max-width: none; object-fit: contain; }
 .card--flat .pic.pic--tile { padding: var(--space-lg); }
 .card--flat .pic--tile .pic__img, .models--tile .model__img {
   width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.2)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.1));
