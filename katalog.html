@@ -80,27 +80,27 @@
   --radius-ctl: 3px; --radius-card: 4px;
   --photo-filter: contrast(0.96) saturate(0.92);
 
-  /* the room */
-  --color-paper: oklch(94.5% 0.010 76);
-  --color-paper-2: oklch(91.5% 0.012 74);
-  --color-paper-3: oklch(88.5% 0.014 72);
+  /* the room: a white page (owner, 14.12.2026: the beige ground read heavy), the bands a cool light grey */
+  --color-paper: oklch(100% 0 0);
+  --color-paper-2: oklch(96.5% 0.002 80);
+  --color-paper-3: oklch(93.5% 0.003 80);
   --color-ink: oklch(19% 0.024 52);
   --color-ink-2: oklch(31% 0.018 54);
   --color-muted: oklch(46% 0.014 60);
-  --color-rule: oklch(81% 0.011 70);
-  --color-hair: oklch(86% 0.012 72);
+  --color-rule: oklch(82% 0.004 70);
+  --color-hair: oklch(89% 0.003 70);
   --color-accent: oklch(44% 0.095 42);
   --color-accent-soft: oklch(89% 0.03 50);
-  --color-accent-ink: oklch(97% 0.008 76);
+  --color-accent-ink: oklch(100% 0 0);
   --color-ok: oklch(46% 0.09 150);
   --color-bad: oklch(46% 0.15 28);
 
-  /* the mat: a sheet of cotton card */
-  --color-mat: oklch(97.6% 0.007 82);
-  --color-mat-2: oklch(94.6% 0.009 80);
+  /* the mat: a white card on the white page, held by its edge and shadow */
+  --color-mat: oklch(100% 0 0);
+  --color-mat-2: oklch(96.5% 0.002 80);
   --color-mat-ink: oklch(19% 0.024 52);
   --color-mat-ink-2: oklch(40% 0.016 56);
-  --color-mat-edge: oklch(86% 0.012 72);
+  --color-mat-edge: oklch(89% 0.003 70);
   --color-mat-accent: oklch(44% 0.095 42);
   --color-mat-soft: oklch(89% 0.03 50);
   --color-skeleton: oklch(100% 0 0 / 0.55);
@@ -515,7 +515,7 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
   --rail-w: 276px;
   --color-leaf-line: oklch(58% 0.015 55 / 0.55);
   --color-leaf-edge: oklch(42% 0.02 52 / 0.55);
-  --color-leaf-ground: oklch(92.5% 0.011 78);
+  --color-leaf-ground: oklch(96.5% 0.002 80);
   --color-leaf-sheen: oklch(100% 0 0 / 0.22);
   /* the room behind an opened door, and the light and shade on a wallpaper roll */
   --color-room: oklch(58% 0.07 62);
@@ -525,12 +525,12 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
   --color-door-drop: oklch(30% 0.03 55 / 0.32);
   --shadow-leaf: 2px 5px 12px -6px oklch(30% 0.03 55 / 0.45);
 
-  /* the full-screen view: a quiet dark ground, so the tile's own colour is what you see */
-  --color-show: oklch(21% 0.005 70);
-  --color-show-ink: oklch(96% 0.004 80);
-  --color-show-ink-2: oklch(76% 0.006 75);
-  --color-show-btn: oklch(100% 0 0 / 0.12);
-  --color-show-btn-on: oklch(100% 0 0 / 0.24);
+  /* the full-screen view: white like the page (owner, 14.12.2026), the photo held by a soft shadow */
+  --color-show: oklch(100% 0 0);
+  --color-show-ink: oklch(19% 0.024 52);
+  --color-show-ink-2: oklch(42% 0.012 60);
+  --color-show-btn: oklch(19% 0.024 52 / 0.06);
+  --color-show-btn-on: oklch(19% 0.024 52 / 0.22);
 }
 /* the page is drawn by its script: until the first screen is ready, the empty frame does not show and nothing jumps */
 body:not([data-ready]) main, body:not([data-ready]) .foot { visibility: hidden; }
@@ -1251,6 +1251,23 @@ html:has(.viewer[open]) { overflow: hidden; }
   touch-action: pan-y pinch-zoom;
 }
 .viewer__img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+/* the view on white: a soft shadow keeps a white tile or a white door off the white ground */
+.viewer__fig { position: relative; display: block; flex: none; max-width: 100%; max-height: 100%; }
+.viewer__fig .viewer__img { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.18)) drop-shadow(0 6px 16px rgb(0 0 0 / 0.1)); }
+/* tile at one scale for the whole catalogue (owner, 14.12.2026): the largest, 120 cm, fills the stage, a 20×80 or a 30×60 stands smaller
+   by as much as in life; its sides are signed like a drawing, the width under it and the height beside it (DIM_GAP in cat.js = 30px) */
+.viewer--tile .viewer__img { cursor: zoom-in; }
+.viewer--tile[data-big] .viewer__img { cursor: zoom-out; }
+.viewer__fig[data-dims] { margin: 0 30px 30px 0; }
+.viewer__dim { display: none; position: absolute; align-items: center; justify-content: center; color: var(--color-show-ink-2); pointer-events: none; }
+.viewer__fig[data-dims] .viewer__dim { display: flex; }
+.viewer__dim::before { content: ""; position: absolute; background: currentColor; opacity: 0.45; }
+.viewer__dim > span { position: relative; padding: 2px 5px; background: var(--color-show); font-size: var(--text-xs); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.viewer__dim--w { left: 0; right: 0; top: calc(100% + 8px); height: 14px; border-inline: 1px solid color-mix(in oklch, currentColor 45%, transparent); }
+.viewer__dim--w::before { left: 0; right: 0; top: 50%; height: 1px; }
+.viewer__dim--h { top: 0; bottom: 0; left: calc(100% + 8px); width: 14px; border-block: 1px solid color-mix(in oklch, currentColor 45%, transparent); }
+.viewer__dim--h::before { top: 0; bottom: 0; left: 50%; width: 1px; }
+.viewer__dim--h > span { writing-mode: vertical-rl; padding: 5px 2px; }
 .viewer__bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-lg);
   padding: var(--space-sm) max(var(--space-lg), env(safe-area-inset-right, 0px)) calc(var(--space-sm) + env(safe-area-inset-bottom, 0px)) max(var(--space-lg), env(safe-area-inset-left, 0px));
@@ -3440,7 +3457,12 @@ window.PortalSeek = function (o) {
     d.setAttribute("aria-label", "Дверь крупно");
     var stage = el("div", "viewer__stage"), img = el("img", "viewer__img");
     img.decoding = "async";
-    stage.appendChild(img);
+    // плитка в масштабе: подписи сторон, как на чертеже (ширина под плиткой, высота сбоку)
+    var fig = el("span", "viewer__fig"), dimW = el("span", "viewer__dim viewer__dim--w"), dimH = el("span", "viewer__dim viewer__dim--h");
+    dimW.appendChild(el("span")); dimH.appendChild(el("span"));
+    dimW.setAttribute("aria-hidden", "true"); dimH.setAttribute("aria-hidden", "true");
+    fig.appendChild(img); fig.appendChild(dimW); fig.appendChild(dimH);
+    stage.appendChild(fig);
     d.appendChild(stage);
     var bar = el("div", "viewer__bar"), what = el("div", "viewer__what");
     var name = text("p", "viewer__name", ""), sub = text("p", "viewer__sub", "");
@@ -3455,9 +3477,24 @@ window.PortalSeek = function (o) {
     d.appendChild(bar);
     document.body.appendChild(d);
 
-    var fit = fitTo(img, stage, d);
-
-    var st = { item: null, at: 0 };
+    var st = { item: null, at: 0, big: false };
+    var fit = fitTo(img, stage, d, function (land) {
+      var c = st.item && tile(st.item) && !st.big ? cmOf(st.item.vars[st.at]) : null, ref = c ? tileMax() : 0;
+      fig.toggleAttribute("data-dims", !!ref);
+      if (!ref) return null;
+      // плитка лежит, как у фабрики на фото: у альбомной длинная сторона по ширине
+      var w = land ? c.long : c.short, h = land ? c.short : c.long;
+      dimW.firstChild.textContent = w.t + " см";
+      dimH.firstChild.textContent = h.t + " см";
+      return { w: w.n, h: h.n, ref: ref, gap: DIM_GAP };
+    });
+    function hintOf() {
+      var n = st.item.vars.length, t = tile(st.item);
+      d.classList.toggle("viewer--tile", t);
+      d.toggleAttribute("data-big", t && st.big);
+      hint.textContent = (t ? (st.big ? "Нажмите на плитку, чтобы вернуть масштаб." : "Все плитки в одном масштабе. Нажмите на плитку, чтобы увеличить.") + " " : "")
+        + (n > 1 ? (t ? "Соседние: " : "Соседние модели: ") + "стрелки или пальцем вбок." : "");
+    }
     function paint() {
       var item = st.item, x = item.vars[st.at], n = item.vars.length;
       name.textContent = x.name;
@@ -3465,7 +3502,7 @@ window.PortalSeek = function (o) {
         + (tile(item) ? [x.k, x.a ? "арт. " + x.a : "", x.z ? x.z + " см" : "", x.o ? "из коллекции " + x.o : ""].filter(Boolean).map(function (t) { return " · " + t; }).join("") : "")
         + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
       img.alt = (tile(item) ? "Плитка " : wall(item) ? "Обои " : item.flat ? "Декор " : "Дверь ") + x.name + ", " + item.brand;
-      hint.textContent = n > 1 ? "Соседние модели: стрелки или пальцем вбок." : "";
+      hintOf();
       // пока большой снимок едет, стоит маленький
       var big = srcOf(item, st.at, "l"), small = srcOf(item, st.at, "s");
       img.src = big || small || "";
@@ -3500,21 +3537,28 @@ window.PortalSeek = function (o) {
       if (ev.key === "ArrowRight") { ev.preventDefault(); move(1); }
     });
     // пальцем вбок: соседняя модель
-    var downX = null;
+    var downX = null, swiped = 0;
     stage.addEventListener("pointerdown", function (ev) { downX = ev.isPrimary ? ev.clientX : null; });
     stage.addEventListener("pointercancel", function () { downX = null; });
     stage.addEventListener("pointerup", function (ev) {
       if (downX === null) return;
       var dx = ev.clientX - downX;
       downX = null;
-      if (Math.abs(dx) > 48) move(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 48) { swiped = Date.now(); move(dx < 0 ? 1 : -1); }
+    });
+    // плитка: нажатие увеличивает её во всю сцену и возвращает масштаб
+    img.addEventListener("click", function () {
+      if (!st.item || !tile(st.item) || Date.now() - swiped < 400) return;
+      st.big = !st.big;
+      hintOf();
+      fit();
     });
     // клик мимо снимка и панели закрывает
     d.addEventListener("click", function (ev) {
       if (ev.target === d || ev.target === stage) d.close();
     });
     st.open = function (item, at, form) {
-      st.item = item; st.at = at; st.form = form;
+      st.item = item; st.at = at; st.form = form; st.big = false;
       paint();
       if (!d.open) d.showModal();
       fit();
@@ -3526,15 +3570,21 @@ window.PortalSeek = function (o) {
     return st;
   }
   // снимок во всю сцену с сохранением пропорций: мелкий исходник растягивается (не больше чем втрое),
-  // а не стоит маркой посреди экрана; пустое место вокруг остаётся сценой, клик по нему закрывает
-  function fitTo(img, stage, d) {
+  // а не стоит маркой посреди экрана; пустое место вокруг остаётся сценой, клик по нему закрывает.
+  // cm(альбомный ли снимок) даёт стороны в см и общий масштаб: тогда снимок встаёт в масштабе, а не во всю сцену
+  function fitTo(img, stage, d, cm) {
     function fit() {
       var w = img.naturalWidth, h = img.naturalHeight;
       if (!w || !h || !d.open) return;
       var cs = getComputedStyle(stage);
       var aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       var ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      var k = Math.min(aw / w, ah / h, 3);
+      var z = cm ? cm(w >= h) : null, k;
+      if (z) {
+        // самая крупная плитка каталога (по длинной стороне) встаёт во всю сцену в любом положении, остальные меньше во столько же раз, что и в жизни
+        k = Math.min(aw - z.gap, ah - z.gap) / z.ref;
+        w = z.w; h = z.h;
+      } else k = Math.min(aw / w, ah / h, 3);
       if (!(k > 0)) return;
       img.style.width = Math.floor(w * k) + "px";
       img.style.height = Math.floor(h * k) + "px";
@@ -3573,6 +3623,21 @@ window.PortalSeek = function (o) {
     if (!intBox.d.open) intBox.d.showModal();
     intBox.fit();
     intBox.shut.focus();
+  }
+  // плитка в масштабе (14.12.2026, владелец: «чтобы видно было соотношение размера»): размер «20×80» в см, длинная и короткая сторона
+  var DIM_GAP = 30, tileRef = { n: -1, max: 0 };
+  function cmOf(x) {
+    var p = String(x && x.z || "").split("×").map(function (t) { t = t.trim(); return { t: t, n: parseFloat(t.replace(",", ".")) }; });
+    if (p.length !== 2 || !(p[0].n > 0) || !(p[1].n > 0)) return null;
+    return p[0].n >= p[1].n ? { long: p[0], short: p[1] } : { long: p[1], short: p[0] };
+  }
+  // общий масштаб: самая длинная сторона среди всей плитки каталога (сейчас 120 см)
+  function tileMax() {
+    if (tileRef.n !== ITEMS.length) {
+      tileRef = { n: ITEMS.length, max: 0 };
+      ITEMS.forEach(function (i) { if (tile(i)) i.vars.forEach(function (x) { var c = cmOf(x); if (c && c.long.n > tileRef.max) tileRef.max = c.long.n; }); });
+    }
+    return tileRef.max;
   }
   function openViewer(item, i, form) {
     if (!viewer) viewer = buildViewer();
