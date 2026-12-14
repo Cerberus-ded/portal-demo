@@ -10,7 +10,7 @@
   --rail-w: 276px;
   --color-leaf-line: oklch(58% 0.015 55 / 0.55);
   --color-leaf-edge: oklch(42% 0.02 52 / 0.55);
-  --color-leaf-ground: oklch(92.5% 0.011 78);
+  --color-leaf-ground: oklch(96.5% 0.002 80);
   --color-leaf-sheen: oklch(100% 0 0 / 0.22);
   /* the room behind an opened door, and the light and shade on a wallpaper roll */
   --color-room: oklch(58% 0.07 62);
@@ -20,12 +20,12 @@
   --color-door-drop: oklch(30% 0.03 55 / 0.32);
   --shadow-leaf: 2px 5px 12px -6px oklch(30% 0.03 55 / 0.45);
 
-  /* the full-screen view: a quiet dark ground, so the tile's own colour is what you see */
-  --color-show: oklch(21% 0.005 70);
-  --color-show-ink: oklch(96% 0.004 80);
-  --color-show-ink-2: oklch(76% 0.006 75);
-  --color-show-btn: oklch(100% 0 0 / 0.12);
-  --color-show-btn-on: oklch(100% 0 0 / 0.24);
+  /* the full-screen view: white like the page (owner, 14.12.2026), the photo held by a soft shadow */
+  --color-show: oklch(100% 0 0);
+  --color-show-ink: oklch(19% 0.024 52);
+  --color-show-ink-2: oklch(42% 0.012 60);
+  --color-show-btn: oklch(19% 0.024 52 / 0.06);
+  --color-show-btn-on: oklch(19% 0.024 52 / 0.22);
 }
 /* the page is drawn by its script: until the first screen is ready, the empty frame does not show and nothing jumps */
 body:not([data-ready]) main, body:not([data-ready]) .foot { visibility: hidden; }
@@ -746,6 +746,23 @@ html:has(.viewer[open]) { overflow: hidden; }
   touch-action: pan-y pinch-zoom;
 }
 .viewer__img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+/* the view on white: a soft shadow keeps a white tile or a white door off the white ground */
+.viewer__fig { position: relative; display: block; flex: none; max-width: 100%; max-height: 100%; }
+.viewer__fig .viewer__img { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.18)) drop-shadow(0 6px 16px rgb(0 0 0 / 0.1)); }
+/* tile at one scale for the whole catalogue (owner, 14.12.2026): the largest, 120 cm, fills the stage, a 20×80 or a 30×60 stands smaller
+   by as much as in life; its sides are signed like a drawing, the width under it and the height beside it (DIM_GAP in cat.js = 30px) */
+.viewer--tile .viewer__img { cursor: zoom-in; }
+.viewer--tile[data-big] .viewer__img { cursor: zoom-out; }
+.viewer__fig[data-dims] { margin: 0 30px 30px 0; }
+.viewer__dim { display: none; position: absolute; align-items: center; justify-content: center; color: var(--color-show-ink-2); pointer-events: none; }
+.viewer__fig[data-dims] .viewer__dim { display: flex; }
+.viewer__dim::before { content: ""; position: absolute; background: currentColor; opacity: 0.45; }
+.viewer__dim > span { position: relative; padding: 2px 5px; background: var(--color-show); font-size: var(--text-xs); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.viewer__dim--w { left: 0; right: 0; top: calc(100% + 8px); height: 14px; border-inline: 1px solid color-mix(in oklch, currentColor 45%, transparent); }
+.viewer__dim--w::before { left: 0; right: 0; top: 50%; height: 1px; }
+.viewer__dim--h { top: 0; bottom: 0; left: calc(100% + 8px); width: 14px; border-block: 1px solid color-mix(in oklch, currentColor 45%, transparent); }
+.viewer__dim--h::before { top: 0; bottom: 0; left: 50%; width: 1px; }
+.viewer__dim--h > span { writing-mode: vertical-rl; padding: 5px 2px; }
 .viewer__bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-lg);
   padding: var(--space-sm) max(var(--space-lg), env(safe-area-inset-right, 0px)) calc(var(--space-sm) + env(safe-area-inset-bottom, 0px)) max(var(--space-lg), env(safe-area-inset-left, 0px));

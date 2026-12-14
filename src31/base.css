@@ -58,27 +58,27 @@
   --radius-ctl: 3px; --radius-card: 4px;
   --photo-filter: contrast(0.96) saturate(0.92);
 
-  /* the room */
-  --color-paper: oklch(94.5% 0.010 76);
-  --color-paper-2: oklch(91.5% 0.012 74);
-  --color-paper-3: oklch(88.5% 0.014 72);
+  /* the room: a white page (owner, 14.12.2026: the beige ground read heavy), the bands a cool light grey */
+  --color-paper: oklch(100% 0 0);
+  --color-paper-2: oklch(96.5% 0.002 80);
+  --color-paper-3: oklch(93.5% 0.003 80);
   --color-ink: oklch(19% 0.024 52);
   --color-ink-2: oklch(31% 0.018 54);
   --color-muted: oklch(46% 0.014 60);
-  --color-rule: oklch(81% 0.011 70);
-  --color-hair: oklch(86% 0.012 72);
+  --color-rule: oklch(82% 0.004 70);
+  --color-hair: oklch(89% 0.003 70);
   --color-accent: oklch(44% 0.095 42);
   --color-accent-soft: oklch(89% 0.03 50);
-  --color-accent-ink: oklch(97% 0.008 76);
+  --color-accent-ink: oklch(100% 0 0);
   --color-ok: oklch(46% 0.09 150);
   --color-bad: oklch(46% 0.15 28);
 
-  /* the mat: a sheet of cotton card */
-  --color-mat: oklch(97.6% 0.007 82);
-  --color-mat-2: oklch(94.6% 0.009 80);
+  /* the mat: a white card on the white page, held by its edge and shadow */
+  --color-mat: oklch(100% 0 0);
+  --color-mat-2: oklch(96.5% 0.002 80);
   --color-mat-ink: oklch(19% 0.024 52);
   --color-mat-ink-2: oklch(40% 0.016 56);
-  --color-mat-edge: oklch(86% 0.012 72);
+  --color-mat-edge: oklch(89% 0.003 70);
   --color-mat-accent: oklch(44% 0.095 42);
   --color-mat-soft: oklch(89% 0.03 50);
   --color-skeleton: oklch(100% 0 0 / 0.55);
