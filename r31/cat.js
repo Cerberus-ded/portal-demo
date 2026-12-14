@@ -1123,7 +1123,12 @@
     d.setAttribute("aria-label", "Дверь крупно");
     var stage = el("div", "viewer__stage"), img = el("img", "viewer__img");
     img.decoding = "async";
-    stage.appendChild(img);
+    // плитка в масштабе: подписи сторон, как на чертеже (ширина под плиткой, высота сбоку)
+    var fig = el("span", "viewer__fig"), dimW = el("span", "viewer__dim viewer__dim--w"), dimH = el("span", "viewer__dim viewer__dim--h");
+    dimW.appendChild(el("span")); dimH.appendChild(el("span"));
+    dimW.setAttribute("aria-hidden", "true"); dimH.setAttribute("aria-hidden", "true");
+    fig.appendChild(img); fig.appendChild(dimW); fig.appendChild(dimH);
+    stage.appendChild(fig);
     d.appendChild(stage);
     var bar = el("div", "viewer__bar"), what = el("div", "viewer__what");
     var name = text("p", "viewer__name", ""), sub = text("p", "viewer__sub", "");
@@ -1138,9 +1143,24 @@
     d.appendChild(bar);
     document.body.appendChild(d);
 
-    var fit = fitTo(img, stage, d);
-
-    var st = { item: null, at: 0 };
+    var st = { item: null, at: 0, big: false };
+    var fit = fitTo(img, stage, d, function (land) {
+      var c = st.item && tile(st.item) && !st.big ? cmOf(st.item.vars[st.at]) : null, ref = c ? tileMax() : 0;
+      fig.toggleAttribute("data-dims", !!ref);
+      if (!ref) return null;
+      // плитка лежит, как у фабрики на фото: у альбомной длинная сторона по ширине
+      var w = land ? c.long : c.short, h = land ? c.short : c.long;
+      dimW.firstChild.textContent = w.t + " см";
+      dimH.firstChild.textContent = h.t + " см";
+      return { w: w.n, h: h.n, ref: ref, gap: DIM_GAP };
+    });
+    function hintOf() {
+      var n = st.item.vars.length, t = tile(st.item);
+      d.classList.toggle("viewer--tile", t);
+      d.toggleAttribute("data-big", t && st.big);
+      hint.textContent = (t ? (st.big ? "Нажмите на плитку, чтобы вернуть масштаб." : "Все плитки в одном масштабе. Нажмите на плитку, чтобы увеличить.") + " " : "")
+        + (n > 1 ? (t ? "Соседние: " : "Соседние модели: ") + "стрелки или пальцем вбок." : "");
+    }
     function paint() {
       var item = st.item, x = item.vars[st.at], n = item.vars.length;
       name.textContent = x.name;
@@ -1148,7 +1168,7 @@
         + (tile(item) ? [x.k, x.a ? "арт. " + x.a : "", x.z ? x.z + " см" : "", x.o ? "из коллекции " + x.o : ""].filter(Boolean).map(function (t) { return " · " + t; }).join("") : "")
         + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
       img.alt = (tile(item) ? "Плитка " : wall(item) ? "Обои " : item.flat ? "Декор " : "Дверь ") + x.name + ", " + item.brand;
-      hint.textContent = n > 1 ? "Соседние модели: стрелки или пальцем вбок." : "";
+      hintOf();
       // пока большой снимок едет, стоит маленький
       var big = srcOf(item, st.at, "l"), small = srcOf(item, st.at, "s");
       img.src = big || small || "";
@@ -1183,21 +1203,28 @@
       if (ev.key === "ArrowRight") { ev.preventDefault(); move(1); }
     });
     // пальцем вбок: соседняя модель
-    var downX = null;
+    var downX = null, swiped = 0;
     stage.addEventListener("pointerdown", function (ev) { downX = ev.isPrimary ? ev.clientX : null; });
     stage.addEventListener("pointercancel", function () { downX = null; });
     stage.addEventListener("pointerup", function (ev) {
       if (downX === null) return;
       var dx = ev.clientX - downX;
       downX = null;
-      if (Math.abs(dx) > 48) move(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 48) { swiped = Date.now(); move(dx < 0 ? 1 : -1); }
+    });
+    // плитка: нажатие увеличивает её во всю сцену и возвращает масштаб
+    img.addEventListener("click", function () {
+      if (!st.item || !tile(st.item) || Date.now() - swiped < 400) return;
+      st.big = !st.big;
+      hintOf();
+      fit();
     });
     // клик мимо снимка и панели закрывает
     d.addEventListener("click", function (ev) {
       if (ev.target === d || ev.target === stage) d.close();
     });
     st.open = function (item, at, form) {
-      st.item = item; st.at = at; st.form = form;
+      st.item = item; st.at = at; st.form = form; st.big = false;
       paint();
       if (!d.open) d.showModal();
       fit();
@@ -1209,15 +1236,21 @@
     return st;
   }
   // снимок во всю сцену с сохранением пропорций: мелкий исходник растягивается (не больше чем втрое),
-  // а не стоит маркой посреди экрана; пустое место вокруг остаётся сценой, клик по нему закрывает
-  function fitTo(img, stage, d) {
+  // а не стоит маркой посреди экрана; пустое место вокруг остаётся сценой, клик по нему закрывает.
+  // cm(альбомный ли снимок) даёт стороны в см и общий масштаб: тогда снимок встаёт в масштабе, а не во всю сцену
+  function fitTo(img, stage, d, cm) {
     function fit() {
       var w = img.naturalWidth, h = img.naturalHeight;
       if (!w || !h || !d.open) return;
       var cs = getComputedStyle(stage);
       var aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       var ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      var k = Math.min(aw / w, ah / h, 3);
+      var z = cm ? cm(w >= h) : null, k;
+      if (z) {
+        // самая крупная плитка каталога (по длинной стороне) встаёт во всю сцену в любом положении, остальные меньше во столько же раз, что и в жизни
+        k = Math.min(aw - z.gap, ah - z.gap) / z.ref;
+        w = z.w; h = z.h;
+      } else k = Math.min(aw / w, ah / h, 3);
       if (!(k > 0)) return;
       img.style.width = Math.floor(w * k) + "px";
       img.style.height = Math.floor(h * k) + "px";
@@ -1256,6 +1289,21 @@
     if (!intBox.d.open) intBox.d.showModal();
     intBox.fit();
     intBox.shut.focus();
+  }
+  // плитка в масштабе (14.12.2026, владелец: «чтобы видно было соотношение размера»): размер «20×80» в см, длинная и короткая сторона
+  var DIM_GAP = 30, tileRef = { n: -1, max: 0 };
+  function cmOf(x) {
+    var p = String(x && x.z || "").split("×").map(function (t) { t = t.trim(); return { t: t, n: parseFloat(t.replace(",", ".")) }; });
+    if (p.length !== 2 || !(p[0].n > 0) || !(p[1].n > 0)) return null;
+    return p[0].n >= p[1].n ? { long: p[0], short: p[1] } : { long: p[1], short: p[0] };
+  }
+  // общий масштаб: самая длинная сторона среди всей плитки каталога (сейчас 120 см)
+  function tileMax() {
+    if (tileRef.n !== ITEMS.length) {
+      tileRef = { n: ITEMS.length, max: 0 };
+      ITEMS.forEach(function (i) { if (tile(i)) i.vars.forEach(function (x) { var c = cmOf(x); if (c && c.long.n > tileRef.max) tileRef.max = c.long.n; }); });
+    }
+    return tileRef.max;
   }
   function openViewer(item, i, form) {
     if (!viewer) viewer = buildViewer();
