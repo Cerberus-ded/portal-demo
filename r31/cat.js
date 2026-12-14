@@ -202,6 +202,8 @@
   // у полов (item.flat) вместо моделей декоры, их фото квадратные, во весь кадр
   // у плитки (s plitka, тоже flat) позиции: основная плитка, декоры, бордюры
   function tile(i) { return i.s === "plitka"; }
+  // картинка коллекции отдельным файлом (ci): интерьер плитки во всю карточку или обложка каталога обоев целиком
+  function picClass(i, other) { return i.ci === 2 ? "pic pic--book" : i.ci ? "pic pic--int" : other || "pic"; }
   // у обоев (s oboi, тоже flat) дизайны: рисунок обоев во весь кадр
   function wall(i) { return i.s === "oboi"; }
   function units(i, n) { return tile(i) ? plural(n, "позиция", "позиции", "позиций") : wall(i) ? plural(n, "дизайн", "дизайна", "дизайнов") : i.flat ? plural(n, "декор", "декора", "декоров") : plural(n, "модель", "модели", "моделей"); }
@@ -439,7 +441,7 @@
       if (!n) { soon.push(s); return; }
       var lead = items.filter(function (x) { return x.code === LEAD[s.id]; })[0] || items[0];
       var card = el("article", "card card--sec lift");
-      var pic = el("div", lead.ci ? "pic pic--int" : "pic");
+      var pic = el("div", picClass(lead));
       pic.appendChild(photo("pic__img", lead, lead.cover || 0, "c", lead.name + ", " + lead.brand));
       card.appendChild(pic);
       var body = el("div", "card__body"), h = el("h2"), link = text("a", "card__link", s.short);
@@ -625,8 +627,8 @@
       }
       var card = el("article", item.pair ? "card card--pair lift" : tile(item) ? "card card--flat card--tile lift" : item.flat ? "card card--flat lift" : "card lift");
       card.setAttribute("data-id", itemId(item));
-      // без интерьера на карточке плитка коллекции в своих пропорциях
-      var pic = el("div", item.ci ? "pic pic--int" : tile(item) ? "pic pic--tile" : "pic");
+      // без интерьера на карточке плитка коллекции в своих пропорциях; у обоев — обложка каталога коллекции
+      var pic = el("div", picClass(item, tile(item) ? "pic pic--tile" : "pic"));
       pic.appendChild(photo("pic__img", item, item.cover || 0, "c", item.vars[item.cover || 0].name + ", " + item.brand));
       card.appendChild(pic);
       var body = el("div", "card__body");
@@ -1351,7 +1353,8 @@
     top.appendChild(text("p", null, item.any ? "Дизайн любой на выбор · цена по запросу" : n + " " + units(item, n) + " · цена по запросу"));
     box.appendChild(top);
     // плитка: сначала интерьер коллекции, как она смотрится в комнате, ниже каждая плитка в своих пропорциях
-    if (item.ci) {
+    // (обложка каталога обоев остаётся на карточке: на странице коллекции сразу её дизайны)
+    if (item.ci === 1) {
       // нажатие открывает интерьер на весь экран, как на сайтах фабрик
       var hero = el("figure", "detail__hero"), zoom = el("button", "detail__hero-btn");
       zoom.type = "button";
