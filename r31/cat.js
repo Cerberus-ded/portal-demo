@@ -123,6 +123,8 @@
     // у коллекции плитки на обложке интерьер: отдельный файл, грузится, когда карточка видна
     if (size === "c" && item.ci) return { url: (item.at || "") + p[0] + "/i/" + p[1] + ".webp", lazy: true };
     if (size === "c") return { name: p[0] + "/covers", key: item.code };
+    // обои (lf): большое фото дизайна — отдельный файл <dir>/l/<код>.webp, а не пачка на всю коллекцию
+    if (size === "l" && item.lf) return { url: (item.at || "") + p[0] + "/l/" + x.code + ".webp" };
     // компаньон плитки из другой коллекции: его фото в пачке той коллекции (x.p)
     if (x.p) p = x.p.split("/");
     return { name: p[0] + "/" + size + "-" + p[1], key: x.code };
@@ -1308,8 +1310,176 @@
     return tileRef.max;
   }
   function openViewer(item, i, form) {
+    if (wall(item) && item.lf) { if (!wcard) wcard = buildWall(); wcard.open(item, i, form); return; }
     if (!viewer) viewer = buildViewer();
     viewer.open(item, i, form);
+  }
+
+  // ---- карточка обоев (владелец 17.12.2026, по образцу магазина обоев): квадратное фото дизайна с миниатюрами интерьеров,
+  // характеристики артикула, другие цвета того же рисунка; без цены и доставки. Данные артикулов — пачка d-<коллекция>
+  // (tools/oboi_photos.py: s — характеристики, g — рисунок, n — сколько интерьеров), фото — файлы l/<код>.webp и n/<код>-<k>.webp
+  var wcard = null;
+  // характеристики коллекции, когда у артикула своих нет: как их называет карточка
+  var WALL_KEYS = { "Размер рулона": "Размеры", "Страна": "Производство", "Страна происхождения": "Производство", "Раппорт (см)": "Раппорт" };
+  var WALL_ROWS = ["Производство", "Размеры", "Раппорт", "Основа", "Покрытие", "Вес"];
+  function buildWall() {
+    var d = el("dialog", "wcard");
+    d.setAttribute("aria-label", "Обои");
+    var box = el("div", "wcard__box");
+    var head = el("div", "wcard__head"), ids = el("dl", "wcard__ids");
+    head.appendChild(ids);
+    var shut = text("button", "wcard__x", "Закрыть");
+    shut.type = "button";
+    head.appendChild(shut);
+    box.appendChild(head);
+    var body = el("div", "wcard__body");
+    var media = el("div", "wcard__media"), main = el("div", "wcard__main"), img = el("img", "wcard__img");
+    img.decoding = "async";
+    main.appendChild(img);
+    var nav = el("div", "wcard__nav");
+    function arrow(label, cls) { var b = text("button", "wcard__arrow " + cls, label); b.type = "button"; nav.appendChild(b); return b; }
+    var prev = arrow("←", "wcard__arrow--prev"), next = arrow("→", "wcard__arrow--next");
+    prev.setAttribute("aria-label", "Предыдущий дизайн"); next.setAttribute("aria-label", "Следующий дизайн");
+    main.appendChild(nav);
+    media.appendChild(main);
+    var thumbs = el("div", "wcard__thumbs");
+    media.appendChild(thumbs);
+    body.appendChild(media);
+    var info = el("div", "wcard__info");
+    info.appendChild(text("h3", "wcard__h", "Характеристики"));
+    var tbl = el("table", "wcard__specs"), tb = el("tbody");
+    tbl.appendChild(tb);
+    info.appendChild(tbl);
+    var cols = el("div", "wcard__colors"), colsList = el("div", "wcard__swatches");
+    cols.appendChild(text("p", "wcard__h", "Другие цвета"));
+    cols.appendChild(colsList);
+    info.appendChild(cols);
+    var acts = el("div", "wcard__acts");
+    var toForm = text("button", "btn", "Оставить заявку"), toCart = text("button", "btn btn--outline", "В корзину");
+    toForm.type = toCart.type = "button";
+    acts.appendChild(toForm); acts.appendChild(toCart);
+    info.appendChild(acts);
+    var note = text("p", "wcard__note", "Образцы этих обоев можно посмотреть в салоне: цвет и фактуру по экрану не выбрать.");
+    info.appendChild(note);
+    body.appendChild(info);
+    box.appendChild(body);
+    d.appendChild(box);
+    document.body.appendChild(d);
+
+    var st = { item: null, at: 0, pic: 0, info: null };
+    function pics(x, inf) {
+      var p = String(st.item.pack).split("/"), base = (st.item.at || "") + p[0], out = [base + "/l/" + x.code + ".webp"];
+      for (var k = 1; k <= ((inf || {}).n || 0); k++) out.push(base + "/n/" + x.code + "-" + k + ".webp");
+      return out;
+    }
+    function row(k, v) {
+      if (!v) return;
+      var tr = el("tr");
+      tr.appendChild(text("th", null, k));
+      tr.appendChild(text("td", null, v));
+      tb.appendChild(tr);
+    }
+    function idRow(k, v) {
+      var g = el("div");
+      g.appendChild(text("dt", null, k));
+      g.appendChild(text("dd", null, v));
+      ids.appendChild(g);
+    }
+    function paint() {
+      var item = st.item, x = item.vars[st.at], inf = (st.info || {})[x.code] || {}, n = item.vars.length;
+      var art = inf.a || x.name.replace(/,.*$/, "");
+      d.setAttribute("aria-label", "Обои " + item.brand + ", " + item.name + ", артикул " + art);
+      ids.textContent = "";
+      idRow("бренд", item.brand); idRow("коллекция", item.name); idRow("артикул", art);
+      // что это за полотно, когда это не рулон: «бордюр», «панно»
+      var what = /,\s*(.+)$/.exec(x.name);
+      // характеристики артикула или, пока их нет, коллекции
+      tb.textContent = "";
+      row("Тип товара", what ? "Обои, " + what[1] : "Обои");
+      row("Бренд", item.brand);
+      row("Коллекция", item.name);
+      row("Артикул", art);
+      var own = {};
+      (inf.s || []).forEach(function (r) { own[r[0]] = r[1]; });
+      if (!inf.s) (item.specs || []).forEach(function (r) { var k = WALL_KEYS[r[0]] || r[0]; if (WALL_ROWS.indexOf(k) >= 0 && !own[k]) own[k] = r[1]; });
+      WALL_ROWS.forEach(function (k) { row(k, own[k]); });
+      // миниатюры: дизайн и его интерьеры
+      var list = pics(x, inf);
+      if (st.pic >= list.length) st.pic = 0;
+      img.src = list[st.pic];
+      img.alt = (st.pic ? "Интерьер с обоями " : "Обои ") + item.brand + " " + item.name + ", артикул " + art;
+      main.classList.toggle("wcard__main--int", st.pic > 0);
+      thumbs.textContent = "";
+      thumbs.hidden = list.length < 2;
+      list.forEach(function (u, k) {
+        var b = el("button", "wcard__thumb"), t = el("img");
+        b.type = "button";
+        b.setAttribute("aria-label", k ? "Интерьер " + k : "Рисунок обоев");
+        b.setAttribute("aria-pressed", k === st.pic ? "true" : "false");
+        t.alt = ""; t.decoding = "async"; t.loading = "lazy"; t.src = u;
+        b.appendChild(t);
+        b.addEventListener("click", function () { st.pic = k; paint(); });
+        thumbs.appendChild(b);
+      });
+      // другие цвета: дизайны коллекции того же рисунка
+      colsList.textContent = "";
+      var same = [];
+      if (inf.g) item.vars.forEach(function (y, i) { if (((st.info || {})[y.code] || {}).g === inf.g) same.push(i); });
+      cols.hidden = same.length < 2;
+      same.forEach(function (i) {
+        var y = item.vars[i], b = el("button", "wcard__swatch");
+        b.type = "button";
+        b.title = y.name;
+        b.setAttribute("aria-label", "Цвет " + y.name);
+        if (i === st.at) b.setAttribute("aria-current", "true");
+        b.appendChild(photo("wcard__swatch-img", item, i, "s", ""));
+        b.addEventListener("click", function () { if (i !== st.at) pickAt(i); });
+        colsList.appendChild(b);
+      });
+      prev.hidden = next.hidden = n < 2;
+      toCart.textContent = "В корзину";
+    }
+    function pickAt(i) {
+      st.at = i; st.pic = 0;
+      choose(i);
+      paint();
+    }
+    function move(k) {
+      var n = st.item.vars.length;
+      if (n > 1) pickAt((st.at + k + n) % n);
+    }
+    prev.addEventListener("click", function () { move(-1); });
+    next.addEventListener("click", function () { move(1); });
+    shut.addEventListener("click", function () { d.close(); });
+    toCart.addEventListener("click", function () { addToCart(st.item, st.at); toCart.textContent = "Добавлено"; });
+    toForm.addEventListener("click", function () { d.close(); choose(st.at); if (st.form) st.form.focus(); });
+    d.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); move(-1); }
+      if (ev.key === "ArrowRight") { ev.preventDefault(); move(1); }
+    });
+    // клик мимо карточки закрывает
+    d.addEventListener("click", function (ev) { if (ev.target === d) d.close(); });
+    // пальцем вбок по фото: соседний дизайн
+    var downX = null;
+    main.addEventListener("pointerdown", function (ev) { downX = ev.isPrimary ? ev.clientX : null; });
+    main.addEventListener("pointercancel", function () { downX = null; });
+    main.addEventListener("pointerup", function (ev) {
+      if (downX === null) return;
+      var dx = ev.clientX - downX;
+      downX = null;
+      if (Math.abs(dx) > 48) move(dx < 0 ? 1 : -1);
+    });
+    st.open = function (item, at, form) {
+      st.item = item; st.at = at; st.form = form; st.pic = 0;
+      var p = String(item.pack).split("/"), name = p[0] + "/d-" + p[1];
+      st.info = got[name] || null;
+      paint();
+      if (!d.open) d.showModal();
+      body.scrollTop = 0;
+      shut.focus();
+      if (!st.info) pack(name).then(function (x) { if (st.item === item) { st.info = x; paint(); } }, function () {});
+    };
+    return st;
   }
 
   function addToCart(item, i) {

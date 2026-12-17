@@ -11,6 +11,7 @@ web/*/png/
 web/*/src/
 web/*/swatch/
 web/*/i/
+web/*/n/
 web/torex/kit/*/
 
 # Кэш скачанных страниц и оригиналов фабрик, снимки проверок
