@@ -391,7 +391,7 @@ window.PortalSeek = function (o) {
         sub.appendChild(document.createTextNode(" · " + h.e.sec.short));
         tx.appendChild(sub);
         if (h.vi >= 0) {
-          var x = it.vars[h.vi], line = (x.model ? x.model + ", " : "") + x.name;
+          var x = it.vars[h.vi], line = (x.model ? x.model + ", " : "") + x.name.replace(", арт. ", ", артикул производителя ");
           if (x.code && x.code !== x.name) line += ", " + x.code;
           if (x.finish && x.finish.indexOf(x.code) < 0) line += ", " + x.finish;
           var v = mk("span", "seek__var");

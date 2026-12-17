@@ -672,7 +672,7 @@
   function qtyText(q) { return String(q).replace(".", ","); }
 
   function lineText(l) {
-    var name = String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ", " + l.variant;
+    var name = (String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ", " + l.variant).replace(", арт. ", ", артикул производителя ");
     return l.brand + ", " + name + (l.finish ? ", " + l.finish : "") + (l.qty ? ", " + qtyText(l.qty) + " " + l.unit : "") + (l.qty && l.calc ? " (" + l.calc + ")" : "");
   }
 
@@ -1167,9 +1167,10 @@
     }
     function paint() {
       var item = st.item, x = item.vars[st.at], n = item.vars.length;
-      name.textContent = x.name;
+      // у плитки артикул производителя стоит в строке ниже, в названии он лишний
+      name.textContent = tile(item) && x.a ? x.name.replace(/, арт\. .*$/, "") : x.name;
       sub.textContent = item.brand + (series(item) ? ", серия " : ", коллекция ") + item.name + (x.on ? " · на фото: " + x.on : "")
-        + (tile(item) ? [x.k, x.a ? "арт. " + x.a : "", x.z ? x.z + " см" : "", x.o ? "из коллекции " + x.o : ""].filter(Boolean).map(function (t) { return " · " + t; }).join("") : "")
+        + (tile(item) ? [x.k, x.a ? "артикул производителя " + x.a : "", x.z ? x.z + " см" : "", x.o ? "из коллекции " + x.o : ""].filter(Boolean).map(function (t) { return " · " + t; }).join("") : "")
         + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
       img.alt = (tile(item) ? "Плитка " : wall(item) ? "Обои " : item.flat ? "Декор " : "Дверь ") + x.name + ", " + item.brand;
       hintOf();
@@ -1315,6 +1316,48 @@
     viewer.open(item, i, form);
   }
 
+  // фото обоев крупно поверх карточки: не меньше своего размера (на телефоне шире экрана, его двигают пальцем),
+  // нажатие на фото — целиком на экране и обратно; закрывается кнопкой или Esc
+  var zoomBox = null;
+  function openZoom(src, alt, host) {
+    if (!zoomBox) {
+      var d = el("dialog", "wzoom"), stage = el("div", "wzoom__stage"), im = el("img", "wzoom__img");
+      d.setAttribute("aria-label", "Фото крупно");
+      im.decoding = "async";
+      stage.appendChild(im);
+      d.appendChild(stage);
+      var shut = text("button", "wzoom__x", "Закрыть"), hint = text("p", "wzoom__hint", "");
+      shut.type = "button";
+      d.appendChild(shut); d.appendChild(hint);
+      // внутри карточки: окно поверх окна, стрелки карточки его не листают
+      (host || document.body).appendChild(d);
+      var z = { d: d, stage: stage, im: im, fit: false };
+      z.size = function () {
+        var w = im.naturalWidth, h = im.naturalHeight;
+        if (!w || !h || !d.open) return;
+        var k = Math.min(stage.clientWidth / w, stage.clientHeight / h), big = Math.min(Math.max(1, k), 1.5), s = z.fit ? Math.min(k, big) : big;
+        im.style.width = Math.floor(w * s) + "px";
+        im.style.height = Math.floor(h * s) + "px";
+        var pan = w * s > stage.clientWidth + 1 || h * s > stage.clientHeight + 1;
+        hint.textContent = pan ? "Двигайте фото пальцем. Нажмите на фото, чтобы увидеть целиком." : big > k + 0.01 ? "Нажмите на фото, чтобы увеличить." : "";
+        hint.hidden = !hint.textContent;
+        stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+        stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
+      };
+      im.addEventListener("load", z.size);
+      window.addEventListener("resize", z.size);
+      im.addEventListener("click", function () { z.fit = !z.fit; z.size(); });
+      shut.addEventListener("click", function () { d.close(); });
+      zoomBox = z;
+    }
+    zoomBox.fit = false;
+    zoomBox.im.alt = alt || "";
+    zoomBox.im.style.width = zoomBox.im.style.height = "";
+    zoomBox.im.src = src;
+    if (!zoomBox.d.open) zoomBox.d.showModal();
+    zoomBox.size();
+  }
+
   // ---- карточка обоев (владелец 17.12.2026, по образцу магазина обоев): квадратное фото дизайна с миниатюрами интерьеров,
   // характеристики артикула, другие цвета того же рисунка; без цены и доставки. Данные артикулов — пачка d-<коллекция>
   // (tools/oboi_photos.py: s — характеристики, g — рисунок, n — сколько интерьеров), фото — файлы l/<код>.webp и n/<код>-<k>.webp
@@ -1341,6 +1384,10 @@
     var prev = arrow("←", "wcard__arrow--prev"), next = arrow("→", "wcard__arrow--next");
     prev.setAttribute("aria-label", "Предыдущий дизайн"); next.setAttribute("aria-label", "Следующий дизайн");
     main.appendChild(nav);
+    // увеличить фото (владелец 17.12.2026): кнопка в углу или нажатие на само фото
+    var zoom = text("button", "wcard__zoom", "⤢ Увеличить");
+    zoom.type = "button";
+    main.appendChild(zoom);
     media.appendChild(main);
     var thumbs = el("div", "wcard__thumbs");
     media.appendChild(thumbs);
@@ -1388,9 +1435,9 @@
     function paint() {
       var item = st.item, x = item.vars[st.at], inf = (st.info || {})[x.code] || {}, n = item.vars.length;
       var art = inf.a || x.name.replace(/,.*$/, "");
-      d.setAttribute("aria-label", "Обои " + item.brand + ", " + item.name + ", артикул " + art);
+      d.setAttribute("aria-label", "Обои " + item.brand + ", " + item.name + ", артикул производителя " + art);
       ids.textContent = "";
-      idRow("бренд", item.brand); idRow("коллекция", item.name); idRow("артикул", art);
+      idRow("бренд", item.brand); idRow("коллекция", item.name); idRow("артикул производителя", art);
       // что это за полотно, когда это не рулон: «бордюр», «панно»
       var what = /,\s*(.+)$/.exec(x.name);
       // характеристики артикула или, пока их нет, коллекции
@@ -1398,7 +1445,7 @@
       row("Тип товара", what ? "Обои, " + what[1] : "Обои");
       row("Бренд", item.brand);
       row("Коллекция", item.name);
-      row("Артикул", art);
+      row("Артикул производителя", art);
       var own = {};
       (inf.s || []).forEach(function (r) { own[r[0]] = r[1]; });
       if (!inf.s) (item.specs || []).forEach(function (r) { var k = WALL_KEYS[r[0]] || r[0]; if (WALL_ROWS.indexOf(k) >= 0 && !own[k]) own[k] = r[1]; });
@@ -1407,7 +1454,7 @@
       var list = pics(x, inf);
       if (st.pic >= list.length) st.pic = 0;
       img.src = list[st.pic];
-      img.alt = (st.pic ? "Интерьер с обоями " : "Обои ") + item.brand + " " + item.name + ", артикул " + art;
+      img.alt = (st.pic ? "Интерьер с обоями " : "Обои ") + item.brand + " " + item.name + ", артикул производителя " + art;
       main.classList.toggle("wcard__main--int", st.pic > 0);
       thumbs.textContent = "";
       thumbs.hidden = list.length < 2;
@@ -1454,21 +1501,25 @@
     toCart.addEventListener("click", function () { addToCart(st.item, st.at); toCart.textContent = "Добавлено"; });
     toForm.addEventListener("click", function () { d.close(); choose(st.at); if (st.form) st.form.focus(); });
     d.addEventListener("keydown", function (ev) {
+      if (zoomBox && zoomBox.d.open) return;
       if (ev.key === "ArrowLeft") { ev.preventDefault(); move(-1); }
       if (ev.key === "ArrowRight") { ev.preventDefault(); move(1); }
     });
     // клик мимо карточки закрывает
     d.addEventListener("click", function (ev) { if (ev.target === d) d.close(); });
     // пальцем вбок по фото: соседний дизайн
-    var downX = null;
+    var downX = null, swiped = 0;
     main.addEventListener("pointerdown", function (ev) { downX = ev.isPrimary ? ev.clientX : null; });
     main.addEventListener("pointercancel", function () { downX = null; });
     main.addEventListener("pointerup", function (ev) {
       if (downX === null) return;
       var dx = ev.clientX - downX;
       downX = null;
-      if (Math.abs(dx) > 48) move(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 48) { swiped = Date.now(); move(dx < 0 ? 1 : -1); }
     });
+    function enlarge() { if (img.getAttribute("src")) openZoom(img.currentSrc || img.src, img.alt, d); }
+    zoom.addEventListener("click", enlarge);
+    img.addEventListener("click", function () { if (Date.now() - swiped > 400) enlarge(); });
     st.open = function (item, at, form) {
       st.item = item; st.at = at; st.form = form; st.pic = 0;
       var p = String(item.pack).split("/"), name = p[0] + "/d-" + p[1];
@@ -1569,7 +1620,7 @@
       // плитка: тип, артикул и размер под фото, как в каталогах фабрик
       if (tile(item)) {
         var facts = el("span", "model__facts");
-        [["Тип", x.k], ["Артикул", x.a], ["Размер", x.z ? x.z + " см" : ""], ["Коллекция", x.o]].forEach(function (r) {
+        [["Тип", x.k], ["Артикул производителя", x.a], ["Размер", x.z ? x.z + " см" : ""], ["Коллекция", x.o]].forEach(function (r) {
           if (!r[1]) return;
           var row = el("span", "model__fact");
           row.appendChild(text("span", null, r[0]));

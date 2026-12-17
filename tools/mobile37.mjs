@@ -93,7 +93,8 @@ if (WALL) {
     { name: "cat-oboi-calc", page: coll, run: () => { const i = document.querySelectorAll(".calc input"); i[0].value = "4"; i[1].value = "3,5"; i[2].value = "2,7"; i.forEach((x) => x.dispatchEvent(new Event("input", { bubbles: true }))); document.querySelector(".calc").scrollIntoView({ block: "start", behavior: "instant" }); } },
     // карточка дизайна: фото с миниатюрами, затем низ карточки (характеристики, другие цвета, заявка)
     { name: "cat-oboi-card", page: coll, run: () => document.querySelector(".model").click() },
-    { name: "cat-oboi-card-end", page: coll, run: () => { document.querySelector(".model").click(); return new Promise((r) => setTimeout(() => { const x = document.querySelector(".wcard__body"); if (x) x.scrollTop = x.scrollHeight; r(); }, 1200)); } });
+    { name: "cat-oboi-card-end", page: coll, run: () => { document.querySelector(".model").click(); return new Promise((r) => setTimeout(() => { const x = document.querySelector(".wcard__body"); if (x) x.scrollTop = x.scrollHeight; r(); }, 1200)); } },
+    { name: "cat-oboi-zoom", page: coll, run: () => { document.querySelector(".model").click(); return new Promise((r) => setTimeout(() => { document.querySelector(".wcard__zoom").click(); setTimeout(r, 1200); }, 1200)); } });
 }
 // Mastino's entrance doors, once they are in the catalogue: its first series with its models, and a door up close
 const MASTINO = join(site, "mastino", "covers.json");
