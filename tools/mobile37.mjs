@@ -81,7 +81,7 @@ if (FLOOR) {
     { name: "cat-poly-coll", page: coll, full: true },
     { name: "cat-poly-calc", page: coll, run: () => { const i = document.querySelectorAll(".calc input"); i[0].value = "4"; i[1].value = "3,5"; i.forEach((x) => x.dispatchEvent(new Event("input", { bubbles: true }))); document.querySelector(".calc").scrollIntoView({ block: "start", behavior: "instant" }); } });
 }
-// wallpaper, once it is in the catalogue: the section, its first collection, the rolls calculator, a design up close
+// wallpaper, once it is in the catalogue: the section, its first collection, the rolls calculator, a design's card
 const WALL = ["andrearossi", "allori", "bartalucci", "borzagi", "marburg", "grandeco", "rasch", "artsimple", "hygge"].map((d) => join(MEDIA, d, "covers.json")).find((p) => existsSync(p));
 if (WALL) {
   // коды коллекций из поиска: у коллекции с обложкой каталога (ci: 2) её нет в covers.json
@@ -91,7 +91,9 @@ if (WALL) {
     { name: "cat-oboi", page: CAT + "#oboi", full: true },
     { name: "cat-oboi-coll", page: coll, full: true },
     { name: "cat-oboi-calc", page: coll, run: () => { const i = document.querySelectorAll(".calc input"); i[0].value = "4"; i[1].value = "3,5"; i[2].value = "2,7"; i.forEach((x) => x.dispatchEvent(new Event("input", { bubbles: true }))); document.querySelector(".calc").scrollIntoView({ block: "start", behavior: "instant" }); } },
-    { name: "cat-oboi-viewer", page: coll, run: () => document.querySelector(".model").click() });
+    // карточка дизайна: фото с миниатюрами, затем низ карточки (характеристики, другие цвета, заявка)
+    { name: "cat-oboi-card", page: coll, run: () => document.querySelector(".model").click() },
+    { name: "cat-oboi-card-end", page: coll, run: () => { document.querySelector(".model").click(); return new Promise((r) => setTimeout(() => { const x = document.querySelector(".wcard__body"); if (x) x.scrollTop = x.scrollHeight; r(); }, 1200)); } });
 }
 // Mastino's entrance doors, once they are in the catalogue: its first series with its models, and a door up close
 const MASTINO = join(site, "mastino", "covers.json");

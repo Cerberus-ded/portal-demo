@@ -56,7 +56,13 @@ for c in json.load(open(os.path.join(src, 'covers-src.json'), encoding='utf-8'))
     books.setdefault(c['dir'], {})[c['slug']] = c['url']
     done += 1
 for d, m in books.items():
-    with open(os.path.join(root, 'web', d, 'books.json'), 'w', encoding='utf-8') as f:
+    # обложки, нарисованные tools/oboi_bookcover.py (у поставщика своей нет), остаются
+    bp = os.path.join(root, 'web', d, 'books.json')
+    if os.path.exists(bp):
+        for k, v in json.load(open(bp, encoding='utf-8')).items():
+            if str(v).startswith('tools/') and k not in m:
+                m[k] = v
+    with open(bp, 'w', encoding='utf-8') as f:
         json.dump(dict(sorted(m.items())), f, ensure_ascii=False, indent=1)
         f.write('\n')
 print('covers:', done, 'missing:', miss)

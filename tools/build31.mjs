@@ -11,6 +11,9 @@
 // be put in web/ and built in the cloud. A model with a photo in neither stops the build.
 // --media <dir>: where the packs of the factories kept out of the site live (wallpaper: the repository portal-media, next to
 // this one; at in FACTORIES), for --packs; by default ../portal-media beside the --packs folder.
+// Wallpaper (lf in FACTORIES): the large photo of a design is a file of its own, <dir>/l/<code>.webp, and so are its interiors,
+// <dir>/n/<code>-<k>.webp (web/<dir>/l/, n/ as sources, else the files already in --media); the design's own data
+// (web/<dir>/designs.json: article, specs, other colours, interiors) goes to <dir>/d-<collection>.json for the design's card.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, copyFileSync, rmSync, realpathSync } from "node:fs";
 import { join, resolve, sep, relative, isAbsolute } from "node:path";
 const root = process.argv[2];
@@ -250,6 +253,7 @@ function kitPack(kit, old) {
 // pair: the photos show the door outside and inside side by side (entrance doors), the cards are wide
 // flat: square photos of a floor decor, edge to edge
 // opt: a factory whose data is still being gathered; with no web/<dir>/<dir>.json it is left out, said aloud at build time
+// lf: large photos and interiors as files, a card for each design (wallpaper, tools/oboi_photos.py; see the head of this file)
 // at: the factory's packs are not beside the pages but at this address (cat.js and the homepage fetch them from there);
 //   wallpaper photos live in the repository portal-media, published next to this one on GitHub Pages, so the site stays under
 //   Pages' 1 GB. build_demo31.py writes such packs to a folder of their own (_build/media), not into the site
@@ -282,16 +286,16 @@ const FACTORIES = [
   { dir: "almaceramica", brand: "ALMA ceramica", tag: "ALMACERAMICA", s: "plitka", flat: true, skip: true, load: loadTile("almaceramica"), opt: true },
   { dir: "itaca", brand: "ITACA", tag: "ITACA", s: "plitka", flat: true, skip: true, load: loadTile("itaca"), opt: true },
   // обои поставщика «Студия 106» (tools/oboi_data.py): как плитка, f.size — размер рулона («1,06 × 10,05 м») для калькулятора рулонов
-  { dir: "andrearossi", brand: "Andrea Rossi", tag: "ANDREAROSSI", s: "oboi", flat: true, skip: true, load: loadTile("andrearossi"), opt: true, at: WALLS },
-  { dir: "allori", brand: "Alessandro Allori", tag: "ALLORI", s: "oboi", flat: true, skip: true, load: loadTile("allori"), opt: true, at: WALLS },
-  { dir: "bartalucci", brand: "Bernardo Bartalucci", tag: "BARTALUCCI", s: "oboi", flat: true, skip: true, load: loadTile("bartalucci"), opt: true, at: WALLS },
-  { dir: "borzagi", brand: "Roberto Borzagi", tag: "BORZAGI", s: "oboi", flat: true, skip: true, load: loadTile("borzagi"), opt: true, at: WALLS },
+  { dir: "andrearossi", brand: "Andrea Rossi", tag: "ANDREAROSSI", s: "oboi", flat: true, skip: true, load: loadTile("andrearossi"), opt: true, at: WALLS, lf: true },
+  { dir: "allori", brand: "Alessandro Allori", tag: "ALLORI", s: "oboi", flat: true, skip: true, load: loadTile("allori"), opt: true, at: WALLS, lf: true },
+  { dir: "bartalucci", brand: "Bernardo Bartalucci", tag: "BARTALUCCI", s: "oboi", flat: true, skip: true, load: loadTile("bartalucci"), opt: true, at: WALLS, lf: true },
+  { dir: "borzagi", brand: "Roberto Borzagi", tag: "BORZAGI", s: "oboi", flat: true, skip: true, load: loadTile("borzagi"), opt: true, at: WALLS, lf: true },
   // обои Сургаза с surgaz.ru (tools/oboi_surgaz.py), так же в portal-media
-  { dir: "marburg", brand: "Marburg", tag: "MARBURG", s: "oboi", flat: true, skip: true, load: loadTile("marburg"), opt: true, at: WALLS },
-  { dir: "grandeco", brand: "Grandeco", tag: "GRANDECO", s: "oboi", flat: true, skip: true, load: loadTile("grandeco"), opt: true, at: WALLS },
-  { dir: "rasch", brand: "Rasch", tag: "RASCH", s: "oboi", flat: true, skip: true, load: loadTile("rasch"), opt: true, at: WALLS },
-  { dir: "artsimple", brand: "Artsimple", tag: "ARTSIMPLE", s: "oboi", flat: true, skip: true, load: loadTile("artsimple"), opt: true, at: WALLS },
-  { dir: "hygge", brand: "Hygge", tag: "HYGGE", s: "oboi", flat: true, skip: true, load: loadTile("hygge"), opt: true, at: WALLS }
+  { dir: "marburg", brand: "Marburg", tag: "MARBURG", s: "oboi", flat: true, skip: true, load: loadTile("marburg"), opt: true, at: WALLS, lf: true },
+  { dir: "grandeco", brand: "Grandeco", tag: "GRANDECO", s: "oboi", flat: true, skip: true, load: loadTile("grandeco"), opt: true, at: WALLS, lf: true },
+  { dir: "rasch", brand: "Rasch", tag: "RASCH", s: "oboi", flat: true, skip: true, load: loadTile("rasch"), opt: true, at: WALLS, lf: true },
+  { dir: "artsimple", brand: "Artsimple", tag: "ARTSIMPLE", s: "oboi", flat: true, skip: true, load: loadTile("artsimple"), opt: true, at: WALLS, lf: true },
+  { dir: "hygge", brand: "Hygge", tag: "HYGGE", s: "oboi", flat: true, skip: true, load: loadTile("hygge"), opt: true, at: WALLS, lf: true }
 ];
 
 const ITEMS = [];
@@ -304,6 +308,13 @@ const aboutUsed = new Set();
 const TOURS = existsSync(join(root, "web/tours.json")) ? JSON.parse(R("web/tours.json")) : {};
 delete TOURS._;
 const b64 = (p) => "data:image/webp;base64," + readFileSync(p).toString("base64");
+// обои: данные артикулов web/<dir>/designs.json (tools/oboi_photos.py): код → { a: артикул, s: [[характеристика, значение]],
+// g: группа «другие цвета» (артикулы одного рисунка), n: сколько интерьеров }
+const designCache = new Map();
+const DESIGNS = (dir) => {
+  if (!designCache.has(dir)) designCache.set(dir, existsSync(join(root, "web", dir, "designs.json")) ? JSON.parse(R("web/" + dir + "/designs.json")) : {});
+  return designCache.get(dir);
+};
 let packBytes = 0, files = 0;
 for (const fab of FACTORIES) {
   if (fab.opt && !existsSync(join(root, "web", fab.dir, fab.dir + ".json"))) { console.log("no data yet, left out:", fab.brand); continue; }
@@ -314,8 +325,12 @@ for (const fab of FACTORIES) {
     const oldS = () => oldPack(fab.dir + "/s-" + slug + ".json"), oldL = () => oldPack(fab.dir + "/l-" + slug + ".json");
     const srcS = (v) => join(root, "web", fab.dir, "s", v.code + ".webp"), srcL = (v) => join(root, "web", fab.dir, "l", v.code + ".webp");
     const fromSrc = (v) => existsSync(srcS(v)) && existsSync(srcL(v));
+    // обои (lf): большое фото — файл <dir>/l/<code>.webp, из web/ или уже собранный в --media; маленькое — из web/ или из пачки
+    const wasL = (v) => (MEDIA ? join(MEDIA, fab.dir, "l", v.code + ".webp") : "");
+    const fileL = (v) => (existsSync(srcL(v)) ? srcL(v) : wasL(v) && existsSync(wasL(v)) ? wasL(v) : null);
+    const hasS = (v) => existsSync(srcS(v)) || (!!PACKS && !!oldS()[v.code]);
     // компаньон плитки (v.p): фото в пачке его коллекции, она собирается в этом же проходе
-    const has = (v) => !!v.p || fromSrc(v) || (!!PACKS && !!(oldS()[v.code] && oldL()[v.code]));
+    const has = (v) => !!v.p || (fab.lf ? hasS(v) && !!fileL(v) : fromSrc(v) || (!!PACKS && !!(oldS()[v.code] && oldL()[v.code])));
     if (fab.skip) c.vars.filter((v) => !has(v)).forEach((v) => console.log("left out, no photo:", fab.brand, c.name, v.name, v.code));
     const vars = c.vars.filter((v) => !fab.skip || has(v)).map((v) => {
       const o = { name: v.name, code: v.code, fin: "none" };
@@ -331,6 +346,7 @@ for (const fab of FACTORIES) {
     if (fab.pair) item.pair = 1;
     if (fab.flat) item.flat = 1;
     if (fab.at) item.at = fab.at;
+    if (fab.lf) item.lf = 1;
     // интерьер коллекции: из web/<dir>/i/ или, при --packs, уже собранный файл рядом с пачками
     if (c.interior) {
       const rel = fab.dir + "/i/" + slug + ".webp", src = join(root, "web", fab.dir, "i", slug + ".webp");
@@ -365,6 +381,36 @@ for (const fab of FACTORIES) {
     }
     ITEMS.push(item);
     const s = {}, l = {};
+    if (fab.lf) {
+      // обои: маленькие фото пачкой, большое и интерьеры файлами, данные артикулов (characteristics, other colours) пачкой d-
+      const D = DESIGNS(fab.dir), d = {};
+      mkdirSync(join(OUT, fab.dir, "l"), { recursive: true });
+      for (const v of vars) {
+        s[v.code] = existsSync(srcS(v)) ? b64(srcS(v)) : oldS()[v.code];
+        if (!s[v.code]) throw new Error("no photo " + fab.dir + " " + c.slug + " " + v.code);
+        const from = fileL(v);
+        copyFileSync(from, join(OUT, fab.dir, "l", v.code + ".webp"));
+        packBytes += readFileSync(from).length; files++;
+        const x = D[v.code];
+        if (!x) continue;
+        d[v.code] = x;
+        for (let k = 1; k <= (x.n || 0); k++) {
+          const rel = fab.dir + "/n/" + v.code + "-" + k + ".webp", src = join(root, "web", rel), was = MEDIA ? join(MEDIA, rel) : "";
+          const at = existsSync(src) ? src : was && existsSync(was) ? was : null;
+          if (!at) throw new Error("no interior photo " + rel + " (put web/" + rel + ")");
+          mkdirSync(join(OUT, fab.dir, "n"), { recursive: true });
+          copyFileSync(at, join(OUT, rel));
+          packBytes += readFileSync(at).length; files++;
+        }
+      }
+      if (!item.ci) covers[item.code] = s[vars[item.cover].code];
+      for (const [k, x] of [["s-" + slug, s], ["d-" + slug, d]]) {
+        const txt = JSON.stringify(x);
+        W(fab.dir + "/" + k + ".json", txt);
+        packBytes += txt.length; files++;
+      }
+      continue;
+    }
     for (const v of vars) {
       if (v.p) continue;
       if (fromSrc(v)) { s[v.code] = b64(srcS(v)); l[v.code] = b64(srcL(v)); continue; }
