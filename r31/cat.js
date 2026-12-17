@@ -672,7 +672,7 @@
   function qtyText(q) { return String(q).replace(".", ","); }
 
   function lineText(l) {
-    var name = String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ", " + l.variant;
+    var name = (String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ", " + l.variant).replace(", арт. ", ", артикул производителя ");
     return l.brand + ", " + name + (l.finish ? ", " + l.finish : "") + (l.qty ? ", " + qtyText(l.qty) + " " + l.unit : "") + (l.qty && l.calc ? " (" + l.calc + ")" : "");
   }
 
@@ -1167,9 +1167,10 @@
     }
     function paint() {
       var item = st.item, x = item.vars[st.at], n = item.vars.length;
-      name.textContent = x.name;
+      // у плитки артикул производителя стоит в строке ниже, в названии он лишний
+      name.textContent = tile(item) && x.a ? x.name.replace(/, арт\. .*$/, "") : x.name;
       sub.textContent = item.brand + (series(item) ? ", серия " : ", коллекция ") + item.name + (x.on ? " · на фото: " + x.on : "")
-        + (tile(item) ? [x.k, x.a ? "арт. " + x.a : "", x.z ? x.z + " см" : "", x.o ? "из коллекции " + x.o : ""].filter(Boolean).map(function (t) { return " · " + t; }).join("") : "")
+        + (tile(item) ? [x.k, x.a ? "артикул производителя " + x.a : "", x.z ? x.z + " см" : "", x.o ? "из коллекции " + x.o : ""].filter(Boolean).map(function (t) { return " · " + t; }).join("") : "")
         + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
       img.alt = (tile(item) ? "Плитка " : wall(item) ? "Обои " : item.flat ? "Декор " : "Дверь ") + x.name + ", " + item.brand;
       hintOf();
@@ -1434,9 +1435,9 @@
     function paint() {
       var item = st.item, x = item.vars[st.at], inf = (st.info || {})[x.code] || {}, n = item.vars.length;
       var art = inf.a || x.name.replace(/,.*$/, "");
-      d.setAttribute("aria-label", "Обои " + item.brand + ", " + item.name + ", артикул " + art);
+      d.setAttribute("aria-label", "Обои " + item.brand + ", " + item.name + ", артикул производителя " + art);
       ids.textContent = "";
-      idRow("бренд", item.brand); idRow("коллекция", item.name); idRow("артикул", art);
+      idRow("бренд", item.brand); idRow("коллекция", item.name); idRow("артикул производителя", art);
       // что это за полотно, когда это не рулон: «бордюр», «панно»
       var what = /,\s*(.+)$/.exec(x.name);
       // характеристики артикула или, пока их нет, коллекции
@@ -1444,7 +1445,7 @@
       row("Тип товара", what ? "Обои, " + what[1] : "Обои");
       row("Бренд", item.brand);
       row("Коллекция", item.name);
-      row("Артикул", art);
+      row("Артикул производителя", art);
       var own = {};
       (inf.s || []).forEach(function (r) { own[r[0]] = r[1]; });
       if (!inf.s) (item.specs || []).forEach(function (r) { var k = WALL_KEYS[r[0]] || r[0]; if (WALL_ROWS.indexOf(k) >= 0 && !own[k]) own[k] = r[1]; });
@@ -1453,7 +1454,7 @@
       var list = pics(x, inf);
       if (st.pic >= list.length) st.pic = 0;
       img.src = list[st.pic];
-      img.alt = (st.pic ? "Интерьер с обоями " : "Обои ") + item.brand + " " + item.name + ", артикул " + art;
+      img.alt = (st.pic ? "Интерьер с обоями " : "Обои ") + item.brand + " " + item.name + ", артикул производителя " + art;
       main.classList.toggle("wcard__main--int", st.pic > 0);
       thumbs.textContent = "";
       thumbs.hidden = list.length < 2;
@@ -1619,7 +1620,7 @@
       // плитка: тип, артикул и размер под фото, как в каталогах фабрик
       if (tile(item)) {
         var facts = el("span", "model__facts");
-        [["Тип", x.k], ["Артикул", x.a], ["Размер", x.z ? x.z + " см" : ""], ["Коллекция", x.o]].forEach(function (r) {
+        [["Тип", x.k], ["Артикул производителя", x.a], ["Размер", x.z ? x.z + " см" : ""], ["Коллекция", x.o]].forEach(function (r) {
           if (!r[1]) return;
           var row = el("span", "model__fact");
           row.appendChild(text("span", null, r[0]));

@@ -5412,16 +5412,48 @@
   ],
   "models": [
    {
+    "code": "MRB-PATENT-DECO-1831",
+    "title": "1831, бордюр"
+   },
+   {
+    "code": "MRB-PATENT-DECO-1834",
+    "title": "1834, бордюр"
+   },
+   {
+    "code": "MRB-PATENT-DECO-1835",
+    "title": "1835, бордюр"
+   },
+   {
+    "code": "MRB-PATENT-DECO-1884",
+    "title": "1884, рулон"
+   },
+   {
     "code": "MRB-PATENT-DECO-54168",
     "title": "54168, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-54169",
+    "title": "54169, рулон"
    },
    {
     "code": "MRB-PATENT-DECO-9221",
     "title": "9221"
    },
    {
+    "code": "MRB-PATENT-DECO-9224",
+    "title": "9224"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9225",
+    "title": "9225"
+   },
+   {
     "code": "MRB-PATENT-DECO-9226",
     "title": "9226"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9228",
+    "title": "9228"
    },
    {
     "code": "MRB-PATENT-DECO-9230",
@@ -5436,32 +5468,252 @@
     "title": "9233"
    },
    {
+    "code": "MRB-PATENT-DECO-9234",
+    "title": "9234"
+   },
+   {
     "code": "MRB-PATENT-DECO-9235",
     "title": "9235"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9238",
+    "title": "9238"
    },
    {
     "code": "MRB-PATENT-DECO-9242",
     "title": "9242"
    },
    {
+    "code": "MRB-PATENT-DECO-9243",
+    "title": "9243"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9310",
+    "title": "9310"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9312",
+    "title": "9312"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9322",
+    "title": "9322"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9326",
+    "title": "9326"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9333",
+    "title": "9333, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9337",
+    "title": "9337, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9341",
+    "title": "9341"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9342",
+    "title": "9342"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9344",
+    "title": "9344"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9347",
+    "title": "9347"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9348",
+    "title": "9348"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9349",
+    "title": "9349"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9391",
+    "title": "9391, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9394",
+    "title": "9394, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9395",
+    "title": "9395"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9412",
+    "title": "9412, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9431",
+    "title": "9431, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9432",
+    "title": "9432, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9433",
+    "title": "9433, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9434",
+    "title": "9434, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9442",
+    "title": "9442, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9451",
+    "title": "9451, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9453",
+    "title": "9453, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9458",
+    "title": "9458, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9459",
+    "title": "9459, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9462",
+    "title": "9462, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9463",
+    "title": "9463, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9525",
+    "title": "9525"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9534",
+    "title": "9534"
+   },
+   {
     "code": "MRB-PATENT-DECO-9535",
     "title": "9535"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9565",
+    "title": "9565"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9567",
+    "title": "9567"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9701",
+    "title": "9701"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9703",
+    "title": "9703"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9707",
+    "title": "9707"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9711",
+    "title": "9711"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9723",
+    "title": "9723"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9729",
+    "title": "9729"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9731",
+    "title": "9731"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9745",
+    "title": "9745"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9755",
+    "title": "9755"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9756",
+    "title": "9756"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9757",
+    "title": "9757"
    },
    {
     "code": "MRB-PATENT-DECO-9763",
     "title": "9763"
    },
    {
+    "code": "MRB-PATENT-DECO-9764",
+    "title": "9764"
+   },
+   {
     "code": "MRB-PATENT-DECO-9769",
     "title": "9769"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9776",
+    "title": "9776"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9779",
+    "title": "9779"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9787",
+    "title": "9787"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9789",
+    "title": "9789, рулон"
    },
    {
     "code": "MRB-PATENT-DECO-9790",
     "title": "9790"
    },
    {
+    "code": "MRB-PATENT-DECO-9792",
+    "title": "9792, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9793",
+    "title": "9793, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9794",
+    "title": "9794, рулон"
+   },
+   {
     "code": "MRB-PATENT-DECO-9797",
     "title": "9797"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9798",
+    "title": "9798, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECO-9869",
+    "title": "9869, рулон"
    }
   ],
   "size": [
@@ -5472,7 +5724,624 @@
    "0,75 × 20,00 м",
    "0,75 × 25,00 м"
   ],
-  "cover": "MRB-PATENT-DECO-54168"
+  "cover": "MRB-PATENT-DECO-9391"
+ },
+ {
+  "slug": "patent-decor-3d",
+  "name": "Patent Decor 3D",
+  "url": "",
+  "about": "Коллекция флизелиновых обоев под покраску Патент Декор 3D | Patent Decor 3D - продолжает традиции качества и превосходного дизайна известной всем коллекции Патент Декор 3D | Patent Decor 3D. Благодаря добавлению специальных гранул на структуру обоев, фабрике Marburg удалось достичь настоящего 3D-эффекта. Обои данной коллекции имеют множество необычных дизайнов и отлично впишутся в любой интерьер.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Основа",
+    "Винил на флизелине"
+   ],
+   [
+    "Размер рулона",
+    "0,53 × 10,05 м, 1,06 × 25,00 м"
+   ]
+  ],
+  "models": [
+   {
+    "code": "MRB-PATENT-DECOR-3D-9311",
+    "title": "9311, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9428",
+    "title": "9428"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9430",
+    "title": "9430"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9436",
+    "title": "9436"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9437",
+    "title": "9437"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9438",
+    "title": "9438"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9439",
+    "title": "9439"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9440",
+    "title": "9440"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9447",
+    "title": "9447"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9448",
+    "title": "9448"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9449",
+    "title": "9449"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9450",
+    "title": "9450"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9452",
+    "title": "9452"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9455",
+    "title": "9455"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9456",
+    "title": "9456"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9457",
+    "title": "9457"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9461",
+    "title": "9461"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-3D-9464",
+    "title": "9464"
+   }
+  ],
+  "size": [
+   "0,53 × 10,05 м",
+   "1,06 × 25,00 м"
+  ],
+  "cover": "MRB-PATENT-DECOR-3D-9457"
+ },
+ {
+  "slug": "patent-decor-laser",
+  "name": "Patent Decor Laser",
+  "url": "",
+  "about": "Патент Декор Лазер | Patent Decor Laser представляет коллекцию MARBURG, настроение которой отличается лаконичностью, строгостью, стремлением к минимализму. Это виниловые обои под покраску на флизелиновой основе, которые подойдут для создания интерьера в любом стиле – от классического до современного. Коллекция MARBURG открывает возможность побыть настоящим художником! Благородные молочные и графитовые оттенки служат холстом для воплощения оригинальных дизайнерских идей. В каталоге представлены разные текстуры – гладкие, ребристые, комбинированные. Выбирайте любую – краска одинаково хорошо ложится на все варианты.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Основа",
+    "Винил на флизелине"
+   ],
+   [
+    "Размер рулона",
+    "0,53 × 10,05 м, 1,06 × 25,00 м"
+   ],
+   [
+    "Бордюры",
+    "0,13 × 5,00 м"
+   ]
+  ],
+  "models": [
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9015",
+    "title": "9015, бордюр"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9016",
+    "title": "9016, бордюр"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9020",
+    "title": "9020"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9021",
+    "title": "9021"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9023",
+    "title": "9023"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9025",
+    "title": "9025"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9026",
+    "title": "9026"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9027",
+    "title": "9027"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9028",
+    "title": "9028"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9030",
+    "title": "9030"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9033",
+    "title": "9033"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9034",
+    "title": "9034"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9035",
+    "title": "9035"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9042",
+    "title": "9042"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9043",
+    "title": "9043"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9044",
+    "title": "9044"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9045",
+    "title": "9045"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9046",
+    "title": "9046"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9047",
+    "title": "9047"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9048",
+    "title": "9048"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9049",
+    "title": "9049"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9051",
+    "title": "9051"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9052",
+    "title": "9052"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9053",
+    "title": "9053"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9054",
+    "title": "9054"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9055",
+    "title": "9055"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9056",
+    "title": "9056"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9057",
+    "title": "9057"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9058",
+    "title": "9058"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9059",
+    "title": "9059"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9060",
+    "title": "9060"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9061",
+    "title": "9061"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9062",
+    "title": "9062"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9063",
+    "title": "9063"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9064",
+    "title": "9064"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9065",
+    "title": "9065"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9066",
+    "title": "9066"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9067",
+    "title": "9067"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9068",
+    "title": "9068"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9069",
+    "title": "9069"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9121",
+    "title": "9121"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9122",
+    "title": "9122"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9123",
+    "title": "9123"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9124",
+    "title": "9124"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9125",
+    "title": "9125"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9126",
+    "title": "9126"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9128",
+    "title": "9128"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9129",
+    "title": "9129"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9130",
+    "title": "9130"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9132",
+    "title": "9132"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9133",
+    "title": "9133"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9134",
+    "title": "9134"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9135",
+    "title": "9135"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9136",
+    "title": "9136"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9138",
+    "title": "9138"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9140",
+    "title": "9140"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9142",
+    "title": "9142"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9143",
+    "title": "9143"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9144",
+    "title": "9144"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9145",
+    "title": "9145"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9245",
+    "title": "9245, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9520",
+    "title": "9520, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9521",
+    "title": "9521, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9527",
+    "title": "9527, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9543",
+    "title": "9543, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9544",
+    "title": "9544, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9545",
+    "title": "9545, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9546",
+    "title": "9546, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9548",
+    "title": "9548, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9549",
+    "title": "9549, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9550",
+    "title": "9550, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9554",
+    "title": "9554, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9555",
+    "title": "9555, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9556",
+    "title": "9556, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9557",
+    "title": "9557, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9558",
+    "title": "9558, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9560",
+    "title": "9560, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9561",
+    "title": "9561, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9563",
+    "title": "9563, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9564",
+    "title": "9564, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9566",
+    "title": "9566, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9568",
+    "title": "9568, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-LASER-9569",
+    "title": "9569, рулон"
+   }
+  ],
+  "size": [
+   "0,53 × 10,05 м",
+   "1,06 × 25,00 м"
+  ],
+  "cover": "MRB-PATENT-DECOR-LASER-9023"
+ },
+ {
+  "slug": "patent-decor",
+  "name": "Patent Decor ТОП",
+  "url": "",
+  "about": "Все лучшее собрано в одном каталоге, обои под покраску Marburg! Вы найдете топовые фактуры, которые отличаются особым качеством и легким обращением в наклеивании, вы можете оставить их белыми или подобрать идеальный тон, в дизайн вашей комнаты, многие фактуры имеют антивандальное покрытие, что не может не радовать, так как они идеально подойдут для коммерческих помещений.",
+  "kind": [
+   "Флизелин"
+  ],
+  "surf": [
+   "Винил"
+  ],
+  "specs": [
+   [
+    "Основа",
+    "Винил на флизелине"
+   ],
+   [
+    "Размер рулона",
+    "1,06 × 25,00 м, 0,75 × 10,05 м, 1,06 × 10,05 м, 0,75 × 25,00 м"
+   ]
+  ],
+  "models": [
+   {
+    "code": "MRB-PATENT-DECOR-1867",
+    "title": "1867, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-1885",
+    "title": "1885, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-1886",
+    "title": "1886, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9223",
+    "title": "9223"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9236",
+    "title": "9236"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9240",
+    "title": "9240"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9244",
+    "title": "9244"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9304",
+    "title": "9304"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9307",
+    "title": "9307"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9313",
+    "title": "9313"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9314",
+    "title": "9314"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9315",
+    "title": "9315"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9318",
+    "title": "9318"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9330",
+    "title": "9330, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9331",
+    "title": "9331, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9332",
+    "title": "9332, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9343",
+    "title": "9343"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9390",
+    "title": "9390, рулон"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9528",
+    "title": "9528"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9530",
+    "title": "9530"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9533",
+    "title": "9533"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9542",
+    "title": "9542"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9718",
+    "title": "9718"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9754",
+    "title": "9754"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9758",
+    "title": "9758"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9759",
+    "title": "9759"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9760",
+    "title": "9760"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9762",
+    "title": "9762"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9766",
+    "title": "9766"
+   },
+   {
+    "code": "MRB-PATENT-DECOR-9799",
+    "title": "9799, рулон"
+   }
+  ],
+  "size": [
+   "1,06 × 25,00 м",
+   "0,75 × 10,05 м",
+   "1,06 × 10,05 м",
+   "0,75 × 25,00 м"
+  ],
+  "cover": "MRB-PATENT-DECOR-9754"
  },
  {
   "slug": "ritus",
@@ -5591,6 +6460,10 @@
     "title": "30035"
    },
    {
+    "code": "MRB-SELECTION-30036",
+    "title": "30036"
+   },
+   {
     "code": "MRB-SELECTION-30039",
     "title": "30039"
    },
@@ -5659,6 +6532,10 @@
     "title": "30082"
    },
    {
+    "code": "MRB-SELECTION-30083",
+    "title": "30083"
+   },
+   {
     "code": "MRB-SELECTION-30084",
     "title": "30084"
    },
@@ -5679,6 +6556,10 @@
     "title": "30088"
    },
    {
+    "code": "MRB-SELECTION-30092",
+    "title": "30092"
+   },
+   {
     "code": "MRB-SELECTION-30093",
     "title": "30093"
    },
@@ -5689,6 +6570,22 @@
    {
     "code": "MRB-SELECTION-30097",
     "title": "30097"
+   },
+   {
+    "code": "MRB-SELECTION-30099",
+    "title": "30099"
+   },
+   {
+    "code": "MRB-SELECTION-31916",
+    "title": "31916"
+   },
+   {
+    "code": "MRB-SELECTION-31919",
+    "title": "31919"
+   },
+   {
+    "code": "MRB-SELECTION-31920",
+    "title": "31920"
    },
    {
     "code": "MRB-SELECTION-31921",
@@ -5703,6 +6600,18 @@
     "title": "31923"
    },
    {
+    "code": "MRB-SELECTION-31924",
+    "title": "31924"
+   },
+   {
+    "code": "MRB-SELECTION-31927",
+    "title": "31927"
+   },
+   {
+    "code": "MRB-SELECTION-31930",
+    "title": "31930"
+   },
+   {
     "code": "MRB-SELECTION-31974",
     "title": "31974"
    },
@@ -5715,6 +6624,18 @@
     "title": "32315"
    },
    {
+    "code": "MRB-SELECTION-32318",
+    "title": "32318"
+   },
+   {
+    "code": "MRB-SELECTION-32319",
+    "title": "32319"
+   },
+   {
+    "code": "MRB-SELECTION-32320",
+    "title": "32320"
+   },
+   {
     "code": "MRB-SELECTION-32377",
     "title": "32377"
    },
@@ -5725,6 +6646,10 @@
    {
     "code": "MRB-SELECTION-32383",
     "title": "32383"
+   },
+   {
+    "code": "MRB-SELECTION-33031",
+    "title": "33031"
    },
    {
     "code": "MRB-SELECTION-34222",
@@ -5791,6 +6716,14 @@
     "title": "35030"
    },
    {
+    "code": "MRB-SELECTION-35031",
+    "title": "35031"
+   },
+   {
+    "code": "MRB-SELECTION-35033",
+    "title": "35033"
+   },
+   {
     "code": "MRB-SELECTION-35034",
     "title": "35034"
    },
@@ -5843,6 +6776,10 @@
     "title": "35046"
    },
    {
+    "code": "MRB-SELECTION-35232",
+    "title": "35232"
+   },
+   {
     "code": "MRB-SELECTION-35414",
     "title": "35414"
    },
@@ -5861,6 +6798,10 @@
    {
     "code": "MRB-SELECTION-35418",
     "title": "35418"
+   },
+   {
+    "code": "MRB-SELECTION-35419",
+    "title": "35419"
    },
    {
     "code": "MRB-SELECTION-35420",
@@ -5936,7 +6877,7 @@
    }
   ],
   "size": "1,06 × 10,05 м",
-  "cover": "MRB-SELECTION-30034"
+  "cover": "MRB-SELECTION-35419"
  },
  {
   "slug": "shades-iconic",
