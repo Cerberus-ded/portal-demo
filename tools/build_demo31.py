@@ -42,8 +42,8 @@ SHORT = '<span class="modeline__short">Демо-версия сайта</span><s
 MORE = ('<button type="button" class="protomore" data-demo-more aria-expanded="false">'
         '<span class="protomore__open">Как попробовать</span><span class="protomore__shut">Свернуть</span></button>')
 ICON = ('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E'
-        '%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%231d1611%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Georgia,serif%22 '
-        'font-size=%2220%22 fill=%22%23f1ece4%22 text-anchor=%22middle%22%3E%D0%9F%3C/text%3E%3C/svg%3E">')
+        '%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%2314403b%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Georgia,serif%22 '
+        'font-size=%2220%22 fill=%22%23ffffff%22 text-anchor=%22middle%22%3E%D0%9F%3C/text%3E%3C/svg%3E">')
 EXTRA = '''<style>
 button.protolink { background: transparent; font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
 button.protolink:hover { background: var(--color-ink); color: var(--color-paper); }

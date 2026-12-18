@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%231d1611%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Georgia,serif%22 font-size=%2220%22 fill=%22%23f1ece4%22 text-anchor=%22middle%22%3E%D0%9F%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%2314403b%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Georgia,serif%22 font-size=%2220%22 fill=%22%23ffffff%22 text-anchor=%22middle%22%3E%D0%9F%3C/text%3E%3C/svg%3E">
 <meta property="og:url" content="https://cerberus-ded.github.io/portal-demo/">
 <meta property="og:image" content="https://cerberus-ded.github.io/portal-demo/photos/og-portal-1200.jpg">
 <meta property="og:image:width" content="1200">
@@ -50,6 +50,11 @@
   src: url("fonts/cormorant-garamond-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap;
   src: url("fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* the italic: one word of a headline, the way the VK cover writes «здесь» */
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("fonts/cormorant-garamond-cyrillic-500-italic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 700; font-display: swap;
   src: url("fonts/manrope-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 700; font-display: swap;
@@ -92,34 +97,35 @@
   --radius-ctl: 3px; --radius-card: 4px;
   --photo-filter: contrast(0.96) saturate(0.92);
 
-  /* the room: a white page (owner, 14.12.2026: the beige ground read heavy), the bands a cool light grey */
+  /* the room, after the salon's VK group (owner, 18.12.2026): a white limewash page, cool marble-grey bands,
+     deep bottle-green ink and a muted teal, the colour of the painted door and the sea-glass tile */
   --color-paper: oklch(100% 0 0);
-  --color-paper-2: oklch(96.5% 0.002 80);
-  --color-paper-3: oklch(93.5% 0.003 80);
-  --color-ink: oklch(19% 0.024 52);
-  --color-ink-2: oklch(31% 0.018 54);
-  --color-muted: oklch(46% 0.014 60);
-  --color-rule: oklch(82% 0.004 70);
-  --color-hair: oklch(89% 0.003 70);
-  --color-accent: oklch(44% 0.095 42);
-  --color-accent-soft: oklch(89% 0.03 50);
+  --color-paper-2: oklch(96.8% 0.004 195);
+  --color-paper-3: oklch(93.8% 0.006 195);
+  --color-ink: oklch(28% 0.045 188);
+  --color-ink-2: oklch(36% 0.035 190);
+  --color-muted: oklch(48% 0.02 195);
+  --color-rule: oklch(84% 0.008 190);
+  --color-hair: oklch(91% 0.005 190);
+  --color-accent: oklch(50% 0.07 188);
+  --color-accent-soft: oklch(92.5% 0.028 185);
   --color-accent-ink: oklch(100% 0 0);
   --color-ok: oklch(46% 0.09 150);
   --color-bad: oklch(46% 0.15 28);
 
   /* the mat: a white card on the white page, held by its edge and shadow */
   --color-mat: oklch(100% 0 0);
-  --color-mat-2: oklch(96.5% 0.002 80);
-  --color-mat-ink: oklch(19% 0.024 52);
-  --color-mat-ink-2: oklch(40% 0.016 56);
-  --color-mat-edge: oklch(89% 0.003 70);
-  --color-mat-accent: oklch(44% 0.095 42);
-  --color-mat-soft: oklch(89% 0.03 50);
+  --color-mat-2: oklch(96.8% 0.004 195);
+  --color-mat-ink: oklch(28% 0.045 188);
+  --color-mat-ink-2: oklch(40% 0.03 190);
+  --color-mat-edge: oklch(91% 0.005 190);
+  --color-mat-accent: oklch(50% 0.07 188);
+  --color-mat-soft: oklch(92.5% 0.028 185);
   --color-skeleton: oklch(100% 0 0 / 0.55);
-  --shadow-mat: 0 0 0 1px oklch(30% 0.03 55 / 0.05), 0.5px 1px 1px oklch(30% 0.03 55 / 0.07),
-                10px 26px 50px -26px oklch(30% 0.03 55 / 0.28);
-  --shadow-mat-lift: 0 0 0 1px oklch(30% 0.03 55 / 0.07), 0.5px 1px 1px oklch(30% 0.03 55 / 0.09),
-                     16px 40px 68px -28px oklch(30% 0.03 55 / 0.36);
+  --shadow-mat: 0 0 0 1px oklch(30% 0.03 195 / 0.05), 0.5px 1px 1px oklch(30% 0.03 195 / 0.07),
+                10px 26px 50px -26px oklch(30% 0.03 195 / 0.28);
+  --shadow-mat-lift: 0 0 0 1px oklch(30% 0.03 195 / 0.07), 0.5px 1px 1px oklch(30% 0.03 195 / 0.09),
+                     16px 40px 68px -28px oklch(30% 0.03 195 / 0.36);
   /* finishes: the colours the salon actually sells */
   --fin-none: oklch(92% 0.006 85);
   --fin-white: oklch(97% 0.004 85); --fin-ivory: oklch(94% 0.016 86);
@@ -222,7 +228,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md);
   border-bottom: var(--rule-hair) solid var(--color-rule);
   transition: box-shadow var(--dur-short) var(--ease-out);
 }
-.topbar[data-stuck="1"] { box-shadow: 0 10px 24px -20px oklch(30% 0.03 55 / 0.5); }
+.topbar[data-stuck="1"] { box-shadow: 0 10px 24px -20px oklch(30% 0.03 195 / 0.5); }
 .topbar__strip { border-bottom: var(--rule-hair) solid var(--color-hair); }
 .topbar__strip .container {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-lg);
@@ -343,7 +349,7 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
   box-shadow: var(--shadow-mat-lift); overflow: hidden;
 }
 .seek[open] { display: flex; flex-direction: column; animation: seek-in var(--dur-short) var(--ease-out); }
-.seek::backdrop { background: oklch(19% 0.024 52 / 0.36); animation: seek-fade var(--dur-short) var(--ease-out); }
+.seek::backdrop { background: oklch(24% 0.04 190 / 0.36); animation: seek-fade var(--dur-short) var(--ease-out); }
 .seek[data-closing] { animation: seek-out var(--dur-micro) ease-in forwards; }
 .seek[data-closing]::backdrop { animation: seek-fade var(--dur-micro) ease-in reverse forwards; }
 @keyframes seek-in { from { opacity: 0; transform: translateY(-10px) scale(0.985); } }
@@ -395,7 +401,7 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
   outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px;
 }
 .seek__sw[data-photo] { background-color: var(--color-mat); background-size: contain; background-position: center; }
-.seek__sw[data-empty] { background-image: linear-gradient(135deg, transparent 47%, oklch(30% 0.03 55 / 0.12) 48% 52%, transparent 53%); }
+.seek__sw[data-empty] { background-image: linear-gradient(135deg, transparent 47%, oklch(30% 0.03 195 / 0.12) 48% 52%, transparent 53%); }
 .seek__sw--icon {
   display: grid; place-items: center; background: var(--color-mat-2); color: var(--color-mat-accent);
   font-family: var(--font-display); font-size: var(--text-xl); font-weight: 500;
@@ -517,8 +523,8 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
 
 
 /* Hallmark · shape: Catalogue, the client's own block order · genre: editorial · theme: Atelier (by request: the client picked this direction, light only) · job: visit · draw: n/a
- * hero: Split, the headline beside the photograph matted on cotton card · nav: a conventional bar, wordmark left, menu centred, phone and cart right, catalogue on a drop panel · footer: a mast and three indexes · imagery: factory photographs · signature: every photograph lies in a paper mat with its own wall label, the way a sample sheet lies in a salon folder · atelier: limewash
- * axes: light/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.1.0 */
+ * hero: Banner, the headline on the bright wall of a white room across the page, as on the salon's VK cover · nav: a conventional bar, wordmark left, menu centred, phone and cart right, catalogue on a drop panel · footer: a mast and three indexes · imagery: factory photographs · signature: every photograph lies in a paper mat with its own wall label, the way a sample sheet lies in a salon folder · atelier: limewash
+ * axes: light/high-contrast-serif/cool, bottle green and teal · posture: restrained · contrast: pass · fold: pass · v2.1.0 */
 /* Hallmark · waive 77 · a band of one line and an action, once a page · the close is the salon's address and hours */
 /* Hallmark · answered 1: Manrope holds the running face with the full Cyrillic block; its tabular figures carry the volumes and sizes, so the page loads two families */
 
@@ -538,23 +544,44 @@ h3 { font-size: var(--text-lg); }
 .band--ink .btn--outline:hover { background: var(--color-paper); color: var(--color-ink); }
 .band--ink :focus-visible { outline-color: var(--color-paper); }
 
-/* ---- hero: the headline beside a matted photograph ---- */
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-xl) var(--space-2xl); align-items: center; padding-block: var(--space-2xl) var(--space-3xl); }
-.hero__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-content: center; min-width: 0; }
+/* ---- hero: the VK cover of the salon. A white room across the page, the headline on its bright wall ---- */
+.hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(560px, 44vw, 780px); padding-block: var(--space-2xl); overflow: hidden; }
+.hero__photo { position: absolute; inset: 0; z-index: -1; margin: 0; background: var(--color-paper-2); }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; }
+/* the wall behind the words stays white whatever the width crops off the photograph */
+.hero__photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, oklch(100% 0 0 / 0.82) 0%, oklch(100% 0 0 / 0.62) 30%, oklch(100% 0 0 / 0) 54%); }
+.hero__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-content: center; min-width: 0; max-width: min(620px, 50%); }
+.hero h1 { max-width: none; font-size: clamp(2.75rem, 4.2vw + 1rem, 5.5rem); line-height: 1; letter-spacing: -0.015em; }
+.hero h1 em { font-style: italic; font-weight: 500; color: var(--color-accent); letter-spacing: -0.01em; padding-right: 0.06em; }
+/* a hairline and the sections in one line, as under the headline of the cover */
+.hero__cats { display: grid; gap: var(--space-md); font-size: var(--text-lg); letter-spacing: 0.02em; color: var(--color-ink-2); }
+.hero__cats::before { content: ""; width: 72px; height: 1px; background: var(--color-accent); }
 .hero .lead { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 42ch; }
 .hero__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
+.hero__act .btn--outline { background: oklch(100% 0 0 / 0.7); }
 .hero__note { font-size: var(--text-xs); color: var(--color-muted); max-width: 46ch; }
-/* the opening screen settles in once: the headline stands at once, the lines under it follow */
 .hero__text > :nth-child(n+2) { animation: rise var(--dur-long) var(--ease-out) backwards; }
 .hero__text > :nth-child(3) { animation-delay: 70ms; }
 .hero__text > :nth-child(4) { animation-delay: 140ms; }
 .hero__text > :nth-child(5) { animation-delay: 210ms; }
+/* tablet and phone: the room first as a wide band, the words under it on the white page */
+@media (max-width: 1100px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-block: 0 var(--space-2xl); }
+  .hero__photo { position: relative; inset: auto; z-index: auto; aspect-ratio: 2 / 1; }
+  .hero__photo img { object-position: 74% 50%; }
+  @media (max-width: 720px) { .hero__photo { aspect-ratio: 16 / 10; } }
+  .hero__photo::after { display: none; }
+  .hero__in { padding-top: var(--space-xl); }
+  .hero__text { max-width: none; }
+  .hero h1 { font-size: clamp(2.6rem, 7vw + 1rem, 4rem); }
+  .hero__cats { font-size: var(--text-md); }
+}
 .hero .seekfield { max-width: 520px; width: 100%; min-width: 0; }
 
 .mat { padding: clamp(var(--space-md), 2vw, var(--space-xl)); }
 .mat__fig { margin: 0; overflow: hidden; background: var(--color-mat-2); }
 .mat__fig img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; transition: transform 900ms var(--ease-out); }
-.hero .mat__fig { aspect-ratio: 4 / 3; }
 .label { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-md); font-size: var(--text-xs); color: var(--color-mat-ink-2); }
 .label b { font-weight: 600; color: var(--color-mat-ink); }
 
@@ -706,7 +733,6 @@ h3 { font-size: var(--text-lg); }
 /* ---- responsive ---- */
 @media (max-width: 1180px) {
   :root { --section-gap: 88px; }
-  .hero { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
   :root { --section-gap: 72px; }
@@ -975,25 +1001,21 @@ window.PortalDemo = (function () {
 </header>
 
 <main id="top">
-  <section class="container hero" aria-labelledby="h1">
-    <div class="hero__text">
-      <h1 id="h1">Коллекция целиком, а не одна дверь</h1>
-      <p class="lead">Отделочные материалы в Димитровграде: двери, плитка, полы, обои и сантехника. Карточка открывает всю коллекцию сразу, каждый цвет, каждый размер, каждый артикул.</p>
-      <div class="hero__act">
-        <a class="btn" href="katalog.html#katalog">Смотреть каталог</a>
-        <a class="btn btn--outline" href="#kontakty">Как доехать</a>
-      </div>
-      <button type="button" class="seekfield" data-seek><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Найти в каталоге: коллекция, фабрика, артикул</span><kbd>/</kbd></button>
-      <p class="hero__note">Прототип главной. Число коллекций считается по каталогу, акции и работы демонстрационные.</p>
-    </div>
-
-    <div class="mat">
-      <figure class="mat__fig">
-        <img src="photos/k-hero-1600.webp" srcset="photos/k-hero-800.webp 800w, photos/k-hero-1600.webp 1600w" alt="Две красные двери в светлой комнате, глухая и со стеклом" width="1600" height="1120" sizes="(max-width: 1180px) 92vw, 46vw" fetchpriority="high" decoding="async">
-      </figure>
-      <div class="label">
-        <span><b>Фото временное</b> из каталога LORD</span>
-        <span><b>Заменим</b> вашим снимком салона</span>
+  <section class="hero" aria-labelledby="h1">
+    <figure class="hero__photo">
+      <img src="photos/k-hero-1920.webp" srcset="photos/k-hero-1280.webp 1280w, photos/k-hero-1920.webp 1920w" alt="Светлая комната: бирюзовая двустворчатая дверь, мраморный стол и белые стулья" width="1280" height="511" sizes="(max-width: 720px) 160vw, (max-width: 1100px) 125vw, 100vw" fetchpriority="high" decoding="async">
+    </figure>
+    <div class="container hero__in">
+      <div class="hero__text">
+        <h1 id="h1">Интерьер<br> начинается <em>здесь</em></h1>
+        <p class="hero__cats">Двери · Плитка · Полы · Обои · Сантехника</p>
+        <p class="lead">Салон отделочных материалов в Димитровграде. Коллекция целиком, а не одна дверь: карточка открывает каждый цвет, каждый размер, каждый артикул.</p>
+        <div class="hero__act">
+          <a class="btn" href="katalog.html#katalog">Смотреть каталог</a>
+          <a class="btn btn--outline" href="#kontakty">Как доехать</a>
+        </div>
+        <button type="button" class="seekfield" data-seek><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Найти в каталоге: коллекция, фабрика, артикул</span><kbd>/</kbd></button>
+        <p class="hero__note">Прототип главной. Число коллекций считается по каталогу, акции и работы демонстрационные.</p>
       </div>
     </div>
   </section>
@@ -1005,7 +1027,7 @@ window.PortalDemo = (function () {
     </div>
     <div class="rooms">
       <a class="room mat lift" href="katalog.html#mezhkomnatnye">
-        <figure class="mat__fig"><img src="photos/k-dveri-1200.webp" srcset="photos/k-dveri-640.webp 640w, photos/k-dveri-1200.webp 1200w" alt="Синие межкомнатные двери в светлом коридоре" width="1600" height="1120" sizes="(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
+        <figure class="mat__fig"><img src="photos/k-dveri-960.webp" srcset="photos/k-dveri-480.webp 480w, photos/k-dveri-960.webp 960w" alt="Арочная дверь с бирюзовым рифлёным стеклом в белой стене" width="960" height="1200" sizes="(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
         <span class="room__body">
           <span class="room__name">Двери</span>
           <span class="room__sub">Межкомнатные и входные, коллекциями фабрик.</span>
@@ -1013,7 +1035,7 @@ window.PortalDemo = (function () {
         </span>
       </a>
       <a class="room mat lift" href="katalog.html#plitka">
-        <figure class="mat__fig"><img src="photos/k-plitka-1200.webp" srcset="photos/k-plitka-640.webp 640w, photos/k-plitka-1200.webp 1200w" alt="Ванная комната с плиткой под мрамор" width="1600" height="1226" sizes="(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
+        <figure class="mat__fig"><img src="photos/k-plitka-960.webp" srcset="photos/k-plitka-480.webp 480w, photos/k-plitka-960.webp 960w" alt="Кухонный остров, облицованный бирюзовой глянцевой плиткой" width="960" height="1200" sizes="(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
         <span class="room__body">
           <span class="room__name">Плитка</span>
           <span class="room__sub">Керамогранит и плитка: Global Tile, LB Ceramics, Artkera, ITACA.</span>

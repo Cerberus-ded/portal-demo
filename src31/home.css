@@ -1,7 +1,7 @@
 
 /* Hallmark · shape: Catalogue, the client's own block order · genre: editorial · theme: Atelier (by request: the client picked this direction, light only) · job: visit · draw: n/a
- * hero: Split, the headline beside the photograph matted on cotton card · nav: a conventional bar, wordmark left, menu centred, phone and cart right, catalogue on a drop panel · footer: a mast and three indexes · imagery: factory photographs · signature: every photograph lies in a paper mat with its own wall label, the way a sample sheet lies in a salon folder · atelier: limewash
- * axes: light/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.1.0 */
+ * hero: Banner, the headline on the bright wall of a white room across the page, as on the salon's VK cover · nav: a conventional bar, wordmark left, menu centred, phone and cart right, catalogue on a drop panel · footer: a mast and three indexes · imagery: factory photographs · signature: every photograph lies in a paper mat with its own wall label, the way a sample sheet lies in a salon folder · atelier: limewash
+ * axes: light/high-contrast-serif/cool, bottle green and teal · posture: restrained · contrast: pass · fold: pass · v2.1.0 */
 /* Hallmark · waive 77 · a band of one line and an action, once a page · the close is the salon's address and hours */
 /* Hallmark · answered 1: Manrope holds the running face with the full Cyrillic block; its tabular figures carry the volumes and sizes, so the page loads two families */
 
@@ -21,23 +21,44 @@ h3 { font-size: var(--text-lg); }
 .band--ink .btn--outline:hover { background: var(--color-paper); color: var(--color-ink); }
 .band--ink :focus-visible { outline-color: var(--color-paper); }
 
-/* ---- hero: the headline beside a matted photograph ---- */
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-xl) var(--space-2xl); align-items: center; padding-block: var(--space-2xl) var(--space-3xl); }
-.hero__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-content: center; min-width: 0; }
+/* ---- hero: the VK cover of the salon. A white room across the page, the headline on its bright wall ---- */
+.hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(560px, 44vw, 780px); padding-block: var(--space-2xl); overflow: hidden; }
+.hero__photo { position: absolute; inset: 0; z-index: -1; margin: 0; background: var(--color-paper-2); }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; }
+/* the wall behind the words stays white whatever the width crops off the photograph */
+.hero__photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, oklch(100% 0 0 / 0.82) 0%, oklch(100% 0 0 / 0.62) 30%, oklch(100% 0 0 / 0) 54%); }
+.hero__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-content: center; min-width: 0; max-width: min(620px, 50%); }
+.hero h1 { max-width: none; font-size: clamp(2.75rem, 4.2vw + 1rem, 5.5rem); line-height: 1; letter-spacing: -0.015em; }
+.hero h1 em { font-style: italic; font-weight: 500; color: var(--color-accent); letter-spacing: -0.01em; padding-right: 0.06em; }
+/* a hairline and the sections in one line, as under the headline of the cover */
+.hero__cats { display: grid; gap: var(--space-md); font-size: var(--text-lg); letter-spacing: 0.02em; color: var(--color-ink-2); }
+.hero__cats::before { content: ""; width: 72px; height: 1px; background: var(--color-accent); }
 .hero .lead { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 42ch; }
 .hero__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
+.hero__act .btn--outline { background: oklch(100% 0 0 / 0.7); }
 .hero__note { font-size: var(--text-xs); color: var(--color-muted); max-width: 46ch; }
-/* the opening screen settles in once: the headline stands at once, the lines under it follow */
 .hero__text > :nth-child(n+2) { animation: rise var(--dur-long) var(--ease-out) backwards; }
 .hero__text > :nth-child(3) { animation-delay: 70ms; }
 .hero__text > :nth-child(4) { animation-delay: 140ms; }
 .hero__text > :nth-child(5) { animation-delay: 210ms; }
+/* tablet and phone: the room first as a wide band, the words under it on the white page */
+@media (max-width: 1100px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-block: 0 var(--space-2xl); }
+  .hero__photo { position: relative; inset: auto; z-index: auto; aspect-ratio: 2 / 1; }
+  .hero__photo img { object-position: 74% 50%; }
+  @media (max-width: 720px) { .hero__photo { aspect-ratio: 16 / 10; } }
+  .hero__photo::after { display: none; }
+  .hero__in { padding-top: var(--space-xl); }
+  .hero__text { max-width: none; }
+  .hero h1 { font-size: clamp(2.6rem, 7vw + 1rem, 4rem); }
+  .hero__cats { font-size: var(--text-md); }
+}
 .hero .seekfield { max-width: 520px; width: 100%; min-width: 0; }
 
 .mat { padding: clamp(var(--space-md), 2vw, var(--space-xl)); }
 .mat__fig { margin: 0; overflow: hidden; background: var(--color-mat-2); }
 .mat__fig img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; transition: transform 900ms var(--ease-out); }
-.hero .mat__fig { aspect-ratio: 4 / 3; }
 .label { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-md); font-size: var(--text-xs); color: var(--color-mat-ink-2); }
 .label b { font-weight: 600; color: var(--color-mat-ink); }
 
@@ -189,7 +210,6 @@ h3 { font-size: var(--text-lg); }
 /* ---- responsive ---- */
 @media (max-width: 1180px) {
   :root { --section-gap: 88px; }
-  .hero { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
   :root { --section-gap: 72px; }

@@ -16,16 +16,16 @@
   --color-room: oklch(58% 0.07 62);
   --color-room-light: oklch(93% 0.06 88);
   --color-roll-hi: oklch(100% 0 0 / 0.38);
-  --color-roll-lo: oklch(19% 0.024 52 / 0.32);
-  --color-door-drop: oklch(30% 0.03 55 / 0.32);
-  --shadow-leaf: 2px 5px 12px -6px oklch(30% 0.03 55 / 0.45);
+  --color-roll-lo: oklch(24% 0.04 190 / 0.32);
+  --color-door-drop: oklch(30% 0.03 195 / 0.32);
+  --shadow-leaf: 2px 5px 12px -6px oklch(30% 0.03 195 / 0.45);
 
   /* the full-screen view: white like the page (owner, 14.12.2026), the photo held by a soft shadow */
   --color-show: oklch(100% 0 0);
-  --color-show-ink: oklch(19% 0.024 52);
+  --color-show-ink: oklch(24% 0.04 190);
   --color-show-ink-2: oklch(42% 0.012 60);
-  --color-show-btn: oklch(19% 0.024 52 / 0.06);
-  --color-show-btn-on: oklch(19% 0.024 52 / 0.22);
+  --color-show-btn: oklch(24% 0.04 190 / 0.06);
+  --color-show-btn-on: oklch(24% 0.04 190 / 0.22);
 }
 /* the page is drawn by its script: until the first screen is ready, the empty frame does not show and nothing jumps */
 body:not([data-ready]) main, body:not([data-ready]) .foot { visibility: hidden; }
@@ -558,7 +558,7 @@ html:has(.show[open]) { overflow: hidden; }
     position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky-nav);
     padding: var(--space-xs) max(var(--gutter), env(safe-area-inset-right, 0px)) calc(var(--space-xs) + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px));
     background: var(--color-paper); border-top: var(--rule-hair) solid var(--color-rule);
-    box-shadow: 0 -10px 24px -20px oklch(30% 0.03 55 / 0.5);
+    box-shadow: 0 -10px 24px -20px oklch(30% 0.03 195 / 0.5);
     font-size: var(--text-sm);
   }
   .askbar span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
@@ -795,7 +795,7 @@ html:has(.wcard[open]) { overflow: hidden; }
   box-shadow: var(--shadow-mat-lift); overflow: hidden;
 }
 .wcard[open] { display: flex; flex-direction: column; }
-.wcard::backdrop { background: oklch(19% 0.024 52 / 0.45); }
+.wcard::backdrop { background: oklch(24% 0.04 190 / 0.45); }
 .wcard__box { display: flex; flex-direction: column; min-height: 0; max-height: inherit; }
 .wcard__head {
   display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-sm);
@@ -822,7 +822,7 @@ html:has(.wcard[open]) { overflow: hidden; }
 .wcard__nav { position: absolute; inset: auto 0 50% 0; display: flex; justify-content: space-between; padding: 0 var(--space-xs); pointer-events: none; translate: 0 50%; }
 .wcard__arrow {
   pointer-events: auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: oklch(100% 0 0 / 0.82); color: var(--color-ink);
-  font: inherit; font-size: var(--text-lg); line-height: 1; cursor: pointer; box-shadow: 0 1px 3px oklch(19% 0.024 52 / 0.25);
+  font: inherit; font-size: var(--text-lg); line-height: 1; cursor: pointer; box-shadow: 0 1px 3px oklch(24% 0.04 190 / 0.25);
 }
 .wcard__arrow:hover { background: oklch(100% 0 0 / 0.96); }
 .wcard__arrow[hidden] { visibility: hidden; display: block; }
@@ -830,7 +830,7 @@ html:has(.wcard[open]) { overflow: hidden; }
 .wcard__zoom {
   position: absolute; top: var(--space-xs); right: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm);
   border: 0; border-radius: 22px; background: oklch(100% 0 0 / 0.86); color: var(--color-ink);
-  font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: zoom-in; box-shadow: 0 1px 3px oklch(19% 0.024 52 / 0.25);
+  font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: zoom-in; box-shadow: 0 1px 3px oklch(24% 0.04 190 / 0.25);
 }
 .wcard__zoom:hover { background: oklch(100% 0 0 / 0.97); }
 /* фото обоев крупно: во весь экран поверх карточки, большое фото двигается пальцем */
@@ -899,7 +899,7 @@ html:has(.wcard[open]) { overflow: hidden; }
   box-shadow: var(--shadow-mat-lift); overflow: hidden;
 }
 .doc[open] { display: flex; flex-direction: column; }
-.doc::backdrop { background: oklch(19% 0.024 52 / 0.45); }
+.doc::backdrop { background: oklch(24% 0.04 190 / 0.45); }
 .doc__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-md) var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .doc__head h2 { font-size: var(--text-lg); text-wrap: balance; }
 .doc__body { overflow: auto; padding: var(--space-lg); display: grid; gap: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }

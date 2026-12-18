@@ -16,6 +16,11 @@
   src: url("fonts/cormorant-garamond-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap;
   src: url("fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* the italic: one word of a headline, the way the VK cover writes «здесь» */
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("fonts/cormorant-garamond-cyrillic-500-italic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 700; font-display: swap;
   src: url("fonts/manrope-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 700; font-display: swap;
@@ -58,34 +63,35 @@
   --radius-ctl: 3px; --radius-card: 4px;
   --photo-filter: contrast(0.96) saturate(0.92);
 
-  /* the room: a white page (owner, 14.12.2026: the beige ground read heavy), the bands a cool light grey */
+  /* the room, after the salon's VK group (owner, 18.12.2026): a white limewash page, cool marble-grey bands,
+     deep bottle-green ink and a muted teal, the colour of the painted door and the sea-glass tile */
   --color-paper: oklch(100% 0 0);
-  --color-paper-2: oklch(96.5% 0.002 80);
-  --color-paper-3: oklch(93.5% 0.003 80);
-  --color-ink: oklch(19% 0.024 52);
-  --color-ink-2: oklch(31% 0.018 54);
-  --color-muted: oklch(46% 0.014 60);
-  --color-rule: oklch(82% 0.004 70);
-  --color-hair: oklch(89% 0.003 70);
-  --color-accent: oklch(44% 0.095 42);
-  --color-accent-soft: oklch(89% 0.03 50);
+  --color-paper-2: oklch(96.8% 0.004 195);
+  --color-paper-3: oklch(93.8% 0.006 195);
+  --color-ink: oklch(28% 0.045 188);
+  --color-ink-2: oklch(36% 0.035 190);
+  --color-muted: oklch(48% 0.02 195);
+  --color-rule: oklch(84% 0.008 190);
+  --color-hair: oklch(91% 0.005 190);
+  --color-accent: oklch(50% 0.07 188);
+  --color-accent-soft: oklch(92.5% 0.028 185);
   --color-accent-ink: oklch(100% 0 0);
   --color-ok: oklch(46% 0.09 150);
   --color-bad: oklch(46% 0.15 28);
 
   /* the mat: a white card on the white page, held by its edge and shadow */
   --color-mat: oklch(100% 0 0);
-  --color-mat-2: oklch(96.5% 0.002 80);
-  --color-mat-ink: oklch(19% 0.024 52);
-  --color-mat-ink-2: oklch(40% 0.016 56);
-  --color-mat-edge: oklch(89% 0.003 70);
-  --color-mat-accent: oklch(44% 0.095 42);
-  --color-mat-soft: oklch(89% 0.03 50);
+  --color-mat-2: oklch(96.8% 0.004 195);
+  --color-mat-ink: oklch(28% 0.045 188);
+  --color-mat-ink-2: oklch(40% 0.03 190);
+  --color-mat-edge: oklch(91% 0.005 190);
+  --color-mat-accent: oklch(50% 0.07 188);
+  --color-mat-soft: oklch(92.5% 0.028 185);
   --color-skeleton: oklch(100% 0 0 / 0.55);
-  --shadow-mat: 0 0 0 1px oklch(30% 0.03 55 / 0.05), 0.5px 1px 1px oklch(30% 0.03 55 / 0.07),
-                10px 26px 50px -26px oklch(30% 0.03 55 / 0.28);
-  --shadow-mat-lift: 0 0 0 1px oklch(30% 0.03 55 / 0.07), 0.5px 1px 1px oklch(30% 0.03 55 / 0.09),
-                     16px 40px 68px -28px oklch(30% 0.03 55 / 0.36);
+  --shadow-mat: 0 0 0 1px oklch(30% 0.03 195 / 0.05), 0.5px 1px 1px oklch(30% 0.03 195 / 0.07),
+                10px 26px 50px -26px oklch(30% 0.03 195 / 0.28);
+  --shadow-mat-lift: 0 0 0 1px oklch(30% 0.03 195 / 0.07), 0.5px 1px 1px oklch(30% 0.03 195 / 0.09),
+                     16px 40px 68px -28px oklch(30% 0.03 195 / 0.36);
   /* finishes: the colours the salon actually sells */
   --fin-none: oklch(92% 0.006 85);
   --fin-white: oklch(97% 0.004 85); --fin-ivory: oklch(94% 0.016 86);
@@ -188,7 +194,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md);
   border-bottom: var(--rule-hair) solid var(--color-rule);
   transition: box-shadow var(--dur-short) var(--ease-out);
 }
-.topbar[data-stuck="1"] { box-shadow: 0 10px 24px -20px oklch(30% 0.03 55 / 0.5); }
+.topbar[data-stuck="1"] { box-shadow: 0 10px 24px -20px oklch(30% 0.03 195 / 0.5); }
 .topbar__strip { border-bottom: var(--rule-hair) solid var(--color-hair); }
 .topbar__strip .container {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-lg);
@@ -309,7 +315,7 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
   box-shadow: var(--shadow-mat-lift); overflow: hidden;
 }
 .seek[open] { display: flex; flex-direction: column; animation: seek-in var(--dur-short) var(--ease-out); }
-.seek::backdrop { background: oklch(19% 0.024 52 / 0.36); animation: seek-fade var(--dur-short) var(--ease-out); }
+.seek::backdrop { background: oklch(24% 0.04 190 / 0.36); animation: seek-fade var(--dur-short) var(--ease-out); }
 .seek[data-closing] { animation: seek-out var(--dur-micro) ease-in forwards; }
 .seek[data-closing]::backdrop { animation: seek-fade var(--dur-micro) ease-in reverse forwards; }
 @keyframes seek-in { from { opacity: 0; transform: translateY(-10px) scale(0.985); } }
@@ -361,7 +367,7 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
   outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px;
 }
 .seek__sw[data-photo] { background-color: var(--color-mat); background-size: contain; background-position: center; }
-.seek__sw[data-empty] { background-image: linear-gradient(135deg, transparent 47%, oklch(30% 0.03 55 / 0.12) 48% 52%, transparent 53%); }
+.seek__sw[data-empty] { background-image: linear-gradient(135deg, transparent 47%, oklch(30% 0.03 195 / 0.12) 48% 52%, transparent 53%); }
 .seek__sw--icon {
   display: grid; place-items: center; background: var(--color-mat-2); color: var(--color-mat-accent);
   font-family: var(--font-display); font-size: var(--text-xl); font-weight: 500;
