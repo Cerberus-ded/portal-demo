@@ -351,7 +351,7 @@
   function listWorks(box) {
     var list = SITE.works || [];
     headRow(box, "Наши работы", list.length ? list.length + " " + plural(list.length, "работа", "работы", "работ") : "", "Добавить работу", function () { workForm(-1); });
-    if (!SITE.works) box.appendChild(text("p", "inbox__note", "На главной сейчас две демонстрационные работы. Добавьте первую свою, и вместо них встанут ваши. Фото листаются стрелками, рядом ваш текст."));
+    if (!SITE.works) box.appendChild(text("p", "inbox__note", "На главной в «Фотоотчётах» уже стоят готовые объекты из группы ВКонтакте. Работа, добавленная здесь, встанет первой вкладкой: ваши фото и текст над ними."));
     list.forEach(function (w, i) {
       var r = el("article", "ticket adm__row");
       if (w.photos && w.photos[0]) { var fig = el("div", "adm__thumb"); fig.appendChild(thumb(w.photos[0], "")); r.appendChild(fig); }

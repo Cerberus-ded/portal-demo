@@ -40,8 +40,8 @@
           </div>
         </li>
         <li class="nav__item"><a class="nav__link" href="#akcii">Акции</a></li>
-        <li class="nav__item"><a class="nav__link" href="#raboty">Наши работы</a></li>
-        <li class="nav__item"><a class="nav__link" href="#o-salone">О салоне</a></li>
+        <li class="nav__item"><a class="nav__link" href="#raboty">Фотоотчёты</a></li>
+        <li class="nav__item"><a class="nav__link" href="#o-nas">О нас</a></li>
         <li class="nav__item"><a class="nav__link" href="#kontakty">Контакты</a></li>
       </ul>
       <div class="nav__call">
@@ -161,88 +161,25 @@
 
   <section class="container sec" id="raboty" aria-labelledby="h-raboty">
     <div class="head">
-      <h2 id="h-raboty">Где это уже стоит</h2>
-      <p class="caption" id="raboty-note">У каждого объекта фотографии, пара слов от салона, паспорт того, что установлено, и ссылка на коллекцию в каталоге. Листайте стрелками или пальцем. Объекты и тексты пока демонстрационные.</p>
+      <h2 id="h-raboty">Фотоотчёты</h2>
+      <p class="caption" id="raboty-note">Готовые объекты наших покупателей, каждый на своей вкладке. Нажмите на фото, чтобы посмотреть крупно.</p>
     </div>
-    <div class="reel mat" id="reel" role="region" aria-roledescription="карусель" aria-label="Наши работы">
-      <div class="reel__media">
-        <div class="reel__view">
-          <ul class="reel__track" tabindex="0" aria-label="Фотографии работ">
-            <li class="reel__slide"><figure class="mat__fig"><img src="photos/k-work-punta.jpg" alt="Серо-зелёные двери Punta в спальне" width="1600" height="1120" loading="lazy" sizes="(max-width: 900px) 92vw, 54vw"></figure></li>
-            <li class="reel__slide"><figure class="mat__fig"><img src="photos/k-work-entry.jpg" alt="Синяя входная дверь в прихожей с деревянным полом" width="1257" height="1257" loading="lazy" sizes="(max-width: 900px) 92vw, 54vw" style="object-position: 50% 38%"></figure></li>
-          </ul>
-          <button type="button" class="reel__arrow reel__arrow--prev" aria-label="Предыдущая работа" aria-controls="reel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" class="reel__arrow reel__arrow--next" aria-label="Следующая работа" aria-controls="reel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <span class="reel__count" aria-hidden="true"></span>
-        </div>
-        <div class="reel__dots" role="group" aria-label="Выбрать работу"></div>
+    <div class="foto" id="foto">
+      <div class="foto__tabs" role="tablist" aria-label="Объекты">
+          <!--FOTO-TABS-->
       </div>
-      <div class="reel__notes">
-        <article class="reel__note">
-          <p class="reel__kick">Межкомнатные двери</p>
-          <h3>Квартира в новостройке</h3>
-          <p class="reel__story">Хозяева хотели спокойный цвет, который не спорит со светлым полом. Серо-зелёную эмаль выбрали в салоне: сравнили образцы при дневном свете рядом с кусочком своего ламината. Мы сделали замер, привезли и установили двери.</p>
-          <table class="spec">
-            <tbody>
-              <tr><th scope="row">Что установлено</th><td>Межкомнатные двери, коллекция Punta</td></tr>
-              <tr><th scope="row">Производитель</th><td>Лорд</td></tr>
-              <tr><th scope="row">Покрытие</th><td>Эмаль</td></tr>
-              <tr><th scope="row">Размеры</th><td class="mono">600, 800 &times; 2000 мм</td></tr>
-              <tr><th scope="row">Цвет</th><td>Серо-зелёный</td></tr>
-            </tbody>
-          </table>
-          <a class="work__go" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#mezhkomnatnye">Смотреть коллекцию в каталоге</a>
-        </article>
-        <article class="reel__note">
-          <p class="reel__kick">Входная дверь</p>
-          <h3>Частный дом</h3>
-          <p class="reel__story">Старая дверь промерзала зимой. Новую подобрали с утеплённым полотном, синий цвет взяли под фасад, а панель изнутри под деревянный пол прихожей. Ручка и замок идут в комплекте фабрики.</p>
-          <table class="spec">
-            <tbody>
-              <tr><th scope="row">Что установлено</th><td>Входная дверь</td></tr>
-              <tr><th scope="row">Производитель</th><td>Двери мира</td></tr>
-              <tr><th scope="row">Фурнитура</th><td>Ручка и замок в комплекте фабрики</td></tr>
-              <tr><th scope="row">Размеры</th><td class="mono">960 &times; 2050 мм</td></tr>
-              <tr><th scope="row">Цвет</th><td>Синий</td></tr>
-            </tbody>
-          </table>
-          <a class="work__go" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#vhodnye">Смотреть входные двери в каталоге</a>
-        </article>
+      <div class="foto__panels">
+        <!--FOTO-PANELS-->
       </div>
     </div>
+    <dialog class="lbox" id="lbox" aria-label="Фото объекта">
+      <div class="lbox__track" tabindex="-1"></div>
+      <p class="lbox__count" aria-live="polite"></p>
+      <button type="button" class="lbox__btn lbox__x" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button type="button" class="lbox__btn lbox__arrow lbox__arrow--prev" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="lbox__btn lbox__arrow lbox__arrow--next" aria-label="Следующее фото"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </dialog>
   </section>
-
-  <div class="band">
-    <section class="container sec" id="o-salone" aria-labelledby="h-salon">
-      <div class="head">
-        <h2 id="h-salon">Наши цели, задачи, концепция</h2>
-        <p class="caption">Тексты взяты из описания вашей группы ВКонтакте. Поправьте, если хочется сказать иначе.</p>
-      </div>
-      <ol class="steps">
-        <li>
-          <span class="steps__n" aria-hidden="true">1</span>
-          <div class="steps__t">
-            <h3>Индивидуально и комплексно</h3>
-            <p>Подходим к каждой интерьерной задаче отдельно и решаем её целиком: двери, полы, стены, плитка и ванная комната в одном салоне.</p>
-          </div>
-        </li>
-        <li>
-          <span class="steps__n" aria-hidden="true">2</span>
-          <div class="steps__t">
-            <h3>Комплектуем дизайн-проекты</h3>
-            <p>Приносите дизайн-проект: укомплектуем его отделочными и строительными материалами.</p>
-          </div>
-        </li>
-        <li>
-          <span class="steps__n" aria-hidden="true">3</span>
-          <div class="steps__t">
-            <h3>Эксклюзивная цветовая гамма</h3>
-            <p>Предлагаем эксклюзивную цветовую гамму, а рядом с ней самые популярные и стильные решения для интерьера.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-  </div>
 
   <section class="container sec" id="brendy" aria-labelledby="h-brendy">
     <div class="head">
@@ -274,34 +211,52 @@
   </section>
 
   <div class="band--ink">
-    <section class="container sec" id="kontakty" aria-labelledby="h-kontakty">
-      <div class="visit">
-        <div class="head head--flush">
-          <h2 id="h-kontakty">Приходите посмотреть вживую</h2>
-          <p class="lead" id="kontakty-lead">Цвет и фактуру по экрану не выбрать. Образцы всех коллекций стоят в салоне.</p>
+    <section class="container sec" id="o-nas" aria-labelledby="h-onas">
+      <div class="about">
+        <div class="about__text">
+          <div class="head head--flush">
+            <h2 id="h-onas">О нас</h2>
+            <p class="lead">Подходим к ремонту комплексно и индивидуально. Всё для внутренней и внешней отделки можно подобрать и заказать в одном месте, в нашем салоне «Портал».</p>
+          </div>
+          <h3 class="about__sub">Что вы получаете, когда обращаетесь к нам</h3>
+          <ul class="about__list">
+            <li><b>Сервис.</b> У нас большой опыт работы с отделочными материалами: двери, напольные покрытия, плитка, сантехника, обои и многое другое. Поможем подобрать материалы под ваш стиль и рассчитаем, сколько их нужно. Расскажем, что лучше выбрать, а от чего отказаться. Сделаем дизайн-проект в программе и дадим всю раскладку с визуализациями.</li>
+            <li><b>Качественные материалы.</b> Все материалы, которые мы продаём, фабричного производства. На многие товары есть сертификаты качества, и все они проходят ОТК. Мы не продаём низкосортную продукцию и не работаем по «низу» рынка.</li>
+            <li><b>Большой ассортимент.</b> Работаем в разных ценовых сегментах: предложим и бюджетные варианты отделки, и премиум-сегмент с эксклюзивными дизайнами и расцветками.</li>
+            <li><b>Эстетика.</b> Идём в ногу со временем: у нас большой выбор дверей, плитки, обоев, напольных покрытий и сантехники с эксклюзивным неповторимым дизайном. Все тренды точно найдёте у нас.</li>
+            <li><b>Решаем сложные задачи.</b> Нужны нестандартные двери, по эскизу или со сложным монтажом? Плитка или обои, которых нет ни у кого в городе? Найдём, исполним и подберём подходящий вариант.</li>
+            <li><b>Система лояльности.</b> Для постоянных клиентов и на большой объём покупки действуют скидки. К каждому покупателю индивидуальный подход, а для больших и дизайнерских проектов сделаем выгодное коммерческое предложение.</li>
+            <li><b>Возим под заказ.</b> Все материалы привозим под заказ, под каждого покупателя. Сроки поставки от 3 дней до 2 недель. Товары с индивидуальными характеристиками изготавливаются от 14 до 40 дней, в зависимости от производителя.</li>
+          </ul>
+          <p class="about__end">Если вы планируете ремонт, будем рады видеть вас в салоне. Выбирайте лучшее для своего дома, а мы в этом поможем.</p>
         </div>
-        <dl class="contacts">
-          <div>
-            <dt>Адрес</dt>
-            <dd><a href="https://yandex.ru/maps/?text=%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%BE%D0%BD%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%2C%2011" target="_blank" rel="noopener">Димитровград, улица Гончарова, 11</a></dd>
+        <div class="visit" id="kontakty">
+          <h3 class="about__sub">Приходите посмотреть вживую</h3>
+          <p class="visit__note" id="kontakty-lead">Цвет и фактуру по экрану не выбрать. Образцы всех коллекций стоят в салоне.</p>
+          <dl class="contacts">
+            <div>
+              <dt>Адрес</dt>
+              <dd><a href="https://yandex.ru/maps/?text=%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%BE%D0%BD%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%2C%2011" target="_blank" rel="noopener">Димитровград, улица Гончарова, 11</a><br>напротив ТК «Эра»</dd>
+            </div>
+            <div>
+              <dt>Телефон</dt>
+              <dd><a href="tel:+79962203622">+7 (996) 220-36-22</a></dd>
+            </div>
+            <div>
+              <dt>График работы</dt>
+              <dd>Без выходных<br>Будни <span>с 10:00 до 18:00</span><br>Суббота и воскресенье <span>с 10:00 до 16:00</span></dd>
+            </div>
+            <div>
+              <dt>Пишите нам</dt>
+              <dd><a href="https://vk.ru/portaldd" target="_blank" rel="noopener">Группа ВКонтакте</a><br><a href="{{max}}" target="_blank" rel="noopener">Макс</a></dd>
+            </div>
+          </dl>
+          <div class="hero__act">
+            <a class="btn" href="tel:+79962203622">Позвонить в салон</a>
+            <a class="btn btn--outline" href="https://yandex.ru/maps/?text=%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%BE%D0%BD%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%2C%2011" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
+            <a class="btn btn--outline" href="https://vk.ru/portaldd" target="_blank" rel="noopener">Написать во ВКонтакте</a>
+            <a class="btn btn--outline" href="{{max}}" target="_blank" rel="noopener">Написать в Макс</a>
           </div>
-          <div>
-            <dt>Телефон</dt>
-            <dd><a href="tel:+79962203622">+7 (996) 220-36-22</a></dd>
-          </div>
-          <div>
-            <dt>Часы работы</dt>
-            <dd>Будни <span>с 10:00 до 18:00</span><br>Суббота и воскресенье <span>с 10:00 до 16:00</span></dd>
-          </div>
-          <div>
-            <dt>Пишите нам</dt>
-            <dd><a href="https://vk.ru/portaldd" target="_blank" rel="noopener">ВКонтакте</a></dd>
-          </div>
-        </dl>
-        <div class="hero__act">
-          <a class="btn" href="tel:+79962203622">Позвонить в салон</a>
-          <a class="btn btn--outline" href="https://yandex.ru/maps/?text=%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%BE%D0%BD%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%2C%2011" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
-          <a class="btn btn--outline" href="https://vk.ru/portaldd" target="_blank" rel="noopener">Написать во ВКонтакте</a>
         </div>
       </div>
     </section>
@@ -329,8 +284,8 @@
     <section>
       <h3>Салон</h3>
       <ul>
-        <li><a href="#o-salone">О салоне</a></li>
-        <li><a href="#raboty">Наши работы</a></li>
+        <li><a href="#o-nas">О нас</a></li>
+        <li><a href="#raboty">Фотоотчёты</a></li>
         <li><a href="#akcii">Акции</a></li>
         <li><a href="#brendy">Фабрики</a></li>
       </ul>
@@ -444,113 +399,164 @@
 
   function make(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
 
-  // ---- наши работы: фото листаются стрелками, точками, клавишами и пальцем, рядом текст про объект ----
-  // У работы может быть несколько фото: стрелки идут по фото подряд, точки ведут к началу каждой работы.
-  var reel = (function () {
-    var box = $("reel");
+  // ---- фотоотчёты: каждый объект своей вкладкой, его фото сеткой, по нажатию крупно на весь экран ----
+  var foto = (function () {
+    var box = $("foto");
     if (!box) return null;
-    var track = box.querySelector(".reel__track"), notesBox = box.querySelector(".reel__notes");
-    var prev = box.querySelector(".reel__arrow--prev"), next = box.querySelector(".reel__arrow--next");
-    var dots = box.querySelector(".reel__dots"), count = box.querySelector(".reel__count");
+    var tabs = box.querySelector(".foto__tabs"), panels = box.querySelector(".foto__panels");
+    var lb = $("lbox"), track = lb.querySelector(".lbox__track"), count = lb.querySelector(".lbox__count");
+    var prev = lb.querySelector(".lbox__arrow--prev"), next = lb.querySelector(".lbox__arrow--next");
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var slides = [], owner = [], notes = [], at = -1, settle = null;
+    var n = 0, at = 0, settle = null;
 
-    function mount() {
-      slides = [].slice.call(track.children);
-      notes = [].slice.call(notesBox.querySelectorAll(".reel__note"));
-      owner = slides.map(function (sl, i) { var w = sl.getAttribute("data-w"); return w === null ? i : Number(w); });
-      box.setAttribute("data-js", slides.length > 1 ? "1" : "0");
-      dots.textContent = "";
-      notes.forEach(function (n, j) {
-        var d = make("button");
-        d.type = "button";
-        d.setAttribute("aria-label", "Работа " + (j + 1));
-        d.addEventListener("click", function () { go(owner.indexOf(j)); });
-        dots.appendChild(d);
+    function all() { return [].slice.call(tabs.querySelectorAll('[role="tab"]')); }
+    function pick(tab, focus) {
+      all().forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        $(t.getAttribute("aria-controls")).hidden = !on;
       });
-      dots.hidden = notes.length < 2;
-      slides.forEach(function (sl, i) { sl.setAttribute("aria-label", "Фото " + (i + 1) + " из " + slides.length); });
-      at = -1;
-      track.scrollLeft = 0;
-      if (slides.length) show(0);
+      if (focus) tab.focus({ preventScroll: true });
+      // выбранная вкладка видна в полосе вкладок; страница при этом не прыгает
+      tabs.scrollTo({ left: tab.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
     }
-    // текст и точки идут за фотографией
+    tabs.addEventListener("click", function (ev) { var t = ev.target.closest('[role="tab"]'); if (t) pick(t, false); });
+    tabs.addEventListener("keydown", function (ev) {
+      var list = all(), i = list.indexOf(document.activeElement), j = -1;
+      if (i < 0) return;
+      if (ev.key === "ArrowRight") j = (i + 1) % list.length;
+      else if (ev.key === "ArrowLeft") j = (i - 1 + list.length) % list.length;
+      else if (ev.key === "Home") j = 0;
+      else if (ev.key === "End") j = list.length - 1;
+      if (j < 0) return;
+      ev.preventDefault();
+      pick(list[j], true);
+    });
+
+    // крупно: фото объекта листаются пальцем, стрелками и клавишами, крестик или Esc закрывают
     function show(i) {
-      if (i === at || !slides.length) return;
-      var w = owner[i], was = at < 0 ? -1 : owner[at];
       at = i;
-      if (w !== was) notes.forEach(function (t, j) { t.hidden = j !== w; });
-      [].forEach.call(dots.children, function (d, j) { d.setAttribute("aria-current", j === w ? "true" : "false"); });
+      count.textContent = (i + 1) + " / " + n;
       prev.disabled = i === 0;
-      next.disabled = i === slides.length - 1;
-      count.textContent = (i + 1) + " / " + slides.length;
+      next.disabled = i === n - 1;
     }
     function go(i) {
-      i = Math.max(0, Math.min(slides.length - 1, i));
+      i = Math.max(0, Math.min(n - 1, i));
       track.scrollTo({ left: i * track.clientWidth, behavior: calm.matches ? "auto" : "smooth" });
       show(i);
     }
+    function open(panel, i) {
+      var pics = [].slice.call(panel.querySelectorAll(".foto__pic"));
+      n = pics.length;
+      track.textContent = "";
+      pics.forEach(function (a, k) {
+        var fig = make("figure", "lbox__slide"), img = make("img");
+        img.src = a.href;
+        img.alt = a.querySelector("img").alt;
+        img.decoding = "async";
+        if (Math.abs(k - i) > 1) img.loading = "lazy";
+        fig.appendChild(img);
+        track.appendChild(fig);
+      });
+      document.documentElement.classList.add("lbox-open");
+      lb.showModal();
+      track.scrollLeft = i * track.clientWidth;
+      show(i);
+    }
+    panels.addEventListener("click", function (ev) {
+      var a = ev.target.closest(".foto__pic");
+      if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+      var panel = a.closest(".foto__panel");
+      open(panel, [].indexOf.call(panel.querySelectorAll(".foto__pic"), a));
+    });
     prev.addEventListener("click", function () { go(at - 1); });
     next.addEventListener("click", function () { go(at + 1); });
-    // палец: какая фотография встала в рамку, та и выбрана
+    lb.querySelector(".lbox__x").addEventListener("click", function () { lb.close(); });
+    // нажатие мимо фото закрывает
+    lb.addEventListener("click", function (ev) { if (ev.target === lb || ev.target.classList.contains("lbox__slide")) lb.close(); });
+    lb.addEventListener("close", function () { document.documentElement.classList.remove("lbox-open"); track.textContent = ""; });
+    lb.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); go(at - 1); }
+      else if (ev.key === "ArrowRight") { ev.preventDefault(); go(at + 1); }
+    });
     track.addEventListener("scroll", function () {
       clearTimeout(settle);
       settle = setTimeout(function () { show(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); }, 90);
     }, { passive: true });
-    box.addEventListener("keydown", function (ev) {
-      if (ev.target.closest && ev.target.closest("a")) return;
-      if (ev.key === "ArrowLeft") { ev.preventDefault(); go(at - 1); }
-      else if (ev.key === "ArrowRight") { ev.preventDefault(); go(at + 1); }
-    });
-    // ширина рамки поменялась: держим ту же фотографию
-    if (window.ResizeObserver) new ResizeObserver(function () { if (at >= 0) track.scrollLeft = at * track.clientWidth; }).observe(track);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (lb.open) track.scrollLeft = at * track.clientWidth; }).observe(track);
 
-    // работы, которые салон сохранил в админке: фото из хранилища сайта, текст как есть
+    function empty() {
+      var none = !all().length;
+      box.hidden = none;
+      if (none) $("raboty-note").textContent = "Скоро здесь появятся фотографии наших работ.";
+    }
+
+    // работы, которые салон сохранил в админке, встают первыми вкладками: фото из хранилища сайта, текст как есть
     function draw(list) {
-      track.textContent = "";
-      notesBox.textContent = "";
+      [].forEach.call(box.querySelectorAll("[data-own]"), function (el) { el.remove(); });
       var shown = list.filter(function (w) { return w && w.title && w.photos && w.photos.length; });
-      box.hidden = !shown.length;
-      $("raboty-note").textContent = shown.length
-        ? "У каждого объекта фотографии, пара слов от салона, паспорт того, что установлено, и ссылка на каталог. Листайте стрелками или пальцем."
-        : "Скоро здесь появятся фотографии наших работ.";
-      shown.forEach(function (w, j) {
-        w.photos.forEach(function (id, k) {
-          var li = make("li", "reel__slide"), fig = make("figure", "mat__fig"), img = make("img");
-          li.setAttribute("data-w", String(j));
-          img.src = window.PortalDemo ? window.PortalDemo.blob(id) : "/_blob/" + id;
-          img.alt = w.title + (w.photos.length > 1 ? ", фото " + (k + 1) : "");
-          img.loading = j === 0 && k === 0 ? "eager" : "lazy";
-          img.decoding = "async";
-          fig.appendChild(img);
-          li.appendChild(fig);
-          track.appendChild(li);
-        });
-        var art = make("article", "reel__note");
-        if (w.kick) art.appendChild(make("p", "reel__kick", w.kick));
-        art.appendChild(make("h3", null, w.title));
-        if (w.story) art.appendChild(make("p", "reel__story", w.story));
-        var rows = (w.spec || []).filter(function (r) { return r && r[0] && r[1]; });
+      var src = function (id) { return window.PortalDemo ? window.PortalDemo.blob(id) : "/_blob/" + id; };
+      shown.slice().reverse().forEach(function (w, r) {
+        var j = shown.length - 1 - r, k = w.photos.length;
+        var tab = make("button", "foto__tab"), pan = make("div", "foto__panel");
+        tab.type = "button";
+        tab.id = "ft-own-" + j;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", "fp-own-" + j);
+        tab.setAttribute("aria-label", w.title + ", " + k + " фото");
+        tab.setAttribute("data-own", "1");
+        var ti = make("img");
+        ti.src = src(w.photos[0]);
+        ti.alt = "";
+        tab.appendChild(ti);
+        tab.appendChild(make("span", null, k + " фото"));
+        pan.id = "fp-own-" + j;
+        pan.setAttribute("role", "tabpanel");
+        pan.setAttribute("aria-labelledby", tab.id);
+        pan.setAttribute("data-own", "1");
+        var note = make("div", "foto__note");
+        if (w.kick) note.appendChild(make("p", "foto__kick", w.kick));
+        note.appendChild(make("h3", null, w.title));
+        if (w.story) note.appendChild(make("p", "foto__story", w.story));
+        var rows = (w.spec || []).filter(function (row) { return row && row[0] && row[1]; });
         if (rows.length) {
           var t = make("table", "spec"), tb = make("tbody");
-          rows.forEach(function (r) {
-            var tr = make("tr"), th = make("th", null, r[0]);
+          rows.forEach(function (row) {
+            var tr = make("tr"), th = make("th", null, row[0]);
             th.scope = "row";
             tr.appendChild(th);
-            tr.appendChild(make("td", null, r[1]));
+            tr.appendChild(make("td", null, row[1]));
             tb.appendChild(tr);
           });
           t.appendChild(tb);
-          art.appendChild(t);
+          note.appendChild(t);
         }
-        var a = make("a", "work__go", w.label || "Смотреть в каталоге");
-        a.href = CAT + "#" + (w.sec || "katalog");
-        art.appendChild(a);
-        notesBox.appendChild(art);
+        var go = make("a", "work__go", w.label || "Смотреть в каталоге");
+        go.href = CAT + "#" + (w.sec || "katalog");
+        note.appendChild(go);
+        pan.appendChild(note);
+        var ul = make("ul", "foto__grid");
+        w.photos.forEach(function (id, m) {
+          var li = make("li"), a = make("a", "foto__pic"), img = make("img");
+          a.href = src(id);
+          img.src = a.href;
+          img.alt = w.title + ", фото " + (m + 1) + " из " + k;
+          img.loading = "lazy";
+          img.decoding = "async";
+          a.appendChild(img);
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        pan.appendChild(ul);
+        tabs.insertBefore(tab, tabs.firstChild);
+        panels.insertBefore(pan, panels.firstChild);
       });
-      mount();
+      if (all().length) pick(all()[0], false);
+      empty();
     }
-    mount();
+    empty();
     return { draw: draw };
   })();
 
@@ -582,7 +588,7 @@
       host.use("db").then(function (db) {
         if (!db) return;
         db.doc("site/promos").onSnapshot(function (snap) { var l = listOf(snap); if (l) drawPromos(l); }, function () {});
-        db.doc("site/works").onSnapshot(function (snap) { var l = listOf(snap); if (l && reel) reel.draw(l); }, function () {});
+        db.doc("site/works").onSnapshot(function (snap) { var l = listOf(snap); if (l && foto) foto.draw(l); }, function () {});
       }, function () {});
       // админка видна тем, кто может менять сайт
       host.use("user").then(function (u) { return u && u.canEdit ? u.canEdit() : false; }).then(function (can) {
