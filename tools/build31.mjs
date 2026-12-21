@@ -508,6 +508,26 @@ for (const s of SECTIONS) {
   menu += `              <li><a href="${CAT}#${s.id}"><b>${s.name}</b><em>${n ? coll(n) : "скоро"}</em><span>${n ? brands(s.id) : "раздел наполняем"}</span></a></li>\n`;
 }
 let home = fill(R("r31/home.body.html")).replace("<!--SEEK-->", () => "<script>\n" + seek + "</script>\n" + cookies(CAT + "#cookie"));
+// ---- фотоотчёты (r31/foto.json): готовые объекты из постов группы ВК, каждый своей группой фото, как на странице работ у Весты ----
+// Фото лежат в репозитории portal-media (foto/<объект>-<n>-<ширина>.webp): в самом сайте им не хватило бы места (1 ГБ GitHub Pages).
+const FOTO = existsSync(join(root, "r31/foto.json")) ? JSON.parse(R("r31/foto.json")).objects : [];
+const FOTO_DIR = join(MEDIA || join(root, "..", "portal-media"), "foto");
+const FOTO_SMALL = 480, FOTO_BIG = 1280, FOTO_FIRST = 4;
+const fotoPic = (o, n, w) => `${WALLS}foto/${o.id}-${n}-${w}.webp`;
+for (const o of FOTO) {
+  if (!/^[a-z0-9-]+$/.test(o.id) || !o.photos.length) throw new Error("r31/foto.json: bad object " + o.id);
+  o.photos.forEach((wh, k) => { for (const w of [FOTO_SMALL, FOTO_BIG]) if (!existsSync(join(FOTO_DIR, `${o.id}-${k + 1}-${w}.webp`))) throw new Error("photo missing: " + join(FOTO_DIR, `${o.id}-${k + 1}-${w}.webp`)); });
+}
+const fotoObjs = FOTO.map((o, i) => `<section class="foto__obj mat" aria-label="Объект ${i + 1}, ${o.photos.length} фото"${i >= FOTO_FIRST ? " hidden" : ""}>\n          <ul class="foto__grid">\n` +
+  o.photos.map(([w, h], k) => `            <li><a class="foto__pic" href="${fotoPic(o, k + 1, FOTO_BIG)}"><img src="${fotoPic(o, k + 1, FOTO_SMALL)}" alt="Объект ${i + 1}, фото ${k + 1} из ${o.photos.length}" width="${FOTO_SMALL}" height="${Math.round(FOTO_SMALL * h / w)}" loading="lazy" decoding="async"></a></li>`).join("\n") +
+  `\n          </ul>\n        </section>`).join("\n        ");
+if (!home.includes("<!--FOTO-->")) throw new Error("homepage: no place for the photo reports");
+home = home.replace("<!--FOTO-->", () => fotoObjs);
+// Макс (r31/legal.json, поле max): ссылка салона в мессенджере. Пока её нет, в контактах подсказка, а кнопки «Написать в Макс» нет
+if (LEGAL.max && !/^https:\/\/[^\s"<>]+$/.test(LEGAL.max)) throw new Error("r31/legal.json: max is not an https link");
+home = home.replace(/<a class="btn[^"]*" href="\{\{max\}\}"[^>]*>[^<]*<\/a>\s*/g, (m) => LEGAL.max ? m : "")
+  .replace(/<a href="\{\{max\}\}"[^>]*>[^<]*<\/a>/g, (m) => LEGAL.max ? m : '<mark class="legal-fill">ссылка на Макс</mark>')
+  .split("{{max}}").join(esc(LEGAL.max || ""));
 if (home.includes("<!--SEEK-->") || !home.includes("window.PortalSeek = function")) throw new Error("search script missing on the homepage");
 home = home.replace(/(<div class="nav__drop" id="catmenu" hidden>\s*<ul>\s*)[\s\S]*?(\s*<\/ul>)/, (m, a, b) => a + menu.trimEnd() + b);
 const ROOM = { mezhkomnatnye: count("mezhkomnatnye") + count("vhodnye"), plitka: count("plitka"), poly: count("poly"), oboi: count("oboi"), santehnika: count("santehnika") };
@@ -529,7 +549,7 @@ home = home.replace(/<div class="facts">[\s\S]*?<\/div>/, (block) => block.repla
 if (!linked) throw new Error("homepage factories: none linked to the catalogue");
 // a section still empty: its card says «Скоро» and on a phone folds into a short row under the full ones (src31/home.css)
 for (const [id, n] of Object.entries(ROOM)) if (!n) home = home.replace(`<a class="room mat lift" href="${CAT}#${id}">`, `<a class="room mat lift room--soon" href="${CAT}#${id}">`);
-const PICS = { "k-hero": [1280, 1920], "k-dveri": [480, 960], "k-plitka": [480, 960], "k-poly": [640, 1000], "k-oboi": [640, 1200], "k-santehnika": [640, 1200], "k-work-punta": [800, 1400], "k-work-entry": [800, 1257] };
+const PICS = { "k-hero": [1280, 1920], "k-dveri": [480, 960], "k-plitka": [480, 960], "k-poly": [640, 1000], "k-oboi": [640, 1200], "k-santehnika": [640, 1200] };
 home = home.replace(/<img src="photos\/(k-[a-z-]+)\.jpg"([^>]*?)>/g, (m, k, rest) => {
   const [a, b] = PICS[k];
   const lazyNow = /loading="lazy"/.test(rest);

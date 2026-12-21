@@ -1746,8 +1746,8 @@ window.PortalDemo = (function () {
           </div>
         </li>
         <li class="nav__item"><a class="nav__link" href="index.html#akcii">Акции</a></li>
-        <li class="nav__item"><a class="nav__link" href="index.html#raboty">Наши работы</a></li>
-        <li class="nav__item"><a class="nav__link" href="index.html#o-salone">О салоне</a></li>
+        <li class="nav__item"><a class="nav__link" href="index.html#raboty">Фотоотчёты</a></li>
+        <li class="nav__item"><a class="nav__link" href="index.html#o-nas">О нас</a></li>
         <li class="nav__item"><a class="nav__link" href="index.html#kontakty">Контакты</a></li>
       </ul>
       <div class="nav__call">
@@ -3196,7 +3196,7 @@ window.PortalSeek = function (o) {
   // Согласие отдельным документом, как требует ст. 9 152-ФЗ (с 1 сентября 2025 его нельзя прятать в другие тексты),
   // политика доступна там, где собирают данные (ст. 18.1). Реквизиты салона подставляет сборка из r31/legal.json:
   // [[ключ|подсказка]] становится значением, а пока его нет, выделенной подсказкой.
-  var LEGAL = {"name":"","inn":"","ogrn":"","email":"","processor":"","responsible":""};
+  var LEGAL = {"name":"","inn":"","ogrn":"","email":"","processor":"","responsible":"","max":""};
   var OPERATOR = "[[name|Полное наименование: ИП Фамилия Имя Отчество или ООО «…»]], ИНН [[inn|…]], ОГРН/ОГРНИП [[ogrn|…]]. Адрес: Ульяновская область, г. Димитровград, ул. Гончарова, д. 11, салон «Портал». Телефон: +7 (996) 220-36-22, электронная почта: [[email|e-mail салона]].";
   var DATA_LIST = ["имя (как ко мне обращаться);", "номер телефона;", "удобный способ связи: звонок или сообщение в мессенджере MAX;",
     "комментарий к заявке, если его написали;", "состав заявки: выбранные модели и количество, дата и время отправки."];
@@ -5217,7 +5217,7 @@ window.PortalSeek = function (o) {
   function listWorks(box) {
     var list = SITE.works || [];
     headRow(box, "Наши работы", list.length ? list.length + " " + plural(list.length, "работа", "работы", "работ") : "", "Добавить работу", function () { workForm(-1); });
-    if (!SITE.works) box.appendChild(text("p", "inbox__note", "На главной сейчас две демонстрационные работы. Добавьте первую свою, и вместо них встанут ваши. Фото листаются стрелками, рядом ваш текст."));
+    if (!SITE.works) box.appendChild(text("p", "inbox__note", "На главной в «Фотоотчётах» уже стоят готовые объекты из группы ВКонтакте. Работа, добавленная здесь, встанет первой: ваши фото и текст над ними."));
     list.forEach(function (w, i) {
       var r = el("article", "ticket adm__row");
       if (w.photos && w.photos[0]) { var fig = el("div", "adm__thumb"); fig.appendChild(thumb(w.photos[0], "")); r.appendChild(fig); }
