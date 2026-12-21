@@ -36,10 +36,10 @@ const fill = async (p, label, value) => {
 const p = await page(1280, 900);
 await open(p, "");
 let h = await p.evaluate(() => ({ title: document.title, bar: document.querySelector(".modeline").textContent, admin: !document.getElementById("adminLink").hidden,
-  promos: document.querySelectorAll(".promo").length, slides: document.querySelectorAll(".reel__slide").length, cat: document.querySelector('.nav a[href^="katalog.html"]') ? true : false,
+  promos: document.querySelectorAll(".promo").length, objs: document.querySelectorAll(".foto__obj").length, cat: document.querySelector('.nav a[href^="katalog.html"]') ? true : false,
   claude: /claude\.ai/.test(document.documentElement.innerHTML), noindex: !!document.querySelector('meta[name="robots"][content*="noindex"]'),
   owner: document.querySelectorAll("[data-owner]").length }));
-ok(/^Демо-версия/.test(h.bar) && h.admin && h.promos === 3 && h.slides === 2 && h.cat, "homepage opens first: demo bar, admin link, demo promotions and works", h);
+ok(/^Демо-версия/.test(h.bar) && h.admin && h.promos === 3 && h.objs > 0 && h.cat, "homepage opens first: demo bar, admin link, demo promotions and photo reports", h);
 ok(!h.claude && h.noindex && h.owner === 0, "no claude.ai address, closed to search engines, no owner-only links");
 const img = await p.evaluate(() => [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && i.getAttribute("loading") !== "lazy").map((i) => i.src));
 ok(img.length === 0, "homepage pictures load", img);
@@ -73,27 +73,30 @@ await p.click(".adm__form button[type=submit]"); await wait(500);
 await clickText(p, ".adm__tabs button", "Наши работы"); await wait(200);
 await clickText(p, ".adm__head .btn", "Добавить работу"); await wait(200);
 const inp = await p.$(".adm__strip input[type=file]");
-await inp.uploadFile(join(dir, "photos/k-hero-800.webp")); await wait(1500);
+await inp.uploadFile(join(dir, "photos/k-hero-1280.webp")); await wait(1500);
 await fill(p, "Заголовок", "Дом в Мулловке");
 await p.click(".adm__form button[type=submit]"); await wait(600);
 ok(/Сохранено/.test(await p.evaluate(() => document.querySelector(".adm__msg").textContent)), "admin: the work is saved");
 await open(p, "");
 h = await p.evaluate(() => ({ promos: [...document.querySelectorAll(".promo h3")].map((x) => x.textContent), href: document.querySelector(".promo__go").getAttribute("href"),
-  note: (document.querySelector(".reel__note:not([hidden]) h3") || {}).textContent, src: (document.querySelector(".reel__slide img") || {}).src || "" }));
-const loaded = await p.evaluate(() => { const i = document.querySelector(".reel__slide img"); return i && i.complete && i.naturalWidth > 0; });
+  note: (document.querySelector(".foto__obj[data-own] h3") || {}).textContent, src: (document.querySelector(".foto__obj[data-own] img") || {}).src || "" }));
+// the photos load lazily: bring the work into view first
+await p.evaluate(() => { const o = document.querySelector(".foto__obj[data-own]"); if (o) o.scrollIntoView(); }); await wait(800);
+const loaded = await p.evaluate(() => { const i = document.querySelector(".foto__obj[data-own] img"); return i && i.complete && i.naturalWidth > 0; });
 ok(h.promos.join() === "Демо-акция салона" && h.href === "katalog.html#oboi", "homepage: the promotion from the admin", h.promos);
 ok(h.note === "Дом в Мулловке" && /^blob:/.test(h.src) && loaded, "homepage: the work with its photo from this browser", { note: h.note, src: h.src.slice(0, 20) });
 // a fresh visit keeps it (IndexedDB)
 await p.reload({ waitUntil: "networkidle0" }); await wait(800);
-ok(await p.evaluate(() => { const i = document.querySelector(".reel__slide img"); return !!i && /^blob:/.test(i.src) && i.complete && i.naturalWidth > 0; }), "after reload the photo is still there");
+await p.evaluate(() => { const o = document.querySelector(".foto__obj[data-own]"); if (o) o.scrollIntoView(); }); await wait(800);
+ok(await p.evaluate(() => { const i = document.querySelector(".foto__obj[data-own] img"); return !!i && /^blob:/.test(i.src) && i.complete && i.naturalWidth > 0; }), "after reload the photo is still there");
 
 // start over
 await p.click("[data-demo-reset]"); await wait(200);
 ok(await p.evaluate(() => /Стереть/.test(document.querySelector("[data-demo-reset]").textContent)), "reset: first press asks");
 await Promise.all([p.waitForNavigation({ waitUntil: "networkidle0" }), p.click("[data-demo-reset]")]);
 await wait(800);
-h = await p.evaluate(() => ({ promos: document.querySelectorAll(".promo").length, slides: document.querySelectorAll(".reel__slide").length, note: document.querySelector(".reel__note:not([hidden]) h3").textContent }));
-ok(h.promos === 3 && h.slides === 2 && h.note === "Квартира в новостройке", "reset: the demo starts over with the example promotions and works", h);
+h = await p.evaluate(() => ({ promos: document.querySelectorAll(".promo").length, objs: document.querySelectorAll(".foto__obj").length, own: document.querySelectorAll(".foto__obj[data-own]").length }));
+ok(h.promos === 3 && h.objs > 0 && h.own === 0, "reset: the demo starts over with the example promotions and the photo reports only", h);
 await open(p, "katalog.html#zayavki");
 ok(await p.evaluate(() => document.querySelectorAll(".ticket").length === 0), "reset: no orders left");
 

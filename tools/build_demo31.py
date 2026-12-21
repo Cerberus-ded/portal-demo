@@ -117,9 +117,8 @@ for fab in sorted(d for d in os.listdir(SITE) if os.path.isfile(os.path.join(SIT
 io.open(os.path.join(MEDIA, '.nojekyll'), 'w').write('')
 os.makedirs(os.path.join(OUT, 'x1'))
 shutil.copyfile(os.path.join(SITE, 'x1', 'seek.json'), os.path.join(OUT, 'x1', 'seek.json'))
-# фото главной и фотоотчётов (photos/foto/, r31/foto.json)
-used = set(re.findall(r'photos/((?:foto/)?[a-z0-9-]+-\d+\.webp)', home))
-os.makedirs(os.path.join(OUT, 'photos', 'foto'))
+used = set(re.findall(r'photos/(k-[a-z-]+-\d+\.webp)', home))
+os.makedirs(os.path.join(OUT, 'photos'))
 for f in sorted(used):
     shutil.copyfile(os.path.join('photos', f), os.path.join(OUT, 'photos', f))
 shutil.copyfile(OG_IMAGE, os.path.join(OUT, OG_IMAGE))

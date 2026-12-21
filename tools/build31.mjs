@@ -508,24 +508,21 @@ for (const s of SECTIONS) {
   menu += `              <li><a href="${CAT}#${s.id}"><b>${s.name}</b><em>${n ? coll(n) : "скоро"}</em><span>${n ? brands(s.id) : "раздел наполняем"}</span></a></li>\n`;
 }
 let home = fill(R("r31/home.body.html")).replace("<!--SEEK-->", () => "<script>\n" + seek + "</script>\n" + cookies(CAT + "#cookie"));
-// ---- фотоотчёты (r31/foto.json): посты группы ВК, каждый объект своей вкладкой; фото photos/foto/<объект>-<n>-<ширина>.webp ----
+// ---- фотоотчёты (r31/foto.json): готовые объекты из постов группы ВК, каждый своей группой фото, как на странице работ у Весты ----
+// Фото лежат в репозитории portal-media (foto/<объект>-<n>-<ширина>.webp): в самом сайте им не хватило бы места (1 ГБ GitHub Pages).
 const FOTO = existsSync(join(root, "r31/foto.json")) ? JSON.parse(R("r31/foto.json")).objects : [];
-const fotoPic = (o, n, w) => `photos/foto/${o.id}-${n}-${w}.webp`;
-const FOTO_SMALL = 480, FOTO_BIG = 1280;
+const FOTO_DIR = join(MEDIA || join(root, "..", "portal-media"), "foto");
+const FOTO_SMALL = 480, FOTO_BIG = 1280, FOTO_FIRST = 4;
+const fotoPic = (o, n, w) => `${WALLS}foto/${o.id}-${n}-${w}.webp`;
 for (const o of FOTO) {
   if (!/^[a-z0-9-]+$/.test(o.id) || !o.photos.length) throw new Error("r31/foto.json: bad object " + o.id);
-  o.photos.forEach((wh, k) => { for (const w of [FOTO_SMALL, FOTO_BIG]) if (!existsSync(join(root, fotoPic(o, k + 1, w)))) throw new Error("photo missing: " + fotoPic(o, k + 1, w)); });
+  o.photos.forEach((wh, k) => { for (const w of [FOTO_SMALL, FOTO_BIG]) if (!existsSync(join(FOTO_DIR, `${o.id}-${k + 1}-${w}.webp`))) throw new Error("photo missing: " + join(FOTO_DIR, `${o.id}-${k + 1}-${w}.webp`)); });
 }
-const fotoTabs = FOTO.map((o, i) => {
-  const [w, h] = o.photos[0], n = o.photos.length, on = i === 0;
-  return `<button type="button" class="foto__tab" role="tab" id="ft-${i + 1}" aria-controls="fp-${i + 1}" aria-selected="${on}" tabindex="${on ? 0 : -1}" aria-label="Объект ${i + 1}, ${n} фото">` +
-    `<img src="${fotoPic(o, 1, FOTO_SMALL)}" alt="" width="${FOTO_SMALL}" height="${Math.round(FOTO_SMALL * h / w)}" loading="lazy" decoding="async"><span>${n} фото</span></button>`;
-}).join("\n          ");
-const fotoPanels = FOTO.map((o, i) => `<div class="foto__panel" role="tabpanel" id="fp-${i + 1}" aria-labelledby="ft-${i + 1}"${i ? " hidden" : ""}>\n          <ul class="foto__grid">\n` +
-  o.photos.map(([w, h], k) => `            <li><a class="foto__pic" href="${fotoPic(o, k + 1, FOTO_BIG)}" data-w="${w}" data-h="${h}"><img src="${fotoPic(o, k + 1, FOTO_SMALL)}" alt="Объект ${i + 1}, фото ${k + 1} из ${o.photos.length}" width="${FOTO_SMALL}" height="${Math.round(FOTO_SMALL * h / w)}" loading="lazy" decoding="async"></a></li>`).join("\n") +
-  `\n          </ul>\n        </div>`).join("\n        ");
-if (!home.includes("<!--FOTO-TABS-->") || !home.includes("<!--FOTO-PANELS-->")) throw new Error("homepage: no place for the photo reports");
-home = home.replace("<!--FOTO-TABS-->", () => fotoTabs).replace("<!--FOTO-PANELS-->", () => fotoPanels);
+const fotoObjs = FOTO.map((o, i) => `<section class="foto__obj mat" aria-label="Объект ${i + 1}, ${o.photos.length} фото"${i >= FOTO_FIRST ? " hidden" : ""}>\n          <ul class="foto__grid">\n` +
+  o.photos.map(([w, h], k) => `            <li><a class="foto__pic" href="${fotoPic(o, k + 1, FOTO_BIG)}"><img src="${fotoPic(o, k + 1, FOTO_SMALL)}" alt="Объект ${i + 1}, фото ${k + 1} из ${o.photos.length}" width="${FOTO_SMALL}" height="${Math.round(FOTO_SMALL * h / w)}" loading="lazy" decoding="async"></a></li>`).join("\n") +
+  `\n          </ul>\n        </section>`).join("\n        ");
+if (!home.includes("<!--FOTO-->")) throw new Error("homepage: no place for the photo reports");
+home = home.replace("<!--FOTO-->", () => fotoObjs);
 // Макс (r31/legal.json, поле max): ссылка салона в мессенджере. Пока её нет, в контактах подсказка, а кнопки «Написать в Макс» нет
 if (LEGAL.max && !/^https:\/\/[^\s"<>]+$/.test(LEGAL.max)) throw new Error("r31/legal.json: max is not an https link");
 home = home.replace(/<a class="btn[^"]*" href="\{\{max\}\}"[^>]*>[^<]*<\/a>\s*/g, (m) => LEGAL.max ? m : "")
@@ -567,8 +564,7 @@ const i = inside.indexOf('<div class="protobar">');
 inside = '<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' + inside.slice(0, i) + "</head>\n<body>\n" + inside.slice(i) + "\n</body>\n</html>\n";
 W("glavnaya.html", inside);
 writeFileSync(join(OUT, "..", "glavnaya31.html"), src.replace(new RegExp(`href="(${CAT.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^"]*)"`, "g"), 'href="$1" target="_blank" rel="noopener"'), "utf8");
-const used = new Set([...inside.matchAll(/photos\/((?:foto\/)?[a-z0-9-]+-\d+\.webp)/g)].map((m) => m[1]));
-if (FOTO.length) mkdirSync(join(OUT, "photos", "foto"), { recursive: true });
+const used = new Set([...inside.matchAll(/photos\/(k-[a-z-]+-\d+\.webp)/g)].map((m) => m[1]));
 for (const f of used) copyFileSync(join(root, "photos", f), join(OUT, "photos", f));
 // the fonts of both pages (src31/base.css reads them from fonts/): files of the site itself, no Google
 mkdirSync(join(OUT, "fonts"), { recursive: true });

@@ -162,16 +162,12 @@
   <section class="container sec" id="raboty" aria-labelledby="h-raboty">
     <div class="head">
       <h2 id="h-raboty">Фотоотчёты</h2>
-      <p class="caption" id="raboty-note">Готовые объекты наших покупателей, каждый на своей вкладке. Нажмите на фото, чтобы посмотреть крупно.</p>
+      <p class="caption" id="raboty-note">Готовые объекты с нашими материалами: у каждого объекта свои фото. Нажмите на фото, чтобы посмотреть крупно.</p>
     </div>
     <div class="foto" id="foto">
-      <div class="foto__tabs" role="tablist" aria-label="Объекты">
-          <!--FOTO-TABS-->
-      </div>
-      <div class="foto__panels">
-        <!--FOTO-PANELS-->
-      </div>
+        <!--FOTO-->
     </div>
+    <p class="foto__foot"><button type="button" class="btn btn--outline" id="fotoMore" hidden>Показать ещё</button></p>
     <dialog class="lbox" id="lbox" aria-label="Фото объекта">
       <div class="lbox__track" tabindex="-1"></div>
       <p class="lbox__count" aria-live="polite"></p>
@@ -399,39 +395,30 @@
 
   function make(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
 
-  // ---- фотоотчёты: каждый объект своей вкладкой, его фото сеткой, по нажатию крупно на весь экран ----
+  // ---- фотоотчёты: объекты друг под другом, у каждого своя группа фото; по нажатию крупно на весь экран ----
   var foto = (function () {
     var box = $("foto");
     if (!box) return null;
-    var tabs = box.querySelector(".foto__tabs"), panels = box.querySelector(".foto__panels");
+    var more = $("fotoMore"), STEP = 6;
     var lb = $("lbox"), track = lb.querySelector(".lbox__track"), count = lb.querySelector(".lbox__count");
     var prev = lb.querySelector(".lbox__arrow--prev"), next = lb.querySelector(".lbox__arrow--next");
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     var n = 0, at = 0, settle = null;
 
-    function all() { return [].slice.call(tabs.querySelectorAll('[role="tab"]')); }
-    function pick(tab, focus) {
-      all().forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        t.tabIndex = on ? 0 : -1;
-        $(t.getAttribute("aria-controls")).hidden = !on;
-      });
-      if (focus) tab.focus({ preventScroll: true });
-      // выбранная вкладка видна в полосе вкладок; страница при этом не прыгает
-      tabs.scrollTo({ left: tab.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
+    // «Показать ещё»: следующие объекты, фото грузятся, только когда объект открыт
+    function rest() { return [].filter.call(box.querySelectorAll(".foto__obj"), function (o) { return o.hidden; }); }
+    function sayMore() {
+      var left = rest().length;
+      more.hidden = !left;
+      more.textContent = "Показать ещё " + Math.min(STEP, left) + " из " + left;
     }
-    tabs.addEventListener("click", function (ev) { var t = ev.target.closest('[role="tab"]'); if (t) pick(t, false); });
-    tabs.addEventListener("keydown", function (ev) {
-      var list = all(), i = list.indexOf(document.activeElement), j = -1;
-      if (i < 0) return;
-      if (ev.key === "ArrowRight") j = (i + 1) % list.length;
-      else if (ev.key === "ArrowLeft") j = (i - 1 + list.length) % list.length;
-      else if (ev.key === "Home") j = 0;
-      else if (ev.key === "End") j = list.length - 1;
-      if (j < 0) return;
-      ev.preventDefault();
-      pick(list[j], true);
+    more.addEventListener("click", function () {
+      var list = rest().slice(0, STEP);
+      list.forEach(function (o) { o.hidden = false; });
+      sayMore();
+      // фокус на первом открытом объекте, чтобы клавиатура продолжила с него
+      var a = list[0] && list[0].querySelector(".foto__pic");
+      if (a) a.focus({ preventScroll: true });
     });
 
     // крупно: фото объекта листаются пальцем, стрелками и клавишами, крестик или Esc закрывают
@@ -446,8 +433,8 @@
       track.scrollTo({ left: i * track.clientWidth, behavior: calm.matches ? "auto" : "smooth" });
       show(i);
     }
-    function open(panel, i) {
-      var pics = [].slice.call(panel.querySelectorAll(".foto__pic"));
+    function open(obj, i) {
+      var pics = [].slice.call(obj.querySelectorAll(".foto__pic"));
       n = pics.length;
       track.textContent = "";
       pics.forEach(function (a, k) {
@@ -464,12 +451,12 @@
       track.scrollLeft = i * track.clientWidth;
       show(i);
     }
-    panels.addEventListener("click", function (ev) {
+    box.addEventListener("click", function (ev) {
       var a = ev.target.closest(".foto__pic");
       if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
       ev.preventDefault();
-      var panel = a.closest(".foto__panel");
-      open(panel, [].indexOf.call(panel.querySelectorAll(".foto__pic"), a));
+      var obj = a.closest(".foto__obj");
+      open(obj, [].indexOf.call(obj.querySelectorAll(".foto__pic"), a));
     });
     prev.addEventListener("click", function () { go(at - 1); });
     next.addEventListener("click", function () { go(at + 1); });
@@ -488,34 +475,21 @@
     if (window.ResizeObserver) new ResizeObserver(function () { if (lb.open) track.scrollLeft = at * track.clientWidth; }).observe(track);
 
     function empty() {
-      var none = !all().length;
+      var none = !box.querySelector(".foto__obj");
       box.hidden = none;
       if (none) $("raboty-note").textContent = "Скоро здесь появятся фотографии наших работ.";
     }
 
-    // работы, которые салон сохранил в админке, встают первыми вкладками: фото из хранилища сайта, текст как есть
+    // работы, которые салон сохранил в админке, встают первыми: фото из хранилища сайта, над ними текст как есть
     function draw(list) {
       [].forEach.call(box.querySelectorAll("[data-own]"), function (el) { el.remove(); });
       var shown = list.filter(function (w) { return w && w.title && w.photos && w.photos.length; });
       var src = function (id) { return window.PortalDemo ? window.PortalDemo.blob(id) : "/_blob/" + id; };
-      shown.slice().reverse().forEach(function (w, r) {
-        var j = shown.length - 1 - r, k = w.photos.length;
-        var tab = make("button", "foto__tab"), pan = make("div", "foto__panel");
-        tab.type = "button";
-        tab.id = "ft-own-" + j;
-        tab.setAttribute("role", "tab");
-        tab.setAttribute("aria-controls", "fp-own-" + j);
-        tab.setAttribute("aria-label", w.title + ", " + k + " фото");
-        tab.setAttribute("data-own", "1");
-        var ti = make("img");
-        ti.src = src(w.photos[0]);
-        ti.alt = "";
-        tab.appendChild(ti);
-        tab.appendChild(make("span", null, k + " фото"));
-        pan.id = "fp-own-" + j;
-        pan.setAttribute("role", "tabpanel");
-        pan.setAttribute("aria-labelledby", tab.id);
-        pan.setAttribute("data-own", "1");
+      var first = box.firstChild;
+      shown.forEach(function (w) {
+        var k = w.photos.length, obj = make("section", "foto__obj mat");
+        obj.setAttribute("aria-label", w.title + ", " + k + " фото");
+        obj.setAttribute("data-own", "1");
         var note = make("div", "foto__note");
         if (w.kick) note.appendChild(make("p", "foto__kick", w.kick));
         note.appendChild(make("h3", null, w.title));
@@ -536,7 +510,7 @@
         var go = make("a", "work__go", w.label || "Смотреть в каталоге");
         go.href = CAT + "#" + (w.sec || "katalog");
         note.appendChild(go);
-        pan.appendChild(note);
+        obj.appendChild(note);
         var ul = make("ul", "foto__grid");
         w.photos.forEach(function (id, m) {
           var li = make("li"), a = make("a", "foto__pic"), img = make("img");
@@ -549,13 +523,12 @@
           li.appendChild(a);
           ul.appendChild(li);
         });
-        pan.appendChild(ul);
-        tabs.insertBefore(tab, tabs.firstChild);
-        panels.insertBefore(pan, panels.firstChild);
+        obj.appendChild(ul);
+        box.insertBefore(obj, first);
       });
-      if (all().length) pick(all()[0], false);
       empty();
     }
+    sayMore();
     empty();
     return { draw: draw };
   })();
