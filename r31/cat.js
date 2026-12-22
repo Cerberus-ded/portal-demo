@@ -581,6 +581,7 @@
     var ul = el("ul", "brands__grid");
     list.forEach(function (b) {
       var li = el("li", "brands__item");
+      li.title = b.name;
       if (b.logo) {
         var img = el("img");
         img.src = "photos/brands/" + b.id + ".webp"; img.alt = b.name; img.width = b.logo[0]; img.height = b.logo[1];
