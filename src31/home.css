@@ -70,11 +70,11 @@ h3 { font-size: var(--text-lg); }
 /* ---- the sections of the catalogue ---- */
 .rooms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-lg); }
 @media (max-width: 1100px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); } }
-@media (max-width: 480px) { .rooms { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .rooms { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
 .room { display: flex; flex-direction: column; text-decoration: none; }
 .room.mat { padding: var(--space-md); }
 .room .mat__fig { aspect-ratio: 4 / 5; }
+@media (max-width: 720px) { .room .mat__fig { aspect-ratio: 4 / 3; } }
 @media (hover: hover) { .room:hover .mat__fig img { transform: scale(1.035); } }
 .room__body { display: flex; flex-direction: column; gap: var(--space-2xs); padding-top: var(--space-md); flex: 1 1 auto; }
 .room__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.08; transition: color var(--dur-micro) var(--ease-out); }
@@ -86,8 +86,6 @@ h3 { font-size: var(--text-lg); }
 .room__fig span { font-size: var(--text-xs); color: var(--color-mat-ink-2); }
 /* A section still empty («Скоро», the build marks it): on a phone a short row under the full cards, not a whole screen of its own */
 @media (max-width: 720px) {
-  .rooms:has(.room--soon) { grid-template-columns: minmax(0, 1fr); }
-  .rooms:has(.room--soon) .room:not(.room--soon) .mat__fig { aspect-ratio: 4 / 3; }
   .room.room--soon { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--space-md); padding: var(--space-sm); }
   .room--soon .mat__fig { flex: 0 0 auto; width: 88px; aspect-ratio: 1; }
   .room--soon .room__body { padding-top: 0; gap: 2px; }
@@ -163,6 +161,11 @@ html.lbox-open { overflow: hidden; }
 .facts h3 { font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--track-label); text-transform: uppercase; padding-bottom: var(--space-xs); border-bottom: var(--rule-bar) solid var(--color-ink); }
 .facts ul { display: grid; gap: var(--space-2xs); }
 .facts li { font-size: var(--text-sm); color: var(--color-ink-2); }
+/* сантехника: полсотни брендов, поэтому блок во всю ширину и названия в строку */
+.facts .facts__wide { grid-column: 1 / -1; }
+.facts__wide ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); }
+.facts__wide p { font-size: var(--text-sm); font-weight: 600; }
+.facts__wide p a { display: inline-block; padding-block: 10px; }
 .facts .facts__todo { color: var(--color-muted); }
 /* фабрика с коллекциями в каталоге — ссылка на раздел с её фильтром; поле нажатия 40 px, строки списка не раздвигаются */
 .facts li a { display: inline-block; min-width: 40px; padding-block: 10px; margin-block: -10px; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 3px; transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out); }

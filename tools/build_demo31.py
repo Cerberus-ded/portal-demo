@@ -122,6 +122,10 @@ os.makedirs(os.path.join(OUT, 'photos'))
 for f in sorted(used):
     shutil.copyfile(os.path.join('photos', f), os.path.join(OUT, 'photos', f))
 shutil.copyfile(OG_IMAGE, os.path.join(OUT, OG_IMAGE))
+# what the catalogue shows beside the packs: the picture of the bathroom section and the brands' logos (r31/santehnika.json)
+shutil.copyfile(os.path.join(SITE, 'photos', 'k-santehnika-640.webp'), os.path.join(OUT, 'photos', 'k-santehnika-640.webp'))
+if os.path.isdir(os.path.join(SITE, 'photos', 'brands')):
+    shutil.copytree(os.path.join(SITE, 'photos', 'brands'), os.path.join(OUT, 'photos', 'brands'))
 # the fonts: files of the site itself (src31/base.css), not Google's
 shutil.copytree(os.path.join(SITE, 'fonts'), os.path.join(OUT, 'fonts'))
 if 'fonts.googleapis.com' in home or 'fonts.googleapis.com' in cat:

@@ -55,6 +55,7 @@ const STEPS = [
     i.value = "дельта"; i.dispatchEvent(new Event("input", { bubbles: true }));
   } },
   { name: "cat-soon", page: CAT + "#plitka" },
+  { name: "cat-santehnika", page: CAT + "#santehnika", full: true },
   { name: "cat-doc", page: CAT + "#politika" },
   { name: "cat-inbox", page: CAT + "#inbox" },
   { name: "cat-admin", page: CAT + "#admin" },
