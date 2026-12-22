@@ -593,11 +593,11 @@ h3 { font-size: var(--text-lg); }
 /* ---- the sections of the catalogue ---- */
 .rooms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-lg); }
 @media (max-width: 1100px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); } }
-@media (max-width: 480px) { .rooms { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .rooms { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
 .room { display: flex; flex-direction: column; text-decoration: none; }
 .room.mat { padding: var(--space-md); }
 .room .mat__fig { aspect-ratio: 4 / 5; }
+@media (max-width: 720px) { .room .mat__fig { aspect-ratio: 4 / 3; } }
 @media (hover: hover) { .room:hover .mat__fig img { transform: scale(1.035); } }
 .room__body { display: flex; flex-direction: column; gap: var(--space-2xs); padding-top: var(--space-md); flex: 1 1 auto; }
 .room__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.08; transition: color var(--dur-micro) var(--ease-out); }
@@ -609,8 +609,6 @@ h3 { font-size: var(--text-lg); }
 .room__fig span { font-size: var(--text-xs); color: var(--color-mat-ink-2); }
 /* A section still empty («Скоро», the build marks it): on a phone a short row under the full cards, not a whole screen of its own */
 @media (max-width: 720px) {
-  .rooms:has(.room--soon) { grid-template-columns: minmax(0, 1fr); }
-  .rooms:has(.room--soon) .room:not(.room--soon) .mat__fig { aspect-ratio: 4 / 3; }
   .room.room--soon { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--space-md); padding: var(--space-sm); }
   .room--soon .mat__fig { flex: 0 0 auto; width: 88px; aspect-ratio: 1; }
   .room--soon .room__body { padding-top: 0; gap: 2px; }
@@ -686,6 +684,11 @@ html.lbox-open { overflow: hidden; }
 .facts h3 { font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--track-label); text-transform: uppercase; padding-bottom: var(--space-xs); border-bottom: var(--rule-bar) solid var(--color-ink); }
 .facts ul { display: grid; gap: var(--space-2xs); }
 .facts li { font-size: var(--text-sm); color: var(--color-ink-2); }
+/* сантехника: полсотни брендов, поэтому блок во всю ширину и названия в строку */
+.facts .facts__wide { grid-column: 1 / -1; }
+.facts__wide ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); }
+.facts__wide p { font-size: var(--text-sm); font-weight: 600; }
+.facts__wide p a { display: inline-block; padding-block: 10px; }
 .facts .facts__todo { color: var(--color-muted); }
 /* фабрика с коллекциями в каталоге — ссылка на раздел с её фильтром; поле нажатия 40 px, строки списка не раздвигаются */
 .facts li a { display: inline-block; min-width: 40px; padding-block: 10px; margin-block: -10px; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 3px; transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out); }
@@ -970,7 +973,7 @@ window.PortalDemo = (function () {
               <li><a href="katalog.html#plitka"><b>Плитка</b><em>728 коллекций</em><span>Global Tile, Belani, LB Ceramics, Artkera Group, AltaCera, Delacora, NewTrend, LCM, ALMA ceramica, ITACA</span></a></li>
               <li><a href="katalog.html#poly"><b>Напольные покрытия</b><em>40 коллекций</em><span>Таркетт, Laminext, Кастамону, Арома, Royal Floor</span></a></li>
               <li><a href="katalog.html#oboi"><b>Обои и фрески</b><em>139 коллекций</em><span>Andrea Rossi, Alessandro Allori, Bernardo Bartalucci, Roberto Borzagi, Marburg, Grandeco, Rasch, Artsimple, Hygge</span></a></li>
-              <li><a href="katalog.html#santehnika"><b>Сантехника и мебель для ванных</b><em>скоро</em><span>раздел наполняем</span></a></li>
+              <li><a href="katalog.html#santehnika"><b>Сантехника и мебель для ванных</b><em>55 брендов</em><span>Lemark, IDDIS, Milardo, Aquanet, Aquatek и другие</span></a></li>
             </ul>
           </div>
         </li>
@@ -1056,12 +1059,12 @@ window.PortalDemo = (function () {
           <span class="room__fig"><b>139</b><span>коллекций</span></span>
         </span>
       </a>
-      <a class="room mat lift room--soon" href="katalog.html#santehnika">
+      <a class="room mat lift" href="katalog.html#santehnika">
         <figure class="mat__fig"><img src="photos/k-santehnika-1200.webp" srcset="photos/k-santehnika-640.webp 640w, photos/k-santehnika-1200.webp 1200w" alt="Душевой уголок с чёрным профилем" width="1200" height="1200" sizes="(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
         <span class="room__body">
           <span class="room__name">Сантехника</span>
           <span class="room__sub">Смесители, ванны, унитазы, раковины, мебель для ванных.</span>
-          <span class="room__fig"><b>Скоро</b><span>наполняем раздел</span></span>
+          <span class="room__fig"><b>55</b><span>брендов</span></span>
         </span>
       </a>
     </div>
@@ -2193,7 +2196,7 @@ window.PortalDemo = (function () {
 
   <section class="container sec" id="brendy" aria-labelledby="h-brendy">
     <div class="head">
-      <h2 id="h-brendy">34 фабрики, с которыми работаем</h2>
+      <h2 id="h-brendy">Фабрики и бренды, с которыми работаем</h2>
       <p class="caption">Список из вашего ТЗ и присланных каталогов. Фабрики, чьи коллекции уже есть в каталоге, ведут в него сразу с фильтром. Остальные можно посмотреть в салоне.</p>
     </div>
     <div class="facts">
@@ -2213,9 +2216,10 @@ window.PortalDemo = (function () {
         <h3>Обои</h3>
         <ul><li><a href="katalog.html#oboi?brand=Marburg">Marburg</a></li><li><a href="katalog.html#oboi?brand=Grandeco">Grandeco</a></li><li><a href="katalog.html#oboi?brand=Rasch">Rasch</a></li><li><a href="katalog.html#oboi?brand=Artsimple">Artsimple</a></li><li><a href="katalog.html#oboi?brand=Hygge">Hygge</a></li><li><a href="katalog.html#oboi?brand=Andrea%20Rossi">Andrea Rossi</a></li><li><a href="katalog.html#oboi?brand=Alessandro%20Allori">Alessandro Allori</a></li><li><a href="katalog.html#oboi?brand=Bernardo%20Bartalucci">Bernardo Bartalucci</a></li><li><a href="katalog.html#oboi?brand=Roberto%20Borzagi">Roberto Borzagi</a></li><li>Ортограф</li></ul>
       </section>
-      <section>
+      <section class="facts__wide">
         <h3>Сантехника</h3>
-        <ul><li class="facts__todo">Бренды пришлите, поставим сюда</li></ul>
+        <ul><li>Lemark</li><li>IDDIS</li><li>Milardo</li><li>Aquanet</li><li>Aquatek</li><li>Aqwella</li><li>Aquaton</li><li>Azario</li><li>Cezares</li><li>BelBagno</li><li>Kaldewei</li><li>BLB</li><li>Sancos</li><li>Grohe</li><li>Vincea</li><li>Veconi</li><li>1MarKa</li><li>Style Line</li><li>Viant</li><li>Uperwood</li><li>Haiba</li><li>Raglo</li><li>Splenka</li><li>Terminus</li><li>Velvex</li><li>Equil</li><li>Vigo</li><li>Loranto</li><li>Roca</li><li>Hansgrohe</li><li>Ravak</li><li>Jacob Delafon</li><li>Cersanit</li><li>TECE</li><li>Kludi</li><li>Tres</li><li>Timo</li><li>Vagnerplast</li><li>AlcaDrain</li><li>Radomir</li><li>VitrA</li><li>Jorno</li><li>Omoikiri</li><li>Tokito</li><li>Berges</li><li>Indigo</li><li>Decoroom</li><li>Rossinka</li><li>Mixline</li><li>Wave</li><li>BAS</li><li>Alavann</li><li>Holler</li><li>Сантек</li><li>Сантрек</li></ul>
+        <p><a href="katalog.html#santehnika">Бренды сантехники по категориям</a></p>
       </section>
     </div>
   </section>
@@ -2340,6 +2344,13 @@ window.PortalSeek = function (o) {
     "Ceramicanova": "керамиканова", "BLB": "блб", "Grohe": "грое гроэ", "Kaldewei": "кальдевай кальдевей",
     "Mixline": "микслайн", "Raglo": "рагло", "Roca": "рока", "Rosa": "роза", "Terminus": "терминус", "VODA": "вода",
     "Wirquin": "виркен виркин", "TRX": "трх",
+    "Milardo": "милардо мелардо melardo", "Aqwella": "аквелла аквэлла", "Aquaton": "акватон", "Cezares": "чезарес цезарес", "BelBagno": "бельбаньо белбаньо белбагно",
+    "Sancos": "санкос", "Veconi": "векони", "1MarKa": "марка", "Style Line": "стайл лайн", "Viant": "виант", "Uperwood": "апервуд упервуд", "Haiba": "хайба",
+    "Splenka": "спленка", "Velvex": "велвекс", "Equil": "эквил", "Vigo": "виго", "Loranto": "лоранто", "Hansgrohe": "хансгрое хансгроэ", "Ravak": "равак",
+    "Jacob Delafon": "якоб жакоб делафон", "TECE": "тесе", "Kludi": "клуди cludi", "Tres": "трес", "Timo": "тимо", "Vagnerplast": "вагнерпласт",
+    "AlcaDrain": "алкадрейн алкапласт alcaplast", "Radomir": "радомир", "VitrA": "витра", "Jorno": "джорно жорно", "Omoikiri": "омоикири", "Tokito": "токито",
+    "Berges": "бергес", "Indigo": "индиго", "Decoroom": "декорум", "Rossinka": "россинка", "Wave": "вейв", "BAS": "бас", "Alavann": "алаванн", "Holler": "холлер",
+    "Сантек": "santek", "Сантрек": "santrek",
     "Торекс": "torex", "Аэлита": "aelita", "Андора": "andora", "Лорд": "lord", "Зодчий": "zodchiy", "Лист": "list",
     "Адема": "adema", "Хамелеон": "hameleon", "Энтро": "entro", "Дорстон": "dorston", "Кова": "kova",
     "Берсеркер": "berserker", "Мастино": "mastino", "Таркетт": "tarkett таркет", "Кастамону": "kastamonu", "Арома": "aroma", "Термо": "termo", "Дако": "dako", "Керамир": "keramir"
@@ -2348,7 +2359,7 @@ window.PortalSeek = function (o) {
   var SYN = {
     mezhkomnatnye: "дверь двери межкомнатные полотно", vhodnye: "дверь двери входные металлические стальные",
     plitka: "плитка кафель керамика", poly: "пол полы напольные покрытия винил spc lvt",
-    oboi: "обои фотообои фрески стеновые", santehnika: "сантехника ванная ванны санузел"
+    oboi: "обои фотообои фрески стеновые", santehnika: "сантехника ванная ванны санузел смесители душ душевые ограждения мебель санфаянс унитазы раковины умывальники биде кухонные мойки инсталляции трапы полотенцесушители"
   };
   // Слова, которые ничего не уточняют.
   var STOP = ("артикул арт коллекция коллекции коллекцию для и в во с со по от до см мм м цвет цвета цвету цвете " +
@@ -2479,7 +2490,7 @@ window.PortalSeek = function (o) {
   function cutsFor(toks) {
     var out = [];
     data.sections.forEach(function (sec) {
-      var used = toks.map(function () { return false; }), pick = {};
+      var used = toks.map(function () { return false; }), pick = {}, own = [];
       var sw = words(sec.name + " " + (SYN[sec.id] || ""));
       toks.forEach(function (t, k) { if (sw.some(function (w) { return w.indexOf(t) === 0; })) used[k] = true; });
       sec.facets.forEach(function (facet) {
@@ -2494,6 +2505,15 @@ window.PortalSeek = function (o) {
           });
         });
       });
+      // раздел показан брендами, без коллекций (сантехника): запрос по бренду ведёт в него
+      (sec.brands || []).forEach(function (b) {
+        var bw = words(b + " " + (SAY[b] || ""));
+        toks.forEach(function (t, k) {
+          if (used[k] === true || !bw.some(function (w) { return w.indexOf(t) === 0; })) return;
+          used[k] = "own";
+          if (own.indexOf(b) < 0) own.push(b);
+        });
+      });
       if (!used.every(Boolean)) return;
       var keys = Object.keys(pick);
       if (keys.length && !o.cuts) return;
@@ -2504,6 +2524,7 @@ window.PortalSeek = function (o) {
         });
       }).length;
       if (n) out.push({ sec: sec, pick: pick, keys: keys, n: n });
+      else if (sec.brands && !keys.length) out.push({ sec: sec, pick: pick, keys: keys, own: own, n: sec.brands.length });
     });
     return out.sort(function (a, b) { return b.keys.length - a.keys.length || b.n - a.n; }).slice(0, 4);
   }
@@ -2683,12 +2704,13 @@ window.PortalSeek = function (o) {
         if (!c.keys.length) ic.textContent = c.sec.short.charAt(0);
         a.appendChild(ic);
         var tx = mk("span", "seek__txt"), nm = mk("span", "seek__name");
-        nm.textContent = c.sec.short + (c.keys.length ? ": " : "");
+        nm.textContent = c.sec.short + (c.keys.length || (c.own && c.own.length) ? ": " : "");
+        if (c.own && c.own.length) nm.appendChild(mark(c.own.slice(0, 4).join(", "), toks));
         c.keys.forEach(function (id, i) { if (i) nm.appendChild(document.createTextNode(", ")); nm.appendChild(mark(c.pick[id].join(", "), toks)); });
         tx.appendChild(nm);
         tx.appendChild(mk("span", "seek__sub", c.keys.length ? "Раздел с этими фильтрами" : "Весь раздел"));
         a.appendChild(tx);
-        a.appendChild(mk("span", "seek__n num", c.n + " " + plural(c.n, "коллекция", "коллекции", "коллекций")));
+        a.appendChild(mk("span", "seek__n num", c.n + " " + (c.own ? plural(c.n, "бренд", "бренда", "брендов") : plural(c.n, "коллекция", "коллекции", "коллекций"))));
         a.addEventListener("click", function (ev) {
           if (!o.cut) { done(); return; }
           ev.preventDefault(); done(true); o.cut(c.sec.id, c.pick);

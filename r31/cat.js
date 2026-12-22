@@ -15,6 +15,9 @@
     red: "красный", burgundy: "бордо", navy: "тёмно-синий", teal: "морская волна", yellow: "жёлтый"
   };
 
+  // Бренды сантехники по категориям: r31/santehnika.json, logo — размеры логотипа photos/brands/<id>.webp, если он есть
+  var SANT = /*SANT*/{ cats: [], brands: [] };
+
   // Разделы салона. Наполнен пока один, остальные ждут своей очереди и честно об этом говорят.
   var SOON = "Каталог собираем заново, по коллекциям фабрик. Начали с дверей, этот раздел добавим следующим. Пока ассортимент можно посмотреть в салоне или спросить по телефону.";
   var SECTIONS = [
@@ -58,16 +61,21 @@
         { id: "kind", label: "Основа" },
         { id: "surf", label: "Покрытие" }
       ] },
-    { id: "santehnika", name: "Сантехника и мебель для ванных", short: "Сантехника", intro: SOON, facets: [{ id: "brand", label: "Бренд", opts: [] }], soon: true }
+    // сантехника показана брендами, а не коллекциями (r31/santehnika.json): сначала все бренды, ниже они же по категориям
+    { id: "santehnika", name: "Сантехника и мебель для ванных", short: "Сантехника", brands: SANT.brands.map(function (b) { return b.name; }),
+      intro: "Бренды, сантехнику которых можно заказать в салоне: сначала все по алфавиту, ниже по категориям. Модель, цену и срок подскажет менеджер.",
+      facets: [{ id: "brand", label: "Бренд", opts: [] }] }
   ];
 
   // Коллекции фабрик: название, стиль, покрытия и характеристики с сайта фабрики, модели по порядку фабрики.
   // pack: папка фабрики и коллекция, где лежат фото моделей (lord/punta). cover: какая модель стоит на карточке.
   var ITEMS = /*DATA*/[];
+  function brandCount(n) { return n + " " + (n % 10 === 1 && n % 100 !== 11 ? "бренд" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? "бренда" : "брендов"); }
   // фабрики в фильтре раздела: сначала перечисленные выше, затем новые из данных по порядку сборки
   SECTIONS.forEach(function (s) {
     if (s.soonIf && !ITEMS.some(function (i) { return i.s === s.id; })) { s.soon = true; s.intro = SOON; s.facets = [{ id: "brand", label: "Бренд", opts: [] }]; }
     if (s.soon) s.empty = { tag: "скоро" };
+    if (s.brands) s.empty = { tag: "бренды", line: brandCount(s.brands.length) };
     var b = s.facets[0];
     if (b.id === "brand") ITEMS.forEach(function (i) { if (i.s === s.id && b.opts.indexOf(i.brand) < 0) b.opts.push(i.brand); });
   });
@@ -371,7 +379,7 @@
       b.href = "#" + s.id;
       b.setAttribute("aria-current", view === "section" && s.id === current ? "true" : "false");
       b.appendChild(text("b", null, s.name));
-      b.appendChild(text("em", null, n ? n + " " + plural(n, "коллекция", "коллекции", "коллекций") : (s.empty ? s.empty.tag : "")));
+      b.appendChild(text("em", null, n ? n + " " + plural(n, "коллекция", "коллекции", "коллекций") : (s.empty ? s.empty.line || s.empty.tag : "")));
       b.appendChild(text("span", null, brandLine(s.id) || s.facets.map(function (f) { return f.label.toLowerCase(); }).join(", ")));
       b.addEventListener("click", function (ev) { ev.preventDefault(); setDrop(false); setMenu(false); goTo(s.id); });
       li.appendChild(b);
@@ -382,6 +390,7 @@
   function brandsOf(id) {
     var seen = [];
     ITEMS.forEach(function (x) { if (x.s === id && seen.indexOf(x.brand) < 0) seen.push(x.brand); });
+    if (!seen.length) SECTIONS.forEach(function (s) { if (s.id === id && s.brands) seen = s.brands; });
     return seen.join(", ");
   }
   // Подпись под разделом: четыре фабрики и сколько ещё, чтобы строка не разрасталась в абзац.
@@ -405,7 +414,7 @@
     if (view === "root") {
       now.hidden = true; secLi.hidden = true; cat.setAttribute("aria-current", "page");
       $("title").textContent = "Каталог";
-      $("intro").textContent = "Каталог собираем заново, по коллекциям фабрик. Межкомнатные двери: Лорд, Зодчий, Андора, Хамелеон, Адема и серия «Лайн», у каждой коллекции все её модели. Входные: двери Торекс, Мастино, Кова и TRX в квартиру и в частный дом. Плитка: керамогранит и керамическая плитка Global Tile, Belani, LB Ceramics, шести брендов Artkera Group и ITACA. Полы: ламинат, SPC и ПВХ-плитка Таркетт, Laminext, Кастамону, Арома и Royal Floor.";
+      $("intro").textContent = "Каталог собираем заново, по коллекциям фабрик. Межкомнатные двери: Лорд, Зодчий, Андора, Хамелеон, Адема и серия «Лайн», у каждой коллекции все её модели. Входные: двери Торекс, Мастино, Кова и TRX в квартиру и в частный дом. Плитка: керамогранит и керамическая плитка Global Tile, Belani, LB Ceramics, шести брендов Artkera Group и ITACA. Полы: ламинат, SPC и ПВХ-плитка Таркетт, Laminext, Кастамону, Арома и Royal Floor. Сантехника: бренды по категориям, от ванн до кухонных моек.";
       document.title = "Каталог салона «Портал», Димитровград: межкомнатные и входные двери";
     } else if (view === "admin") {
       now.hidden = false; secLi.hidden = true; cat.removeAttribute("aria-current");
@@ -440,11 +449,17 @@
     var soon = [];
     SECTIONS.forEach(function (s) {
       var items = ITEMS.filter(function (x) { return x.s === s.id; }), n = items.length;
-      if (!n) { soon.push(s); return; }
+      if (!n && !s.brands) { soon.push(s); return; }
       var lead = items.filter(function (x) { return x.code === LEAD[s.id]; })[0] || items[0];
       var card = el("article", "card card--sec lift");
-      var pic = el("div", picClass(lead));
-      pic.appendChild(photo("pic__img", lead, lead.cover || 0, "c", lead.name + ", " + lead.brand));
+      var pic = el("div", lead ? picClass(lead) : "pic pic--int");
+      if (lead) pic.appendChild(photo("pic__img", lead, lead.cover || 0, "c", lead.name + ", " + lead.brand));
+      else {
+        // раздел из одних брендов: своего товара нет, на карточке фото раздела с главной
+        var shot = el("img", "pic__img");
+        shot.src = "photos/k-santehnika-640.webp"; shot.alt = s.name; shot.loading = "lazy"; shot.decoding = "async";
+        pic.appendChild(shot);
+      }
       card.appendChild(pic);
       var body = el("div", "card__body"), h = el("h2"), link = text("a", "card__link", s.short);
       link.href = "#" + s.id;
@@ -452,8 +467,8 @@
       body.appendChild(h);
       body.appendChild(text("p", "card__brand", brandLine(s.id)));
       var meta = el("div", "card__meta"), mv = el("span");
-      mv.appendChild(text("b", null, String(n)));
-      mv.appendChild(document.createTextNode(" " + plural(n, "коллекция", "коллекции", "коллекций")));
+      mv.appendChild(text("b", null, String(n || s.brands.length)));
+      mv.appendChild(document.createTextNode(" " + (n ? plural(n, "коллекция", "коллекции", "коллекций") : plural(s.brands.length, "бренд", "бренда", "брендов"))));
       meta.appendChild(mv);
       body.appendChild(meta);
       card.appendChild(body);
@@ -561,12 +576,67 @@
     sel.value = sortBy;
   }
 
+  // ---- раздел из брендов: все бренды сеткой логотипов, ниже они же по категориям ----
+  function brandGrid(list) {
+    var ul = el("ul", "brands__grid");
+    list.forEach(function (b) {
+      var li = el("li", "brands__item");
+      li.title = b.name;
+      if (b.logo) {
+        var img = el("img");
+        img.src = "photos/brands/" + b.id + ".webp"; img.alt = b.name; img.width = b.logo[0]; img.height = b.logo[1];
+        img.loading = "lazy"; img.decoding = "async";
+        li.appendChild(img);
+      } else li.appendChild(text("span", null, b.name));
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  function brandBlock(name, list) {
+    var sec = el("section", "brands__sec"), head = el("div", "grid__group");
+    head.appendChild(text("h2", null, name));
+    head.appendChild(text("span", null, brandCount(list.length)));
+    sec.appendChild(head);
+    sec.appendChild(brandGrid(list));
+    return sec;
+  }
+  function renderBrands() {
+    var box = $("brands"), on = view === "section" && !openId && !!section().brands;
+    box.textContent = "";
+    box.hidden = !on;
+    if (!on) return;
+    var all = SANT.brands.slice().sort(function (a, b) { return a.name.localeCompare(b.name, "en", { sensitivity: "base" }); });
+    box.appendChild(brandBlock("Все бренды", all));
+    var jump = el("div", "brands__jump");
+    jump.setAttribute("role", "group");
+    jump.setAttribute("aria-label", "Перейти к категории");
+    box.appendChild(jump);
+    SANT.cats.forEach(function (c) {
+      var list = all.filter(function (b) { return b.cats.indexOf(c.id) >= 0; });
+      if (!list.length) return;
+      var sec = brandBlock(c.name, list), b = el("button", "chip");
+      b.type = "button";
+      b.appendChild(text("b", null, c.name));
+      b.appendChild(text("i", null, String(list.length)));
+      b.addEventListener("click", function () { sec.scrollIntoView({ block: "start" }); });
+      jump.appendChild(b);
+      box.appendChild(sec);
+    });
+    var ask = el("div", "brands__ask"), tel = text("a", "btn", "Позвонить в салон");
+    ask.appendChild(text("p", null, "Назовите менеджеру бренд и что нужно, он подберёт модели и скажет цену и срок."));
+    tel.href = "tel:+79962203622";
+    ask.appendChild(tel);
+    box.appendChild(ask);
+  }
+
   // ---- сетка коллекций: на карточке одна модель коллекции ----
   function renderGrid() {
     var grid = $("grid"), empty = $("empty");
     grid.textContent = ""; empty.textContent = "";
     if (view !== "section" || openId) return;
 
+    // раздел из брендов: вместо «Раздел наполняем» его показывает renderBrands
+    if (!pool().length && section().brands) { grid.hidden = true; empty.hidden = true; return; }
     if (!pool().length) {
       grid.hidden = true; empty.hidden = false;
       empty.appendChild(text("h2", null, "Раздел наполняем"));
@@ -2194,6 +2264,7 @@
     renderFacets();
     renderChips();
     renderGrid();
+    renderBrands();
     renderOverview();
     renderDetail();
     renderInbox();

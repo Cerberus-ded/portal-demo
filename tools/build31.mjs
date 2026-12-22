@@ -463,6 +463,30 @@ console.log("collections", ITEMS.length, "models", ITEMS.reduce((n, i) => n + i.
 let js = R("r31/cat.js");
 if (!js.includes("/*DATA*/[]")) throw new Error("DATA slot missing");
 js = js.replace("/*DATA*/[]", () => JSON.stringify(ITEMS));
+// ---- бренды сантехники по категориям (r31/santehnika.json); логотип, если есть: photos/brands/<id>.webp ----
+const SANT = JSON.parse(R("r31/santehnika.json"));
+delete SANT._;
+const LOGOS = "photos/brands";
+// the size of a WebP from its header (VP8X, VP8L or VP8)
+const webpSize = (p) => {
+  const b = readFileSync(join(root, p)), kind = b.toString("latin1", 12, 16);
+  if (kind === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (kind === "VP8L") { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
+  if (kind === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  throw new Error("not a WebP: " + p);
+};
+for (const b of SANT.brands) {
+  if (!/^[a-z0-9-]+$/.test(b.id) || !b.cats.length || b.cats.some((c) => !SANT.cats.some((x) => x.id === c))) throw new Error("r31/santehnika.json: bad brand " + b.name);
+  if (existsSync(join(root, LOGOS, b.id + ".webp"))) b.logo = webpSize(`${LOGOS}/${b.id}.webp`);
+}
+for (const k of ["id", "name"]) if (new Set(SANT.brands.map((b) => b[k])).size !== SANT.brands.length) throw new Error("r31/santehnika.json: a brand twice");
+if (!js.includes("/*SANT*/{ cats: [], brands: [] }")) throw new Error("SANT slot missing");
+js = js.replace("/*SANT*/{ cats: [], brands: [] }", () => JSON.stringify(SANT));
+const logos = SANT.brands.filter((b) => b.logo).map((b) => b.id + ".webp");
+if (logos.length) mkdirSync(join(OUT, LOGOS), { recursive: true });
+for (const f of logos) copyFileSync(join(root, LOGOS, f), join(OUT, LOGOS, f));
+copyFileSync(join(root, "photos/k-santehnika-640.webp"), join(OUT, "photos/k-santehnika-640.webp"));   // the section's card in the catalogue
+console.log("bathroom brands", SANT.brands.length, "logos", logos.length);
 // the salon's legal details (r31/legal.json): into the consent and the policy, and into the pages' {{key|hint}} slots;
 // an empty one shows its hint, marked for the salon to fill in
 const LEGAL = JSON.parse(R("r31/legal.json"));
@@ -493,7 +517,7 @@ const dataSrc = js.slice(js.indexOf("  var F = {"), js.indexOf("  // ---- state 
 const { F, SECTIONS } = new Function("var ITEMS; " + dataSrc + "; return { F: F, SECTIONS: SECTIONS };")();
 const drop = (o) => { for (const k of Object.keys(o)) if (o[k] == null || o[k] === false) delete o[k]; return o; };
 W("x1/seek.json", JSON.stringify({ F, chips: {},
-  sections: SECTIONS.map((s) => ({ id: s.id, name: s.name, short: s.short, facets: s.facets.map((f) => drop({ id: f.id, label: f.label, opts: f.opts || null })) })),
+  sections: SECTIONS.map((s) => drop({ id: s.id, name: s.name, short: s.short, brands: s.brands, facets: s.facets.map((f) => drop({ id: f.id, label: f.label, opts: f.opts || null })) })),
   // pack: the factory's folder, where the homepage's search finds the collection's cover (lord/covers.json)
   items: ITEMS.map((i) => drop({ s: i.s, brand: i.brand, name: i.name, code: i.code, pack: i.pack, at: i.at, ci: i.ci, f: i.f, vars: i.vars.map((v) => ({ name: v.name, code: v.code, fin: v.fin })) })) }));
 
@@ -504,8 +528,8 @@ const coll = (n) => n + " " + plural(n, "коллекция", "коллекци�
 const brands = (id) => [...new Set(ITEMS.filter((x) => x.s === id).map((x) => x.brand))].join(", ");
 let menu = `<li><a href="${CAT}#katalog"><b>Весь каталог</b><em>${coll(ITEMS.length)}</em><span>Собираем заново: межкомнатные и входные двери</span></a></li>\n`;
 for (const s of SECTIONS) {
-  const n = count(s.id);
-  menu += `              <li><a href="${CAT}#${s.id}"><b>${s.name}</b><em>${n ? coll(n) : "скоро"}</em><span>${n ? brands(s.id) : "раздел наполняем"}</span></a></li>\n`;
+  const n = count(s.id), own = !n && s.brands;   // own: a section shown by its brands, no collections yet
+  menu += `              <li><a href="${CAT}#${s.id}"><b>${s.name}</b><em>${n ? coll(n) : own ? own.length + " " + plural(own.length, "бренд", "бренда", "брендов") : "скоро"}</em><span>${n ? brands(s.id) : own ? own.slice(0, 5).join(", ") + " и другие" : "раздел наполняем"}</span></a></li>\n`;
 }
 let home = fill(R("r31/home.body.html")).replace("<!--SEEK-->", () => "<script>\n" + seek + "</script>\n" + cookies(CAT + "#cookie"));
 // ---- фотоотчёты (r31/foto.json): готовые объекты из постов группы ВК, каждый своей группой фото, как на странице работ у Весты ----
@@ -531,16 +555,20 @@ home = home.replace(/<a class="btn[^"]*" href="\{\{max\}\}"[^>]*>[^<]*<\/a>\s*/g
 if (home.includes("<!--SEEK-->") || !home.includes("window.PortalSeek = function")) throw new Error("search script missing on the homepage");
 home = home.replace(/(<div class="nav__drop" id="catmenu" hidden>\s*<ul>\s*)[\s\S]*?(\s*<\/ul>)/, (m, a, b) => a + menu.trimEnd() + b);
 const ROOM = { mezhkomnatnye: count("mezhkomnatnye") + count("vhodnye"), plitka: count("plitka"), poly: count("poly"), oboi: count("oboi"), santehnika: count("santehnika") };
+const BRANDED = Object.fromEntries(SECTIONS.filter((s) => s.brands && !count(s.id)).map((s) => [s.id, s.brands.length]));
 for (const [id, n] of Object.entries(ROOM)) {
+  const nb = BRANDED[id];
   const rx = new RegExp(`(<a class="room mat" href="${CAT}#${id}">[\\s\\S]*?<span class="room__fig"><b>)[^<]*(</b><span>)[^<]*`);
   if (!rx.test(home)) throw new Error("room card " + id);
-  home = home.replace(rx, (m, a, b) => a + (n ? n : "Скоро") + b + (n ? plural(n, "коллекция", "коллекции", "коллекций") : "наполняем раздел"));
+  home = home.replace(rx, (m, a, b) => a + (n || nb || "Скоро") + b + (n ? plural(n, "коллекция", "коллекции", "коллекций") : nb ? plural(nb, "бренд", "бренда", "брендов") : "наполняем раздел"));
 }
 home = home.replace(/class="room mat"/g, 'class="room mat lift"');
 // the factories on the homepage: a name with collections in the catalogue opens its section filtered by it (cat.js, splitQuery)
 const brandSec = {};
 for (const i of ITEMS) if (!brandSec[i.brand]) brandSec[i.brand] = i.s;
 let linked = 0;
+if (!home.includes("<!--SANT-->")) throw new Error("homepage: no place for the bathroom brands");
+home = home.replace("<!--SANT-->", () => SANT.brands.map((b) => `<li>${esc(b.name)}</li>`).join(""));
 home = home.replace(/<div class="facts">[\s\S]*?<\/div>/, (block) => block.replace(/<li>([^<]+)<\/li>/g, (m, name) => {
   if (!brandSec[name]) return m;
   linked++;
@@ -548,7 +576,7 @@ home = home.replace(/<div class="facts">[\s\S]*?<\/div>/, (block) => block.repla
 }));
 if (!linked) throw new Error("homepage factories: none linked to the catalogue");
 // a section still empty: its card says «Скоро» and on a phone folds into a short row under the full ones (src31/home.css)
-for (const [id, n] of Object.entries(ROOM)) if (!n) home = home.replace(`<a class="room mat lift" href="${CAT}#${id}">`, `<a class="room mat lift room--soon" href="${CAT}#${id}">`);
+for (const [id, n] of Object.entries(ROOM)) if (!n && !BRANDED[id]) home = home.replace(`<a class="room mat lift" href="${CAT}#${id}">`, `<a class="room mat lift room--soon" href="${CAT}#${id}">`);
 const PICS = { "k-hero": [1280, 1920], "k-dveri": [480, 960], "k-plitka": [480, 960], "k-poly": [640, 1000], "k-oboi": [640, 1200], "k-santehnika": [640, 1200] };
 home = home.replace(/<img src="photos\/(k-[a-z-]+)\.jpg"([^>]*?)>/g, (m, k, rest) => {
   const [a, b] = PICS[k];
