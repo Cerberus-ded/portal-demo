@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { COLORS, DOCS, F, ITEMS, kitOf, section } from '#lib/server/catalog.ts';
+import { COLORS, DOCS, F, ITEMS, TILE_MAX, kitOf, section } from '#lib/server/catalog.ts';
+import { isTile } from '#lib/kinds.ts';
 
 export const entries = () => ITEMS.map((i) => ({ section: i.s, slug: i.slug }));
 
@@ -8,6 +9,6 @@ export const load = ({ params }) => {
 	if (!item) error(404, 'Такой коллекции нет');
 	const sec = section(item.s)!;
 	const ids = new Set(Object.values(item.fin || {}).flat());
-	const colors: Record<string, string> = Object.fromEntries(Object.entries(COLORS).filter(([id]) => ids.has(id)));
-	return { item, kit: kitOf(item), colors, sec: { id: sec.id, short: sec.short }, F, consentV: DOCS.soglasie.v };
+	const colors: Record<string, string> = Object.fromEntries(Object.entries(COLORS[item.dir] || {}).filter(([id]) => ids.has(id)));
+	return { item, kit: kitOf(item), colors, sec: { id: sec.id, short: sec.short }, F, tileMax: isTile(item) ? TILE_MAX : 0, consentV: DOCS.soglasie.v };
 };

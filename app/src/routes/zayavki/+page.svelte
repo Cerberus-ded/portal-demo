@@ -49,7 +49,7 @@
 		{:else}
 			<p class="inbox__count">{orders.length} {plural(orders.length, 'заявка', 'заявки', 'заявок')}, новых {fresh}</p>
 			{#each orders as order (order.id)}
-				{@const mark = mk[order.id] || 'new'}
+				{const mark = $derived(mk[order.id] || 'new')}
 				<article class="ticket" data-status={mark}>
 					<div class="ticket__top">
 						<div>

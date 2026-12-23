@@ -2,22 +2,29 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { href, file } from '#lib';
-	import { plural } from '#lib/text.ts';
 	import Crumbs from '#lib/components/Crumbs.svelte';
+	import Head from '#lib/components/Head.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
-	// старые ссылки демо-версии (katalog.html#раздел-КОД) ведут на новые адреса
+	// старые ссылки демо-версии (katalog.html#раздел-КОД, #раздел?brand=…) ведут на новые адреса
 	onMount(() => {
-		const h = decodeURIComponent(location.hash.slice(1));
-		if (!h) return;
-		const [id, code] = h.includes('/') ? h.split('/') : [h.slice(0, Math.max(0, h.indexOf('-'))) || h, h.slice(h.indexOf('-') + 1)];
-		if (['soglasie', 'politika', 'cookie'].includes(h)) goto(href.doc(h), { replaceState: true });
-		else if (h === 'korzina') goto(href.cart(), { replaceState: true });
-		else if (h === 'zayavki') goto(href.desk(), { replaceState: true });
-		else if (data.full.some((s) => s.id === h) || data.soon.some((s) => s.id === h)) goto(href.section(h), { replaceState: true });
-		else if (code && code !== h) goto(href.item(id, code.toLowerCase()), { replaceState: true });
+		let h = location.hash.slice(1);
+		try {
+			h = decodeURIComponent(h);
+		} catch {
+			/* в адресе остался необработанный знак процента: читаем как есть */
+		}
+		const at = h.indexOf('?'), path = at < 0 ? h : h.slice(0, at), q = at < 0 ? '' : h.slice(at);
+		const sec = data.full.concat(data.soon as never[]).find((s) => path === s.id || path.startsWith(s.id + '-') || path.startsWith(s.id + '/'));
+		const to = ['soglasie', 'politika', 'cookie'].includes(path) ? href.doc(path)
+			: path === 'korzina' ? href.cart()
+			: path === 'zayavki' ? href.desk()
+			: !sec ? null
+			: path === sec.id ? href.section(sec.id, q)
+			: href.item(sec.id, path.slice(sec.id.length + 1).toLowerCase());
+		if (to) goto(to, { replaceState: true });
 	});
 
 	function open(ev: MouseEvent, to: string) {
@@ -26,9 +33,8 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Каталог салона Портал, Димитровград</title>
-</svelte:head>
+<Head title="Каталог салона «Портал», Димитровград: двери, плитка, полы, обои, сантехника" og="Каталог салона «Портал», Димитровград"
+	description="Межкомнатные и входные двери, ламинат, SPC и ПВХ-плитка в салоне «Портал», Димитровград: Лорд, Андора, Торекс, Мастино, Таркетт, Кастамону и другие фабрики. Каждая коллекция целиком, все модели и декоры. Цену и наличие называет менеджер." />
 
 <main class="container">
 	<Crumbs trail={[['Каталог']]} />
@@ -36,7 +42,9 @@
 		<h1>Каталог</h1>
 		<p>
 			Каталог собираем заново, по коллекциям фабрик. Межкомнатные двери: Лорд, Зодчий, Андора, Хамелеон, Адема и серия «Лайн», у каждой
-			коллекции все её модели. Входные: квартирные и уличные двери Торекс, дизайн любой на выбор.
+			коллекции все её модели. Входные: двери Торекс, Мастино, Кова и TRX в квартиру и в частный дом. Плитка: керамогранит и керамическая плитка
+			Global Tile, Belani, LB Ceramics, шести брендов Artkera Group и ITACA. Полы: ламинат, SPC и ПВХ-плитка Таркетт, Laminext, Кастамону, Арома
+			и Royal Floor. Сантехника: бренды по категориям, от ванн до кухонных моек.
 		</p>
 		<button type="button" class="seekfield" data-seek
 			><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"
@@ -49,13 +57,13 @@
 		{#each data.full as s (s.id)}
 			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 			<article class="card card--sec lift" onclick={(ev) => open(ev, href.section(s.id))}>
-				<div class="pic">
-					<img class="pic__img" src={file(s.lead.cover.s)} width={s.lead.cover.sw} height={s.lead.cover.sh} alt={s.lead.name + ', ' + s.lead.brand} decoding="async" />
+				<div class={s.cls}>
+					<img class="pic__img" src={file(s.pic.u)} width={s.pic.w} height={s.pic.h} alt={s.alt} decoding="async" />
 				</div>
 				<div class="card__body">
 					<h2><a class="card__link" href={href.section(s.id)}>{s.short}</a></h2>
 					<p class="card__brand">{s.brands}</p>
-					<div class="card__meta"><span><b>{s.n}</b> {plural(s.n, 'коллекция', 'коллекции', 'коллекций')}</span></div>
+					<div class="card__meta"><span><b>{s.count.split(' ')[0]}</b> {s.count.split(' ')[1]}</span></div>
 				</div>
 			</article>
 		{/each}

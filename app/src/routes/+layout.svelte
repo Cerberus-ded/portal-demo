@@ -1,18 +1,19 @@
 <script lang="ts">
 	import '@fontsource/cormorant-garamond/400.css';
 	import '@fontsource/cormorant-garamond/500.css';
+	import '@fontsource/cormorant-garamond/500-italic.css';
 	import '@fontsource/cormorant-garamond/600.css';
 	import '@fontsource-variable/manrope';
-	import '#lib/styles/base.css';
-	import '#lib/styles/home.css';
-	import '#lib/styles/catalog.css';
+	import '#lib/styles/generated/base.css';
+	import '#lib/styles/generated/home.css';
+	import '#lib/styles/generated/catalog.css';
 	import '#lib/styles/app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { href, file } from '#lib';
-	import { INDEXING } from '#lib/site.ts';
+	import { INDEXING, SALON } from '#lib/site.ts';
 	import { cookies } from '#lib/cookies.svelte.ts';
 	import { createSeek } from '#lib/seek/seek.js';
 	import Topbar from '#lib/components/Topbar.svelte';
@@ -22,12 +23,18 @@
 
 	let { data, children }: LayoutProps = $props();
 
-	// правила главной и каталога из демо лежат каждое под своим классом (src/lib/styles/home.css, catalog.css)
+	// правила главной и каталога из демо действуют каждое под своим классом (scripts/styles.mjs)
 	const pg = $derived(page.route.id === '/' ? 'pg-home' : 'pg-cat');
 
-	type SeekItem = { s: string; slug: string; dir: string; cover: number; vars: { code: string }[] };
+	type SeekItem = { s: string; slug: string; dir: string; cover?: number; c?: string; vars: { code: string; t?: string }[] };
+	// фото строки поиска: найденная модель, а у коллекции её картинка (интерьер, обложка каталога) или модель с обложки
+	function thumb(it: SeekItem, vi: number) {
+		if (vi < 0 && it.c) return file(it.c);
+		const v = it.vars[vi >= 0 ? vi : it.cover || 0];
+		return file(v.t || `foto/${it.dir}/s/${v.code}.webp`);
+	}
 	const query = (pick: Record<string, string[]>) =>
-		'?' + Object.entries(pick).map(([k, v]) => encodeURIComponent(k) + '=' + v.map(encodeURIComponent).join(',')).join('&');
+		'?' + Object.entries(pick).flatMap(([k, v]) => v.map((x) => encodeURIComponent(k) + '=' + encodeURIComponent(x))).join('&');
 
 	onMount(() => {
 		cookies.start(data.metrika);
@@ -36,7 +43,7 @@
 			load: () => fetch(file('seek.json')).then((r) => (r.ok ? r.json() : Promise.reject(new Error('seek ' + r.status)))),
 			home: href.catalog(),
 			cuts: true,
-			thumb: (it: SeekItem, vi: number) => file(`foto/${it.dir}/s/${it.vars[vi >= 0 ? vi : it.cover || 0].code}.webp`),
+			thumb,
 			href: (it: SeekItem, vi: number) => href.item(it.s, it.slug, vi > 0 ? '?m=' + vi : ''),
 			sectionHref: (id: string) => href.section(id),
 			pick: (it: SeekItem, vi: number) => goto(href.item(it.s, it.slug, vi > 0 ? '?m=' + vi : '')),
@@ -51,8 +58,17 @@
 </svelte:head>
 
 <div class={pg}>
-	<Topbar nav={data.nav} total={data.total} />
-	{@render children()}
-	<Foot nav={data.nav} legal={data.legal} onCookies={() => (cookies.shown = true)} />
+	{#if data.nav}
+		<Topbar nav={data.nav} total={data.total} />
+		{@render children()}
+		<Foot nav={data.nav} legal={data.legal} onCookies={() => (cookies.shown = true)} />
+	{:else}
+		<!-- 404.html: хостинг отдаёт её на любой ненайденный адрес, данных разделов в ней нет, поэтому шапка простая -->
+		<header class="container losthead">
+			<a class="brand" href={href.home()}><b>{SALON.name}</b><span>{SALON.tagline}, {SALON.city}</span></a>
+			<a href={SALON.tel}>{SALON.phone}</a>
+		</header>
+		{@render children()}
+	{/if}
 	<CookieBar />
 </div>

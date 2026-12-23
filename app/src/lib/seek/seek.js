@@ -17,23 +17,30 @@ export function createSeek(o) {
     "New Trend": "нью тренд", "Altacera": "альтасера альтачера", "Artkera": "арткера", "Cersanit": "церсанит",
     "Delacora": "делакора", "Artceramic": "арткерамик", "Ebri": "эбри", "Ennface": "эннфейс", "Eternal": "этернал",
     "Prime Ceramics": "прайм керамикс", "Vitra": "витра", "Kastamonu": "кастамону", "Tarkett": "таркетт таркет",
-    "Adelar": "аделар", "Egger": "эггер", "Laminext": "ламинекст", "Planker": "планкер", "Royal Star": "роял стар",
+    "Adelar": "аделар", "Egger": "эггер", "Laminext": "ламинекст", "Royal Floor": "роял флор ройал", "Planker": "планкер", "Royal Star": "роял стар",
     "Grandeco": "грандеко", "Marburg": "марбург", "Artsimple": "артсимпл", "Alessandro Allori": "алессандро аллори",
     "Andrea Rossi": "андреа росси", "Bernardo Bartalucci": "бернардо барталуччи", "Euro Decor": "евродекор евро декор",
-    "Rasch": "раш", "Roberto Borzagi": "роберто борзаги", "Lemark": "лемарк", "Vincea": "винчеа винсеа",
+    "Rasch": "раш", "Hygge": "хюгге хугге", "Roberto Borzagi": "роберто борзаги", "Lemark": "лемарк", "Vincea": "винчеа винсеа",
     "Aquatek": "акватек", "IDDIS": "иддис", "Azario": "азарио", "AM.PM": "ампм", "Aquanet": "акванет",
     "Ceramicanova": "керамиканова", "BLB": "блб", "Grohe": "грое гроэ", "Kaldewei": "кальдевай кальдевей",
     "Mixline": "микслайн", "Raglo": "рагло", "Roca": "рока", "Rosa": "роза", "Terminus": "терминус", "VODA": "вода",
     "Wirquin": "виркен виркин", "TRX": "трх",
+    "Milardo": "милардо мелардо melardo", "Aqwella": "аквелла аквэлла", "Aquaton": "акватон", "Cezares": "чезарес цезарес", "BelBagno": "бельбаньо белбаньо белбагно",
+    "Sancos": "санкос", "Veconi": "векони", "1MarKa": "марка", "Style Line": "стайл лайн", "Viant": "виант", "Uperwood": "апервуд упервуд", "Haiba": "хайба",
+    "Splenka": "спленка", "Velvex": "велвекс", "Equil": "эквил", "Vigo": "виго", "Loranto": "лоранто", "Hansgrohe": "хансгрое хансгроэ", "Ravak": "равак",
+    "Jacob Delafon": "якоб жакоб делафон", "TECE": "тесе", "Kludi": "клуди cludi", "Tres": "трес", "Timo": "тимо", "Vagnerplast": "вагнерпласт",
+    "AlcaDrain": "алкадрейн алкапласт alcaplast", "Radomir": "радомир", "VitrA": "витра", "Jorno": "джорно жорно", "Omoikiri": "омоикири", "Tokito": "токито",
+    "Berges": "бергес", "Indigo": "индиго", "Decoroom": "декорум", "Rossinka": "россинка", "Wave": "вейв", "BAS": "бас", "Alavann": "алаванн", "Holler": "холлер",
+    "Сантек": "santek", "Сантрек": "santrek",
     "Торекс": "torex", "Аэлита": "aelita", "Андора": "andora", "Лорд": "lord", "Зодчий": "zodchiy", "Лист": "list",
     "Адема": "adema", "Хамелеон": "hameleon", "Энтро": "entro", "Дорстон": "dorston", "Кова": "kova",
-    "Берсеркер": "berserker", "Мастино": "mastino", "Термо": "termo", "Дако": "dako", "Керамир": "keramir"
+    "Берсеркер": "berserker", "Мастино": "mastino", "Таркетт": "tarkett таркет", "Кастамону": "kastamonu", "Арома": "aroma", "Термо": "termo", "Дако": "dako", "Керамир": "keramir"
   };
   // Как ещё называют раздел.
   var SYN = {
     mezhkomnatnye: "дверь двери межкомнатные полотно", vhodnye: "дверь двери входные металлические стальные",
     plitka: "плитка кафель керамика", poly: "пол полы напольные покрытия винил spc lvt",
-    oboi: "обои фотообои фрески стеновые", santehnika: "сантехника ванная ванны санузел"
+    oboi: "обои фотообои фрески стеновые", santehnika: "сантехника ванная ванны санузел смесители душ душевые ограждения мебель санфаянс унитазы раковины умывальники биде кухонные мойки инсталляции трапы полотенцесушители"
   };
   // Слова, которые ничего не уточняют.
   var STOP = ("артикул арт коллекция коллекции коллекцию для и в во с со по от до см мм м цвет цвета цвету цвете " +
@@ -164,7 +171,7 @@ export function createSeek(o) {
   function cutsFor(toks) {
     var out = [];
     data.sections.forEach(function (sec) {
-      var used = toks.map(function () { return false; }), pick = {};
+      var used = toks.map(function () { return false; }), pick = {}, own = [];
       var sw = words(sec.name + " " + (SYN[sec.id] || ""));
       toks.forEach(function (t, k) { if (sw.some(function (w) { return w.indexOf(t) === 0; })) used[k] = true; });
       sec.facets.forEach(function (facet) {
@@ -179,6 +186,15 @@ export function createSeek(o) {
           });
         });
       });
+      // раздел показан брендами, без коллекций (сантехника): запрос по бренду ведёт в него
+      (sec.brands || []).forEach(function (b) {
+        var bw = words(b + " " + (SAY[b] || ""));
+        toks.forEach(function (t, k) {
+          if (used[k] === true || !bw.some(function (w) { return w.indexOf(t) === 0; })) return;
+          used[k] = "own";
+          if (own.indexOf(b) < 0) own.push(b);
+        });
+      });
       if (!used.every(Boolean)) return;
       var keys = Object.keys(pick);
       if (keys.length && !o.cuts) return;
@@ -189,6 +205,7 @@ export function createSeek(o) {
         });
       }).length;
       if (n) out.push({ sec: sec, pick: pick, keys: keys, n: n });
+      else if (sec.brands && !keys.length) out.push({ sec: sec, pick: pick, keys: keys, own: own, n: sec.brands.length });
     });
     return out.sort(function (a, b) { return b.keys.length - a.keys.length || b.n - a.n; }).slice(0, 4);
   }
@@ -365,12 +382,13 @@ export function createSeek(o) {
         if (!c.keys.length) ic.textContent = c.sec.short.charAt(0);
         a.appendChild(ic);
         var tx = mk("span", "seek__txt"), nm = mk("span", "seek__name");
-        nm.textContent = c.sec.short + (c.keys.length ? ": " : "");
+        nm.textContent = c.sec.short + (c.keys.length || (c.own && c.own.length) ? ": " : "");
+        if (c.own && c.own.length) nm.appendChild(mark(c.own.slice(0, 4).join(", "), toks));
         c.keys.forEach(function (id, i) { if (i) nm.appendChild(document.createTextNode(", ")); nm.appendChild(mark(c.pick[id].join(", "), toks)); });
         tx.appendChild(nm);
         tx.appendChild(mk("span", "seek__sub", c.keys.length ? "Раздел с этими фильтрами" : "Весь раздел"));
         a.appendChild(tx);
-        a.appendChild(mk("span", "seek__n num", c.n + " " + plural(c.n, "коллекция", "коллекции", "коллекций")));
+        a.appendChild(mk("span", "seek__n num", c.n + " " + (c.own ? plural(c.n, "бренд", "бренда", "брендов") : plural(c.n, "коллекция", "коллекции", "коллекций"))));
         a.addEventListener("click", function (ev) {
           if (!o.cut) { done(); return; }
           ev.preventDefault(); done(true); o.cut(c.sec.id, c.pick);
@@ -391,7 +409,7 @@ export function createSeek(o) {
         sub.appendChild(document.createTextNode(" · " + h.e.sec.short));
         tx.appendChild(sub);
         if (h.vi >= 0) {
-          var x = it.vars[h.vi], line = (x.model ? x.model + ", " : "") + x.name;
+          var x = it.vars[h.vi], line = (x.model ? x.model + ", " : "") + x.name.replace(", арт. ", ", артикул производителя ");
           if (x.code && x.code !== x.name) line += ", " + x.code;
           if (x.finish && x.finish.indexOf(x.code) < 0) line += ", " + x.finish;
           var v = mk("span", "seek__var");
