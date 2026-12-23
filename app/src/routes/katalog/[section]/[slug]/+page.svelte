@@ -110,9 +110,12 @@
 		else parts[0].push(last);
 		return parts;
 	});
+
+	// у четверти коллекций фабрика не дала текста: описание для поисковиков собираем из того, что есть
+	const summary = $derived(`${item.name}, ${item.brand}: ${item.any ? 'дизайн любой на выбор' : `${n} ${units(item, n)}`}. Салон «Портал», ${SALON.address}. Цену и наличие назовёт менеджер.`);
 </script>
 
-<Head title={`${item.name}, ${item.brand}: ${data.sec.short.toLowerCase()} в салоне «Портал», Димитровград`} og={`${item.name}, ${item.brand}`} description={item.about} />
+<Head title={`${item.name}, ${item.brand}: ${data.sec.short.toLowerCase()} в салоне «Портал», Димитровград`} og={`${item.name}, ${item.brand}`} description={item.about || summary} />
 
 {#snippet table(rows: Spec[])}
 	<table>

@@ -9,6 +9,7 @@
 //   photos/                → static/photos/ (фото главной и логотипы брендов)
 //   src31/*.css            → src/lib/styles/generated/ (scripts/styles.mjs)
 //   данные поиска          → static/seek.json
+//   src/lib/site.ts        → static/robots.txt и, если назван SITE_URL, static/sitemap.xml
 // Всё, что пишет скрипт, в git не попадает (.gitignore): источник один — сборка демо tools/build31.mjs.
 // Запускается сам перед npm run dev и npm run build. Фото не изменились — файлы не переписываются, лишние удаляются.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync, readdirSync, rmSync, openSync, readSync, closeSync } from "node:fs";
@@ -172,11 +173,22 @@ for (const b of SANT.brands) if (b.logo) copy(`photos/brands/${b.id}.webp`, join
 
 // ---- что видит сайт ----
 const { metrika, max, ...LEGAL } = legal.LEGAL || {};  // metrika сборка демо уже убрала из реквизитов
+// адрес сайта для превью ссылок (Open Graph), canonical и карты сайта: SITE_URL=https://… npm run build
+const SITE = String(process.env.SITE_URL || "").replace(/\/+$/, "");
 mkdirSync(GEN, { recursive: true });
 writeFileSync(join(GEN, "catalog.json"), JSON.stringify({ F, sections: SECTIONS, items, colors, docs: legal.DOCS, legal: LEGAL,
   metrika: String(metrika || META || ""), max: String(max || ""), sant: SANT, foto: FOTO,
-  // адрес сайта для превью ссылок (Open Graph): SITE_URL=https://… npm run build
-  site: String(process.env.SITE_URL || "").replace(/\/+$/, "") }));
+  site: SITE }));
+
+// ---- поисковики ----
+// robots.txt и карта сайта. Карте нужны полные адреса, поэтому она есть, только когда назван SITE_URL.
+const open = /export const INDEXING = true;/.test(readFileSync(join(APP, "src/lib/site.ts"), "utf8"));
+const urls = ["", "katalog/", ...SECTIONS.map((s) => `katalog/${s.id}/`), ...items.map((i) => `katalog/${i.s}/${i.slug}/`), ...Object.keys(legal.DOCS).map((d) => `dokumenty/${d}/`)];
+const at = SITE + (process.env.BASE_PATH || "").replace(/\/$/, "") + "/", map = join(STATIC, "sitemap.xml");
+if (open && SITE) writeFileSync(map, '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + urls.map((u) => `<url><loc>${new URL(at + u).href}</loc></url>`).join("\n") + "\n</urlset>\n");
+else rmSync(map, { force: true });
+writeFileSync(join(STATIC, "robots.txt"), "User-agent: *\n" + (open ? "Allow: /\n" + (SITE ? `\nSitemap: ${at}sitemap.xml\n` : "") : "Disallow: /\n"));
 
 mkdirSync(CSS, { recursive: true });
 for (const [name, css] of Object.entries(styles({ base: R("src31/base.css"), home: R("src31/home.css"), catalog: R("src31/catalog.css") })))
