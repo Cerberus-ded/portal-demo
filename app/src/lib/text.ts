@@ -8,8 +8,10 @@ export function plural(n: number, one: string, few: string, many: string) {
 	if (b > 1 && b < 5) return few;
 	return many;
 }
+/** «10,5»: число по-русски, не больше двух знаков после запятой */
+export const nf = (n: number) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(n);
 export const collections = (n: number) => n + ' ' + plural(n, 'коллекция', 'коллекции', 'коллекций');
-export const models = (n: number) => n + ' ' + plural(n, 'модель', 'модели', 'моделей');
+export const brandCount = (n: number) => n + ' ' + plural(n, 'бренд', 'бренда', 'брендов');
 
 export function phoneDigits(v: string) {
 	let d = String(v).replace(/\D/g, '');
@@ -58,7 +60,7 @@ export function lineOf(
 const qtyText = (q: number) => String(q).replace('.', ',');
 
 export function lineText(l: Line) {
-	const name = String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ', ' + l.variant;
+	const name = (String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ', ' + l.variant).replace(', арт. ', ', артикул производителя ');
 	return (
 		l.brand +
 		', ' +

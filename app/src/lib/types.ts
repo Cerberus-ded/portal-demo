@@ -6,13 +6,22 @@ export interface Variant {
 	code: string;
 	fin: string;
 	on?: string;
-	/** фото модели: мелкое (s) и крупное (l), путь от корня сайта, и их размеры */
+	/** плитка: тип, артикул производителя, размер в см («20×80»), коллекция компаньона */
+	k?: string;
+	a?: string;
+	z?: string;
+	o?: string;
+	/** фото модели: мелкое (s) и крупное (l), путь от корня сайта, и размеры мелкого */
 	s: string;
 	l: string;
 	sw: number;
 	sh: number;
-	lw: number;
-	lh: number;
+}
+
+export interface Pic {
+	u: string;
+	w: number;
+	h: number;
 }
 
 export interface Item {
@@ -23,24 +32,39 @@ export interface Item {
 	slug: string;
 	dir: string;
 	coll: string;
-	pack: string;
 	cover: number;
 	url?: string;
 	f: Record<string, string[] | string | undefined>;
 	vars: Variant[];
+	/** дизайн серии любой на выбор (Торекс, Мастино) */
 	any?: number;
+	/** входная дверь: на фото она снаружи и изнутри рядом, карточки шире */
+	pair?: number;
+	/** полы, плитка, обои: фото квадратное, во весь кадр */
+	flat?: number;
+	/** обои: у каждого дизайна своя карточка, данные артикулов в файле designs */
+	lf?: number;
+	designs?: string;
+	/** картинка коллекции отдельным файлом: 1 — интерьер плитки, 2 — обложка каталога обоев */
+	ci?: number;
+	pic?: Pic;
+	/** 3D-тур и примерочная на сайте фабрики */
+	tour?: string;
+	fit?: string;
 	about?: string;
 	specs?: Spec[];
 	specNote?: string[];
+	more?: string[];
 	sizes?: string;
 	kit?: number;
 	fin?: { m?: string[]; p?: string[]; i?: string[] };
 }
 
 /** карточка коллекции в сетке раздела: без описаний и характеристик */
-export type Card = Pick<Item, 's' | 'brand' | 'name' | 'code' | 'slug' | 'f' | 'any'> & {
+export type Card = Pick<Item, 's' | 'brand' | 'name' | 'code' | 'slug' | 'f' | 'any' | 'pair' | 'flat' | 'ci'> & {
 	n: number;
-	cover: Variant;
+	pic: Pic;
+	alt: string;
 	/** для фильтра по цвету модели, как в демо (variantLevel) */
 	fins: string[];
 };
@@ -50,6 +74,8 @@ export interface Facet {
 	label: string;
 	opts?: string[];
 	variantLevel?: boolean;
+	/** размеры «20×60»: по сторонам, а не как попались */
+	num?: boolean;
 }
 
 export interface Section {
@@ -59,6 +85,34 @@ export interface Section {
 	intro: string;
 	facets: Facet[];
 	soon?: boolean;
+	/** раздел показан брендами, а не коллекциями (сантехника) */
+	brands?: string[];
+}
+
+export interface Brand {
+	id: string;
+	name: string;
+	cats: string[];
+	/** размеры логотипа photos/brands/<id>.webp, если он есть */
+	logo?: [number, number];
+}
+export interface Sant {
+	cats: { id: string; name: string }[];
+	brands: Brand[];
+}
+
+/** обои: данные артикула из файла designs: артикул, характеристики, группа «другие цвета», сколько интерьеров */
+export interface Design {
+	a?: string;
+	s?: [string, string][];
+	g?: string;
+	n?: number;
+}
+
+/** фотоотчёт главной: готовый объект и его фото */
+export interface Report {
+	id: string;
+	photos: { s: string; l: string; w: number; h: number }[];
 }
 
 export interface NavSection {
@@ -67,7 +121,10 @@ export interface NavSection {
 	short: string;
 	n: number;
 	brands: string;
-	soon?: boolean;
+	/** что писать вместо числа коллекций: «55 брендов», «скоро» */
+	tag: string;
+	/** то же коротко, для колонки разделов: «бренды», «скоро» */
+	mark: string;
 }
 
 export interface KitTile {

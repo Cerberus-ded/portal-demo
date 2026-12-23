@@ -1,114 +1,90 @@
 <script lang="ts">
-	// Главная: перенесена из r31/home.body.html демо-версии. Акции и работы пока демонстрационные, как в демо
-	// (в демо их меняла админка, в Svelte-версии админки ещё нет).
-	import { onMount } from 'svelte';
+	// Главная: перенесена из r31/home.body.html демо-версии. Акции пока демонстрационные, как в демо
+	// (в демо их меняет админка, в Svelte-версии админки ещё нет).
 	import { href, file } from '#lib';
 	import { SALON } from '#lib/site.ts';
-	import { plural } from '#lib/text.ts';
 	import Fill from '#lib/components/Fill.svelte';
+	import Head from '#lib/components/Head.svelte';
+	import PhotoReports from '#lib/components/PhotoReports.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	// фото главной в двух размерах, как их собирает tools/build31.mjs
 	const PICS: Record<string, [number, number]> = {
-		'k-hero': [800, 1600], 'k-dveri': [640, 1200], 'k-plitka': [640, 1200], 'k-poly': [640, 1000], 'k-oboi': [640, 1200],
-		'k-santehnika': [640, 1200], 'k-work-punta': [800, 1400], 'k-work-entry': [800, 1257]
+		'k-hero': [1280, 1920], 'k-dveri': [480, 960], 'k-plitka': [480, 960], 'k-poly': [640, 1000], 'k-oboi': [640, 1200], 'k-santehnika': [640, 1200]
 	};
 	const src = (k: string) => file(`photos/${k}-${PICS[k][1]}.webp`);
-	const srcset = (k: string) => `${file(`photos/${k}-${PICS[k][0]}.webp`)} ${PICS[k][0]}w, ${file(`photos/${k}-${PICS[k][1]}.webp`)} ${PICS[k][1]}w`;
-	const ROOM_SIZES = '(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw';
+	const srcset = (k: string) => PICS[k].map((w) => `${file(`photos/${k}-${w}.webp`)} ${w}w`).join(', ');
+	const ROOM_SIZES = '(max-width: 720px) 90vw, (max-width: 1100px) 30vw, 18vw';
 
 	const rooms = $derived([
-		{ id: 'mezhkomnatnye', n: data.rooms.dveri, pic: 'k-dveri', alt: 'Синие межкомнатные двери в светлом коридоре', w: 1600, h: 1120, name: 'Двери', sub: 'Межкомнатные и входные, коллекциями фабрик.' },
-		{ id: 'plitka', n: data.rooms.plitka, pic: 'k-plitka', alt: 'Ванная комната с плиткой под мрамор', w: 1600, h: 1226, name: 'Плитка', sub: 'Керамогранит и плитка: Alma Ceramica, Global Tile, LB, Kerama Marazzi.' },
-		{ id: 'poly', n: data.rooms.poly, pic: 'k-poly', alt: 'Ламинат под дуб, вид сверху', w: 1000, h: 1000, name: 'Полы', sub: 'Ламинат, кварцвинил и линолеум: Kastamonu, Tarkett, Egger.' },
-		{ id: 'oboi', n: data.rooms.oboi, pic: 'k-oboi', alt: 'Стена с серыми обоями, столик с вазой', w: 1369, h: 1369, name: 'Обои', sub: 'Обои Grandeco, Marburg, Artsimple, Andrea Rossi.' },
-		{ id: 'santehnika', n: data.rooms.santehnika, pic: 'k-santehnika', alt: 'Душевой уголок с чёрным профилем', w: 1200, h: 1200, name: 'Сантехника', sub: 'Смесители, ванны, унитазы, раковины, мебель для ванных.' }
+		{ id: 'mezhkomnatnye', fig: data.rooms.mezhkomnatnye, pic: 'k-dveri', alt: 'Арочная дверь с бирюзовым рифлёным стеклом в белой стене', w: 960, h: 1200, name: 'Двери', sub: 'Межкомнатные и входные, коллекциями фабрик.' },
+		{ id: 'plitka', fig: data.rooms.plitka, pic: 'k-plitka', alt: 'Кухонный остров, облицованный бирюзовой глянцевой плиткой', w: 960, h: 1200, name: 'Плитка', sub: 'Керамогранит и плитка: Global Tile, LB Ceramics, Artkera, ITACA.' },
+		{ id: 'poly', fig: data.rooms.poly, pic: 'k-poly', alt: 'Ламинат под дуб, вид сверху', w: 1000, h: 1000, name: 'Полы', sub: 'Ламинат, SPC и ПВХ-плитка: Таркетт, Laminext, Кастамону, Арома, Royal Floor.' },
+		{ id: 'oboi', fig: data.rooms.oboi, pic: 'k-oboi', alt: 'Стена с серыми обоями, столик с вазой', w: 1369, h: 1369, name: 'Обои', sub: 'Обои Marburg, Grandeco, Rasch, Artsimple, Hygge, итальянские Andrea Rossi и другие.' },
+		{ id: 'santehnika', fig: data.rooms.santehnika, pic: 'k-santehnika', alt: 'Душевой уголок с чёрным профилем', w: 1200, h: 1200, name: 'Сантехника', sub: 'Смесители, ванны, унитазы, раковины, мебель для ванных.' }
 	]);
-
-	const works = [
-		{
-			pic: 'k-work-punta', alt: 'Серо-зелёные двери Punta в спальне', w: 1600, h: 1120, pos: '',
-			kick: 'Межкомнатные двери', title: 'Квартира в новостройке',
-			story: 'Хозяева хотели спокойный цвет, который не спорит со светлым полом. Серо-зелёную эмаль выбрали в салоне: сравнили образцы при дневном свете рядом с кусочком своего ламината. Мы сделали замер, привезли и установили двери.',
-			spec: [['Что установлено', 'Межкомнатные двери, коллекция Punta'], ['Производитель', 'Лорд'], ['Покрытие', 'Эмаль'], ['Размеры', '600, 800 × 2000 мм', 'mono'], ['Цвет', 'Серо-зелёный']],
-			go: href.item('mezhkomnatnye', 'lord-punta'), label: 'Смотреть коллекцию в каталоге'
-		},
-		{
-			pic: 'k-work-entry', alt: 'Синяя входная дверь в прихожей с деревянным полом', w: 1257, h: 1257, pos: 'object-position: 50% 38%',
-			kick: 'Входная дверь', title: 'Частный дом',
-			story: 'Старая дверь промерзала зимой. Новую подобрали с утеплённым полотном, синий цвет взяли под фасад, а панель изнутри под деревянный пол прихожей. Ручка и замок идут в комплекте фабрики.',
-			spec: [['Что установлено', 'Входная дверь'], ['Производитель', 'Двери мира'], ['Фурнитура', 'Ручка и замок в комплекте фабрики'], ['Размеры', '960 × 2050 мм', 'mono'], ['Цвет', 'Синий']],
-			go: href.section('vhodnye'), label: 'Смотреть входные двери в каталоге'
-		}
+	const brand = (sec: string, name: string) => href.section(sec, '?brand=' + encodeURIComponent(name));
+	const promos = [
+		{ title: 'Двери Лорд со скидкой 15%', till: 'до 31 декабря', to: brand('mezhkomnatnye', 'Лорд'), label: 'Смотреть двери' },
+		{ title: 'Входные двери Торекс: замер бесплатно', till: 'до 31 декабря', to: href.section('vhodnye'), label: 'Смотреть входные двери' },
+		{ title: 'Двери Хамелеон: наличники в подарок к комплекту', till: 'до конца года', to: brand('mezhkomnatnye', 'Хамелеон'), label: 'Смотреть двери' }
 	];
 
-	// ---- наши работы: фото листаются стрелками, точками, клавишами и пальцем, рядом текст про объект ----
-	let at = $state(0);
-	let track: HTMLUListElement;
-	let calm = false;
-	function go(i: number) {
-		i = Math.max(0, Math.min(works.length - 1, i));
-		track.scrollTo({ left: i * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
-		at = i;
-	}
-	onMount(() => {
-		calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-		let settle: ReturnType<typeof setTimeout>;
-		// палец: какая фотография встала в рамку, та и выбрана
-		const onScroll = () => {
-			clearTimeout(settle);
-			settle = setTimeout(() => (at = Math.round(track.scrollLeft / Math.max(1, track.clientWidth))), 90);
-		};
-		track.addEventListener('scroll', onScroll, { passive: true });
-		// ширина рамки поменялась: держим ту же фотографию
-		const ro = new ResizeObserver(() => (track.scrollLeft = at * track.clientWidth));
-		ro.observe(track);
-		return () => {
-			track.removeEventListener('scroll', onScroll);
-			ro.disconnect();
-		};
-	});
-	function keys(ev: KeyboardEvent) {
-		if ((ev.target as Element).closest?.('a')) return;
-		if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(at - 1); }
-		else if (ev.key === 'ArrowRight') { ev.preventDefault(); go(at + 1); }
-	}
+	const ABOUT: [string, string][] = [
+		['Сервис', 'У нас большой опыт работы с отделочными материалами: двери, напольные покрытия, плитка, сантехника, обои и многое другое. Поможем подобрать материалы под ваш стиль и рассчитаем, сколько их нужно. Расскажем, что лучше выбрать, а от чего отказаться. Сделаем дизайн-проект в программе и дадим всю раскладку с визуализациями.'],
+		['Качественные материалы', 'Все материалы, которые мы продаём, фабричного производства. На многие товары есть сертификаты качества, и все они проходят ОТК. Мы не продаём низкосортную продукцию и не работаем по «низу» рынка.'],
+		['Большой ассортимент', 'Работаем в разных ценовых сегментах: предложим и бюджетные варианты отделки, и премиум-сегмент с эксклюзивными дизайнами и расцветками.'],
+		['Эстетика', 'Идём в ногу со временем: у нас большой выбор дверей, плитки, обоев, напольных покрытий и сантехники с эксклюзивным неповторимым дизайном. Все тренды точно найдёте у нас.'],
+		['Решаем сложные задачи', 'Нужны нестандартные двери, по эскизу или со сложным монтажом? Плитка или обои, которых нет ни у кого в городе? Найдём, исполним и подберём подходящий вариант.'],
+		['Система лояльности', 'Для постоянных клиентов и на большой объём покупки действуют скидки. К каждому покупателю индивидуальный подход, а для больших и дизайнерских проектов сделаем выгодное коммерческое предложение.'],
+		['Возим под заказ', 'Все материалы привозим под заказ, под каждого покупателя. Сроки поставки от 3 дней до 2 недель. Товары с индивидуальными характеристиками изготавливаются от 14 до 40 дней, в зависимости от производителя.']
+	];
+
+	// разметка салона для поисковиков (schema.org)
+	const LD = `<script type="application/ld+json">${JSON.stringify(
+		{
+		 "@context": "https://schema.org",
+		 "@type": "HomeAndConstructionBusiness",
+		 "name": "Портал",
+		 "description": "Салон отделочных материалов: межкомнатные и входные двери, плитка, напольные покрытия, обои и сантехника.",
+		 "telephone": "+7 996 220-36-22",
+		 "address": {"@type": "PostalAddress", "streetAddress": "ул. Гончарова, 11", "addressLocality": "Димитровград", "addressRegion": "Ульяновская область", "addressCountry": "RU"},
+		 "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "10:00", "closes": "16:00"}],
+		 "sameAs": ["https://vk.ru/portaldd"]
+		}
+	)}</`+`script>`;
 </script>
 
-<svelte:head>
-	<title>Портал, отделочные материалы в Димитровграде</title>
-</svelte:head>
+<Head title="Салон «Портал» в Димитровграде: двери, плитка, полы, обои, сантехника" og="Салон «Портал» в Димитровграде"
+	description="Салон отделочных материалов «Портал» в Димитровграде, ул. Гончарова, 11. Межкомнатные и входные двери, плитка, полы, обои и сантехника. Образцы коллекций стоят в салоне." />
+<svelte:head>{@html LD}</svelte:head>
 
 <main id="top">
-	<section class="container hero" aria-labelledby="h1">
-		<div class="hero__text">
-			<h1 id="h1">Коллекция целиком, а не одна дверь</h1>
-			<p class="lead">
-				Отделочные материалы в Димитровграде: двери, плитка, полы, обои и сантехника. Карточка открывает всю коллекцию сразу, каждый цвет, каждый
-				размер, каждый артикул.
-			</p>
-			<div class="hero__act">
-				<a class="btn" href={href.catalog()}>Смотреть каталог</a>
-				<a class="btn btn--outline" href="#kontakty">Как доехать</a>
-			</div>
-			<button type="button" class="seekfield" data-seek
-				><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"
-					><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg
-				><span>Найти в каталоге: коллекция, фабрика, артикул</span><kbd>/</kbd></button
-			>
-			<p class="hero__note">Прототип главной. Объёмы взяты из вашего ТЗ и округлены, акции и работы демонстрационные.</p>
-		</div>
-
-		<div class="mat">
-			<figure class="mat__fig">
-				<img src={src('k-hero')} srcset={srcset('k-hero')} alt="Две красные двери в светлой комнате, глухая и со стеклом" width="1600" height="1120"
-					sizes="(max-width: 1180px) 92vw, 46vw" fetchpriority="high" decoding="async" />
-			</figure>
-			<div class="label">
-				<span><b>Фото временное</b> из каталога LORD</span>
-				<span><b>Заменим</b> вашим снимком салона</span>
+	<section class="hero" aria-labelledby="h1">
+		<figure class="hero__photo">
+			<img src={src('k-hero')} srcset={srcset('k-hero')} alt="Светлая комната: бирюзовая двустворчатая дверь, мраморный стол и белые стулья" width="1280" height="511"
+				sizes="(max-width: 720px) 160vw, (max-width: 1100px) 125vw, 100vw" fetchpriority="high" decoding="async" />
+		</figure>
+		<div class="container hero__in">
+			<div class="hero__text">
+				<h1 id="h1">Интерьер<br /> начинается <em>здесь</em></h1>
+				<p class="hero__cats">Двери · Плитка · Полы · Обои · Сантехника</p>
+				<p class="lead">
+					Салон отделочных материалов в Димитровграде. Коллекция целиком, а не одна дверь: карточка открывает каждый цвет, каждый размер, каждый
+					артикул.
+				</p>
+				<div class="hero__act">
+					<a class="btn" href={href.catalog()}>Смотреть каталог</a>
+					<a class="btn btn--outline" href="#kontakty">Как доехать</a>
+				</div>
+				<button type="button" class="seekfield" data-seek
+					><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"
+						><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg
+					><span>Найти в каталоге: коллекция, фабрика, артикул</span><kbd>/</kbd></button
+				>
+				<p class="hero__note">Прототип главной. Число коллекций считается по каталогу, акции и работы демонстрационные.</p>
 			</div>
 		</div>
 	</section>
@@ -120,12 +96,12 @@
 		</div>
 		<div class="rooms">
 			{#each rooms as r (r.id)}
-				<a class="room mat lift" href={href.section(r.id)}>
+				<a class={r.fig ? 'room mat lift' : 'room mat lift room--soon'} href={href.section(r.id)}>
 					<figure class="mat__fig"><img src={src(r.pic)} srcset={srcset(r.pic)} alt={r.alt} width={r.w} height={r.h} sizes={ROOM_SIZES} loading="lazy" decoding="async" /></figure>
 					<span class="room__body">
 						<span class="room__name">{r.name}</span>
 						<span class="room__sub">{r.sub}</span>
-						<span class="room__fig"><b>{r.n || 'Скоро'}</b><span>{r.n ? plural(r.n, 'коллекция', 'коллекции', 'коллекций') : 'наполняем раздел'}</span></span>
+						<span class="room__fig"><b>{r.fig ? r.fig.split(' ')[0] : 'Скоро'}</b><span>{r.fig ? r.fig.split(' ')[1] : 'наполняем раздел'}</span></span>
 					</span>
 				</a>
 			{/each}
@@ -136,24 +112,16 @@
 		<section class="container sec" id="akcii" aria-labelledby="h-akcii">
 			<div class="head">
 				<h2 id="h-akcii">Что сейчас по акции</h2>
-				<p class="caption">Каждая строка ведёт в каталог с уже наложенным фильтром. Строки ниже демонстрационные.</p>
+				<p class="caption">Каждая строка ведёт в каталог, уже отфильтрованный по фабрике. Строки ниже демонстрационные.</p>
 			</div>
 			<div class="promos">
-				<article class="promo">
-					<h3>Двери Лорд со скидкой 15%</h3>
-					<p class="promo__till">до 30 ноября</p>
-					<a class="promo__go" href={href.section('mezhkomnatnye', '?brand=' + encodeURIComponent('Лорд'))}>Смотреть двери</a>
-				</article>
-				<article class="promo">
-					<h3>Ламинат Кастамону, остатки склада</h3>
-					<p class="promo__till">до 15 декабря</p>
-					<a class="promo__go" href={href.section('poly')}>Смотреть полы</a>
-				</article>
-				<article class="promo">
-					<h3>Rasch: вторая коллекция в подарок</h3>
-					<p class="promo__till">до конца года</p>
-					<a class="promo__go" href={href.section('oboi')}>Смотреть обои</a>
-				</article>
+				{#each promos as p (p.title)}
+					<article class="promo">
+						<h3>{p.title}</h3>
+						<p class="promo__till">{p.till}</p>
+						<a class="promo__go" href={p.to}>{p.label}</a>
+					</article>
+				{/each}
 			</div>
 			<p class="promos__terms">
 				Организатор акций: <Fill legal={data.legal} k="name" hint="полное наименование ИП или ООО" />, Димитровград, ул. Гончарова, 11. Сроки
@@ -165,139 +133,81 @@
 
 	<section class="container sec" id="raboty" aria-labelledby="h-raboty">
 		<div class="head">
-			<h2 id="h-raboty">Где это уже стоит</h2>
+			<h2 id="h-raboty">Фотоотчёты</h2>
 			<p class="caption">
-				У каждого объекта фотографии, пара слов от салона, паспорт того, что установлено, и ссылка на коллекцию в каталоге. Листайте стрелками
-				или пальцем. Объекты и тексты пока демонстрационные.
+				{data.foto.length ? 'Готовые объекты с нашими материалами: у каждого объекта свои фото. Нажмите на фото, чтобы посмотреть крупно.' : 'Скоро здесь появятся фотографии наших работ.'}
 			</p>
 		</div>
-		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-		<div class="reel mat" id="reel" role="region" aria-roledescription="карусель" aria-label="Наши работы" data-js="1" onkeydown={keys}>
-			<div class="reel__media">
-				<div class="reel__view">
-					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-					<ul class="reel__track" tabindex="0" aria-label="Фотографии работ" bind:this={track}>
-						{#each works as w, i (w.pic)}
-							<li class="reel__slide" aria-label={`Фото ${i + 1} из ${works.length}`}>
-								<figure class="mat__fig">
-									<img src={src(w.pic)} srcset={srcset(w.pic)} alt={w.alt} width={w.w} height={w.h} loading="lazy" decoding="async"
-										sizes="(max-width: 900px) 92vw, 54vw" style={w.pos} />
-								</figure>
-							</li>
-						{/each}
-					</ul>
-					<button type="button" class="reel__arrow reel__arrow--prev" aria-label="Предыдущая работа" aria-controls="reel" disabled={at === 0} onclick={() => go(at - 1)}
-						><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></button
-					>
-					<button type="button" class="reel__arrow reel__arrow--next" aria-label="Следующая работа" aria-controls="reel" disabled={at === works.length - 1} onclick={() => go(at + 1)}
-						><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></button
-					>
-					<span class="reel__count" aria-hidden="true">{at + 1} / {works.length}</span>
-				</div>
-				<div class="reel__dots" role="group" aria-label="Выбрать работу">
-					{#each works as w, j (w.pic)}
-						<button type="button" aria-label={`Работа ${j + 1}`} aria-current={j === at ? 'true' : 'false'} onclick={() => go(j)}></button>
-					{/each}
-				</div>
-			</div>
-			<div class="reel__notes">
-				{#each works as w, j (w.pic)}
-					<article class="reel__note" hidden={j !== at}>
-						<p class="reel__kick">{w.kick}</p>
-						<h3>{w.title}</h3>
-						<p class="reel__story">{w.story}</p>
-						<table class="spec">
-							<tbody>
-								{#each w.spec as [k, v, cls] (k)}
-									<tr><th scope="row">{k}</th><td class={cls}>{v}</td></tr>
-								{/each}
-							</tbody>
-						</table>
-						<a class="work__go" href={w.go}>{w.label}</a>
-					</article>
-				{/each}
-			</div>
-		</div>
+		{#if data.foto.length}<PhotoReports list={data.foto} />{/if}
 	</section>
-
-	<div class="band">
-		<section class="container sec" id="o-salone" aria-labelledby="h-salon">
-			<div class="head">
-				<h2 id="h-salon">Наши цели, задачи, концепция</h2>
-				<p class="caption">Тексты взяты из описания вашей группы ВКонтакте. Поправьте, если хочется сказать иначе.</p>
-			</div>
-			<ol class="steps">
-				<li>
-					<span class="steps__n" aria-hidden="true">1</span>
-					<div class="steps__t">
-						<h3>Индивидуально и комплексно</h3>
-						<p>Подходим к каждой интерьерной задаче отдельно и решаем её целиком: двери, полы, стены, плитка и ванная комната в одном салоне.</p>
-					</div>
-				</li>
-				<li>
-					<span class="steps__n" aria-hidden="true">2</span>
-					<div class="steps__t">
-						<h3>Комплектуем дизайн-проекты</h3>
-						<p>Приносите дизайн-проект: укомплектуем его отделочными и строительными материалами.</p>
-					</div>
-				</li>
-				<li>
-					<span class="steps__n" aria-hidden="true">3</span>
-					<div class="steps__t">
-						<h3>Эксклюзивная цветовая гамма</h3>
-						<p>Предлагаем эксклюзивную цветовую гамму, а рядом с ней самые популярные и стильные решения для интерьера.</p>
-					</div>
-				</li>
-			</ol>
-		</section>
-	</div>
 
 	<section class="container sec" id="brendy" aria-labelledby="h-brendy">
 		<div class="head">
-			<h2 id="h-brendy">34 фабрики, с которыми работаем</h2>
-			<p class="caption">Список из вашего ТЗ и присланных каталогов. На сайте каждое имя ведёт в каталог, отфильтрованный по этой фабрике.</p>
+			<h2 id="h-brendy">Фабрики и бренды, с которыми работаем</h2>
+			<p class="caption">
+				Список из вашего ТЗ и присланных каталогов. Фабрики, чьи коллекции уже есть в каталоге, ведут в него сразу с фильтром. Остальные можно
+				посмотреть в салоне.
+			</p>
 		</div>
 		<div class="facts">
-			<section>
-				<h3>Двери</h3>
-				<ul><li>Лорд</li><li>Зодчий</li><li>Аэлита</li><li>Андора</li><li>Лист</li><li>Адема</li><li>Энтро</li><li>Хорошие двери</li><li>Хамелеон</li><li>Торекс</li><li>Кова и TRX</li><li>Дорстон и Тайгер</li><li>Берсеркер</li><li>Мастино</li><li>Макрус</li></ul>
-			</section>
-			<section>
-				<h3>Плитка</h3>
-				<ul><li>Global Tile</li><li>Artkera</li><li>Дако</li><li>Enface</li><li>Eternal</li><li>Itaca</li><li>ЛБ Керамика</li></ul>
-			</section>
-			<section>
-				<h3>Напольные покрытия</h3>
-				<ul><li>Таркет</li><li>Кастамону</li><li>Laminext</li></ul>
-			</section>
-			<section>
-				<h3>Обои</h3>
-				<ul><li>Marburg</li><li>Grandeco</li><li>Rasch</li><li>Art Simple</li><li>Andrea Rossi</li><li>Alesandro Alori</li><li>Bernardo Bartalucci</li><li>Roberto Borzaggi</li><li>Ортограф</li></ul>
-			</section>
-			<section>
+			{#each data.facts as f (f.name)}
+				<section>
+					<h3>{f.name}</h3>
+					<ul>{#each f.brands as b (b.name)}<li>{#if b.sec}<a href={brand(b.sec, b.name)}>{b.name}</a>{:else}{b.name}{/if}</li>{/each}</ul>
+				</section>
+			{/each}
+			<section class="facts__wide">
 				<h3>Сантехника</h3>
-				<ul><li class="facts__todo">Бренды пришлите, поставим сюда</li></ul>
+				<ul>{#each data.sant as b (b)}<li>{b}</li>{/each}</ul>
+				<p><a href={href.section('santehnika')}>Бренды сантехники по категориям</a></p>
 			</section>
 		</div>
 	</section>
 
 	<div class="band--ink">
-		<section class="container sec" id="kontakty" aria-labelledby="h-kontakty">
-			<div class="visit">
-				<div class="head head--flush">
-					<h2 id="h-kontakty">Приходите посмотреть вживую</h2>
-					<p class="lead">Цвет и фактуру по экрану не выбрать. Образцы всех коллекций стоят в салоне.</p>
+		<section class="container sec" id="o-nas" aria-labelledby="h-onas">
+			<div class="about">
+				<div class="about__text">
+					<div class="head head--flush">
+						<h2 id="h-onas">О нас</h2>
+						<p class="lead">
+							Подходим к ремонту комплексно и индивидуально. Всё для внутренней и внешней отделки можно подобрать и заказать в одном месте, в нашем
+							салоне «Портал».
+						</p>
+					</div>
+					<h3 class="about__sub">Что вы получаете, когда обращаетесь к нам</h3>
+					<ul class="about__list">
+						{#each ABOUT as [name, words] (name)}<li><b>{name}.</b> {words}</li>{/each}
+					</ul>
+					<p class="about__end">Если вы планируете ремонт, будем рады видеть вас в салоне. Выбирайте лучшее для своего дома, а мы в этом поможем.</p>
 				</div>
-				<dl class="contacts">
-					<div><dt>Адрес</dt><dd>{SALON.address}</dd></div>
-					<div><dt>Телефон</dt><dd><a href={SALON.tel}>{SALON.phone}</a></dd></div>
-					<div><dt>Часы работы</dt><dd>Будни <span>с 10:00 до 18:00</span><br />Суббота и воскресенье <span>с 10:00 до 16:00</span></dd></div>
-					<div><dt>Пишите нам</dt><dd><a href={SALON.vk} target="_blank" rel="noopener">ВКонтакте</a></dd></div>
-				</dl>
-				<p class="fill">На сайте здесь встанет карта Яндекса с точкой на Гончарова, 11.</p>
-				<div class="hero__act">
-					<a class="btn" href={SALON.tel}>Позвонить в салон</a>
-					<a class="btn btn--outline" href={SALON.vk} target="_blank" rel="noopener">Написать во ВКонтакте</a>
+				<div class="visit" id="kontakty">
+					<h3 class="about__sub">Приходите посмотреть вживую</h3>
+					<p class="visit__note">Цвет и фактуру по экрану не выбрать. Образцы всех коллекций стоят в салоне.</p>
+					<dl class="contacts">
+						<div>
+							<dt>Адрес</dt>
+							<dd><a href={SALON.map} target="_blank" rel="noopener">{SALON.address}</a><br />{SALON.near}</dd>
+						</div>
+						<div><dt>Телефон</dt><dd><a href={SALON.tel}>{SALON.phone}</a></dd></div>
+						<div>
+							<dt>График работы</dt>
+							<dd>Без выходных<br />Будни <span>с 10:00 до 18:00</span><br />Суббота и воскресенье <span>с 10:00 до 16:00</span></dd>
+						</div>
+						<div>
+							<dt>Пишите нам</dt>
+							<dd>
+								<a href={SALON.vk} target="_blank" rel="noopener">Группа ВКонтакте</a><br />
+								{#if data.max}<a href={data.max} target="_blank" rel="noopener">Макс</a>{:else}<mark class="legal-fill">ссылка на Макс</mark>{/if}
+							</dd>
+						</div>
+					</dl>
+					<div class="hero__act">
+						<a class="btn" href={SALON.tel}>Позвонить в салон</a>
+						<a class="btn btn--outline" href={SALON.map} target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
+						<a class="btn btn--outline" href={SALON.vk} target="_blank" rel="noopener">Написать во ВКонтакте</a>
+						{#if data.max}<a class="btn btn--outline" href={data.max} target="_blank" rel="noopener">Написать в Макс</a>{/if}
+					</div>
 				</div>
 			</div>
 		</section>

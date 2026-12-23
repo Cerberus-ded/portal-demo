@@ -4,6 +4,20 @@ button.protolink:hover { background: var(--color-ink); color: var(--color-paper)
 [data-demo-reset][data-armed] { background: var(--color-bad); border-color: var(--color-bad); color: var(--color-paper); }
 .order--done .order__demo { font-size: var(--text-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-left: 3px solid var(--color-accent); max-width: 70ch; }
 a.protolink { text-decoration: none; }
+.protomore, .modeline__short { display: none; }
+@media (max-width: 720px) {
+  .protobar:not(.protobar--open) :is(.modeline__full, .protolink) { display: none; }
+  .protobar:not(.protobar--open) .modeline__short { display: inline; }
+  .protobar:not(.protobar--open) .protobar__in { flex-wrap: nowrap; justify-content: space-between; padding-block: var(--space-xs); }
+  .protobar:not(.protobar--open) .modeline { flex: 0 1 auto; font-weight: 600; color: var(--color-ink); }
+  .protomore {
+    display: inline-flex; align-items: center; gap: var(--space-2xs); flex: 0 0 auto; min-height: 40px; padding: 0 var(--space-sm);
+    background: transparent; color: var(--color-ink); border: var(--rule-bar) solid var(--color-rule); border-radius: var(--radius-ctl);
+    font: inherit; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; cursor: pointer;
+  }
+  .protomore::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); }
+  .protobar--open .protomore::after { transform: translateY(2px) rotate(-135deg); }
+}
 /* документ отдельной страницей (в демо он открывался окном поверх каталога) */
 .docpage { max-width: 76ch; padding-block: var(--space-lg) var(--space-2xl); display: grid; gap: var(--space-sm); }
 .docpage h1 { margin-bottom: var(--space-xs); }
@@ -16,3 +30,10 @@ a.protolink { text-decoration: none; }
 /* колонка фильтров на узком экране свёрнута, пока её не открыли кнопкой «Фильтры»: решает CSS, без мигания при загрузке */
 @media (max-width: 1180px) { :where(.pg-cat) .rail:not([data-open]) { display: none; } }
 :where(.pg-cat) .cats a { text-decoration: none; }
+.losthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+/* на телефоне нажимать пальцем: не меньше 40 px */
+@media (max-width: 900px) {
+	.pg-cat .chip { min-height: 40px; }
+	.losthead a { display: inline-flex; min-height: 40px; align-items: center; gap: var(--space-xs); }
+	.foot li a, .foot__docs a { min-width: 40px; padding-block: 11px; }
+}

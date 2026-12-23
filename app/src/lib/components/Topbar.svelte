@@ -16,7 +16,8 @@
 		menu = $state(false),
 		stuck = $state(false),
 		fresh = $state(0),
-		armed = $state(false);
+		armed = $state(false),
+		unfolded = $state(false);
 	let bar: HTMLElement, item: HTMLElement, proto: HTMLElement;
 
 	const path = $derived(page.url.pathname);
@@ -94,12 +95,18 @@
 	}
 </script>
 
-<div class="protobar" bind:this={proto}>
+<!-- пока заявки никуда не уходят (DEMO), это видно каждому посетителю -->
+<div class={['protobar', { 'protobar--open': unfolded }]} hidden={!DEMO} bind:this={proto}>
 	<div class="container protobar__in">
+		<!-- на телефоне полоса свёрнута в строку, «Как попробовать» её раскрывает -->
 		<p class="modeline">
-			{#if DEMO}Новая версия сайта салона «Портал», собирается на Svelte. Цен на сайте нет: покупатель собирает позиции в корзину
-				или оставляет заявку, менеджер называет цену. Заявки сохраняются только в этом браузере и никуда не отправляются.{/if}
+			<span class="modeline__short">Новая версия сайта</span>
+			<span class="modeline__full"
+				>Новая версия сайта салона «Портал», пока демонстрационная. Цен нет: покупатель собирает позиции в корзину или оставляет заявку,
+				менеджер называет цену. Заявки сохраняются только в этом браузере и никуда не отправляются.</span
+			>
 		</p>
+		<button type="button" class="protomore" aria-expanded={unfolded} onclick={() => (unfolded = !unfolded)}>{unfolded ? 'Свернуть' : 'Как попробовать'}</button>
 		<a class="protolink" href={href.desk()}>Заявки менеджеру <b>{fresh}</b></a>
 		<button type="button" class="protolink" data-demo-reset data-armed={armed || undefined} onclick={reset}>
 			{armed ? 'Точно стереть? Нажмите ещё раз' : 'Начать демо заново'}
@@ -137,7 +144,7 @@
 							{#each nav as s (s.id)}
 								<li>
 									<a href={href.section(s.id)} aria-current={current === s.id ? 'true' : 'false'}>
-										<b>{s.name}</b><em>{s.n ? collections(s.n) : 'скоро'}</em><span>{s.brands || 'раздел наполняем'}</span>
+										<b>{s.name}</b><em>{s.tag}</em><span>{s.brands || 'раздел наполняем'}</span>
 									</a>
 								</li>
 							{/each}
@@ -145,10 +152,15 @@
 					</div>
 				</li>
 				<li class="nav__item"><a class="nav__link" href={href.home('#akcii')}>Акции</a></li>
-				<li class="nav__item"><a class="nav__link" href={href.home('#raboty')}>Наши работы</a></li>
-				<li class="nav__item"><a class="nav__link" href={href.home('#o-salone')}>О салоне</a></li>
+				<li class="nav__item"><a class="nav__link" href={href.home('#raboty')}>Фотоотчёты</a></li>
+				<li class="nav__item"><a class="nav__link" href={href.home('#o-nas')}>О нас</a></li>
 				<li class="nav__item"><a class="nav__link" href={href.home('#kontakty')}>Контакты</a></li>
 			</ul>
+			<!-- звонок в одно касание из меню на телефоне и планшете: на компьютере номер стоит в шапке -->
+			<div class="nav__call">
+				<a class="btn" href={SALON.tel}>Позвонить: {SALON.phone}</a>
+				<p>Без выходных: {SALON.hours}. {SALON.address}.</p>
+			</div>
 		</nav>
 
 		<div class="tools">
@@ -164,6 +176,9 @@
 				></button
 			>
 			<a class="tools__tel" href={SALON.tel}>
+				<svg class="tools__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"
+					><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12.5 12.5 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg
+				>
 				<b>{SALON.phone}</b>
 				<span>позвонить в салон</span>
 			</a>

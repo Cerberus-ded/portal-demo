@@ -11,6 +11,7 @@ node_modules
 
 # Что пишет scripts/import.mjs из собранной демо-версии: в git не храним, пересобирается
 /src/lib/server/generated
+/src/lib/styles/generated
 /static/foto
 /static/photos
 /static/seek.json

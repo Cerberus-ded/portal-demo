@@ -16,7 +16,8 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter({ pages: 'build', assets: 'build', fallback: undefined, strict: true }),
+			// 404.html — страница «не нашли» для хостинга: на Apache её включает static/.htaccess, для nginx пример в README
+			adapter: adapter({ pages: 'build', assets: 'build', fallback: '404.html', strict: true }),
 			paths: { base },
 			prerender: { handleHttpError: 'fail', handleMissingId: 'warn' }
 		})
