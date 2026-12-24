@@ -4,16 +4,15 @@
 	import { tick } from 'svelte';
 	import { file } from '#lib';
 	import { fitImage, swiper } from '#lib/fit.ts';
-	import { isSeries, isTile, nameOf, sidesOf, words } from '#lib/kinds.ts';
+	import { isSeries, isTile, nameOf, sidesOf, tileMax, TILE_REF, words } from '#lib/kinds.ts';
 	import type { Item } from '#lib/types.ts';
 
 	let {
 		item,
 		at = $bindable(0),
-		tileMax = 0,
 		onCart,
 		onForm
-	}: { item: Item; at: number; tileMax?: number; onCart: (i: number) => void; onForm: (i: number) => void } = $props();
+	}: { item: Item; at: number; onCart: (i: number) => void; onForm: (i: number) => void } = $props();
 
 	const DIM_GAP = 30; // место под подписи сторон, как в catalog.css (.viewer__fig[data-dims])
 	let dlg: HTMLDialogElement;
@@ -31,7 +30,8 @@
 	const x = $derived(item.vars[at]);
 	const n = $derived(item.vars.length);
 	const tile = $derived(isTile(item));
-	const sides = $derived(tile && !zoomed && tileMax ? sidesOf(x) : null);
+	const sides = $derived(tile && !zoomed ? sidesOf(x) : null);
+	const ref = $derived(tileMax(item));
 
 	function fit() {
 		if (!img || !dlg.open) return;
@@ -41,7 +41,7 @@
 			// плитка лежит, как у фабрики на фото: у альбомной длинная сторона по ширине
 			const w = land ? sides.long : sides.short, h = land ? sides.short : sides.long;
 			dims = { w: w.t + ' см', h: h.t + ' см' };
-			return { w: w.n, h: h.n, ref: tileMax, gap: DIM_GAP };
+			return { w: w.n, h: h.n, ref, gap: DIM_GAP };
 		});
 	}
 	export function open(i: number) {
@@ -97,7 +97,7 @@
 				{item.brand}{isSeries(item) ? ', серия ' : ', коллекция '}{item.name}{x.on ? ' · на фото: ' + x.on : ''}{facts}{n > 1 ? ` · ${at + 1} из ${n}` : ''}
 			</p>
 			<p class="viewer__hint">
-				{#if tile}{zoomed ? 'Нажмите на плитку, чтобы вернуть масштаб.' : 'Все плитки в одном масштабе. Нажмите на плитку, чтобы увеличить.'}{/if}
+				{#if tile}{zoomed ? 'Нажмите на плитку, чтобы вернуть масштаб.' : (ref > TILE_REF ? 'Плитки коллекции' : 'Все плитки') + ' в одном масштабе. Нажмите на плитку, чтобы увеличить.'}{/if}
 				{#if n > 1}{tile ? 'Соседние: ' : 'Соседние модели: '}стрелки или пальцем вбок.{/if}
 			</p>
 		</div>

@@ -1,7 +1,6 @@
 // Каталог на сервере сборки: читается один раз при пререндере, в браузер уходит только то, что нужно странице.
 import data from './generated/catalog.json';
 import { brandCount, collections } from '../text.ts';
-import { isTile, sidesOf } from '../kinds.ts';
 import type { Card, Doc, Item, Kit, NavSection, Pic, Report, Sant, Section } from '../types.ts';
 
 export const F: Record<string, string> = data.F;
@@ -22,9 +21,6 @@ export const kitOf = (item: Item): Kit | null => (item.kit ? kits[`./generated/k
 
 export const section = (id: string) => SECTIONS.find((s) => s.id === id);
 export const itemsIn = (id: string) => ITEMS.filter((i) => i.s === id);
-
-// самая длинная сторона среди всей плитки каталога, см: крупно вся плитка показана в одном масштабе
-export const TILE_MAX = Math.max(0, ...ITEMS.filter(isTile).flatMap((i) => i.vars.map((x) => sidesOf(x)?.long.n || 0)));
 
 function brandsOf(id: string) {
 	const seen: string[] = [];

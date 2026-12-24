@@ -3699,7 +3699,7 @@ window.PortalSeek = function (o) {
 
     var st = { item: null, at: 0, big: false };
     var fit = fitTo(img, stage, d, function (land) {
-      var c = st.item && tile(st.item) && !st.big ? cmOf(st.item.vars[st.at]) : null, ref = c ? tileMax() : 0;
+      var c = st.item && tile(st.item) && !st.big ? cmOf(st.item.vars[st.at]) : null, ref = c ? tileMax(st.item) : 0;
       fig.toggleAttribute("data-dims", !!ref);
       if (!ref) return null;
       // плитка лежит, как у фабрики на фото: у альбомной длинная сторона по ширине
@@ -3712,7 +3712,7 @@ window.PortalSeek = function (o) {
       var n = st.item.vars.length, t = tile(st.item);
       d.classList.toggle("viewer--tile", t);
       d.toggleAttribute("data-big", t && st.big);
-      hint.textContent = (t ? (st.big ? "Нажмите на плитку, чтобы вернуть масштаб." : "Все плитки в одном масштабе. Нажмите на плитку, чтобы увеличить.") + " " : "")
+      hint.textContent = (t ? (st.big ? "Нажмите на плитку, чтобы вернуть масштаб." : (tileMax(st.item) > TILE_REF ? "Плитки коллекции" : "Все плитки") + " в одном масштабе. Нажмите на плитку, чтобы увеличить.") + " " : "")
         + (n > 1 ? (t ? "Соседние: " : "Соседние модели: ") + "стрелки или пальцем вбок." : "");
     }
     function paint() {
@@ -3846,19 +3846,16 @@ window.PortalSeek = function (o) {
     intBox.shut.focus();
   }
   // плитка в масштабе (14.12.2026, владелец: «чтобы видно было соотношение размера»): размер «20×80» в см, длинная и короткая сторона
-  var DIM_GAP = 30, tileRef = { n: -1, max: 0 };
+  var DIM_GAP = 30, TILE_REF = 120;
   function cmOf(x) {
     var p = String(x && x.z || "").split("×").map(function (t) { t = t.trim(); return { t: t, n: parseFloat(t.replace(",", ".")) }; });
     if (p.length !== 2 || !(p[0].n > 0) || !(p[1].n > 0)) return null;
     return p[0].n >= p[1].n ? { long: p[0], short: p[1] } : { long: p[1], short: p[0] };
   }
-  // общий масштаб: самая длинная сторона среди всей плитки каталога (сейчас 120 см)
-  function tileMax() {
-    if (tileRef.n !== ITEMS.length) {
-      tileRef = { n: ITEMS.length, max: 0 };
-      ITEMS.forEach(function (i) { if (tile(i)) i.vars.forEach(function (x) { var c = cmOf(x); if (c && c.long.n > tileRef.max) tileRef.max = c.long.n; }); });
-    }
-    return tileRef.max;
+  // общий масштаб каталога: 120 см во всю сцену. В коллекциях с крупными плитами (Ennface, до 300 см) масштаб свой, по самой длинной:
+  // иначе из-за них вся остальная плитка была бы мелкой
+  function tileMax(item) {
+    return item.vars.reduce(function (m, x) { var c = cmOf(x); return c ? Math.max(m, c.long.n) : m; }, TILE_REF);
   }
   function openViewer(item, i, form) {
     if (wall(item) && item.lf) { if (!wcard) wcard = buildWall(); wcard.open(item, i, form); return; }
