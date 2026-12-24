@@ -5,6 +5,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { href, file } from '#lib';
 	import { SALON } from '#lib/site.ts';
+	import { live } from '#lib/live.svelte.ts';
 	import { cart } from '#lib/cart.svelte.ts';
 	import { calcKind } from '#lib/calc.ts';
 	import { isSeries, isTile, isWall, nameOf, units, words } from '#lib/kinds.ts';
@@ -174,6 +175,16 @@
 			<p>{item.any ? 'Дизайн любой на выбор · цена по запросу' : `${n} ${units(item, n)} · цена по запросу`}</p>
 		</div>
 
+		{#if live.isHidden(item.code)}
+			<!-- салон скрыл коллекцию в админке: в каталоге её нет, но старая ссылка или закладка сюда приводит -->
+			<div class="detail__off">
+				<p><b>{series ? 'Эту серию' : 'Эту коллекцию'} сейчас не заказать.</b> Подберём похожую: посмотрите раздел или позвоните в салон.</p>
+				<div class="empty__act">
+					<a class="btn" href={href.section(item.s)}>{data.sec.short} в каталоге</a>
+					<a class="btn btn--outline" href={live.tel}>Позвонить: {live.phone}</a>
+				</div>
+			</div>
+		{/if}
 		<!-- плитка: сначала интерьер коллекции, ниже каждая плитка в своих пропорциях. Обложка каталога обоев остаётся на карточке -->
 		{#if item.ci === 1 && item.pic}{#key item.code}<Interior {item} pic={item.pic} />{/key}{/if}
 		<!-- комната с этой коллекцией или примерочная открываются на сайте фабрики, в новой вкладке -->
@@ -235,8 +246,8 @@
 					<p>Образцы стоят в салоне: цвет и фактуру по экрану не выбрать.</p>
 					<dl>
 						<dt>Адрес</dt><dd>{SALON.address}</dd>
-						<dt>Телефон</dt><dd><a href={SALON.tel}>{SALON.phone}</a></dd>
-						<dt>Часы</dt><dd>{SALON.hours}</dd>
+						<dt>Телефон</dt><dd><a href={live.tel}>{live.phone}</a></dd>
+						<dt>Часы</dt><dd>{live.hours}</dd>
 						<dt>Пишите</dt><dd><a href={SALON.vk} target="_blank" rel="noopener">ВКонтакте</a></dd>
 					</dl>
 				</section>

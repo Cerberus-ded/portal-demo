@@ -3,7 +3,8 @@
 	// Согласие на обработку персональных данных отдельной галочкой (ст. 9 152-ФЗ), политика рядом (ст. 18.1).
 	import { tick } from 'svelte';
 	import { href } from '#lib';
-	import { SALON, DEMO } from '#lib/site.ts';
+	import { SALON } from '#lib/site.ts';
+	import { live } from '#lib/live.svelte.ts';
 	import { draft } from '#lib/draft.svelte.ts';
 	import { cookies } from '#lib/cookies.svelte.ts';
 	import { sendOrder } from '#lib/orders.ts';
@@ -79,7 +80,7 @@
 		sending = true;
 		failed = null;
 		try {
-			await sendOrder(order);
+			order.id = await sendOrder(order);
 			cookies.goal('order');
 			draft.comment = '';
 			draft.ok = false;
@@ -128,14 +129,14 @@
 {#if done}
 	<div class="order order--done" role="status" tabindex="-1" bind:this={doneEl}>
 		<h2>Заявка № {done.id} ушла менеджеру</h2>
-		{#if DEMO}
+		{#if !live.orders}
 			<p class="order__demo">
 				Это демо-версия: заявка никуда не ушла, она сохранилась в этом браузере. Посмотрите её глазами менеджера: «Заявки менеджеру» в верхней
 				полосе.
 			</p>
 		{/if}
 		<p class="order__lead">
-			{done.via === 'max' ? 'Менеджер напишет вам в MAX' : 'Менеджер позвонит вам'} по номеру {done.phone} в часы работы салона: {SALON.hours}. Платить
+			{done.via === 'max' ? 'Менеджер напишет вам в MAX' : 'Менеджер позвонит вам'} по номеру {done.phone} в часы работы салона: {live.hours}. Платить
 			сейчас ничего не нужно.
 		</p>
 		<ul class="order__list">
@@ -202,7 +203,7 @@
 			<div class="order__fail">
 				<b>Заявка не отправилась</b>
 				<p>
-					Ничего не потеряно: позвоните <a href={SALON.tel}>{SALON.phone}</a> или напишите во <a href={SALON.vk} target="_blank" rel="noopener">ВКонтакте</a>,
+					Ничего не потеряно: позвоните <a href={live.tel}>{live.phone}</a> или напишите во <a href={SALON.vk} target="_blank" rel="noopener">ВКонтакте</a>,
 					текст заявки уже готов.
 				</p>
 				<textarea readonly aria-label="Текст заявки" value={orderText(failed)}></textarea>
@@ -216,7 +217,7 @@
 
 		<div class="order__foot">
 			<button type="submit" class="btn" disabled={sending}>{sending ? 'Отправляем заявку' : 'Отправить заявку менеджеру'}</button>
-			<p>Ответим в часы работы салона: {SALON.hours}.</p>
+			<p>Ответим в часы работы салона: {live.hours}.</p>
 		</div>
 	</form>
 {/if}

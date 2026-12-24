@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { href } from '#lib';
+	import { CONTACTS } from '#lib/site.ts';
+	import { live } from '#lib/live.svelte.ts';
+	import { phoneNice } from '#lib/text.ts';
 	import Crumbs from '#lib/components/Crumbs.svelte';
 	import type { PageProps } from './$types';
 
@@ -23,7 +26,8 @@
 					return key && data.legal[key] ? { t: 'fill', s: data.legal[key], hint: false } : { t: 'fill', s: hint, hint: true };
 				}
 				if (/^\{(soglasie|politika|cookie)\}$/.test(part)) return { t: 'link', k: part.slice(1, -1) };
-				return { t: 'text', s: part };
+				// телефон в тексте документа тот же, что в контактах, даже если его поменяли в админке
+				return { t: 'text', s: part.replaceAll(phoneNice(CONTACTS.phone), live.phone) };
 			});
 	}
 	const holes = $derived(JSON.stringify(data.doc.blocks).includes('[[') && Object.values(data.legal).some((v) => !v));

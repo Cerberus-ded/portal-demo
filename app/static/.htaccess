@@ -12,6 +12,10 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
 	# страницы и данные браузер каждый раз сверяет с сервером: правки видны сразу
 	Header set Cache-Control "no-cache"
+	# ответы админки браузер не хранит: в них имена и телефоны покупателей
+	<If "%{REQUEST_URI} =~ m#/api/#">
+		Header set Cache-Control "no-store"
+	</If>
 	# фото: месяц
 	<FilesMatch "\.(webp|jpg|png|svg|ico)$">
 		Header set Cache-Control "public, max-age=2592000"

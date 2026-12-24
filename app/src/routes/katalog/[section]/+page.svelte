@@ -5,7 +5,7 @@
 	import { page } from '$app/state';
 	import { goto, replaceState } from '$app/navigation';
 	import { href, file } from '#lib';
-	import { SALON } from '#lib/site.ts';
+	import { live } from '#lib/live.svelte.ts';
 	import { plural } from '#lib/text.ts';
 	import { isSeries, isTile, picClass, units } from '#lib/kinds.ts';
 	import Brands from '#lib/components/Brands.svelte';
@@ -16,7 +16,7 @@
 
 	let { data }: PageProps = $props();
 	const sec = $derived(data.sec);
-	const pool = $derived(data.cards);
+	const pool = $derived(live.shown(data.cards));
 
 	const SOON =
 		'Каталог собираем заново, по коллекциям фабрик. Начали с дверей, этот раздел добавим следующим. Пока ассортимент можно посмотреть в салоне или спросить по телефону.';
@@ -176,7 +176,7 @@
 			<div class="rail__block">
 				<p class="rail__title">Разделы каталога</p>
 				<div class="cats">
-					{#each page.data.nav as s (s.id)}
+					{#each live.nav(page.data.nav) as s (s.id)}
 						<a href={href.section(s.id)} aria-current={s.id === sec.id ? 'true' : 'false'}><span>{s.name}</span><em>{s.mark}</em></a>
 					{/each}
 				</div>
@@ -232,7 +232,7 @@
 					<h2>Раздел наполняем</h2>
 					<p>{SOON}</p>
 					<div class="empty__act">
-						<a class="btn btn--outline" href={SALON.tel}>Позвонить в салон</a>
+						<a class="btn btn--outline" href={live.tel}>Позвонить в салон</a>
 						{#if sec.id !== 'mezhkomnatnye'}<a class="btn" href={href.section('mezhkomnatnye')}>Межкомнатные двери</a>{/if}
 					</div>
 				</div>

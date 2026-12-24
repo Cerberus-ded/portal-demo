@@ -1,6 +1,7 @@
-// Куда уходит заявка. Сейчас это демо: заявка и статусы менеджера лежат только в браузере посетителя
-// и никуда не отправляются (правило проекта, CLAUDE.md). Когда владелец решит, куда приходят заявки
-// (почта салона, чат менеджеров в MAX), меняется только этот файл: sendOrder отправит заявку на сервер.
+// Куда уходит заявка. Салон включил приём заявок в админке: на сервер (static/api/index.php), оттуда в админку и письмом
+// на почту салона. Не включил или сервера нет: заявка и статусы лежат только в браузере посетителя, как в демо.
+import { call } from './api.ts';
+import { live } from './live.svelte.ts';
 import type { Order } from './types.ts';
 
 const ORDERS = 'portal-orders',
@@ -25,11 +26,13 @@ function write(key: string, v: unknown) {
 	window.dispatchEvent(new CustomEvent('portal-orders'));
 }
 
-export async function sendOrder(order: Order): Promise<void> {
-	const list = read<Order[]>(ORDERS, []);
-	write(ORDERS, list.concat([order]));
+/** отправить заявку; возвращает её номер (сервер меняет номер, если такой уже занят) */
+export async function sendOrder(order: Order): Promise<string> {
+	await live.load();
+	if (live.orders) return (await call<{ id: string }>('order', order)).id;
+	write(ORDERS, read<Order[]>(ORDERS, []).concat([order]));
+	return order.id;
 }
-
 export const listOrders = () =>
 	read<Order[]>(ORDERS, []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
 export const marks = () => read<Record<string, string>>(MARKS, {});

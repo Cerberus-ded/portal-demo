@@ -109,6 +109,40 @@ export interface Design {
 	n?: number;
 }
 
+/** часы работы: с какого и до какого часа; null — выходной */
+export type Hours = [string, string] | null;
+export interface Contacts {
+	/** 11 цифр, первая 7 */
+	phone: string;
+	max: string;
+	/** объявление о графике: «31 декабря до 15:00» */
+	note: string;
+	week: Hours;
+	sat: Hours;
+	sun: Hours;
+}
+export interface Promo {
+	id: string;
+	title: string;
+	/** последний день, ГГГГ-ММ-ДД; пусто — без срока */
+	until: string;
+	terms: string;
+	/** куда ведёт: раздел каталога и, если названа, фабрика; пусто — весь каталог */
+	sec: string;
+	brand: string;
+}
+/** правки салона из админки, как их отдаёт сервер посетителям (static/api/index.php, shown) */
+export interface SalonSite {
+	v: 1;
+	/** заявки уходят на сервер; false — сайт ещё не принимает заявки */
+	orders: boolean;
+	promos?: Promo[];
+	reports?: Report[];
+	hiddenReports?: string[];
+	contacts?: Contacts;
+	hidden: { s: string; code: string }[];
+}
+
 /** фотоотчёт главной: готовый объект и его фото */
 export interface Report {
 	id: string;
@@ -175,4 +209,8 @@ export interface Order {
 	via: 'call' | 'max' | 'telegram';
 	comment: string;
 	consent: { given: boolean; v: string; at: string };
+	/** ниже то, что добавляет сервер: статус, кто его поставил, false — письмо о заявке не ушло */
+	status?: string;
+	by?: string;
+	mail?: false;
 }

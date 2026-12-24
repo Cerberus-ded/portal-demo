@@ -8,6 +8,8 @@ node_modules
 .cloudflare
 /.svelte-kit
 /build
+# заявки и правки, если запускали сайт с PHP у себя
+/portal-data
 
 # Что пишет scripts/import.mjs из собранной демо-версии: в git не храним, пересобирается
 /src/lib/server/generated

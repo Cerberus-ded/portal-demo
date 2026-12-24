@@ -14,6 +14,7 @@
 	import { goto } from '$app/navigation';
 	import { href, file } from '#lib';
 	import { INDEXING, PRIVATE, SALON } from '#lib/site.ts';
+	import { live } from '#lib/live.svelte.ts';
 	import { cookies } from '#lib/cookies.svelte.ts';
 	import { createSeek } from '#lib/seek/seek.js';
 	import Topbar from '#lib/components/Topbar.svelte';
@@ -25,6 +26,9 @@
 
 	// правила главной и каталога из демо действуют каждое под своим классом (scripts/styles.mjs)
 	const pg = $derived(page.route.id === '/' ? 'pg-home' : 'pg-cat');
+	// админка: ни меню каталога, ни cookie и Метрики, на её экранах имена и телефоны покупателей
+	const admin = $derived(page.route.id === '/admin');
+	const nav = $derived(data.nav && live.nav(data.nav));
 	const hidden = $derived(!INDEXING || !!page.error || PRIVATE.includes(page.route.id || ''));
 
 	type SeekItem = { s: string; slug: string; dir: string; cover?: number; c?: string; vars: { code: string; t?: string }[] };
@@ -38,10 +42,17 @@
 		'?' + Object.entries(pick).flatMap(([k, v]) => v.map((x) => encodeURIComponent(k) + '=' + encodeURIComponent(x))).join('&');
 
 	onMount(() => {
+		live.load();
+		if (admin) return;
 		cookies.start(data.metrika);
 		// поиск: окно из демо-версии, данные static/seek.json грузятся при первом открытии
 		createSeek({
-			load: () => fetch(file('seek.json')).then((r) => (r.ok ? r.json() : Promise.reject(new Error('seek ' + r.status)))),
+			load: async () => {
+				const [r] = await Promise.all([fetch(file('seek.json')), live.load()]);
+				if (!r.ok) throw new Error('seek ' + r.status);
+				const d = await r.json();
+				return { ...d, items: live.shown(d.items) };
+			},
 			home: href.catalog(),
 			cuts: true,
 			thumb,
@@ -59,17 +70,19 @@
 </svelte:head>
 
 <div class={pg}>
-	{#if data.nav}
-		<Topbar nav={data.nav} total={data.total} />
+	{#if admin}
 		{@render children()}
-		<Foot nav={data.nav} legal={data.legal} onCookies={() => (cookies.shown = true)} />
+	{:else if nav}
+		<Topbar {nav} total={data.total - (live.site?.hidden.length ?? 0)} />
+		{@render children()}
+		<Foot {nav} legal={data.legal} onCookies={() => (cookies.shown = true)} />
 	{:else}
 		<!-- 404.html: хостинг отдаёт её на любой ненайденный адрес, данных разделов в ней нет, поэтому шапка простая -->
 		<header class="container losthead">
 			<a class="brand" href={href.home()}><b>{SALON.name}</b><span>{SALON.tagline}, {SALON.city}</span></a>
-			<a href={SALON.tel}>{SALON.phone}</a>
+			<a href={live.tel}>{live.phone}</a>
 		</header>
 		{@render children()}
 	{/if}
-	<CookieBar />
+	{#if !admin}<CookieBar />{/if}
 </div>
