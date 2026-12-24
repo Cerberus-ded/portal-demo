@@ -2,11 +2,15 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { href, file } from '#lib';
+	import { live } from '#lib/live.svelte.ts';
+	import { collections } from '#lib/text.ts';
 	import Crumbs from '#lib/components/Crumbs.svelte';
 	import Head from '#lib/components/Head.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+	/** «216 коллекций» без тех, что салон скрыл */
+	const count = (id: string, was: string) => (live.hiddenIn(id) ? collections(parseInt(was) - live.hiddenIn(id)) : was);
 
 	// старые ссылки демо-версии (katalog.html#раздел-КОД, #раздел?brand=…) ведут на новые адреса
 	onMount(() => {
@@ -63,7 +67,7 @@
 				<div class="card__body">
 					<h2><a class="card__link" href={href.section(s.id)}>{s.short}</a></h2>
 					<p class="card__brand">{s.brands}</p>
-					<div class="card__meta"><span><b>{s.count.split(' ')[0]}</b> {s.count.split(' ')[1]}</span></div>
+					<div class="card__meta"><span><b>{count(s.id, s.count).split(' ')[0]}</b> {count(s.id, s.count).split(' ')[1]}</span></div>
 				</div>
 			</article>
 		{/each}

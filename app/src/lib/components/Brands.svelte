@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Раздел из брендов (сантехника): все бренды сеткой логотипов, ниже они же по категориям. Перенесено из r31/cat.js (renderBrands).
 	import { file } from '#lib';
-	import { SALON } from '#lib/site.ts';
+	import { live } from '#lib/live.svelte.ts';
 	import { brandCount } from '#lib/text.ts';
 	import type { Brand, Sant } from '#lib/types.ts';
 
@@ -40,6 +40,6 @@
 	{/each}
 	<div class="brands__ask">
 		<p>Назовите менеджеру бренд и что нужно, он подберёт модели и скажет цену и срок.</p>
-		<a class="btn" href={SALON.tel}>Позвонить в салон</a>
+		<a class="btn" href={live.tel}>Позвонить в салон</a>
 	</div>
 </div>

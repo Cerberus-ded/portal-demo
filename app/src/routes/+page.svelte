@@ -1,8 +1,11 @@
 <script lang="ts">
-	// Главная: перенесена из r31/home.body.html демо-версии. Акции пока демонстрационные, как в демо
-	// (в демо их меняет админка, в Svelte-версии админки ещё нет).
+	// Главная: перенесена из r31/home.body.html демо-версии. Акции, контакты и свои фотоотчёты салон меняет в админке
+	// (src/lib/live.svelte.ts).
+	import { onMount, tick } from 'svelte';
 	import { href, file } from '#lib';
 	import { SALON } from '#lib/site.ts';
+	import { hourRows, live, untilText } from '#lib/live.svelte.ts';
+	import { collections } from '#lib/text.ts';
 	import Fill from '#lib/components/Fill.svelte';
 	import Head from '#lib/components/Head.svelte';
 	import PhotoReports from '#lib/components/PhotoReports.svelte';
@@ -18,19 +21,39 @@
 	const srcset = (k: string) => PICS[k].map((w) => `${file(`photos/${k}-${w}.webp`)} ${w}w`).join(', ');
 	const ROOM_SIZES = '(max-width: 720px) 90vw, (max-width: 1100px) 30vw, 18vw';
 
+	// число коллекций на карточке раздела: без тех, что салон скрыл
+	const fig = (id: keyof typeof data.rooms, ...ids: string[]) => {
+		const was = data.rooms[id], off = live.hiddenIn(id, ...ids);
+		return was && off ? collections(parseInt(was) - off) : was;
+	};
 	const rooms = $derived([
-		{ id: 'mezhkomnatnye', fig: data.rooms.mezhkomnatnye, pic: 'k-dveri', alt: 'Арочная дверь с бирюзовым рифлёным стеклом в белой стене', w: 960, h: 1200, name: 'Двери', sub: 'Межкомнатные и входные, коллекциями фабрик.' },
-		{ id: 'plitka', fig: data.rooms.plitka, pic: 'k-plitka', alt: 'Кухонный остров, облицованный бирюзовой глянцевой плиткой', w: 960, h: 1200, name: 'Плитка', sub: 'Керамогранит и плитка: Global Tile, LB Ceramics, Artkera, ITACA.' },
-		{ id: 'poly', fig: data.rooms.poly, pic: 'k-poly', alt: 'Ламинат под дуб, вид сверху', w: 1000, h: 1000, name: 'Полы', sub: 'Ламинат, SPC и ПВХ-плитка: Таркетт, Laminext, Кастамону, Арома, Royal Floor.' },
-		{ id: 'oboi', fig: data.rooms.oboi, pic: 'k-oboi', alt: 'Стена с серыми обоями, столик с вазой', w: 1369, h: 1369, name: 'Обои', sub: 'Обои Marburg, Grandeco, Rasch, Artsimple, Hygge, итальянские Andrea Rossi и другие.' },
+		{ id: 'mezhkomnatnye', fig: fig('mezhkomnatnye', 'vhodnye'), pic: 'k-dveri', alt: 'Арочная дверь с бирюзовым рифлёным стеклом в белой стене', w: 960, h: 1200, name: 'Двери', sub: 'Межкомнатные и входные, коллекциями фабрик.' },
+		{ id: 'plitka', fig: fig('plitka'), pic: 'k-plitka', alt: 'Кухонный остров, облицованный бирюзовой глянцевой плиткой', w: 960, h: 1200, name: 'Плитка', sub: 'Керамогранит и плитка: Global Tile, LB Ceramics, Artkera, ITACA.' },
+		{ id: 'poly', fig: fig('poly'), pic: 'k-poly', alt: 'Ламинат под дуб, вид сверху', w: 1000, h: 1000, name: 'Полы', sub: 'Ламинат, SPC и ПВХ-плитка: Таркетт, Laminext, Кастамону, Арома, Royal Floor.' },
+		{ id: 'oboi', fig: fig('oboi'), pic: 'k-oboi', alt: 'Стена с серыми обоями, столик с вазой', w: 1369, h: 1369, name: 'Обои', sub: 'Обои Marburg, Grandeco, Rasch, Artsimple, Hygge, итальянские Andrea Rossi и другие.' },
 		{ id: 'santehnika', fig: data.rooms.santehnika, pic: 'k-santehnika', alt: 'Душевой уголок с чёрным профилем', w: 1200, h: 1200, name: 'Сантехника', sub: 'Смесители, ванны, унитазы, раковины, мебель для ванных.' }
 	]);
 	const brand = (sec: string, name: string) => href.section(sec, '?brand=' + encodeURIComponent(name));
-	const promos = [
+	// образец для демо: на сайте с админкой показываем только акции, которые добавил салон
+	const SAMPLE = [
 		{ title: 'Двери Лорд со скидкой 15%', till: 'до 31 декабря', to: brand('mezhkomnatnye', 'Лорд'), label: 'Смотреть двери' },
 		{ title: 'Входные двери Торекс: замер бесплатно', till: 'до 31 декабря', to: href.section('vhodnye'), label: 'Смотреть входные двери' },
 		{ title: 'Двери Хамелеон: наличники в подарок к комплекту', till: 'до конца года', to: brand('mezhkomnatnye', 'Хамелеон'), label: 'Смотреть двери' }
 	];
+	// до ответа сервера акций на странице нет: чужие строки не должны мелькнуть ни у покупателя, ни у поисковика
+	const promos = $derived(
+		!live.ready ? []
+			: !live.site ? SAMPLE.map((p) => ({ ...p, id: p.title, terms: '' }))
+			: live.promos.map((p) => ({ id: p.id, title: p.title, till: untilText(p.until), terms: p.terms, label: 'Смотреть в каталоге',
+				to: !p.sec ? href.catalog() : p.brand ? brand(p.sec, p.brand) : href.section(p.sec) }))
+	);
+	const foto = $derived(live.reports(data.foto));
+	const max = $derived(live.contacts.max || data.max);
+	// акции появились выше того места, куда вела ссылка (#kontakty), или это они и есть (#akcii): встаём на него ещё раз
+	onMount(() => {
+		if (live.ready || location.hash.length < 2) return;
+		live.load().then(tick).then(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+	});
 
 	const ABOUT: [string, string][] = [
 		['Сервис', 'У нас большой опыт работы с отделочными материалами: двери, напольные покрытия, плитка, сантехника, обои и многое другое. Поможем подобрать материалы под ваш стиль и рассчитаем, сколько их нужно. Расскажем, что лучше выбрать, а от чего отказаться. Сделаем дизайн-проект в программе и дадим всю раскладку с визуализациями.'],
@@ -43,18 +66,19 @@
 	];
 
 	// разметка салона для поисковиков (schema.org)
-	const LD = `<script type="application/ld+json">${JSON.stringify(
+	const LD = $derived(`<script type="application/ld+json">${JSON.stringify(
 		{
 		 "@context": "https://schema.org",
 		 "@type": "HomeAndConstructionBusiness",
 		 "name": "Портал",
 		 "description": "Салон отделочных материалов: межкомнатные и входные двери, плитка, напольные покрытия, обои и сантехника.",
-		 "telephone": "+7 996 220-36-22",
+		 "telephone": "+" + live.contacts.phone,
 		 "address": {"@type": "PostalAddress", "streetAddress": "ул. Гончарова, 11", "addressLocality": "Димитровград", "addressRegion": "Ульяновская область", "addressCountry": "RU"},
-		 "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "10:00", "closes": "16:00"}],
+		 "openingHoursSpecification": ([[["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], live.contacts.week], [["Saturday"], live.contacts.sat], [["Sunday"], live.contacts.sun]] as const)
+		   .flatMap(([days, h]) => (h ? [{"@type": "OpeningHoursSpecification", "dayOfWeek": days, "opens": h[0], "closes": h[1]}] : [])),
 		 "sameAs": ["https://vk.ru/portaldd"]
 		}
-	)}</`+`script>`;
+	)}</`+`script>`);
 </script>
 
 <Head title="Салон «Портал» в Димитровграде: двери, плитка, полы, обои, сантехника" og="Салон «Портал» в Димитровграде"
@@ -84,7 +108,7 @@
 						><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg
 					><span>Найти в каталоге: коллекция, фабрика, артикул</span><kbd>/</kbd></button
 				>
-				<p class="hero__note">Прототип главной. Число коллекций считается по каталогу, акции и работы демонстрационные.</p>
+				{#if live.ready && !live.orders}<p class="hero__note">Прототип главной. Число коллекций считается по каталогу, акции и работы демонстрационные.</p>{/if}
 			</div>
 		</div>
 	</section>
@@ -108,17 +132,19 @@
 		</div>
 	</section>
 
+	{#if promos.length}
 	<div class="band">
 		<section class="container sec" id="akcii" aria-labelledby="h-akcii">
 			<div class="head">
 				<h2 id="h-akcii">Что сейчас по акции</h2>
-				<p class="caption">Каждая строка ведёт в каталог, уже отфильтрованный по фабрике. Строки ниже демонстрационные.</p>
+				<p class="caption">Каждая строка ведёт в каталог, уже открытый на нужном разделе.{#if !live.site} Строки ниже демонстрационные.{/if}</p>
 			</div>
 			<div class="promos">
-				{#each promos as p (p.title)}
+				{#each promos as p (p.id)}
 					<article class="promo">
 						<h3>{p.title}</h3>
 						<p class="promo__till">{p.till}</p>
+						{#if p.terms}<p class="promo__terms">{p.terms}</p>{/if}
 						<a class="promo__go" href={p.to}>{p.label}</a>
 					</article>
 				{/each}
@@ -126,19 +152,20 @@
 			<p class="promos__terms">
 				Организатор акций: <Fill legal={data.legal} k="name" hint="полное наименование ИП или ООО" />, Димитровград, ул. Гончарова, 11. Сроки
 				указаны у каждой акции. Подробные условия, количество товара по акции, порядок и место получения скидки или подарка можно узнать у
-				менеджера по телефону {SALON.phone} и в салоне.
+				менеджера по телефону {live.phone} и в салоне.
 			</p>
 		</section>
 	</div>
+	{/if}
 
 	<section class="container sec" id="raboty" aria-labelledby="h-raboty">
 		<div class="head">
 			<h2 id="h-raboty">Фотоотчёты</h2>
 			<p class="caption">
-				{data.foto.length ? 'Готовые объекты с нашими материалами: у каждого объекта свои фото. Нажмите на фото, чтобы посмотреть крупно.' : 'Скоро здесь появятся фотографии наших работ.'}
+				{foto.length ? 'Готовые объекты с нашими материалами: у каждого объекта свои фото. Нажмите на фото, чтобы посмотреть крупно.' : 'Скоро здесь появятся фотографии наших работ.'}
 			</p>
 		</div>
-		{#if data.foto.length}<PhotoReports list={data.foto} />{/if}
+		{#if foto.length}<PhotoReports list={foto} />{/if}
 	</section>
 
 	<section class="container sec" id="brendy" aria-labelledby="h-brendy">
@@ -189,24 +216,24 @@
 							<dt>Адрес</dt>
 							<dd><a href={SALON.map} target="_blank" rel="noopener">{SALON.address}</a><br />{SALON.near}</dd>
 						</div>
-						<div><dt>Телефон</dt><dd><a href={SALON.tel}>{SALON.phone}</a></dd></div>
+						<div><dt>Телефон</dt><dd><a href={live.tel}>{live.phone}</a></dd></div>
 						<div>
 							<dt>График работы</dt>
-							<dd>Без выходных<br />Будни <span>с 10:00 до 18:00</span><br />Суббота и воскресенье <span>с 10:00 до 16:00</span></dd>
+							<dd>{#if live.everyDay}Без выходных<br />{/if}{#each hourRows(live.contacts) as [d, h], i (d)}{#if i}<br />{/if}{d} <span>{h}</span>{/each}{#if live.contacts.note}<br /><b>{live.contacts.note}</b>{/if}</dd>
 						</div>
 						<div>
 							<dt>Пишите нам</dt>
 							<dd>
 								<a href={SALON.vk} target="_blank" rel="noopener">Группа ВКонтакте</a><br />
-								{#if data.max}<a href={data.max} target="_blank" rel="noopener">Макс</a>{:else}<mark class="legal-fill">ссылка на Макс</mark>{/if}
+								{#if max}<a href={max} target="_blank" rel="noopener">Макс</a>{:else if !live.orders}<mark class="legal-fill">ссылка на Макс</mark>{/if}
 							</dd>
 						</div>
 					</dl>
 					<div class="hero__act">
-						<a class="btn" href={SALON.tel}>Позвонить в салон</a>
+						<a class="btn" href={live.tel}>Позвонить в салон</a>
 						<a class="btn btn--outline" href={SALON.map} target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
 						<a class="btn btn--outline" href={SALON.vk} target="_blank" rel="noopener">Написать во ВКонтакте</a>
-						{#if data.max}<a class="btn btn--outline" href={data.max} target="_blank" rel="noopener">Написать в Макс</a>{/if}
+						{#if max}<a class="btn btn--outline" href={max} target="_blank" rel="noopener">Написать в Макс</a>{/if}
 					</div>
 				</div>
 			</div>

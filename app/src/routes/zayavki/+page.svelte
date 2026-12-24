@@ -1,9 +1,10 @@
 <script lang="ts">
 	// Экран менеджера: все заявки и их статус. Перенесено из r31/cat.js (renderInbox).
-	// В демо заявки лежат в браузере посетителя (src/lib/orders.ts); на рабочем сайте здесь будет вход для менеджера.
+	// Это экран демо: заявки лежат в браузере посетителя (src/lib/orders.ts). На рабочем сайте заявки в админке, /admin/.
 	import { onMount } from 'svelte';
 	import { href } from '#lib';
 	import { STATUS, listOrders, marks, setMark, watchOrders, freshCount } from '#lib/orders.ts';
+	import { live } from '#lib/live.svelte.ts';
 	import { lineText, phoneDigits, plural, viaText } from '#lib/text.ts';
 	import Crumbs from '#lib/components/Crumbs.svelte';
 	import type { Order } from '#lib/types.ts';
@@ -37,8 +38,8 @@
 	<div class="pagehead">
 		<h1>Заявки менеджеру</h1>
 		<p>
-			Сюда приходят заявки с карточек и из корзины, оплаты на сайте нет. На рабочем сайте каждая заявка сразу придёт на почту салона и в чат
-			менеджеров в MAX.
+			{#if live.orders}Сайт уже принимает заявки, они приходят <a href={href.admin()} data-sveltekit-reload>в админку</a>. Ниже только то, что осталось от демо в этом браузере.
+			{:else}Сюда приходят заявки с карточек и из корзины, оплаты на сайте нет. На рабочем сайте каждая заявка сразу придёт в админку и на почту салона.{/if}
 		</p>
 	</div>
 	<div class="inbox">
