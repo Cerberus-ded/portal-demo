@@ -282,6 +282,8 @@ if '--lb' in ARGS:
 ITACA_TONE = set('Aqua Beige Bianco Black Blue Brown Crema Dark Dove Gold Green Grey Gris Ivory Light Natural Nero Pearl Pista Pure Silver Sky Snow Steel White'.split())
 ITACA_WHOLE = {'Brazilian Blue', 'Ethipian White', 'Royal White', 'Super White'}  # the colour is part of the stone's name
 ITACA_FINISH = OrderedDict([('GLOSSY', 'Glossy'), ('CRAFT', 'Craft'), ('FLEX', 'Flex Lappato'), ('SUGAR', 'Sugar'), ('PUNCH', 'Punch')])
+# the site does not say what surface Craft, Punch and the 60×60 have: they stay out of the surface filter
+ITACA_SURF = {'Glossy': 'Глянцевая', 'Flex Lappato': 'Лаппатированная', 'Sugar': 'Сахарный эффект'}
 
 
 def itaca_design(n):
@@ -308,7 +310,7 @@ if '--itaca' in ARGS:
                                                                     kind='Керамогранит', size=size, art='')))
     cols = []
     for name, xs in groups.items():
-        surf = surfaces(['Глянцевая' if f == 'Glossy' else 'Лаппатированная' if f == 'Flex Lappato' else '' for _, f, _ in xs])
+        surf = surfaces(ITACA_SURF.get(f, '') for _, f, _ in xs)
         # one tile: its own page; several: the brand's page, the site has none for a design
         url = xs[0][0]['url'] if len(xs) == 1 else 'https://azzoceramics.com/katalog/itaca/'
         cols.append(collection([m for _, _, m in xs], name=name, url=url, surf=surf, specs=[]))
