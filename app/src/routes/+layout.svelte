@@ -13,7 +13,7 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { href, file } from '#lib';
-	import { INDEXING, SALON } from '#lib/site.ts';
+	import { INDEXING, PRIVATE, SALON } from '#lib/site.ts';
 	import { cookies } from '#lib/cookies.svelte.ts';
 	import { createSeek } from '#lib/seek/seek.js';
 	import Topbar from '#lib/components/Topbar.svelte';
@@ -25,6 +25,7 @@
 
 	// правила главной и каталога из демо действуют каждое под своим классом (scripts/styles.mjs)
 	const pg = $derived(page.route.id === '/' ? 'pg-home' : 'pg-cat');
+	const hidden = $derived(!INDEXING || !!page.error || PRIVATE.includes(page.route.id || ''));
 
 	type SeekItem = { s: string; slug: string; dir: string; cover?: number; c?: string; vars: { code: string; t?: string }[] };
 	// фото строки поиска: найденная модель, а у коллекции её картинка (интерьер, обложка каталога) или модель с обложки
@@ -54,7 +55,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	{#if !INDEXING}<meta name="robots" content="noindex, nofollow" />{/if}
+	{#if hidden}<meta name="robots" content="noindex, nofollow" />{/if}
 </svelte:head>
 
 <div class={pg}>
