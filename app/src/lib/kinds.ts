@@ -45,6 +45,10 @@ export const nameOf = (i: Kind, x: Pick<Variant, 'name' | 'a'>) => (isTile(i) &&
 export const picClass = (i: Kind, other = 'pic') => (i.ci === 2 ? 'pic pic--book' : i.ci ? 'pic pic--int' : other);
 
 type Side = { t: string; n: number };
+/** общий масштаб плитки, см: столько помещается во всю сцену */
+export const TILE_REF = 120;
+/** в коллекциях с крупными плитами (Ennface, до 300 см) масштаб свой, по самой длинной: иначе вся остальная плитка была бы мелкой */
+export const tileMax = (item: Item) => Math.max(TILE_REF, ...item.vars.map((x) => sidesOf(x)?.long.n || 0));
 /** размер «20×80» в см: длинная и короткая сторона */
 export function sidesOf(x: Pick<Variant, 'z'>): { long: Side; short: Side } | null {
 	const p = String(x.z || '').split('×').map((t) => ({ t: t.trim(), n: parseFloat(t.replace(',', '.')) }));

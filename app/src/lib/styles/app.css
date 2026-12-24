@@ -37,6 +37,8 @@ a.protolink { text-decoration: none; }
 	.losthead a { display: inline-flex; min-height: 40px; align-items: center; gap: var(--space-xs); }
 	.foot li a, .foot__docs a { min-width: 40px; padding-block: 11px; }
 }
+/* на телефоне окно cookie встаёт над закреплённой кнопкой заявки: иначе «Отказаться» под ней не нажать */
+body[data-askbar] .cookies { bottom: calc(72px + var(--space-md) + env(safe-area-inset-bottom, 0px)); }
 /* коллекция, которую салон скрыл в админке: по старой ссылке видно, что её не заказать */
 .detail__off { display: grid; gap: var(--space-md); padding: var(--space-lg); background: var(--color-paper-2); border-left: 3px solid var(--color-accent); border-radius: var(--radius-ctl); }
 
