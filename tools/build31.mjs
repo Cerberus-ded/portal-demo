@@ -285,6 +285,9 @@ const FACTORIES = [
   { dir: "lcm", brand: "LCM", tag: "LCM", s: "plitka", flat: true, skip: true, load: loadTile("lcm"), opt: true },
   { dir: "almaceramica", brand: "ALMA ceramica", tag: "ALMACERAMICA", s: "plitka", flat: true, skip: true, load: loadTile("almaceramica"), opt: true },
   { dir: "itaca", brand: "ITACA", tag: "ITACA", s: "plitka", flat: true, skip: true, load: loadTile("itaca"), opt: true },
+  // Ennface и Eternal с сайтов ennface.ru и eternaltiles.ru (tools/tiles_winer.py)
+  { dir: "ennface", brand: "Ennface", tag: "ENNFACE", s: "plitka", flat: true, skip: true, load: loadTile("ennface"), opt: true },
+  { dir: "eternal", brand: "Eternal", tag: "ETERNAL", s: "plitka", flat: true, skip: true, load: loadTile("eternal"), opt: true },
   // обои поставщика «Студия 106» (tools/oboi_data.py): как плитка, f.size — размер рулона («1,06 × 10,05 м») для калькулятора рулонов
   { dir: "andrearossi", brand: "Andrea Rossi", tag: "ANDREAROSSI", s: "oboi", flat: true, skip: true, load: loadTile("andrearossi"), opt: true, at: WALLS, lf: true },
   { dir: "allori", brand: "Alessandro Allori", tag: "ALLORI", s: "oboi", flat: true, skip: true, load: loadTile("allori"), opt: true, at: WALLS, lf: true },
