@@ -14,10 +14,10 @@ export const SALON = {
 	vk: 'https://vk.ru/portaldd'
 };
 
-// Сайт открыт для поисковиков: фото для него дали сами фабрики (владелец, 23.12.2026).
-// Поставить false — каждая страница снова с noindex, nofollow, а robots.txt запрещает обход.
+// Пока false, все страницы закрыты от поисковиков (noindex, nofollow) и robots.txt запрещает обход.
+// Откроем (true) уже на хостинге, по слову владельца (24.12.2026). Фото для сайта дали сами фабрики.
 // robots.txt и sitemap.xml пишет scripts/import.mjs, он читает этот переключатель отсюда.
-export const INDEXING = true;
+export const INDEXING = false;
 // Корзина и экран менеджера в поиске не нужны никогда.
 export const PRIVATE = ['/korzina', '/zayavki'];
 
