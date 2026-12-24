@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-# python -I tiles_data.py <project dir> [--gt <xlsx>] [--artkera <dir with the two xlsx>] [--pages <interiors report.json>] [--lb <zone1 csv>] [--itaca <itaca.json>] [--map <out json>]
+# python -I tiles_data.py <project dir> [--gt <xlsx>] [--artkera <dir with the two xlsx>] [--pages <interiors report.json>] [--lb <zone1 csv>] [--itaca <itaca.json>] [--winer <winer.json>] [--map <out json>]
 # Tile collections for the catalogue's «Плитка» section from what the factories give their dealers (07.12.2026, via the salon):
 #   Global Tile: the dealer's xlsx (status Out = no longer made: left out); Artkera Group's six brands: the two xlsx of
 #   artkera.ru → Партнерам → Контент для загрузки; LB Ceramics: lb-ceramics.ru/bitrix/catalog_export/zone1_d4j.csv;
-#   ITACA: azzoceramics.com, gathered into itaca.json. The price columns are never read: the site shows no prices.
+#   ITACA: azzoceramics.com, gathered into itaca.json. Ennface, Eternal: ennface.ru, eternaltiles.ru, gathered into winer.json. The price columns are never read: the site shows no prices.
 # Writes web/<dir>/<dir>.json the way the floors are: [{slug, name, url, kind [], surf [], about, specs [[k, v]], size?, models [{code, title, kind, size, art?}]}].
 # --map: code → the name of the photo file the downloads saved (src/<dir>/<file>.jpg), for tiles_photos.py.
 import csv, glob, json, os, re, sys
@@ -315,6 +315,41 @@ if '--itaca' in ARGS:
         url = xs[0][0]['url'] if len(xs) == 1 else 'https://azzoceramics.com/katalog/itaca/'
         cols.append(collection([m for _, _, m in xs], name=name, url=url, surf=surf, specs=[]))
     finish('itaca', cols)
+
+# ---- Ennface, Eternal (ennface.ru, eternaltiles.ru: the brands' own sites, Winer Group) ----
+if '--winer' in ARGS:
+    # winer.json: [{brand, coll, name, art, size «600x1200», mm (thickness), surf, tex, faces}], one row a position with a photo;
+    # coll is the family of designs (Camelot Olive, Camelot Sand → Camelot): the sites list positions only
+    WS = {'MATT+RELIEF': ('матовая с рельефом', 'матовая/рельефная'), 'STRUCTURED': ('структурированная', 'структурированная'),
+          'CARVING': ('карвинг', 'карвинг'), 'FULL LAPPATO': ('лаппатированная', 'лаппатированная'), 'LAPPATO MATT': ('лаппатированная', 'лаппатированная'),
+          'GLOSSY': ('глянцевая', 'глянцевая'), 'HIGH GLOSSY': ('глянцевая', 'глянцевая'), 'METALLIC': ('металлик', ''), 'BRUSHED': ('брашированная', ''),
+          'GLU': ('', '')}  # the rest are kinds of matt: SP, SCS, DG, Digi, Flex
+    WT = {'STONE': 'Камень', 'MONOCOLOR': 'Однотонный', 'WOOD': 'Дерево', 'MARBLE': 'Мрамор', 'LOFT': 'Лофт', 'PATTERN': 'Узор', 'ONIX': 'Оникс',
+          'INDUSTRIAL': 'Индустриальный', 'FLORISTRY': 'Растения'}
+    groups = OrderedDict()
+    for x in json.load(open(ARGS['--winer'], encoding='utf-8')):
+        groups.setdefault((x['brand'].lower(), x['coll']), []).append(x)
+    out = {}
+    for (d, coll), xs in groups.items():
+        models, surf, words, slip = [], [], [], []
+        for x in xs:
+            r = re.search(r'R1?\d$', x['surf'].strip())
+            word, facet = WS.get(re.sub(r'\s*R1?\d$', '', x['surf'].strip().upper()), ('матовая', 'матовая'))
+            size = cm(x['size'])
+            PHOTO.setdefault(d, {})[x['art']] = [d, x['art']]
+            title = ', '.join(v for v in [x['name'] + ' ' + size, word, x['mm'] + ' мм' if float(x['mm']) >= 15 else ''] if v)
+            models.append(dict(code=x['art'], title=title, kind='Керамогранит', size=size))
+            surf.append(facet)
+            words.append(word.capitalize())
+            slip.append(r.group(0) if r else '')
+        faces = sorted({int(x['faces']) for x in xs if x.get('faces')})
+        specs = [['Поверхность', ', '.join(uniq(words))], ['Рисунок', ', '.join(uniq(WT.get(x['tex']) for x in xs))],
+                 ['Толщина, мм', ', '.join(sorted(uniq(x['mm'] for x in xs), key=float))],
+                 ['Разных рисунков плитки', '–'.join(map(str, uniq([faces[0], faces[-1]]))) if faces and faces[-1] > 1 else ''],
+                 ['Противоскольжение', ', '.join(uniq(slip))]]
+        out.setdefault(d, []).append(collection(models, name=coll, surf=surfaces(surf), specs=specs))
+    for d, cols in out.items():
+        finish(d, cols)
 
 if '--map' in ARGS:
     json.dump(PHOTO, open(ARGS['--map'], 'w', encoding='utf-8'), ensure_ascii=False)

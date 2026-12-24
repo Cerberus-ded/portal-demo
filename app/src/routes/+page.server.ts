@@ -4,7 +4,7 @@ import { brandCount, collections } from '#lib/text.ts';
 // список из ТЗ и присланных каталогов: фабрика с коллекциями в каталоге ведёт в свой раздел с фильтром
 const FACTS: [string, string[]][] = [
 	['Двери', ['Лорд', 'Зодчий', 'Аэлита', 'Андора', 'Лист', 'Адема', 'Энтро', 'Хорошие двери', 'Хамелеон', 'Торекс', 'Кова и TRX', 'Дорстон и Тайгер', 'Берсеркер', 'Мастино', 'Макрус']],
-	['Плитка', ['Global Tile', 'Artkera', 'Дако', 'Enface', 'Eternal', 'ITACA', 'LB Ceramics']],
+	['Плитка', ['Global Tile', 'Artkera', 'Дако', 'Ennface', 'Eternal', 'ITACA', 'LB Ceramics']],
 	['Напольные покрытия', ['Таркетт', 'Laminext', 'Кастамону', 'Арома', 'Royal Floor']],
 	['Обои', ['Marburg', 'Grandeco', 'Rasch', 'Artsimple', 'Hygge', 'Andrea Rossi', 'Alessandro Allori', 'Bernardo Bartalucci', 'Roberto Borzagi', 'Ортограф']]
 ];
