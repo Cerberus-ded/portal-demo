@@ -1,8 +1,654 @@
 [
  {
-  "slug": "porcelain-60-60",
-  "name": "Porcelain 60×60",
-  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x60/",
+  "slug": "adison",
+  "name": "Adison",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "craft-adison-dark",
+    "title": "Adison Dark Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "adison-dark",
+    "title": "Adison Dark Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-adison-grey",
+    "title": "Adison Grey Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "adison-grey",
+    "title": "Adison Grey Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-adison-gris",
+    "title": "Adison Gris Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "adison-gris",
+    "title": "Adison Gris Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-adison-pista",
+    "title": "Adison Pista Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "adison-pista__porcelain-60x120",
+    "title": "Adison Pista Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "adison-pista__porcelain-60x60",
+    "title": "Adison Pista 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "admira",
+  "name": "Admira",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/admira-blue/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "admira-blue",
+    "title": "Admira Blue Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "alabaster",
+  "name": "Alabaster",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "alabaster-sky",
+    "title": "Alabaster Sky Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "alabaster",
+    "title": "Alabaster 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "amazonit",
+  "name": "Amazonit",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/amazonit-aqua/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "amazonit-aqua",
+    "title": "Amazonit Aqua Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "amber",
+  "name": "Amber",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/amber-white/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "amber-white",
+    "title": "Amber White Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "arabescato",
+  "name": "Arabescato",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-arabescato",
+    "title": "Arabescato Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "arabescato",
+    "title": "Arabescato Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "ariston-onyx",
+  "name": "Ariston Onyx",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/ariston-onyx-white/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "ariston-onyx-white",
+    "title": "Ariston Onyx White Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "arizona",
+  "name": "Arizona",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/arizona-green/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "arizona-green",
+    "title": "Arizona Green Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "armani",
+  "name": "Armani",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/armani-dark/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "armani-dark",
+    "title": "Armani Dark Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "art",
+  "name": "Art",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "art-blue",
+    "title": "Art Blue Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "new-craft-art-silver",
+    "title": "Art Silver Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "art-silver",
+    "title": "Art Silver Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "art",
+    "title": "Art 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "astonia",
+  "name": "Astonia",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/astonia-blue/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "astonia-blue",
+    "title": "Astonia Blue Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "bianco-lasa",
+  "name": "Bianco Lasa",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "new-craft-bianco-lasa",
+    "title": "Bianco Lasa Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "new-bianco-lasa",
+    "title": "Bianco Lasa Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "biardo",
+  "name": "Biardo",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "biardo-blue",
+    "title": "Biardo Blue Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "biardo-gold",
+    "title": "Biardo Gold Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "brazilian-blue",
+  "name": "Brazilian Blue",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/brazilian-blue/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "brazilian-blue",
+    "title": "Brazilian Blue Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "calacatta-roma",
+  "name": "Calacatta Roma",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/calacatta-roma/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "calacatta-roma",
+    "title": "Calacatta Roma Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "canvas",
+  "name": "Canvas",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/canvas-white/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "canvas-white",
+    "title": "Canvas White Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "carrara-statuario",
+  "name": "Carrara Statuario",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/carrara-statuario/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "carrara-statuario",
+    "title": "Carrara Statuario Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "cloud-onyx",
+  "name": "Cloud Onyx",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x60/cloud-onyx/",
   "kind": [
    "Керамогранит"
   ],
@@ -21,31 +667,55 @@
   "size": "600×600",
   "models": [
    {
-    "code": "adison-pista__porcelain-60x60",
-    "title": "Adison Pista 60×60",
-    "kind": "Керамогранит",
-    "size": "60×60",
-    "art": ""
-   },
-   {
-    "code": "alabaster",
-    "title": "Alabaster 60×60",
-    "kind": "Керамогранит",
-    "size": "60×60",
-    "art": ""
-   },
-   {
-    "code": "art",
-    "title": "Art 60×60",
-    "kind": "Керамогранит",
-    "size": "60×60",
-    "art": ""
-   },
-   {
     "code": "cloud-onyx",
     "title": "Cloud Onyx 60×60",
     "kind": "Керамогранит",
     "size": "60×60",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "cloudy-onyx",
+  "name": "Cloudy Onyx",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "craft-cloudy-onyx-sky",
+    "title": "Cloudy Onyx Sky Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "cloudy-onyx-sky__porcelain-60x120",
+    "title": "Cloudy Onyx Sky Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "sugar-cloudy-onyx-sky",
+    "title": "Cloudy Onyx Sky Sugar 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
     "art": ""
    },
    {
@@ -54,12 +724,286 @@
     "kind": "Керамогранит",
     "size": "60×60",
     "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "columbia",
+  "name": "Columbia",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/columbia-light/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "columbia-light",
+    "title": "Columbia Light Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "cosmic",
+  "name": "Cosmic",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "new-craft-cosmic-grey",
+    "title": "Cosmic Grey Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
+   {
+    "code": "cosmic-grey",
+    "title": "Cosmic Grey Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "crema-marfil",
+  "name": "Crema Marfil",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x60/crema-marfil/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60"
+   ]
+  ],
+  "size": "600×600",
+  "models": [
    {
     "code": "crema-marfil",
     "title": "Crema Marfil 60×60",
     "kind": "Керамогранит",
     "size": "60×60",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "crolla",
+  "name": "Crolla",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/crolla-blue/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "crolla-blue",
+    "title": "Crolla Blue Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "ethipian-white",
+  "name": "Ethipian White",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/new-ethipian-white/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "new-ethipian-white",
+    "title": "Ethipian White Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "filito-rosso",
+  "name": "Filito Rosso",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Лаппатированная"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-filito-rosso-dove",
+    "title": "Filito Rosso Dove Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-filito-rosso-snow",
+    "title": "Filito Rosso Snow Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "flex-filito-rosso-snow",
+    "title": "Filito Rosso Snow Flex Lappato 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "florentine",
+  "name": "Florentine",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/florentine-brown/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "florentine-brown",
+    "title": "Florentine Brown Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "florian",
+  "name": "Florian",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "florian-blue__porcelain-60x120",
+    "title": "Florian Blue Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "florian-nero__porcelain-60x120",
+    "title": "Florian Nero Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
     "art": ""
    },
    {
@@ -82,6 +1026,44 @@
     "kind": "Керамогранит",
     "size": "60×60",
     "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "golden",
+  "name": "Golden",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "golden-black__porcelain-60x120",
+    "title": "Golden Black Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "golden-white__porcelain-60x120",
+    "title": "Golden White Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "golden-black__porcelain-60x60",
@@ -95,6 +1077,184 @@
     "title": "Golden White 60×60",
     "kind": "Керамогранит",
     "size": "60×60",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "honey",
+  "name": "Honey",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/honey-black/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "honey-black",
+    "title": "Honey Black Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "hordix",
+  "name": "Hordix",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/hordix-pearl/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "hordix-pearl",
+    "title": "Hordix Pearl Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "jordan",
+  "name": "Jordan",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/jordan-natural/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "jordan-natural",
+    "title": "Jordan Natural Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "kaeba",
+  "name": "Kaeba",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-kaeba-bianco",
+    "title": "Kaeba Bianco Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-kaeba-steel",
+    "title": "Kaeba Steel Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "kendo",
+  "name": "Kendo",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "craft-kendo",
+    "title": "Kendo Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "kendo__porcelain-60x120",
+    "title": "Kendo Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "new-kendo-gold__porcelain-60x120",
+    "title": "Kendo Gold Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
     "art": ""
    },
    {
@@ -117,12 +1277,325 @@
     "kind": "Керамогранит",
     "size": "60×60",
     "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "ligni-cloud",
+  "name": "Ligni Cloud",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/ligni-cloud-white/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "ligni-cloud-white",
+    "title": "Ligni Cloud White Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "loft",
+  "name": "Loft",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-loft-dark",
+    "title": "Loft Dark Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-loft-pure",
+    "title": "Loft Pure Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-loft-silver",
+    "title": "Loft Silver Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "lozano",
+  "name": "Lozano",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-lozano-bianco",
+    "title": "Lozano Bianco Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-lozano-ivory",
+    "title": "Lozano Ivory Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "lucido",
+  "name": "Lucido",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "lucido-grey",
+    "title": "Lucido Grey Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "lucido-gris",
+    "title": "Lucido Gris Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "melrose",
+  "name": "Melrose",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "melrose",
+    "title": "Melrose Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "melrose-2",
     "title": "Melrose 60×60",
     "kind": "Керамогранит",
     "size": "60×60",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "misty",
+  "name": "Misty",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-misty-grey",
+    "title": "Misty Grey Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "misty-grey",
+    "title": "Misty Grey Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-misty-silver",
+    "title": "Misty Silver Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "misty-silver",
+    "title": "Misty Silver Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "monolith",
+  "name": "Monolith",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/monolith/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "monolith",
+    "title": "Monolith Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "moon-onyx",
+  "name": "Moon Onyx",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "moon-onyx-grey-2",
+    "title": "Moon Onyx Grey Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-moon-onyx-natural",
+    "title": "Moon Onyx Natural Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "moon-onyx-natural-2",
+    "title": "Moon Onyx Natural Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
     "art": ""
    },
    {
@@ -138,6 +1611,224 @@
     "kind": "Керамогранит",
     "size": "60×60",
     "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "natrolite",
+  "name": "Natrolite",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "natrolite-2",
+    "title": "Natrolite Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "natrolite-grey",
+    "title": "Natrolite Grey Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "nester",
+  "name": "Nester",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "nester-black",
+    "title": "Nester Black Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "nester-white",
+    "title": "Nester White Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "ocean",
+  "name": "Ocean",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-ocean-bianco",
+    "title": "Ocean Bianco Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-ocean-grey",
+    "title": "Ocean Grey Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "olga",
+  "name": "Olga",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-olga-grey",
+    "title": "Olga Grey Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-olga-silver",
+    "title": "Olga Silver Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "onyx",
+  "name": "Onyx",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "onyx-crema__porcelain-60x120",
+    "title": "Onyx Crema Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-onyx-grey",
+    "title": "Onyx Grey Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "onyx-grey",
+    "title": "Onyx Grey Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-onyx-sky",
+    "title": "Onyx Sky Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "onyx-sky__porcelain-60x120",
+    "title": "Onyx Sky Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "sugar-onyx-sky",
+    "title": "Onyx Sky Sugar 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "onyx-crema__porcelain-60x60",
@@ -152,6 +1843,315 @@
     "kind": "Керамогранит",
     "size": "60×60",
     "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "paramas",
+  "name": "Paramas",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/paramas-grey/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "paramas-grey",
+    "title": "Paramas Grey Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "rainbow",
+  "name": "Rainbow",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/rainbow-black/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "rainbow-black",
+    "title": "Rainbow Black Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "real-armani",
+  "name": "Real Armani",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Лаппатированная"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-real-armani-crema",
+    "title": "Real Armani Crema Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-real-armani-grey",
+    "title": "Real Armani Grey Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-real-armani-light",
+    "title": "Real Armani Light Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "flex-real-armani-light",
+    "title": "Real Armani Light Flex Lappato 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "riyadh-onyx",
+  "name": "Riyadh Onyx",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/riyadh-onyx/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "riyadh-onyx",
+    "title": "Riyadh Onyx Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "roman-versalles",
+  "name": "Roman Versalles",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/roman-versalles-natural/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "roman-versalles-natural",
+    "title": "Roman Versalles Natural Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "royal-granito",
+  "name": "Royal Granito",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-punch/punch-royal-granito/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "punch-royal-granito",
+    "title": "Royal Granito Punch 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "royal-travertino",
+  "name": "Royal Travertino",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-craft-60x120/craft-royal-travertino/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-royal-travertino",
+    "title": "Royal Travertino Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "royal-ultra-onyx",
+  "name": "Royal Ultra Onyx",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "royal-ultra-onyx-blue",
+    "title": "Royal Ultra Onyx Blue Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "royal-ultra-onyx-grey",
+    "title": "Royal Ultra Onyx Grey Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "royal-white",
+  "name": "Royal White",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "punch-royal-white",
+    "title": "Royal White Punch 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
    {
     "code": "royal-white",
@@ -159,12 +2159,241 @@
     "kind": "Керамогранит",
     "size": "60×60",
     "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "scion",
+  "name": "Scion",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "punch-scion-grey",
+    "title": "Scion Grey Punch 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
    },
+   {
+    "code": "punch-scion-nero",
+    "title": "Scion Nero Punch 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "serena",
+  "name": "Serena",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-craft-60x120/craft-serena-grey/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-serena-grey",
+    "title": "Serena Grey Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "statuario",
+  "name": "Statuario",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x60/statuario/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60"
+   ]
+  ],
+  "size": "600×600",
+  "models": [
    {
     "code": "statuario",
     "title": "Statuario 60×60",
     "kind": "Керамогранит",
     "size": "60×60",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "super-white",
+  "name": "Super White",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "super-white",
+    "title": "Super White Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "sugar-super-white",
+    "title": "Super White Sugar 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "tenax",
+  "name": "Tenax",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/tenax-blue/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "tenax-blue",
+    "title": "Tenax Blue Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "tricon",
+  "name": "Tricon",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-craft-60x120/craft-tricon-dark/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
+   {
+    "code": "craft-tricon-dark",
+    "title": "Tricon Dark Craft 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "ultra-onyx",
+  "name": "Ultra Onyx",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "ultra-onyx-crema__porcelain-60x120",
+    "title": "Ultra Onyx Crema Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "ultra-onyx-grey__porcelain-60x120",
+    "title": "Ultra Onyx Grey Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
     "art": ""
    },
    {
@@ -194,341 +2423,13 @@
     "kind": "Керамогранит",
     "size": "60×60",
     "art": ""
-   },
-   {
-    "code": "volar-satvario__porcelain-60x60",
-    "title": "Volar Satvario 60×60",
-    "kind": "Керамогранит",
-    "size": "60×60",
-    "art": ""
    }
   ]
  },
  {
-  "slug": "porcelain-craft-60-120",
-  "name": "Porcelain Craft 60×120",
-  "url": "https://azzoceramics.com/katalog/itaca/porcelain-craft-60x120/",
-  "kind": [
-   "Керамогранит"
-  ],
-  "surf": [],
-  "about": "",
-  "specs": [
-   [
-    "Тип",
-    "Керамогранит"
-   ],
-   [
-    "Формат, см",
-    "60×120"
-   ]
-  ],
-  "size": "600×1200",
-  "models": [
-   {
-    "code": "craft-adison-dark",
-    "title": "Adison Dark 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-adison-grey",
-    "title": "Adison Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-adison-gris",
-    "title": "Adison Gris 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-adison-pista",
-    "title": "Adison Pista 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-arabescato",
-    "title": "Arabescato 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "new-craft-art-silver",
-    "title": "Art Silver 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "new-craft-bianco-lasa",
-    "title": "Bianco Lasa 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-cloudy-onyx-sky",
-    "title": "Cloudy Onyx Sky 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "new-craft-cosmic-grey",
-    "title": "Cosmic Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-filito-rosso-dove",
-    "title": "Filito Rosso Dove 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-filito-rosso-snow",
-    "title": "Filito Rosso Snow 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-kaeba-bianco",
-    "title": "Kaeba Bianco 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-kaeba-steel",
-    "title": "Kaeba Steel 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-kendo",
-    "title": "Kendo 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-loft-dark",
-    "title": "Loft Dark 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-loft-pure",
-    "title": "Loft Pure 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-loft-silver",
-    "title": "Loft Silver 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-lozano-bianco",
-    "title": "Lozano Bianco 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-lozano-ivory",
-    "title": "Lozano Ivory 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-misty-grey",
-    "title": "Misty Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-misty-silver",
-    "title": "Misty Silver 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-moon-onyx-natural",
-    "title": "Moon Onyx Natural 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-ocean-bianco",
-    "title": "Ocean Bianco 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-ocean-grey",
-    "title": "Ocean Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-olga-grey",
-    "title": "Olga Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-olga-silver",
-    "title": "Olga Silver 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-onyx-grey",
-    "title": "Onyx Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-onyx-sky",
-    "title": "Onyx Sky 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-real-armani-crema",
-    "title": "Real Armani Crema 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-real-armani-grey",
-    "title": "Real Armani Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-real-armani-light",
-    "title": "Real Armani Light 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-royal-travertino",
-    "title": "Royal Travertino 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-serena-grey",
-    "title": "Serena Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-tricon-dark",
-    "title": "Tricon Dark 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-volar-satvario",
-    "title": "Volar Satvario 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-zefiro-crema",
-    "title": "Zefiro Crema 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "craft-zefiro-grey",
-    "title": "Zefiro Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   }
-  ]
- },
- {
-  "slug": "porcelain-flex-lappato",
-  "name": "Porcelain Flex Lappato",
-  "url": "https://azzoceramics.com/katalog/itaca/porcelain-flex-lappato/",
-  "kind": [
-   "Керамогранит"
-  ],
-  "surf": [
-   "Лаппатированная"
-  ],
-  "about": "",
-  "specs": [
-   [
-    "Тип",
-    "Керамогранит"
-   ],
-   [
-    "Формат, см",
-    "60×120"
-   ]
-  ],
-  "size": "600×1200",
-  "models": [
-   {
-    "code": "flex-filito-rosso-snow",
-    "title": "Filito Rosso Snow 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "flex-real-armani-light",
-    "title": "Real Armani Light 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   }
-  ]
- },
- {
-  "slug": "porcelain-glossy-60-120",
-  "name": "Porcelain Glossy 60×120",
-  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/",
+  "slug": "venetian",
+  "name": "Venetian",
+  "url": "https://azzoceramics.com/katalog/itaca/",
   "kind": [
    "Керамогранит"
   ],
@@ -549,477 +2450,92 @@
   "size": "600×1200",
   "models": [
    {
-    "code": "adison-dark",
-    "title": "Adison Dark 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "adison-grey",
-    "title": "Adison Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "adison-gris",
-    "title": "Adison Gris 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "adison-pista__porcelain-60x120",
-    "title": "Adison Pista 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "admira-blue",
-    "title": "Admira Blue 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "alabaster-sky",
-    "title": "Alabaster Sky 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "amazonit-aqua",
-    "title": "Amazonit Aqua 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "amber-white",
-    "title": "Amber White 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "arabescato",
-    "title": "Arabescato 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "ariston-onyx-white",
-    "title": "Ariston Onyx White 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "arizona-green",
-    "title": "Arizona Green 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "armani-dark",
-    "title": "Armani Dark 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "art-blue",
-    "title": "Art Blue 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "art-silver",
-    "title": "Art Silver 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "astonia-blue",
-    "title": "Astonia Blue 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "new-bianco-lasa",
-    "title": "Bianco Lasa 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "biardo-blue",
-    "title": "Biardo Blue 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "biardo-gold",
-    "title": "Biardo Gold 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "brazilian-blue",
-    "title": "Brazilian Blue 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "calacatta-roma",
-    "title": "Calacatta Roma 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "canvas-white",
-    "title": "Canvas White 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "carrara-statuario",
-    "title": "Carrara Statuario 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "cloudy-onyx-sky__porcelain-60x120",
-    "title": "Cloudy Onyx Sky 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "columbia-light",
-    "title": "Columbia Light 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "cosmic-grey",
-    "title": "Cosmic Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "crolla-blue",
-    "title": "Crolla Blue 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "new-ethipian-white",
-    "title": "Ethipian White 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "florentine-brown",
-    "title": "Florentine Brown 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "florian-blue__porcelain-60x120",
-    "title": "Florian Blue 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "florian-nero__porcelain-60x120",
-    "title": "Florian Nero 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "golden-black__porcelain-60x120",
-    "title": "Golden Black 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "golden-white__porcelain-60x120",
-    "title": "Golden White 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "honey-black",
-    "title": "Honey Black 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "hordix-pearl",
-    "title": "Hordix Pearl 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "jordan-natural",
-    "title": "Jordan Natural 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "kendo__porcelain-60x120",
-    "title": "Kendo 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "new-kendo-gold__porcelain-60x120",
-    "title": "Kendo Gold 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "ligni-cloud-white",
-    "title": "Ligni Cloud White 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "lucido-grey",
-    "title": "Lucido Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "lucido-gris",
-    "title": "Lucido Gris 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "melrose",
-    "title": "Melrose 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "misty-grey",
-    "title": "Misty Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "misty-silver",
-    "title": "Misty Silver 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "monolith",
-    "title": "Monolith 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "moon-onyx-grey-2",
-    "title": "Moon Onyx Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "moon-onyx-natural-2",
-    "title": "Moon Onyx Natural 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "natrolite-2",
-    "title": "Natrolite 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "natrolite-grey",
-    "title": "Natrolite Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "nester-black",
-    "title": "Nester Black 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "nester-white",
-    "title": "Nester White 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "onyx-crema__porcelain-60x120",
-    "title": "Onyx Crema 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "onyx-grey",
-    "title": "Onyx Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "onyx-sky__porcelain-60x120",
-    "title": "Onyx Sky 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "paramas-grey",
-    "title": "Paramas Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "rainbow-black",
-    "title": "Rainbow Black 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "riyadh-onyx",
-    "title": "Riyadh Onyx 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "roman-versalles-natural",
-    "title": "Roman Versalles Natural 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "royal-ultra-onyx-blue",
-    "title": "Royal Ultra Onyx Blue 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "royal-ultra-onyx-grey",
-    "title": "Royal Ultra Onyx Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "super-white",
-    "title": "Super White 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "tenax-blue",
-    "title": "Tenax Blue 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "ultra-onyx-crema__porcelain-60x120",
-    "title": "Ultra Onyx Crema 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "ultra-onyx-grey__porcelain-60x120",
-    "title": "Ultra Onyx Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
     "code": "venetian-blue",
-    "title": "Venetian Blue 60×120",
+    "title": "Venetian Blue Glossy 60×120",
     "kind": "Керамогранит",
     "size": "60×120",
     "art": ""
    },
    {
     "code": "venetian-grey",
-    "title": "Venetian Grey 60×120",
+    "title": "Venetian Grey Glossy 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "volar-satvario",
+  "name": "Volar Satvario",
+  "url": "https://azzoceramics.com/katalog/itaca/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×60, 60×120"
+   ]
+  ],
+  "models": [
+   {
+    "code": "craft-volar-satvario",
+    "title": "Volar Satvario Craft 60×120",
     "kind": "Керамогранит",
     "size": "60×120",
     "art": ""
    },
    {
     "code": "volar-satvario__porcelain-60x120",
-    "title": "Volar Satvario 60×120",
+    "title": "Volar Satvario Glossy 60×120",
     "kind": "Керамогранит",
     "size": "60×120",
     "art": ""
    },
+   {
+    "code": "volar-satvario__porcelain-60x60",
+    "title": "Volar Satvario 60×60",
+    "kind": "Керамогранит",
+    "size": "60×60",
+    "art": ""
+   }
+  ]
+ },
+ {
+  "slug": "volcano",
+  "name": "Volcano",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/volcano/",
+  "kind": [
+   "Керамогранит"
+  ],
+  "surf": [
+   "Глянцевая"
+  ],
+  "about": "",
+  "specs": [
+   [
+    "Тип",
+    "Керамогранит"
+   ],
+   [
+    "Формат, см",
+    "60×120"
+   ]
+  ],
+  "size": "600×1200",
+  "models": [
    {
     "code": "volcano",
-    "title": "Volcano 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "zendros",
-    "title": "Zendros 60×120",
+    "title": "Volcano Glossy 60×120",
     "kind": "Керамогранит",
     "size": "60×120",
     "art": ""
@@ -1027,9 +2543,9 @@
   ]
  },
  {
-  "slug": "porcelain-punch",
-  "name": "Porcelain Punch",
-  "url": "https://azzoceramics.com/katalog/itaca/porcelain-punch/",
+  "slug": "zefiro",
+  "name": "Zefiro",
+  "url": "https://azzoceramics.com/katalog/itaca/",
   "kind": [
    "Керамогранит"
   ],
@@ -1048,36 +2564,22 @@
   "size": "600×1200",
   "models": [
    {
-    "code": "punch-royal-granito",
-    "title": "Royal Granito 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "punch-royal-white",
-    "title": "Royal White 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "punch-scion-grey",
-    "title": "Scion Grey 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "punch-scion-nero",
-    "title": "Scion Nero 60×120",
+    "code": "craft-zefiro-crema",
+    "title": "Zefiro Crema Craft 60×120",
     "kind": "Керамогранит",
     "size": "60×120",
     "art": ""
    },
    {
     "code": "punch-zefiro-crema",
-    "title": "Zefiro Crema 60×120",
+    "title": "Zefiro Crema Punch 60×120",
+    "kind": "Керамогранит",
+    "size": "60×120",
+    "art": ""
+   },
+   {
+    "code": "craft-zefiro-grey",
+    "title": "Zefiro Grey Craft 60×120",
     "kind": "Керамогранит",
     "size": "60×120",
     "art": ""
@@ -1085,13 +2587,15 @@
   ]
  },
  {
-  "slug": "porcelain-sugar",
-  "name": "Porcelain Sugar",
-  "url": "https://azzoceramics.com/katalog/itaca/porcelain-sugar/",
+  "slug": "zendros",
+  "name": "Zendros",
+  "url": "https://azzoceramics.com/katalog/itaca/porcelain-60x120/zendros/",
   "kind": [
    "Керамогранит"
   ],
-  "surf": [],
+  "surf": [
+   "Глянцевая"
+  ],
   "about": "",
   "specs": [
    [
@@ -1106,22 +2610,8 @@
   "size": "600×1200",
   "models": [
    {
-    "code": "sugar-cloudy-onyx-sky",
-    "title": "Cloudy Onyx Sky 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "sugar-onyx-sky",
-    "title": "Onyx Sky 60×120",
-    "kind": "Керамогранит",
-    "size": "60×120",
-    "art": ""
-   },
-   {
-    "code": "sugar-super-white",
-    "title": "Super White 60×120",
+    "code": "zendros",
+    "title": "Zendros Glossy 60×120",
     "kind": "Керамогранит",
     "size": "60×120",
     "art": ""
