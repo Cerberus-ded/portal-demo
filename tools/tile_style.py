@@ -8,7 +8,8 @@
 #   - the photo's whole frame already in the size's proportions (within 8%): taken as it is, so a white marble keeps its edges;
 #   - else a plain border round it (the colour of the corners) is cut off, if that leaves the right proportions;
 #   - else the face is cut to the size's proportions from the centre (a texture shot, a few faces side by side);
-#   - the tile keeps the factory's orientation (a landscape photo stays landscape), a small photo is not blown up for l.
+#   - every tile lies the same way, long side across (owner, 24.12.2026): a photo that stands upright is turned a quarter clockwise;
+#   - a small photo is not blown up for l.
 # The rest of the catalogue's style holds: the face fills the frame, no margins. Prints what it did with each photo.
 import glob, json, os, re, sys
 import io
@@ -86,10 +87,8 @@ def cut(im, want):
 
 
 def scaled(im, want, long):
-    land = im.width >= im.height
-    long = min(long, max(im.width, im.height))
-    short = max(2, round(long / want))
-    return im.resize((long, short) if land else (short, long), Image.LANCZOS)
+    long = min(long, im.width)
+    return im.resize((long, max(2, round(long / want))), Image.LANCZOS)
 
 
 cols = json.load(open(os.path.join(D, NAME + '.json'), encoding='utf-8'))
@@ -114,6 +113,8 @@ for c in cols:
                 im, how = t, 'trimmed'
             else:
                 im, how = cut(t if t is not None and t.width * t.height > im.width * im.height / 3 else im, want), 'cut'
+        if want > 1 and im.height > im.width:
+            im, how = im.transpose(Image.ROTATE_270), how + ', turned'
         s, l = scaled(im, want, S), scaled(im, want, L)
         s.save(os.path.join(D, 's', m['code'] + '.webp'), 'WEBP', quality=QS, method=4)
         l.save(os.path.join(D, 'l', m['code'] + '.webp'), 'WEBP', quality=QL, method=4)
