@@ -276,7 +276,6 @@ const FACTORIES = [
   { dir: "aroma", brand: "Арома", tag: "AROMA", s: "poly", flat: true, load: loadFloor("aroma"), opt: true },
   { dir: "royal", brand: "Royal Floor", tag: "ROYAL", s: "poly", flat: true, load: loadFloor("royal"), opt: true },
   { dir: "globaltile", brand: "Global Tile", tag: "GLOBALTILE", s: "plitka", flat: true, skip: true, load: loadTile("globaltile"), opt: true },
-  { dir: "belani", brand: "Belani", tag: "BELANI", s: "plitka", flat: true, skip: true, load: loadTile("belani"), opt: true },
   { dir: "lbceramics", brand: "LB Ceramics", tag: "LBCERAMICS", s: "plitka", flat: true, skip: true, load: loadTile("lbceramics"), opt: true },
   { dir: "artkera", brand: "Artkera Group", tag: "ARTKERA", s: "plitka", flat: true, skip: true, load: loadTile("artkera"), opt: true },
   { dir: "altacera", brand: "AltaCera", tag: "ALTACERA", s: "plitka", flat: true, skip: true, load: loadTile("altacera"), opt: true },
