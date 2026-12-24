@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # python -I tiles_data.py <project dir> [--gt <xlsx>] [--artkera <dir with the two xlsx>] [--pages <interiors report.json>] [--lb <zone1 csv>] [--itaca <itaca.json>] [--map <out json>]
 # Tile collections for the catalogue's «Плитка» section from what the factories give their dealers (07.12.2026, via the salon):
-#   Global Tile and Belani: the dealer's xlsx (status Out = no longer made: left out); Artkera Group's six brands: the two xlsx of
+#   Global Tile: the dealer's xlsx (status Out = no longer made: left out); Artkera Group's six brands: the two xlsx of
 #   artkera.ru → Партнерам → Контент для загрузки; LB Ceramics: lb-ceramics.ru/bitrix/catalog_export/zone1_d4j.csv;
 #   ITACA: azzoceramics.com, gathered into itaca.json. The price columns are never read: the site shows no prices.
 # Writes web/<dir>/<dir>.json the way the floors are: [{slug, name, url, kind [], surf [], about, specs [[k, v]], size?, models [{code, title, kind, size, art?}]}].
@@ -142,9 +142,9 @@ def fname(code):
     return re.sub(r'[/\\:*?"<>| ]', '_', code)
 
 
-# ---- Global Tile, Belani ----
+# ---- Global Tile ----
 if '--gt' in ARGS:
-    BRAND = {'GlobalTile': 'globaltile', 'Belani': 'belani'}
+    BRAND = {'GlobalTile': 'globaltile'}
     groups = OrderedDict()
     for x in rows(ARGS['--gt']):
         if x.get('Статус') == 'Out' or x.get('Марка') not in BRAND or not x.get('Артикул'):

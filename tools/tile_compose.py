@@ -14,7 +14,7 @@ import json, os, re, sys
 
 ROOT, REPORT = sys.argv[1], sys.argv[2]
 PHOTOS = sys.argv[sys.argv.index('--photos') + 1] if '--photos' in sys.argv else ''
-DIRS = ['globaltile', 'belani', 'lbceramics', 'artkera', 'altacera', 'delacora', 'newtrend', 'lcm', 'almaceramica', 'itaca']
+DIRS = ['globaltile', 'lbceramics', 'artkera', 'altacera', 'delacora', 'newtrend', 'lcm', 'almaceramica', 'itaca']
 
 
 def norm(a):
