@@ -268,6 +268,6 @@
 	{#if wall && item.lf}
 		<WallCard {item} bind:this={viewer} bind:at={() => selected, (i) => (picked = i)} onCart={addToCart} onForm={toForm} />
 	{:else}
-		<Viewer {item} tileMax={data.tileMax} bind:this={viewer} bind:at={() => selected, (i) => (picked = i)} onCart={addToCart} onForm={toForm} />
+		<Viewer {item} bind:this={viewer} bind:at={() => selected, (i) => (picked = i)} onCart={addToCart} onForm={toForm} />
 	{/if}
 {/key}

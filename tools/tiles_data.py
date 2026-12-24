@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-# python -I tiles_data.py <project dir> [--gt <xlsx>] [--artkera <dir with the two xlsx>] [--pages <interiors report.json>] [--lb <zone1 csv>] [--itaca <itaca.json>] [--map <out json>]
+# python -I tiles_data.py <project dir> [--gt <xlsx>] [--artkera <dir with the two xlsx>] [--pages <interiors report.json>] [--lb <zone1 csv>] [--itaca <itaca.json>] [--winer <winer.json>] [--map <out json>]
 # Tile collections for the catalogue's «Плитка» section from what the factories give their dealers (07.12.2026, via the salon):
 #   Global Tile: the dealer's xlsx (status Out = no longer made: left out); Artkera Group's six brands: the two xlsx of
 #   artkera.ru → Партнерам → Контент для загрузки; LB Ceramics: lb-ceramics.ru/bitrix/catalog_export/zone1_d4j.csv;
-#   ITACA: azzoceramics.com, gathered into itaca.json. The price columns are never read: the site shows no prices.
+#   ITACA: azzoceramics.com, gathered into itaca.json. Ennface, Eternal: ennface.ru, eternaltiles.ru, gathered into winer.json. The price columns are never read: the site shows no prices.
 # Writes web/<dir>/<dir>.json the way the floors are: [{slug, name, url, kind [], surf [], about, specs [[k, v]], size?, models [{code, title, kind, size, art?}]}].
 # --map: code → the name of the photo file the downloads saved (src/<dir>/<file>.jpg), for tiles_photos.py.
 import csv, glob, json, os, re, sys
@@ -276,30 +276,80 @@ if '--lb' in ARGS:
     finish('lbceramics', cols)
 
 # ---- ITACA (azzoceramics.com, the distributor) ----
+# The site files the tiles by format and finish (six series: Porcelain 60×60, Craft, Glossy...). In the catalogue ITACA goes like
+# every other brand (owner, 24.12.2026): a collection is one design, inside are its colours, sizes and finishes.
+# The design is the tile's name without the colour at the end («Adison Dark», «Adison Pista» → «Adison»).
+ITACA_TONE = set('Aqua Beige Bianco Black Blue Brown Crema Dark Dove Gold Green Grey Gris Ivory Light Natural Nero Pearl Pista Pure Silver Sky Snow Steel White'.split())
+ITACA_WHOLE = {'Brazilian Blue', 'Ethipian White', 'Royal White', 'Super White'}  # the colour is part of the stone's name
+ITACA_FINISH = OrderedDict([('GLOSSY', 'Glossy'), ('CRAFT', 'Craft'), ('FLEX', 'Flex Lappato'), ('SUGAR', 'Sugar'), ('PUNCH', 'Punch')])
+# the site does not say what surface Craft, Punch and the 60×60 have: they stay out of the surface filter
+ITACA_SURF = {'Glossy': 'Глянцевая', 'Flex Lappato': 'Лаппатированная', 'Sugar': 'Сахарный эффект'}
+
+
+def itaca_design(n):
+    w = n.split()
+    return n if n in ITACA_WHOLE or len(w) == 1 or w[-1] not in ITACA_TONE else ' '.join(w[:-1])
+
+
 if '--itaca' in ARGS:
     I = json.load(open(ARGS['--itaca'], encoding='utf-8'))
     groups = OrderedDict()
     for x in I:
-        groups.setdefault(x['series'], []).append(x)
+        ser = x['series'].upper()
+        fin = next((v for k, v in ITACA_FINISH.items() if k in ser), '')
+        n = re.sub(r'\s+', ' ', x['name']).strip().upper()
+        n = re.sub(r'^(?:%s)\s+' % '|'.join(ITACA_FINISH), '', n).title()
+        # the series' own size first: a few photo names on the site carry another one (royal-white 60x120 in 60×60)
+        fs = re.search(r'\d+\s*[xх×]\s*\d+', x['series'])
+        size = cm(fs.group(0) if fs else x.get('format') or '', 'cm')
+        # the same design in two series: the downloads named its photo <slug>__<series> (field file)
+        code = os.path.splitext(x.get('file') or x['slug'])[0]
+        PHOTO.setdefault('itaca', {})[code] = ['itaca', fname(code)]
+        # no article: code is the design's slug; the finish in the name tells apart the same colour in two series
+        groups.setdefault(itaca_design(n), []).append((x, fin, dict(code=code, title=' '.join(v for v in [n, fin, size] if v),
+                                                                    kind='Керамогранит', size=size, art='')))
     cols = []
-    for ser, xs in groups.items():
-        name = re.sub(r'\s+', ' ', ser).replace('х', 'x').strip().title().replace('Porcelain', 'Porcelain').replace('X', '×')
-        name = re.sub(r'(\d)×(\d)', r'\1×\2', name)
-        pre = re.sub(r'^PORCELAIN\s+', '', ser.upper()).split()[0] + ' '
-        models = []
-        for x in xs:
-            # the series' own size first: a few photo names on the site carry another one (royal-white 60x120 in 60×60)
-            fs = re.search(r'\d+\s*[xх×]\s*\d+', ser)
-            size = cm(fs.group(0) if fs else x.get('format') or '', 'cm')
-            n = x['name'].upper()
-            n = n[len(pre):] if n.startswith(pre) and pre.strip() not in ('60X60', '60×60') else n
-            # the same design in two series: the downloads named its photo <slug>__<series> (field file)
-            code = os.path.splitext(x.get('file') or x['slug'])[0]
-            PHOTO.setdefault('itaca', {})[code] = ['itaca', fname(code)]
-            models.append(dict(code=code, title=' '.join(v for v in [n.title(), size] if v), kind='Керамогранит', size=size, art=''))  # no article: code is the design's slug
-        surf = surfaces(['Глянцевая' if 'GLOSSY' in ser.upper() else '', 'Лаппатированная' if 'LAPPATO' in ser.upper() else ''])
-        cols.append(collection(models, name=name, url=xs[0].get('series_url', ''), surf=surf, specs=[]))
+    for name, xs in groups.items():
+        surf = surfaces(ITACA_SURF.get(f, '') for _, f, _ in xs)
+        # one tile: its own page; several: the brand's page, the site has none for a design
+        url = xs[0][0]['url'] if len(xs) == 1 else 'https://azzoceramics.com/katalog/itaca/'
+        cols.append(collection([m for _, _, m in xs], name=name, url=url, surf=surf, specs=[]))
     finish('itaca', cols)
+
+# ---- Ennface, Eternal (ennface.ru, eternaltiles.ru: the brands' own sites, Winer Group) ----
+if '--winer' in ARGS:
+    # winer.json: [{brand, coll, name, art, size «600x1200», mm (thickness), surf, tex, faces}], one row a position with a photo;
+    # coll is the family of designs (Camelot Olive, Camelot Sand → Camelot): the sites list positions only
+    WS = {'MATT+RELIEF': ('матовая с рельефом', 'матовая/рельефная'), 'STRUCTURED': ('структурированная', 'структурированная'),
+          'CARVING': ('карвинг', 'карвинг'), 'FULL LAPPATO': ('лаппатированная', 'лаппатированная'), 'LAPPATO MATT': ('лаппатированная', 'лаппатированная'),
+          'GLOSSY': ('глянцевая', 'глянцевая'), 'HIGH GLOSSY': ('глянцевая', 'глянцевая'), 'METALLIC': ('металлик', ''), 'BRUSHED': ('брашированная', ''),
+          'GLU': ('', '')}  # the rest are kinds of matt: SP, SCS, DG, Digi, Flex
+    WT = {'STONE': 'Камень', 'MONOCOLOR': 'Однотонный', 'WOOD': 'Дерево', 'MARBLE': 'Мрамор', 'LOFT': 'Лофт', 'PATTERN': 'Узор', 'ONIX': 'Оникс',
+          'INDUSTRIAL': 'Индустриальный', 'FLORISTRY': 'Растения'}
+    groups = OrderedDict()
+    for x in json.load(open(ARGS['--winer'], encoding='utf-8')):
+        groups.setdefault((x['brand'].lower(), x['coll']), []).append(x)
+    out = {}
+    for (d, coll), xs in groups.items():
+        models, surf, words, slip = [], [], [], []
+        for x in xs:
+            r = re.search(r'R1?\d$', x['surf'].strip())
+            word, facet = WS.get(re.sub(r'\s*R1?\d$', '', x['surf'].strip().upper()), ('матовая', 'матовая'))
+            size = cm(x['size'])
+            PHOTO.setdefault(d, {})[x['art']] = [d, x['art']]
+            title = ', '.join(v for v in [x['name'] + ' ' + size, word, x['mm'] + ' мм' if float(x['mm']) >= 15 else ''] if v)
+            models.append(dict(code=x['art'], title=title, kind='Керамогранит', size=size))
+            surf.append(facet)
+            words.append(word.capitalize())
+            slip.append(r.group(0) if r else '')
+        faces = sorted({int(x['faces']) for x in xs if x.get('faces')})
+        specs = [['Поверхность', ', '.join(uniq(words))], ['Рисунок', ', '.join(uniq(WT.get(x['tex']) for x in xs))],
+                 ['Толщина, мм', ', '.join(sorted(uniq(x['mm'] for x in xs), key=float))],
+                 ['Разных рисунков плитки', '–'.join(map(str, uniq([faces[0], faces[-1]]))) if faces and faces[-1] > 1 else ''],
+                 ['Противоскольжение', ', '.join(uniq(slip))]]
+        out.setdefault(d, []).append(collection(models, name=coll, surf=surfaces(surf), specs=specs))
+    for d, cols in out.items():
+        finish(d, cols)
 
 if '--map' in ARGS:
     json.dump(PHOTO, open(ARGS['--map'], 'w', encoding='utf-8'), ensure_ascii=False)

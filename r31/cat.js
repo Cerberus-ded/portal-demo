@@ -37,7 +37,7 @@
       ] },
     // плитка тоже наполняется из данных (tools/tiles_data.py): без её коллекций раздел «скоро»
     { id: "plitka", name: "Плитка", short: "Плитка", soonIf: true,
-      intro: "Керамогранит и керамическая плитка брендов Global Tile, LB Ceramics, Artkera Group, AltaCera, Delacora, NewTrend, LCM, ALMA ceramica и ITACA. На карточке коллекция в интерьере, внутри все позиции: основная плитка, декоры и бордюры, каждая в пропорциях своего размера, с типом и артикулом. Нажмите на плитку, чтобы рассмотреть крупно. Сколько метров нужно на пол или стены, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
+      intro: "Керамогранит и керамическая плитка брендов Global Tile, LB Ceramics, Artkera Group, AltaCera, Delacora, NewTrend, LCM, ALMA ceramica, ITACA, Ennface и Eternal. На карточке коллекция в интерьере, внутри все позиции: основная плитка, декоры и бордюры, каждая в пропорциях своего размера, с типом и артикулом. Нажмите на плитку, чтобы рассмотреть крупно. Сколько метров нужно на пол или стены, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
       facets: [
         { id: "brand", label: "Бренд", opts: [] },
         // формат основной плитки (60×60, 30×60, 60×120), по возрастанию сторон
@@ -414,7 +414,7 @@
     if (view === "root") {
       now.hidden = true; secLi.hidden = true; cat.setAttribute("aria-current", "page");
       $("title").textContent = "Каталог";
-      $("intro").textContent = "Каталог собираем заново, по коллекциям фабрик. Межкомнатные двери: Лорд, Зодчий, Андора, Хамелеон, Адема и серия «Лайн», у каждой коллекции все её модели. Входные: двери Торекс, Мастино, Кова и TRX в квартиру и в частный дом. Плитка: керамогранит и керамическая плитка Global Tile, LB Ceramics, шести брендов Artkera Group и ITACA. Полы: ламинат, SPC и ПВХ-плитка Таркетт, Laminext, Кастамону, Арома и Royal Floor. Сантехника: бренды по категориям, от ванн до кухонных моек.";
+      $("intro").textContent = "Каталог собираем заново, по коллекциям фабрик. Межкомнатные двери: Лорд, Зодчий, Андора, Хамелеон, Адема и серия «Лайн», у каждой коллекции все её модели. Входные: двери Торекс, Мастино, Кова и TRX в квартиру и в частный дом. Плитка: керамогранит и керамическая плитка Global Tile, LB Ceramics, шести брендов Artkera Group, ITACA, Ennface и Eternal. Полы: ламинат, SPC и ПВХ-плитка Таркетт, Laminext, Кастамону, Арома и Royal Floor. Сантехника: бренды по категориям, от ванн до кухонных моек.";
       document.title = "Каталог салона «Портал», Димитровград: межкомнатные и входные двери";
     } else if (view === "admin") {
       now.hidden = false; secLi.hidden = true; cat.removeAttribute("aria-current");
@@ -1219,7 +1219,7 @@
 
     var st = { item: null, at: 0, big: false };
     var fit = fitTo(img, stage, d, function (land) {
-      var c = st.item && tile(st.item) && !st.big ? cmOf(st.item.vars[st.at]) : null, ref = c ? tileMax() : 0;
+      var c = st.item && tile(st.item) && !st.big ? cmOf(st.item.vars[st.at]) : null, ref = c ? tileMax(st.item) : 0;
       fig.toggleAttribute("data-dims", !!ref);
       if (!ref) return null;
       // плитка лежит, как у фабрики на фото: у альбомной длинная сторона по ширине
@@ -1232,7 +1232,7 @@
       var n = st.item.vars.length, t = tile(st.item);
       d.classList.toggle("viewer--tile", t);
       d.toggleAttribute("data-big", t && st.big);
-      hint.textContent = (t ? (st.big ? "Нажмите на плитку, чтобы вернуть масштаб." : "Все плитки в одном масштабе. Нажмите на плитку, чтобы увеличить.") + " " : "")
+      hint.textContent = (t ? (st.big ? "Нажмите на плитку, чтобы вернуть масштаб." : (tileMax(st.item) > TILE_REF ? "Плитки коллекции" : "Все плитки") + " в одном масштабе. Нажмите на плитку, чтобы увеличить.") + " " : "")
         + (n > 1 ? (t ? "Соседние: " : "Соседние модели: ") + "стрелки или пальцем вбок." : "");
     }
     function paint() {
@@ -1366,19 +1366,16 @@
     intBox.shut.focus();
   }
   // плитка в масштабе (14.12.2026, владелец: «чтобы видно было соотношение размера»): размер «20×80» в см, длинная и короткая сторона
-  var DIM_GAP = 30, tileRef = { n: -1, max: 0 };
+  var DIM_GAP = 30, TILE_REF = 120;
   function cmOf(x) {
     var p = String(x && x.z || "").split("×").map(function (t) { t = t.trim(); return { t: t, n: parseFloat(t.replace(",", ".")) }; });
     if (p.length !== 2 || !(p[0].n > 0) || !(p[1].n > 0)) return null;
     return p[0].n >= p[1].n ? { long: p[0], short: p[1] } : { long: p[1], short: p[0] };
   }
-  // общий масштаб: самая длинная сторона среди всей плитки каталога (сейчас 120 см)
-  function tileMax() {
-    if (tileRef.n !== ITEMS.length) {
-      tileRef = { n: ITEMS.length, max: 0 };
-      ITEMS.forEach(function (i) { if (tile(i)) i.vars.forEach(function (x) { var c = cmOf(x); if (c && c.long.n > tileRef.max) tileRef.max = c.long.n; }); });
-    }
-    return tileRef.max;
+  // общий масштаб каталога: 120 см во всю сцену. В коллекциях с крупными плитами (Ennface, до 300 см) масштаб свой, по самой длинной:
+  // иначе из-за них вся остальная плитка была бы мелкой
+  function tileMax(item) {
+    return item.vars.reduce(function (m, x) { var c = cmOf(x); return c ? Math.max(m, c.long.n) : m; }, TILE_REF);
   }
   function openViewer(item, i, form) {
     if (wall(item) && item.lf) { if (!wcard) wcard = buildWall(); wcard.open(item, i, form); return; }
