@@ -497,6 +497,8 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
    The slider is a real range input over the whole picture; --v is its value, 0 to 1. The line stands under the middle
    of the input's thumb (44px wide), whatever the width of the picture. Once, on arrival, the drawing gives way to the room ---- */
 @property --v { syntax: "<number>"; inherits: true; initial-value: 0.5; }
+/* подарок к покупке: одна строка на мягкой подложке (3D-проект на главной и на своей странице) */
+.gift { justify-self: start; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-ctl); background: var(--color-accent-soft); font-size: var(--text-sm); font-weight: 600; }
 .cmp { --at: calc(22px + (100% - 44px) * var(--v)); position: relative; overflow: hidden; aspect-ratio: 10 / 7; border-radius: var(--radius-card); background: var(--color-paper-2); animation: cmp-in 1400ms var(--ease-move) 300ms backwards; }
 @keyframes cmp-in { from { --v: 0.94; } }
 .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1054,7 +1056,7 @@ window.PortalDemo = (function () {
           <a class="btn btn--outline" href="#kontakty">Как доехать</a>
         </div>
         <button type="button" class="seekfield" data-seek><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Найти в каталоге: коллекция, фабрика, артикул</span><kbd>/</kbd></button>
-        <p class="hero__note">Прототип главной. Число коллекций считается по каталогу, акции и работы демонстрационные.</p>
+        <p class="hero__note">Прототип главной. Число коллекций считается по каталогу, акции со сроком и работы демонстрационные.</p>
       </div>
     </div>
   </section>
@@ -1107,9 +1109,16 @@ window.PortalDemo = (function () {
     <section class="container sec" id="akcii" aria-labelledby="h-akcii">
       <div class="head">
         <h2 id="h-akcii">Что сейчас по акции</h2>
-        <p class="caption" id="akcii-note">Каждая строка ведёт в каталог, уже отфильтрованный по фабрике. Строки ниже демонстрационные.</p>
+        <p class="caption" id="akcii-note">Первая акция постоянная. Остальные строки демонстрационные: каждая ведёт в каталог, уже отфильтрованный по фабрике.</p>
       </div>
       <div class="promos">
+        <!-- постоянная акция салона (владелец, 25.12.2026): остаётся и тогда, когда акции заданы в админке -->
+        <article class="promo" data-always>
+          <h3>Дизайн-проект в подарок при покупке плитки</h3>
+          <p class="promo__till">постоянная акция</p>
+          <a class="promo__go" href="katalog.html#3d-proekt">Подробнее о проекте</a>
+          <p class="promo__terms">Дарим раскладку плитки по размерам вашей комнаты и визуализации. Подарок действует при покупке плитки в салоне «Портал», срок акции не ограничен.</p>
+        </article>
         <article class="promo">
           <h3>Двери Лорд со скидкой 15%</h3>
           <p class="promo__till">до 31 декабря</p>
@@ -1135,6 +1144,7 @@ window.PortalDemo = (function () {
       <div class="p3d__text">
         <h2 id="h-proekt">3D-проект <em>вашей комнаты</em></h2>
         <p class="lead">Посмотрите на ванную или кухню до ремонта. Соберём комнату в программе по вашим размерам, разложим плитку и посчитаем, сколько материалов нужно.</p>
+        <p class="gift">В подарок при покупке плитки</p>
         <p><a class="btn" href="katalog.html#3d-proekt">Подробнее о 3D-проекте</a></p>
       </div>
       <figure class="p3d__shot">
@@ -3222,9 +3232,9 @@ window.PortalCookieDoc = "katalog.html#cookie";
   // ---- акции, которые салон сохранил в админке ----
   function drawPromos(list) {
     var box = document.querySelector(".promos");
-    box.textContent = "";
-    $("akcii-note").textContent = list.length ? "Каждая строка ведёт в каталог." : "Сейчас акций нет. Загляните позже или спросите в салоне.";
-    $("akcii-terms").hidden = !list.length;
+    // постоянная акция всегда первая, её админка не заменяет
+    box.querySelectorAll(".promo:not([data-always])").forEach(function (x) { x.remove(); });
+    $("akcii-note").textContent = "Сроки и условия указаны у каждой акции.";
     list.forEach(function (p) {
       if (!p || !p.title) return;
       var art = make("article", "promo");

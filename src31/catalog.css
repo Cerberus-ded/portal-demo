@@ -412,7 +412,7 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
   .proj__hero { gap: var(--space-lg); }
   .proj__text { display: contents; }
   .proj__shot { order: 1; }
-  .proj__lead { order: 2; }
+  .proj__lead, .proj__gift { order: 2; }
   .proj__act { order: 3; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-md); }
   .tours { grid-template-columns: repeat(2, minmax(0, 1fr)); }

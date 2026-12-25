@@ -485,6 +485,8 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
    The slider is a real range input over the whole picture; --v is its value, 0 to 1. The line stands under the middle
    of the input's thumb (44px wide), whatever the width of the picture. Once, on arrival, the drawing gives way to the room ---- */
 @property --v { syntax: "<number>"; inherits: true; initial-value: 0.5; }
+/* подарок к покупке: одна строка на мягкой подложке (3D-проект на главной и на своей странице) */
+.gift { justify-self: start; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-ctl); background: var(--color-accent-soft); font-size: var(--text-sm); font-weight: 600; }
 .cmp { --at: calc(22px + (100% - 44px) * var(--v)); position: relative; overflow: hidden; aspect-ratio: 10 / 7; border-radius: var(--radius-card); background: var(--color-paper-2); animation: cmp-in 1400ms var(--ease-move) 300ms backwards; }
 @keyframes cmp-in { from { --v: 0.94; } }
 .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -984,7 +986,7 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
   .proj__hero { gap: var(--space-lg); }
   .proj__text { display: contents; }
   .proj__shot { order: 1; }
-  .proj__lead { order: 2; }
+  .proj__lead, .proj__gift { order: 2; }
   .proj__act { order: 3; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-md); }
   .tours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1920,6 +1922,7 @@ window.PortalDemo = (function () {
       <div class="proj__text">
         <h1 id="proj-h">3D-проект <em>вашей комнаты</em></h1>
         <p class="proj__lead">Посмотрите на ванную или кухню до ремонта. Соберём комнату в программе по вашим размерам, разложим плитку и посчитаем, сколько материалов нужно.</p>
+        <p class="gift proj__gift">В подарок при покупке плитки</p>
         <div class="proj__act">
           <button type="button" class="btn" data-proj="projAsk">Заказать 3D-проект</button>
           <button type="button" class="btn btn--outline" data-proj="projExamples">Смотреть примеры</button>
@@ -1997,7 +2000,7 @@ window.PortalDemo = (function () {
     <section class="proj__order" id="projAsk" aria-labelledby="proj-ask">
       <div>
         <h2 id="proj-ask">Закажите 3D-проект</h2>
-        <p>Оставьте телефон, и менеджер расспросит о комнате. Рисунок с размерами можно прислать во <a href="https://vk.ru/portaldd" target="_blank" rel="noopener">ВКонтакте</a> или принести в салон.</p>
+        <p>При покупке плитки проект в подарок. Оставьте телефон, и менеджер расспросит о комнате. Рисунок с размерами можно прислать во <a href="https://vk.ru/portaldd" target="_blank" rel="noopener">ВКонтакте</a> или принести в салон.</p>
         <p><a href="tel:+79962203622">+7 (996) 220-36-22</a><br>Димитровград, улица Гончарова, 11</p>
       </div>
       <div id="projForm"></div>
@@ -5205,8 +5208,8 @@ window.PortalSeek = function (o) {
   function listPromos(box) {
     var list = SITE.promos || [];
     headRow(box, "Акции на главной", list.length ? list.length + " " + plural(list.length, "акция", "акции", "акций") : "", "Добавить акцию", function () { promoForm(-1); });
-    if (!SITE.promos) box.appendChild(text("p", "inbox__note", "На главной сейчас демонстрационные акции. Добавьте первую свою, и вместо них встанут ваши."));
-    else if (!list.length) box.appendChild(text("p", "inbox__note", "Акций нет: на главной написано, что сейчас акций нет."));
+    if (!SITE.promos) box.appendChild(text("p", "inbox__note", "На главной сейчас постоянная акция «Дизайн-проект в подарок» и демонстрационные. Добавьте первую свою, и вместо демонстрационных встанут ваши."));
+    else if (!list.length) box.appendChild(text("p", "inbox__note", "Своих акций нет: на главной только постоянная, «Дизайн-проект в подарок»."));
     list.forEach(function (p, i) {
       var r = el("article", "ticket adm__row");
       var t = el("div", "adm__rowtext");
