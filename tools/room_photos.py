@@ -1,14 +1,15 @@
-"""python -I tools/room_photos.py <корень проекта> [папка portal-media]
+"""python -I tools/room_photos.py <корень проекта>
 Фото карточек разделов (главная и обзор каталога), все 4:5: photos/k-<раздел>-<ширина>.webp.
-Двери: дверь из каталога на простой стене, пол тоже из каталога. Плитка и сантехника: интерьеры коллекций плитки,
-полы: объект салона из фотоотчётов. Обои (k-oboi) здесь не делаются: их фото прежнее.
+Двери: дверь из каталога на простой стене, пол тоже из каталога. Плитка и сантехника: интерьеры коллекций плитки.
+Полы: интерьер коллекции Blackwood с сайта Таркетт, не фото выполненных работ (слово владельца, 25.12.2026).
+Исходник лежит в web/tarkett/src/ и в git не хранится: без него k-poly остаётся прежним.
+Обои (k-oboi) здесь не делаются: их фото прежнее.
 """
 import base64, io, json, os, sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = sys.argv[1]
-MEDIA = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "..", "portal-media")
 W, H, FLOOR_Y, DOOR_H = 1200, 1500, 1290, 1130
 
 
@@ -89,6 +90,10 @@ pair = packed("kova/l-katrin", "KV-KATRIN").convert("RGBA")
 outside = pair.crop((0, 0, pair.width // 2, pair.height))
 save(door_scene(outside.crop(outside.getbbox()), packed("aroma/l-marmo-lvt", "AR-MARMO-LVT-BEVERA-003"), (214, 212, 205)), "vhodnye", (640,))
 save(photo(os.path.join(ROOT, "ennface/i/camelot.webp"), (330, 100, 890, 800)), "plitka", (480, 640))
-kitchen = photo(os.path.join(MEDIA, "foto/vk1523-5-1280.webp"), (110, 660, 1270, 2110))
-save(ImageEnhance.Color(kitchen).enhance(0.82), "poly", (640, 1000))
+# IN_TEE_Timber_Blackwood.jpg, 3000x1688, со страницы https://www.tarkett.ru/catalog/art-vinyl-spc/blackwood/
+room = os.path.join(ROOT, "web/tarkett/src/blackwood-room.jpg")
+if os.path.exists(room):
+    save(photo(room, (1700, 250, 2850, 1688)), "poly", (640, 1000))
+else:
+    print("нет", room, "- k-poly не меняю")
 save(photo(os.path.join(ROOT, "lbceramics/i/mirabello.webp"), (0, 133, 1600, 2133)), "santehnika", (640, 1200))
