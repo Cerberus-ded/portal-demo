@@ -8,8 +8,6 @@ export function plural(n: number, one: string, few: string, many: string) {
 	if (b > 1 && b < 5) return few;
 	return many;
 }
-/** «10,5»: число по-русски, не больше двух знаков после запятой */
-export const nf = (n: number) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(n);
 export const collections = (n: number) => n + ' ' + plural(n, 'коллекция', 'коллекции', 'коллекций');
 export const brandCount = (n: number) => n + ' ' + plural(n, 'бренд', 'бренда', 'брендов');
 
@@ -40,7 +38,6 @@ export function lineOf(
 	item: Pick<Item, 's' | 'brand' | 'name' | 'code' | 'slug' | 'f'>,
 	x: Pick<Variant, 'name' | 'code' | 'fin'>,
 	qty: number | null,
-	calc: string | null,
 	F: Record<string, string>
 ): Line {
 	return {
@@ -53,8 +50,7 @@ export function lineOf(
 		vcode: x.code,
 		finish: F[x.fin],
 		unit: qtyUnit(item),
-		qty,
-		calc: calc || null
+		qty
 	};
 }
 const qtyText = (q: number) => String(q).replace('.', ',');
@@ -66,8 +62,7 @@ export function lineText(l: Line) {
 		', ' +
 		name +
 		(l.finish ? ', ' + l.finish : '') +
-		(l.qty ? ', ' + qtyText(l.qty) + ' ' + l.unit : '') +
-		(l.qty && l.calc ? ' (' + l.calc + ')' : '')
+		(l.qty ? ', ' + qtyText(l.qty) + ' ' + l.unit : '')
 	);
 }
 

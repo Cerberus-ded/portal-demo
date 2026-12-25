@@ -1,4 +1,4 @@
-// Что в Svelte-версии перенесено из демо руками: разметка главной, страницы каталога, калькулятор, поиск.
+// Что в Svelte-версии перенесено из демо руками: разметка главной, страницы каталога, поиск.
 // Данные, фото и стили scripts/import.mjs берёт из демо сам, а эти файлы при изменении нужно перенести ещё раз.
 // ported.json помнит, какую редакцию каждого файла перенесли; поменялся файл — сборка об этом скажет.
 //   node scripts/ported.mjs          показать, что поменялось
@@ -13,9 +13,8 @@ const LIST = join(HERE, 'ported.json');
 const FILES = {
   'r31/home.body.html': 'src/routes/+page.svelte, Topbar.svelte, Foot.svelte, PhotoReports.svelte',
   'r31/home.head.html': 'src/routes/+page.svelte (title, description, разметка салона)',
-  'r31/cat.body.html': 'Topbar.svelte, src/routes/katalog/',
+  'r31/cat.body.html': 'Topbar.svelte, src/routes/katalog/, 3d-proekt/',
   'r31/cat.js': 'src/routes/katalog/, korzina/, zayavki/, src/lib/components/',
-  'src31/calc.js': 'src/lib/calc.ts, Calc.svelte',
   'src31/seek.js': 'src/lib/seek/seek.js',
   'src31/cookies.js': 'src/lib/cookies.svelte.ts, CookieBar.svelte'
 };

@@ -34,7 +34,6 @@ h3 { font-size: var(--text-lg); }
 /* a hairline and the sections in one line, as under the headline of the cover */
 .hero__cats { display: grid; gap: var(--space-md); font-size: var(--text-lg); letter-spacing: 0.02em; color: var(--color-ink-2); }
 .hero__cats::before { content: ""; width: 72px; height: 1px; background: var(--color-accent); }
-.hero .lead { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 42ch; }
 .hero__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
 .hero__act .btn--outline { background: oklch(100% 0 0 / 0.7); }
 .hero__note { font-size: var(--text-xs); color: var(--color-muted); max-width: 46ch; }
@@ -57,8 +56,6 @@ h3 { font-size: var(--text-lg); }
 .hero .seekfield { max-width: 520px; width: 100%; min-width: 0; }
 
 .mat { padding: clamp(var(--space-md), 2vw, var(--space-xl)); }
-.mat__fig { margin: 0; overflow: hidden; background: var(--color-mat-2); }
-.mat__fig img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; transition: transform 900ms var(--ease-out); }
 .label { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-md); font-size: var(--text-xs); color: var(--color-mat-ink-2); }
 .label b { font-weight: 600; color: var(--color-mat-ink); }
 
@@ -66,34 +63,6 @@ h3 { font-size: var(--text-lg); }
 .head { display: grid; gap: var(--space-sm); max-width: 62ch; margin-bottom: var(--space-2xl); }
 .head--flush { margin-bottom: 0; }
 .caption { font-size: var(--text-sm); color: var(--color-muted); max-width: 58ch; }
-
-/* ---- the sections of the catalogue ---- */
-.rooms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-lg); }
-@media (max-width: 1100px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .rooms { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
-.room { display: flex; flex-direction: column; text-decoration: none; }
-.room.mat { padding: var(--space-md); }
-.room .mat__fig { aspect-ratio: 4 / 5; }
-@media (max-width: 720px) { .room .mat__fig { aspect-ratio: 4 / 3; } }
-@media (hover: hover) { .room:hover .mat__fig img { transform: scale(1.035); } }
-.room__body { display: flex; flex-direction: column; gap: var(--space-2xs); padding-top: var(--space-md); flex: 1 1 auto; }
-.room__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.08; transition: color var(--dur-micro) var(--ease-out); }
-.room:hover .room__name { color: var(--color-mat-accent); }
-.room__sub { font-size: var(--text-sm); color: var(--color-mat-ink-2); line-height: 1.5; }
-.room__fig { display: flex; align-items: baseline; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-mat-edge); }
-.room__body > .room__sub { margin-bottom: var(--space-xs); flex: 1 1 auto; }
-.room__fig b { font-weight: 700; font-size: var(--text-lg); font-variant-numeric: tabular-nums lining-nums; }
-.room__fig span { font-size: var(--text-xs); color: var(--color-mat-ink-2); }
-/* A section still empty («Скоро», the build marks it): on a phone a short row under the full cards, not a whole screen of its own */
-@media (max-width: 720px) {
-  .room.room--soon { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--space-md); padding: var(--space-sm); }
-  .room--soon .mat__fig { flex: 0 0 auto; width: 88px; aspect-ratio: 1; }
-  .room--soon .room__body { padding-top: 0; gap: 2px; }
-  .room--soon .room__name { font-size: var(--text-xl); }
-  .room--soon .room__body > .room__sub { margin-bottom: 0; flex: 0 0 auto; }
-  .room--soon .room__fig { margin-top: 0; padding-top: var(--space-2xs); border-top: 0; }
-  .room--soon .room__fig b { font-size: var(--text-sm); }
-}
 
 /* ---- promotions: dated rows ---- */
 .promos { border-top: var(--rule-bar) solid var(--color-ink); }
@@ -108,6 +77,14 @@ h3 { font-size: var(--text-lg); }
 .promo__go::after { content: " →"; display: inline-block; transition: transform var(--dur-short) var(--ease-out); }
 .promo__go:hover { color: var(--color-accent); border-color: var(--color-accent); }
 .promo__go:hover::after { transform: translateX(3px); }
+
+/* ---- the 3D project: what it is in a few words, and the room under the slider (base.css, .cmp) ---- */
+.p3d { display: grid; gap: var(--space-xl); font-variant-numeric: lining-nums; }
+@media (min-width: 1001px) { .p3d { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; } }
+.p3d__text { display: grid; gap: var(--space-lg); justify-items: start; min-width: 0; }
+.p3d__text em { font-weight: 500; color: var(--color-accent); }
+.p3d .lead { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 46ch; }
+.p3d__shot { margin: 0; min-width: 0; }
 
 /* ---- photo reports: the finished objects one under another, each its own group of photographs; a tap opens them full screen ---- */
 .foto { display: grid; gap: var(--space-md); }

@@ -139,19 +139,20 @@
 						<ul>
 							<li>
 								<a href={href.catalog()} aria-current={path.endsWith('/katalog/') ? 'true' : 'false'}>
-									<b>Весь каталог</b><em>{collections(total)}</em><span>Все разделы на одной странице</span>
+									<b>Весь каталог</b><em>{collections(total)}</em>
 								</a>
 							</li>
 							{#each nav as s (s.id)}
 								<li>
 									<a href={href.section(s.id)} aria-current={current === s.id ? 'true' : 'false'}>
-										<b>{s.name}</b><em>{s.tag}</em><span>{s.brands || 'раздел наполняем'}</span>
+										<b>{s.name}</b><em>{s.tag}</em>
 									</a>
 								</li>
 							{/each}
 						</ul>
 					</div>
 				</li>
+				<li class="nav__item"><a class="nav__link" href={href.project()} aria-current={path.endsWith('/3d-proekt/') ? 'page' : undefined}>3D-проект</a></li>
 				{#if live.hasPromos}<li class="nav__item"><a class="nav__link" href={href.home('#akcii')}>Акции</a></li>{/if}
 				<li class="nav__item"><a class="nav__link" href={href.home('#raboty')}>Фотоотчёты</a></li>
 				<li class="nav__item"><a class="nav__link" href={href.home('#o-nas')}>О нас</a></li>

@@ -4,8 +4,10 @@
 	import { onMount, tick } from 'svelte';
 	import { href, file } from '#lib';
 	import { SALON } from '#lib/site.ts';
+	import { goodHref, goodKey, goodsOf, goodTitle } from '#lib/goods.ts';
 	import { hourRows, live, untilText } from '#lib/live.svelte.ts';
 	import { collections } from '#lib/text.ts';
+	import Compare from '#lib/components/Compare.svelte';
 	import Fill from '#lib/components/Fill.svelte';
 	import Head from '#lib/components/Head.svelte';
 	import PhotoReports from '#lib/components/PhotoReports.svelte';
@@ -15,11 +17,12 @@
 
 	// фото главной в двух размерах, как их собирает tools/build31.mjs
 	const PICS: Record<string, [number, number]> = {
-		'k-hero': [1280, 1920], 'k-dveri': [480, 960], 'k-plitka': [480, 960], 'k-poly': [640, 1000], 'k-oboi': [640, 1200], 'k-santehnika': [640, 1200]
+		'k-hero': [1280, 1920], 'k-dveri': [640, 960], 'k-plitka': [480, 640], 'k-poly': [640, 1000], 'k-oboi': [640, 1200], 'k-santehnika': [640, 1200]
 	};
 	const src = (k: string) => file(`photos/${k}-${PICS[k][1]}.webp`);
 	const srcset = (k: string) => PICS[k].map((w) => `${file(`photos/${k}-${w}.webp`)} ${w}w`).join(', ');
-	const ROOM_SIZES = '(max-width: 720px) 90vw, (max-width: 1100px) 30vw, 18vw';
+	// на телефоне карточки по две в ряд, пятая во всю ширину
+	const roomSizes = (id: string) => `(max-width: 720px) ${id === 'santehnika' ? 90 : 45}vw, (max-width: 1100px) 30vw, 18vw`;
 
 	// число коллекций на карточке раздела: без тех, что салон скрыл
 	const fig = (id: keyof typeof data.rooms, ...ids: string[]) => {
@@ -27,11 +30,11 @@
 		return was && off ? collections(parseInt(was) - off) : was;
 	};
 	const rooms = $derived([
-		{ id: 'mezhkomnatnye', fig: fig('mezhkomnatnye', 'vhodnye'), pic: 'k-dveri', alt: 'Арочная дверь с бирюзовым рифлёным стеклом в белой стене', w: 960, h: 1200, name: 'Двери', sub: 'Межкомнатные и входные, коллекциями фабрик.' },
-		{ id: 'plitka', fig: fig('plitka'), pic: 'k-plitka', alt: 'Кухонный остров, облицованный бирюзовой глянцевой плиткой', w: 960, h: 1200, name: 'Плитка', sub: 'Керамогранит и плитка: Global Tile, LB Ceramics, Artkera, ITACA.' },
-		{ id: 'poly', fig: fig('poly'), pic: 'k-poly', alt: 'Ламинат под дуб, вид сверху', w: 1000, h: 1000, name: 'Полы', sub: 'Ламинат, SPC и ПВХ-плитка: Таркетт, Laminext, Кастамону, Арома, Royal Floor.' },
-		{ id: 'oboi', fig: fig('oboi'), pic: 'k-oboi', alt: 'Стена с серыми обоями, столик с вазой', w: 1369, h: 1369, name: 'Обои', sub: 'Обои Marburg, Grandeco, Rasch, Artsimple, Hygge, итальянские Andrea Rossi и другие.' },
-		{ id: 'santehnika', fig: data.rooms.santehnika, pic: 'k-santehnika', alt: 'Душевой уголок с чёрным профилем', w: 1200, h: 1200, name: 'Сантехника', sub: 'Смесители, ванны, унитазы, раковины, мебель для ванных.' }
+		{ id: 'mezhkomnatnye', fig: fig('mezhkomnatnye', 'vhodnye'), pic: 'k-dveri', alt: 'Бирюзовая межкомнатная дверь в светлой стене', w: 960, h: 1200, name: 'Двери' },
+		{ id: 'plitka', fig: fig('plitka'), pic: 'k-plitka', alt: 'Ванная комната с зелёной плиткой', w: 640, h: 800, name: 'Плитка' },
+		{ id: 'poly', fig: fig('poly'), pic: 'k-poly', alt: 'Гостиная с полом под дуб', w: 1000, h: 1250, name: 'Полы' },
+		{ id: 'oboi', fig: fig('oboi'), pic: 'k-oboi', alt: 'Стена с серыми обоями, столик с вазой', w: 1369, h: 1369, name: 'Обои' },
+		{ id: 'santehnika', fig: data.rooms.santehnika, pic: 'k-santehnika', alt: 'Накладная раковина и чёрный смеситель', w: 1200, h: 1500, name: 'Сантехника' }
 	]);
 	const brand = (sec: string, name: string) => href.section(sec, '?brand=' + encodeURIComponent(name));
 	// образец для демо: на сайте с админкой показываем только акции, которые добавил салон
@@ -43,10 +46,18 @@
 	// до ответа сервера акций на странице нет: чужие строки не должны мелькнуть ни у покупателя, ни у поисковика
 	const promos = $derived(
 		!live.ready ? []
-			: !live.site ? SAMPLE.map((p) => ({ ...p, id: p.title, terms: '' }))
-			: live.promos.map((p) => ({ id: p.id, title: p.title, till: untilText(p.until), terms: p.terms, label: 'Смотреть в каталоге',
-				to: !p.sec ? href.catalog() : p.brand ? brand(p.sec, p.brand) : href.section(p.sec) }))
+			: !live.site ? SAMPLE.map((p) => ({ ...p, id: p.title, terms: '', items: [], places: [] }))
+			: live.promos.map((p) => {
+				const all = goodsOf(p), goods = all.filter((g) => !g.code || !live.isHidden(g.code));
+				const items = goods.filter((g) => g.slug), places = goods.filter((g) => !g.slug);
+				// одно место каталога или товары скрыли: ссылка справа, как раньше; иначе всё, что участвует, под названием
+				const one = goods.length ? (places.length === 1 && !items.length ? goodHref(places[0]) : '') : all.length ? href.section(all[0].s) : href.catalog();
+				return { id: p.id, title: p.title, till: untilText(p.until), terms: p.terms, label: 'Смотреть в каталоге', to: one, items, places: one ? [] : places };
+			})
 	);
+	/** сколько товаров акции видно сразу; остальные открывает кнопка */
+	const FEW = 6;
+	let wide = $state<Record<string, boolean>>({});
 	const foto = $derived(live.reports(data.foto));
 	const max = $derived(live.contacts.max || data.max);
 	// акции появились выше того места, куда вела ссылка (#kontakty), или это они и есть (#akcii): встаём на него ещё раз
@@ -95,10 +106,6 @@
 			<div class="hero__text">
 				<h1 id="h1">Интерьер<br /> начинается <em>здесь</em></h1>
 				<p class="hero__cats">Двери · Плитка · Полы · Обои · Сантехника</p>
-				<p class="lead">
-					Салон отделочных материалов в Димитровграде. Коллекция целиком, а не одна дверь: карточка открывает каждый цвет, каждый размер, каждый
-					артикул.
-				</p>
 				<div class="hero__act">
 					<a class="btn" href={href.catalog()}>Смотреть каталог</a>
 					<a class="btn btn--outline" href="#kontakty">Как доехать</a>
@@ -121,10 +128,9 @@
 		<div class="rooms">
 			{#each rooms as r (r.id)}
 				<a class={r.fig ? 'room mat lift' : 'room mat lift room--soon'} href={href.section(r.id)}>
-					<figure class="mat__fig"><img src={src(r.pic)} srcset={srcset(r.pic)} alt={r.alt} width={r.w} height={r.h} sizes={ROOM_SIZES} loading="lazy" decoding="async" /></figure>
+					<figure class="mat__fig"><img src={src(r.pic)} srcset={srcset(r.pic)} alt={r.alt} width={r.w} height={r.h} sizes={roomSizes(r.id)} loading="lazy" decoding="async" /></figure>
 					<span class="room__body">
 						<span class="room__name">{r.name}</span>
-						<span class="room__sub">{r.sub}</span>
 						<span class="room__fig"><b>{r.fig ? r.fig.split(' ')[0] : 'Скоро'}</b><span>{r.fig ? r.fig.split(' ')[1] : 'наполняем раздел'}</span></span>
 					</span>
 				</a>
@@ -137,7 +143,7 @@
 		<section class="container sec" id="akcii" aria-labelledby="h-akcii">
 			<div class="head">
 				<h2 id="h-akcii">Что сейчас по акции</h2>
-				<p class="caption">Каждая строка ведёт в каталог, уже открытый на нужном разделе.{#if !live.site} Строки ниже демонстрационные.{/if}</p>
+				<p class="caption">{#if live.site}Нажмите на товар или ссылку, чтобы открыть их в каталоге.{:else}Каждая строка ведёт в каталог, уже открытый на нужном разделе. Строки ниже демонстрационные.{/if}</p>
 			</div>
 			<div class="promos">
 				{#each promos as p (p.id)}
@@ -145,7 +151,27 @@
 						<h3>{p.title}</h3>
 						<p class="promo__till">{p.till}</p>
 						{#if p.terms}<p class="promo__terms">{p.terms}</p>{/if}
-						<a class="promo__go" href={p.to}>{p.label}</a>
+						{#if p.to}<a class="promo__go" href={p.to}>{p.label}</a>{/if}
+						{#if p.items.length || p.places.length}
+							<div class="promo__goods">
+								{#if p.places.length}
+									<p class="promo__places">{#each p.places as g (goodKey(g))}<a class="promo__go" href={goodHref(g)}>{goodTitle(g)}</a>{/each}</p>
+								{/if}
+								{#if p.items.length}
+									<ul class="promo__items">
+										{#each wide[p.id] ? p.items : p.items.slice(0, FEW) as g (goodKey(g))}
+											<li>
+												<a class="promo__good" href={goodHref(g)}>
+													{#if g.pic}<img src={file(g.pic)} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLElement).style.visibility = 'hidden')} />{/if}
+													<b>{goodTitle(g)}</b><span>{g.brand}</span>
+												</a>
+											</li>
+										{/each}
+									</ul>
+									{#if p.items.length > FEW && !wide[p.id]}<button type="button" class="btn btn--outline btn--mini" onclick={() => (wide[p.id] = true)}>Показать все товары акции: {p.items.length}</button>{/if}
+								{/if}
+							</div>
+						{/if}
 					</article>
 				{/each}
 			</div>
@@ -157,6 +183,20 @@
 		</section>
 	</div>
 	{/if}
+
+	<section class="container sec" id="proekt" aria-labelledby="h-proekt">
+		<div class="p3d">
+			<div class="p3d__text">
+				<h2 id="h-proekt">3D-проект <em>вашей комнаты</em></h2>
+				<p class="lead">
+					Посмотрите на ванную или кухню до ремонта. Соберём комнату в программе по вашим размерам, разложим плитку и посчитаем, сколько материалов
+					нужно.
+				</p>
+				<p><a class="btn" href={href.project()}>Подробнее о 3D-проекте</a></p>
+			</div>
+			<figure class="p3d__shot"><Compare lazy /></figure>
+		</div>
+	</section>
 
 	<section class="container sec" id="raboty" aria-labelledby="h-raboty">
 		<div class="head">

@@ -344,13 +344,90 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .card__meta b { font-weight: 700; color: var(--color-mat-ink); }
 .card__hit { color: var(--color-mat-accent); font-weight: 600; }
 
-/* ---- the catalogue overview: one card to each section, each still alive ---- */
-/* six sections stand three to a row, so no card is left alone at the end */
-.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); padding-bottom: var(--space-3xl); }
-@media (max-width: 900px) { .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.card--sec .frame { aspect-ratio: 1 / 1.05; }
-.card--sec .card__brand { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-height: calc(2 * 1.6em); }
-.card--sec h2 { max-width: none; }
+/* ---- the catalogue overview: the section cards of base.css, then what is still to come ---- */
+.overview { display: grid; gap: var(--space-xl); padding-bottom: var(--space-3xl); }
+
+/* ---- the 3D project: a page of its own, for what the salon does and not for goods ---- */
+.proj { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(72px, 8vw, 112px); padding-block: var(--space-md) var(--space-3xl); }
+/* «3D»: figures as tall as the capitals, the serif's own old-style 3 reads as a letter */
+.proj { font-variant-numeric: lining-nums; }
+.proj h2 { font-size: var(--text-section); font-weight: 400; }
+.proj h3 { font-size: var(--text-lg); }
+.proj > section { min-width: 0; scroll-margin-top: calc(var(--bar-h) + var(--space-lg)); }
+.proj__hero { display: grid; gap: var(--space-xl); }
+.proj__text { display: grid; gap: var(--space-lg); align-content: center; min-width: 0; }
+.proj__text h1 { max-width: none; font-size: clamp(2.6rem, 3.4vw + 1rem, 4.5rem); line-height: 1; }
+.proj__text em { font-weight: 500; color: var(--color-accent); }
+.proj__lead { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 44ch; }
+.proj__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.proj__shot { margin: 0; display: grid; gap: var(--space-sm); min-width: 0; }
+.proj__shot figcaption, .proj__note { font-size: var(--text-sm); color: var(--color-muted); max-width: 68ch; }
+.proj a:not(.btn, .tour__pic) { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-rule); transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out); }
+.proj a:not(.btn, .tour__pic):hover { color: var(--color-accent); text-decoration-color: currentColor; }
+/* four steps in their order: the number is the salon's serif, the rule above it runs on through the row */
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-ink); }
+.steps li { counter-increment: step; display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-lg) var(--space-lg) 0 0; }
+.steps li::before { content: counter(step); font-family: var(--font-display); font-size: 3.5rem; line-height: 1; color: var(--color-accent); font-variant-numeric: lining-nums; }
+.steps p { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 34ch; }
+/* what to send: a hand plan of the room and three lines about it */
+.proj__need { display: grid; gap: var(--space-xl); }
+.proj__plan { margin: 0; padding: var(--space-lg); background: var(--color-paper-2); border-radius: var(--radius-card); display: grid; place-items: center; }
+.plan { width: 100%; max-width: 460px; height: auto; color: var(--color-ink); }
+.plan__dim { stroke: var(--color-accent); }
+.plan text { font-family: var(--font-body); font-size: 17px; }
+.plan__num { fill: var(--color-accent); font-weight: 700; }
+.plan__name { fill: var(--color-ink-2); }
+.need { margin: var(--space-xl) 0 0; border-top: var(--rule-bar) solid var(--color-ink); }
+.need > div { display: grid; gap: var(--space-2xs) var(--space-lg); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.need dt { font-size: var(--text-lg); font-weight: 600; line-height: 1.3; }
+.need dd { margin: 0; color: var(--color-ink-2); max-width: 52ch; }
+/* examples: the picture opens the factory's tour, the name under it leads to the collection here */
+.proj h2 + .proj__note { margin-top: var(--space-md); }
+.tours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); margin-top: var(--space-xl); }
+.tour { display: grid; gap: var(--space-sm); align-content: start; min-width: 0; }
+.tour__pic { position: relative; display: block; overflow: hidden; aspect-ratio: 10 / 7; border-radius: var(--radius-card); background: var(--color-paper-2); }
+.tour__pic img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); transition: transform 900ms var(--ease-out); }
+.tour__pic span { position: absolute; left: var(--space-sm); bottom: var(--space-sm); display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-ctl); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.tour__pic:hover span { background: var(--color-ink); color: var(--color-paper); }
+@media (hover: hover) { .tour__pic:hover img { transform: scale(1.035); } }
+.tour__name { display: grid; justify-items: start; }
+.tour__name a { display: inline-block; font-family: var(--font-display); font-weight: 500; font-size: var(--text-card); line-height: 1.1; padding-block: var(--space-2xs); }
+.tour__name span { font-size: var(--text-sm); color: var(--color-muted); }
+.proj__note--more { margin-top: var(--space-xl); }
+.proj__note--more a { font-weight: 600; color: var(--color-ink); white-space: nowrap; }
+.proj__order { display: grid; gap: var(--space-xl); }
+.proj__order > div { min-width: 0; }
+.proj__order > div:first-child { display: grid; gap: var(--space-md); align-content: start; color: var(--color-ink-2); }
+.proj__order h2 { color: var(--color-ink); }
+.proj__order > div:first-child p { max-width: 46ch; }
+.proj__order .order h2 { font-size: var(--text-title); font-weight: 500; }
+@media (min-width: 1001px) {
+  .proj__hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); }
+  .proj__need { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+  .need > div { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
+  .proj__order { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); }
+}
+@media (max-width: 1000px) {
+  /* the picture right under the headline, the words and the buttons after it */
+  .proj__hero { gap: var(--space-lg); }
+  .proj__text { display: contents; }
+  .proj__shot { order: 1; }
+  .proj__lead { order: 2; }
+  .proj__act { order: 3; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-md); }
+  .tours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  /* one step to a row, the number beside its words */
+  .steps { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .steps li { grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: var(--space-md); padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .steps li::before { grid-row: 1 / 3; font-size: 2.75rem; }
+  .steps li > * { grid-column: 2; }
+  .steps li::before { grid-column: 1; }
+  .proj__act .btn { flex: 1 1 auto; }
+  .proj a[href^="tel:"], .proj__note a, .proj__shot a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+}
+@media (max-width: 560px) { .tours { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .tour__name a { padding-block: var(--space-xs); } }
 
 /* ---- empty states ---- */
 .empty { display: grid; gap: var(--space-md); justify-items: start; padding-top: var(--space-2xl); max-width: 68ch; }
@@ -434,7 +511,6 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .field textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
 .field ::placeholder { color: var(--color-muted); opacity: 1; }
 .field [aria-invalid="true"] { border-color: var(--color-bad); border-width: 2px; }
-.field__hint { font-size: var(--text-xs); color: var(--color-ok); font-weight: 600; }
 .field select { cursor: pointer; }
 .field__err { font-size: var(--text-xs); color: var(--color-bad); font-weight: 600; }
 .via { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); padding-top: var(--space-2xs); }
@@ -579,36 +655,6 @@ html:has(.show[open]) { overflow: hidden; }
   .pick__name { font-size: var(--text-xl); }
 }
 
-/* ---- how much to buy: room sizes in, metres or rolls out ---- */
-.calc { display: grid; gap: var(--space-md); }
-.calc__where { margin-top: var(--space-3xs); }
-.calc__fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: var(--space-md); }
-.calc__fields input { font-variant-numeric: tabular-nums; }
-.calc__lay .via { padding-top: 0; }
-.calc__out {
-  display: grid; gap: var(--space-2xs); align-content: center; min-height: 104px;
-  padding: var(--space-md) var(--space-lg); background: var(--color-mat); color: var(--color-mat-ink);
-  border-radius: var(--radius-card); box-shadow: var(--shadow-mat);
-}
-.calc__out[data-fresh] .calc__big { }
-.calc__big { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3xs) var(--space-md); }
-.calc__big b {
-  font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 1.2vw + 1.6rem, 2.625rem); line-height: 1.05;
-  font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.01em;
-}
-.calc__big span { font-size: var(--text-sm); font-weight: 600; color: var(--color-mat-ink-2); font-variant-numeric: tabular-nums; }
-.calc__how { font-size: var(--text-xs); color: var(--color-mat-ink-2); max-width: 70ch; }
-.calc__wait { font-size: var(--text-sm); color: var(--color-mat-ink-2); }
-.calc__err { font-size: var(--text-sm); font-weight: 600; color: var(--color-bad); }
-.calc__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.calc__note { font-size: var(--text-xs); color: var(--color-muted); max-width: 70ch; }
-@media (max-width: 720px) {
-  .calc__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
-  .calc__where { width: 100%; }
-  .calc__where button { flex: 1 1 0; padding-inline: var(--space-xs); }
-  .calc__act .btn { flex: 1 1 100%; white-space: normal; text-align: center; }
-}
-
 /* ---- after the full check ---- */
 /* plumbing: a photograph of a scene lies on the mat like a print; a product on white keeps its white sheet */
 .leaf[data-prod][data-scene] { background-color: transparent; outline: 0; filter: drop-shadow(1px 4px 7px var(--color-door-drop)); }
@@ -678,7 +724,6 @@ html:has(.show[open]) { overflow: hidden; }
 
 /* ---- the catalogue from scratch: a door on its mat, nothing moves but the card lifting under the cursor ---- */
 .pic { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1.3; padding: var(--space-md) var(--space-lg); background: var(--color-leaf-ground); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; overflow: hidden; }
-.card--sec .pic { aspect-ratio: 1 / 1.05; }
 .pic__img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .pic__img:not([src]), .model__img:not([src]), .viewer__img:not([src]) { visibility: hidden; }
 .soon { grid-column: 1 / -1; display: grid; gap: var(--space-sm); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
@@ -889,8 +934,6 @@ html:has(.wcard[open]) { overflow: hidden; }
 }
 /* doors are narrow: four cards a row, and the coming sections stand beside the filled one */
 .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-.overview .soon { grid-column: span 2; align-self: start; }
-@media (max-width: 900px) { .overview .soon { grid-column: 1 / -1; } }
 /* согласие на обработку персональных данных: документ поверх страницы */
 .doc {
   width: min(760px, calc(100% - 2 * var(--space-md))); max-width: none;

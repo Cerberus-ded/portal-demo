@@ -12,7 +12,7 @@
 //   src/lib/site.ts        → static/robots.txt и, если назван SITE_URL, static/sitemap.xml
 // Всё, что пишет скрипт, в git не попадает (.gitignore): источник один — сборка демо tools/build31.mjs.
 // Запускается сам перед npm run dev и npm run build. Фото не изменились — файлы не переписываются, лишние удаляются.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync, readdirSync, rmSync, openSync, readSync, closeSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync, rmSync, openSync, readSync, closeSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { styles } from "./styles.mjs";
@@ -63,11 +63,12 @@ function fileSize(p) {
 let wrote = 0, kept = 0;
 // что уже положено в этот раз: адрес → картинка (для пакетов) или файл, откуда она
 const placed = new Map();
-function save(rel, size, write) {
+function save(rel, buf) {
   const out = join(STATIC, rel);
-  if (existsSync(out) && statSync(out).size === size) { kept++; return; }
+  // сверяем содержимое, а не размер: у повёрнутой плитки новый файл бывает той же длины, что старый
+  if (existsSync(out) && statSync(out).size === buf.length && readFileSync(out).equals(buf)) { kept++; return; }
   mkdirSync(dirname(out), { recursive: true });
-  write(out);
+  writeFileSync(out, buf);
   wrote++;
 }
 /** картинка из пакета; twin — другой адрес на случай, если по этому уже лежит другая картинка. Возвращает адрес и размеры */
@@ -79,7 +80,7 @@ function put(rel, dataUrl, twin) {
     return put(twin, dataUrl);
   }
   const buf = Buffer.from(m[2], "base64");
-  if (!placed.has(rel)) { placed.set(rel, dataUrl); save(rel, buf.length, (out) => writeFileSync(out, buf)); }
+  if (!placed.has(rel)) { placed.set(rel, dataUrl); save(rel, buf); }
   return { u: rel, wh: webpSize(buf) };
 }
 /** готовый файл из демо или portal-media */
@@ -87,7 +88,7 @@ function copy(rel, from) {
   if (!existsSync(from)) throw new Error("import: нет файла " + from);
   if (placed.has(rel)) return rel;
   placed.set(rel, from);
-  save(rel, statSync(from).size, (out) => copyFileSync(from, out));
+  save(rel, readFileSync(from));
   return rel;
 }
 // пакеты фото большие: в памяти держим только последние, фабрики идут подряд
@@ -171,19 +172,24 @@ let photos = 0;
 for (const f of readdirSync(join(ROOT, "photos")).filter((f) => /^(k-[a-z-]+-\d+\.webp|og-[a-z0-9-]+\.jpg)$/.test(f))) { copy("photos/" + f, join(ROOT, "photos", f)); photos++; }
 for (const b of SANT.brands) if (b.logo) copy(`photos/brands/${b.id}.webp`, join(ROOT, "photos/brands", b.id + ".webp"));
 
+// 3D-проект: какие коллекции стоят на его странице (r31/proekt.json) и план комнаты, те же, что в демо
+const { hero, examples } = JSON.parse(R("r31/proekt.json"));
+for (const c of [hero, ...examples]) if (!items.some((i) => i.code === c && i.tour && i.pic)) throw new Error("import: 3D-проект, нет коллекции с интерьером и туром " + c);
+const PROEKT = { hero, examples, plan: R("r31/proekt-plan.svg").trim() };
+
 // ---- что видит сайт ----
 const { metrika, max, ...LEGAL } = legal.LEGAL || {};  // metrika сборка демо уже убрала из реквизитов
 // адрес сайта для превью ссылок (Open Graph), canonical и карты сайта: SITE_URL=https://… npm run build
 const SITE = String(process.env.SITE_URL || "").replace(/\/+$/, "");
 mkdirSync(GEN, { recursive: true });
 writeFileSync(join(GEN, "catalog.json"), JSON.stringify({ F, sections: SECTIONS, items, colors, docs: legal.DOCS, legal: LEGAL,
-  metrika: String(metrika || META || ""), max: String(max || ""), sant: SANT, foto: FOTO,
+  metrika: String(metrika || META || ""), max: String(max || ""), sant: SANT, foto: FOTO, proekt: PROEKT,
   site: SITE }));
 
 // ---- поисковики ----
 // robots.txt и карта сайта. Карте нужны полные адреса, поэтому она есть, только когда назван SITE_URL.
 const open = /export const INDEXING = true;/.test(readFileSync(join(APP, "src/lib/site.ts"), "utf8"));
-const urls = ["", "katalog/", ...SECTIONS.map((s) => `katalog/${s.id}/`), ...items.map((i) => `katalog/${i.s}/${i.slug}/`), ...Object.keys(legal.DOCS).map((d) => `dokumenty/${d}/`)];
+const urls = ["", "3d-proekt/", "katalog/", ...SECTIONS.map((s) => `katalog/${s.id}/`), ...items.map((i) => `katalog/${i.s}/${i.slug}/`), ...Object.keys(legal.DOCS).map((d) => `dokumenty/${d}/`)];
 const at = SITE + (process.env.BASE_PATH || "").replace(/\/$/, "") + "/", map = join(STATIC, "sitemap.xml");
 if (open && SITE) writeFileSync(map, '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map((u) => `<url><loc>${new URL(at + u).href}</loc></url>`).join("\n") + "\n</urlset>\n");

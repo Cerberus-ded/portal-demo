@@ -56,6 +56,7 @@ const STEPS = [
   } },
   { name: "cat-soon", page: CAT + "#plitka" },
   { name: "cat-santehnika", page: CAT + "#santehnika", full: true },
+  { name: "cat-3d", page: CAT + "#3d-proekt", full: true },
   { name: "cat-doc", page: CAT + "#politika" },
   { name: "cat-inbox", page: CAT + "#inbox" },
   { name: "cat-admin", page: CAT + "#admin" },
@@ -73,16 +74,15 @@ const STEPS = [
   } },
   { name: "home-cookie", page: HOME, fresh: true }
 ];
-// floor coverings, once they are in the catalogue: the section, its first collection, the meterage calculator
+// floor coverings, once they are in the catalogue: the section, its first collection
 const FLOOR = ["tarkett", "laminext", "kastamonu", "aroma", "royal"].map((d) => join(site, d, "covers.json")).find((p) => existsSync(p));
 if (FLOOR) {
   const coll = CAT + "#poly-" + Object.keys(JSON.parse(readFileSync(FLOOR, "utf8")))[0];
   STEPS.splice(STEPS.findIndex((s) => s.name === "cat-search"), 0,
     { name: "cat-poly", page: CAT + "#poly", full: true },
-    { name: "cat-poly-coll", page: coll, full: true },
-    { name: "cat-poly-calc", page: coll, run: () => { const i = document.querySelectorAll(".calc input"); i[0].value = "4"; i[1].value = "3,5"; i.forEach((x) => x.dispatchEvent(new Event("input", { bubbles: true }))); document.querySelector(".calc").scrollIntoView({ block: "start", behavior: "instant" }); } });
+    { name: "cat-poly-coll", page: coll, full: true });
 }
-// wallpaper, once it is in the catalogue: the section, its first collection, the rolls calculator, a design's card
+// wallpaper, once it is in the catalogue: the section, its first collection, a design's card
 const WALL = ["andrearossi", "allori", "bartalucci", "borzagi", "marburg", "grandeco", "rasch", "artsimple", "hygge"].map((d) => join(MEDIA, d, "covers.json")).find((p) => existsSync(p));
 if (WALL) {
   // коды коллекций из поиска: у коллекции с обложкой каталога (ci: 2) её нет в covers.json
@@ -91,7 +91,6 @@ if (WALL) {
   STEPS.splice(STEPS.findIndex((s) => s.name === "cat-search"), 0,
     { name: "cat-oboi", page: CAT + "#oboi", full: true },
     { name: "cat-oboi-coll", page: coll, full: true },
-    { name: "cat-oboi-calc", page: coll, run: () => { const i = document.querySelectorAll(".calc input"); i[0].value = "4"; i[1].value = "3,5"; i[2].value = "2,7"; i.forEach((x) => x.dispatchEvent(new Event("input", { bubbles: true }))); document.querySelector(".calc").scrollIntoView({ block: "start", behavior: "instant" }); } },
     // карточка дизайна: фото с миниатюрами, затем низ карточки (характеристики, другие цвета, заявка)
     { name: "cat-oboi-card", page: coll, run: () => document.querySelector(".model").click() },
     { name: "cat-oboi-card-end", page: coll, run: () => { document.querySelector(".model").click(); return new Promise((r) => setTimeout(() => { const x = document.querySelector(".wcard__body"); if (x) x.scrollTop = x.scrollHeight; r(); }, 1200)); } },

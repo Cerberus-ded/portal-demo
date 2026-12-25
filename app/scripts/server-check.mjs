@@ -37,7 +37,7 @@ const mails = () => (existsSync(MAIL) ? readFileSync(MAIL, 'utf8') : '');
 const unthrottle = () => rmSync(join(DATA, 'throttle'), { recursive: true, force: true });
 const order = (more = {}) => ({
 	id: '2412-AB12', name: 'Иван', phone: '8 (900) 111-22-33', via: 'max', comment: 'Позвоните\nпосле шести', consent: { given: true, v: '24 декабря 2026' },
-	lines: [{ s: 'poly', brand: 'Арома', coll: 'Albero SPC', code: 'X', variant: 'Brugge 111', vcode: 'Y', unit: 'м²', qty: 10.5, calc: null, finish: '' }], ...more
+	lines: [{ s: 'poly', brand: 'Арома', coll: 'Albero SPC', code: 'X', variant: 'Brugge 111', vcode: 'Y', unit: 'м²', qty: 10.5, finish: '' }], ...more
 });
 // 1×1 PNG: сервер проверяет, что пришла картинка
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
@@ -121,12 +121,18 @@ const tests = {
 		assert.equal((await a('drop', { id: orders[0].id })).orders.length, 2);
 	},
 	async 'акции: проверка полей и защита от затирания чужой правки'() {
-		const p = { id: 'abc123', title: ' Двери\u0000 <b>Лорд</b> ', until: '2026-12-31', terms: '', sec: 'mezhkomnatnye', brand: 'Лорд' };
+		const p = { id: 'abc123', title: ' Двери\u0000 <b>Лорд</b> ', until: '2026-12-31', terms: '', goods: [{ s: 'mezhkomnatnye', brand: 'Лорд', name: '' }] };
 		assert.equal((await a('save', { part: 'promos', value: [{ ...p, until: '2026-02-31' }], rev: 0 })).code, 400);
 		assert.equal((await a('save', { part: 'promos', value: [{ ...p, title: '' }], rev: 0 })).code, 400);
 		assert.equal((await a('save', { part: 'promos', value: [p], rev: 0 })).content.promos[0].title, 'Двери <b>Лорд</b>');
+		assert.deepEqual((await b('site')).promos[0].goods, [{ brand: 'Лорд', s: 'mezhkomnatnye' }]);
 		assert.equal((await a('save', { part: 'promos', value: [], rev: 0 })).code, 409);
-		assert.equal((await a('save', { part: 'promos', value: [], rev: 1 })).content.rev.promos, 2);
+		const g = { s: 'plitka', brand: 'NewTrend', name: 'Конор', code: 'NEWTREND-KONOR', slug: 'newtrend-konor', v: 'WT9KON00', model: 'Конор белый', pic: 'foto/newtrend/s/WT9KON00.webp' };
+		for (const bad of [{ s: '' }, { s: '../x' }, { slug: '' }, { slug: 'a/../b' }, { slug: ['x'] }, { pic: 'https://evil.ru/a.webp' }, { pic: 'foto/../../a.webp' }, { pic: 'foto/a.webp\n' }])
+			assert.equal((await a('save', { part: 'promos', value: [{ ...p, goods: [{ ...g, ...bad }] }], rev: 1 })).code, 400, JSON.stringify(bad));
+		assert.equal((await a('save', { part: 'promos', value: [{ ...p, goods: Array(61).fill(g) }], rev: 1 })).code, 400);
+		assert.equal((await a('save', { part: 'promos', value: [{ ...p, goods: [g, { s: 'oboi' }] }], rev: 1 })).content.promos[0].goods.length, 2);
+		assert.equal((await a('save', { part: 'promos', value: [], rev: 2 })).content.rev.promos, 3);
 		assert.equal((await a('save', { part: 'users', value: [], rev: 0 })).code, 400);
 	},
 	async 'контакты и скрытые коллекции'() {

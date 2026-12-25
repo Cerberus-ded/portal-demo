@@ -122,8 +122,12 @@ os.makedirs(os.path.join(OUT, 'photos'))
 for f in sorted(used):
     shutil.copyfile(os.path.join('photos', f), os.path.join(OUT, 'photos', f))
 shutil.copyfile(OG_IMAGE, os.path.join(OUT, OG_IMAGE))
-# what the catalogue shows beside the packs: the picture of the bathroom section and the brands' logos (r31/santehnika.json)
-shutil.copyfile(os.path.join(SITE, 'photos', 'k-santehnika-640.webp'), os.path.join(OUT, 'photos', 'k-santehnika-640.webp'))
+# what the catalogue shows beside the packs: the pictures of the section cards and the brands' logos (r31/santehnika.json)
+for k in ('dveri', 'vhodnye', 'plitka', 'poly', 'oboi', 'santehnika'):   # the section cards of the catalogue
+    shutil.copyfile(os.path.join(SITE, 'photos', f'k-{k}-640.webp'), os.path.join(OUT, 'photos', f'k-{k}-640.webp'))
+for f in sorted(os.listdir(os.path.join(SITE, 'photos'))):               # the room and its drawing on the page «3D-проект»
+    if f.startswith('k-proekt'):
+        shutil.copyfile(os.path.join(SITE, 'photos', f), os.path.join(OUT, 'photos', f))
 if os.path.isdir(os.path.join(SITE, 'photos', 'brands')):
     shutil.copytree(os.path.join(SITE, 'photos', 'brands'), os.path.join(OUT, 'photos', 'brands'))
 # the fonts: files of the site itself (src31/base.css), not Google's

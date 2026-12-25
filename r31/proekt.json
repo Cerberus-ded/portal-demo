@@ -1,0 +1,5 @@
+{
+ "_": "Раздел «3D-проект» (katalog.html#3d-proekt). hero: коллекция, из интерьера которой сделаны фото и эскиз первого экрана (photos/k-proekt-*, tools/project_sketch.py). examples: коллекции плитки для примеров, у каждой должен быть интерьер и 3D-тур фабрики: сборка это проверяет",
+ "hero": "NEWTREND-VALTER",
+ "examples": ["ALMACERAMICA-DISKAVER", "NEWTREND-VAU", "ALMACERAMICA-NEVADA-249X500", "ALTACERA-PARADAYS", "DELACORA-FROST", "LCM-FLORA"]
+}

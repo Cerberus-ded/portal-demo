@@ -7,10 +7,8 @@
 	import { SALON } from '#lib/site.ts';
 	import { live } from '#lib/live.svelte.ts';
 	import { cart } from '#lib/cart.svelte.ts';
-	import { calcKind } from '#lib/calc.ts';
 	import { isSeries, isTile, isWall, nameOf, units, words } from '#lib/kinds.ts';
 	import { lineOf, lineText, qtyUnit } from '#lib/text.ts';
-	import Calc from '#lib/components/Calc.svelte';
 	import Crumbs from '#lib/components/Crumbs.svelte';
 	import Finishes from '#lib/components/Finishes.svelte';
 	import Head from '#lib/components/Head.svelte';
@@ -39,9 +37,11 @@
 
 	// из поиска пришли к конкретной модели: она в рамке и видна
 	afterNavigate(() => {
-		const m = Number(new URLSearchParams(location.search).get('m'));
-		picked = m > 0 && m < n ? m : item.cover || 0;
-		if (m > 0) tick().then(() => tiles[picked]?.scrollIntoView({ block: 'nearest' }));
+		const q = new URLSearchParams(location.search), v = q.get('v');
+		// ?v=<код модели> ставят акции: номер ?m= после обновления каталога мог бы достаться другой модели
+		const m = v ? item.vars.findIndex((x) => x.code === v) : Number(q.get('m')) || -1;
+		picked = m >= 0 && m < n ? m : item.cover || 0;
+		if (m >= 0) tick().then(() => tiles[picked]?.scrollIntoView({ block: 'nearest' }));
 	});
 
 	// на телефоне кнопка заявки закреплена внизу, пока на экране нет ни верхней кнопки, ни формы
@@ -64,24 +64,17 @@
 	});
 
 	const unit = $derived(qtyUnit(item));
-	// полы и плитка в м²: сколько, посчитает калькулятор или менеджер
+	// плитка и полы в м², обои в рулонах: сколько, посчитает менеджер
 	const qty = $derived(unit === 'м²' ? { unit: 'м²', one: false } : wall ? { unit: 'рулонов', one: false } : { unit: 'шт.', one: true });
-	const line = (i: number, q: number | null, how: string | null = null) => lineOf(item, item.vars[i], q, how, data.F);
-	function put(i: number, q: number | null, how: string | null = null) {
+	const line = (i: number, q: number | null) => lineOf(item, item.vars[i], q, data.F);
+	function addToCart(i: number) {
 		cart.load();
-		cart.add(line(i, q, how));
+		cart.add(line(i, unit === 'м²' ? null : 1));
 	}
-	const addToCart = (i: number) => put(i, unit === 'м²' ? null : 1);
 	function toCart() {
 		addToCart(selected);
 		added = true;
 		setTimeout(() => (added = false), 1400);
-	}
-	// посчитанное калькулятором уходит в заявку или в корзину
-	function counted(q: number, note: string, where: 'form' | 'cart') {
-		if (where === 'cart') return put(selected, q, note);
-		form?.setQty(q, note);
-		form?.focus();
 	}
 	function toForm(i: number) {
 		picked = i;
@@ -238,7 +231,6 @@
 					</div>
 				</div>
 
-				{#if calcKind(item)}{#key item.code}<Calc {item} use={counted} />{/key}{/if}
 				{#if !item.pair}{@render about()}{/if}
 
 				<section class="visit">
@@ -264,7 +256,7 @@
 			{#key item.code}
 				<OrderForm bind:this={form} key="one" {qty} consentV={data.consentV} hint={say.hint}
 					what={lineText(line(selected, null))}
-					lines={(q, how) => [line(selected, q, how)]} />
+					lines={(q) => [line(selected, q)]} />
 			{/key}
 		</div>
 

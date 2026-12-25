@@ -16,6 +16,9 @@
 		qty = null,
 		hint = 'Что важно знать менеджеру',
 		what = '',
+		title = 'Заявка менеджеру',
+		lead = 'Платить сейчас не нужно. Заявка уйдёт менеджеру, он свяжется с вами, подтвердит наличие и цену.',
+		note = 'Комментарий, если нужно',
 		consentV,
 		lines,
 		ondone
@@ -24,15 +27,17 @@
 		qty?: { unit: string; one: boolean } | null;
 		hint?: string;
 		what?: string;
+		title?: string;
+		lead?: string;
+		/** подпись комментария */
+		note?: string;
 		consentV: string;
-		lines: (q: number | null, how: string | null) => Line[];
+		lines: (q: number | null) => Line[];
 		ondone?: (order: Order) => void;
 	} = $props();
 
 	// svelte-ignore state_referenced_locally
 	let count = $state<number | null>(qty?.one ? 1 : null);
-	/** количество из калькулятора и как оно посчитано */
-	let preset = $state<{ q: number; note: string } | null>(null);
 	let err = $state<Record<string, string>>({});
 	let sending = $state(false),
 		failed = $state<Order | null>(null),
@@ -69,7 +74,7 @@
 		const order: Order = {
 			id: orderNo(),
 			at,
-			lines: lines(qty ? count : null, preset && count === preset.q ? preset.note : null),
+			lines: lines(qty ? count : null),
 			name: draft.name.trim(),
 			phone: phoneNice(draft.phone),
 			via: draft.via,
@@ -84,7 +89,6 @@
 			cookies.goal('order');
 			draft.comment = '';
 			draft.ok = false;
-			preset = null;
 			done = order;
 			ondone?.(order);
 			await tick();
@@ -108,11 +112,6 @@
 		}
 	}
 
-	export function setQty(q: number, note: string) {
-		count = q;
-		preset = { q, note };
-		delete err.qty;
-	}
 	export function focus() {
 		if (!form) return;
 		form.scrollIntoView({ block: 'start' });
@@ -146,18 +145,16 @@
 	</div>
 {:else}
 	<form class="order" id={id('order')} novalidate bind:this={form} onsubmit={submit}>
-		<h2>Заявка менеджеру</h2>
-		<p class="order__lead">Платить сейчас не нужно. Заявка уйдёт менеджеру, он свяжется с вами, подтвердит наличие и цену.</p>
+		<h2>{title}</h2>
+		<p class="order__lead">{lead}</p>
 		{#if what}<p class="order__what">{what}</p>{/if}
 		<div class="order__fields">
 			{#if qty}
 				<div class="field field--wide">
 					<label for={id('qty')}>Количество, {qty.unit}</label>
 					<input type="number" id={id('qty')} min={qty.one ? 1 : 0} step={qty.one ? 1 : 'any'} inputmode={qty.one ? 'numeric' : 'decimal'}
-						placeholder={qty.one ? undefined : 'посчитает менеджер'} bind:value={count} oninput={() => { delete err.qty; if (preset && count !== preset.q) preset = null; }}
+						placeholder={qty.one ? undefined : 'посчитает менеджер'} bind:value={count} oninput={() => delete err.qty}
 						aria-invalid={err.qty ? 'true' : undefined} aria-describedby={err.qty ? id('qty-err') : undefined} />
-					<!-- поменяли число руками: это уже не расчёт -->
-					{#if preset}<p class="field__hint">Посчитано: {preset.note}</p>{/if}
 					{#if err.qty}<p class="field__err" id={id('qty-err')}>{err.qty}</p>{/if}
 				</div>
 			{/if}
@@ -182,7 +179,7 @@
 				</div>
 			</fieldset>
 			<div class="field field--wide">
-				<label for={id('note')}>Комментарий, если нужно</label>
+				<label for={id('note')}>{note}</label>
 				<textarea id={id('note')} placeholder={hint} bind:value={draft.comment}></textarea>
 			</div>
 		</div>
