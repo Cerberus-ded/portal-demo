@@ -72,6 +72,13 @@ for d in ../portal-media/*/; do [ -f "${d}covers.json" ] && rm -r "$d"; done; cp
 
 README.md, CLAUDE.md и `.claude/` сборка не трогает.
 
+### Публикация
+
+Сайт выкладывает сам GitHub после каждого слияния в `main`: в Actions это запуск «pages build and deployment», обычно 2–3 минуты.
+Пока он не закончился, посетители видят прежнюю версию. Состояние: `gh api repos/Cerberus-ded/portal-demo/actions/runs?per_page=3`.
+25.12.2026 запуск завис на Checkout, а его повтор (rerun) встал в очередь без единого шага, и отменить его GitHub не дал:
+в таком случае новую публикацию запускает следующее слияние в `main`. Размер сайта — около 940 МБ из 1 ГБ.
+
 ## Проверки
 
 Проверки запускают сайт в headless Chrome через `puppeteer-core`. Путь к браузеру берётся из переменной `CHROME`
