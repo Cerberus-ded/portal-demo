@@ -4,6 +4,7 @@
 	import { onMount, tick } from 'svelte';
 	import { href, file } from '#lib';
 	import { SALON } from '#lib/site.ts';
+	import { goodHref, goodKey, goodsOf, goodTitle } from '#lib/goods.ts';
 	import { hourRows, live, untilText } from '#lib/live.svelte.ts';
 	import { collections } from '#lib/text.ts';
 	import Compare from '#lib/components/Compare.svelte';
@@ -45,10 +46,18 @@
 	// до ответа сервера акций на странице нет: чужие строки не должны мелькнуть ни у покупателя, ни у поисковика
 	const promos = $derived(
 		!live.ready ? []
-			: !live.site ? SAMPLE.map((p) => ({ ...p, id: p.title, terms: '' }))
-			: live.promos.map((p) => ({ id: p.id, title: p.title, till: untilText(p.until), terms: p.terms, label: 'Смотреть в каталоге',
-				to: !p.sec ? href.catalog() : p.brand ? brand(p.sec, p.brand) : href.section(p.sec) }))
+			: !live.site ? SAMPLE.map((p) => ({ ...p, id: p.title, terms: '', items: [], places: [] }))
+			: live.promos.map((p) => {
+				const all = goodsOf(p), goods = all.filter((g) => !g.code || !live.isHidden(g.code));
+				const items = goods.filter((g) => g.slug), places = goods.filter((g) => !g.slug);
+				// одно место каталога или товары скрыли: ссылка справа, как раньше; иначе всё, что участвует, под названием
+				const one = goods.length ? (places.length === 1 && !items.length ? goodHref(places[0]) : '') : all.length ? href.section(all[0].s) : href.catalog();
+				return { id: p.id, title: p.title, till: untilText(p.until), terms: p.terms, label: 'Смотреть в каталоге', to: one, items, places: one ? [] : places };
+			})
 	);
+	/** сколько товаров акции видно сразу; остальные открывает кнопка */
+	const FEW = 6;
+	let wide = $state<Record<string, boolean>>({});
 	const foto = $derived(live.reports(data.foto));
 	const max = $derived(live.contacts.max || data.max);
 	// акции появились выше того места, куда вела ссылка (#kontakty), или это они и есть (#akcii): встаём на него ещё раз
@@ -134,7 +143,7 @@
 		<section class="container sec" id="akcii" aria-labelledby="h-akcii">
 			<div class="head">
 				<h2 id="h-akcii">Что сейчас по акции</h2>
-				<p class="caption">Каждая строка ведёт в каталог, уже открытый на нужном разделе.{#if !live.site} Строки ниже демонстрационные.{/if}</p>
+				<p class="caption">{#if live.site}Нажмите на товар или ссылку, чтобы открыть их в каталоге.{:else}Каждая строка ведёт в каталог, уже открытый на нужном разделе. Строки ниже демонстрационные.{/if}</p>
 			</div>
 			<div class="promos">
 				{#each promos as p (p.id)}
@@ -142,7 +151,27 @@
 						<h3>{p.title}</h3>
 						<p class="promo__till">{p.till}</p>
 						{#if p.terms}<p class="promo__terms">{p.terms}</p>{/if}
-						<a class="promo__go" href={p.to}>{p.label}</a>
+						{#if p.to}<a class="promo__go" href={p.to}>{p.label}</a>{/if}
+						{#if p.items.length || p.places.length}
+							<div class="promo__goods">
+								{#if p.places.length}
+									<p class="promo__places">{#each p.places as g (goodKey(g))}<a class="promo__go" href={goodHref(g)}>{goodTitle(g)}</a>{/each}</p>
+								{/if}
+								{#if p.items.length}
+									<ul class="promo__items">
+										{#each wide[p.id] ? p.items : p.items.slice(0, FEW) as g (goodKey(g))}
+											<li>
+												<a class="promo__good" href={goodHref(g)}>
+													{#if g.pic}<img src={file(g.pic)} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLElement).style.visibility = 'hidden')} />{/if}
+													<b>{goodTitle(g)}</b><span>{g.brand}</span>
+												</a>
+											</li>
+										{/each}
+									</ul>
+									{#if p.items.length > FEW && !wide[p.id]}<button type="button" class="btn btn--outline btn--mini" onclick={() => (wide[p.id] = true)}>Показать все товары акции: {p.items.length}</button>{/if}
+								{/if}
+							</div>
+						{/if}
 					</article>
 				{/each}
 			</div>

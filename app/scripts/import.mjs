@@ -12,7 +12,7 @@
 //   src/lib/site.ts        → static/robots.txt и, если назван SITE_URL, static/sitemap.xml
 // Всё, что пишет скрипт, в git не попадает (.gitignore): источник один — сборка демо tools/build31.mjs.
 // Запускается сам перед npm run dev и npm run build. Фото не изменились — файлы не переписываются, лишние удаляются.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, copyFileSync, readdirSync, rmSync, openSync, readSync, closeSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync, rmSync, openSync, readSync, closeSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { styles } from "./styles.mjs";
@@ -63,11 +63,12 @@ function fileSize(p) {
 let wrote = 0, kept = 0;
 // что уже положено в этот раз: адрес → картинка (для пакетов) или файл, откуда она
 const placed = new Map();
-function save(rel, size, write) {
+function save(rel, buf) {
   const out = join(STATIC, rel);
-  if (existsSync(out) && statSync(out).size === size) { kept++; return; }
+  // сверяем содержимое, а не размер: у повёрнутой плитки новый файл бывает той же длины, что старый
+  if (existsSync(out) && statSync(out).size === buf.length && readFileSync(out).equals(buf)) { kept++; return; }
   mkdirSync(dirname(out), { recursive: true });
-  write(out);
+  writeFileSync(out, buf);
   wrote++;
 }
 /** картинка из пакета; twin — другой адрес на случай, если по этому уже лежит другая картинка. Возвращает адрес и размеры */
@@ -79,7 +80,7 @@ function put(rel, dataUrl, twin) {
     return put(twin, dataUrl);
   }
   const buf = Buffer.from(m[2], "base64");
-  if (!placed.has(rel)) { placed.set(rel, dataUrl); save(rel, buf.length, (out) => writeFileSync(out, buf)); }
+  if (!placed.has(rel)) { placed.set(rel, dataUrl); save(rel, buf); }
   return { u: rel, wh: webpSize(buf) };
 }
 /** готовый файл из демо или portal-media */
@@ -87,7 +88,7 @@ function copy(rel, from) {
   if (!existsSync(from)) throw new Error("import: нет файла " + from);
   if (placed.has(rel)) return rel;
   placed.set(rel, from);
-  save(rel, statSync(from).size, (out) => copyFileSync(from, out));
+  save(rel, readFileSync(from));
   return rel;
 }
 // пакеты фото большие: в памяти держим только последние, фабрики идут подряд
