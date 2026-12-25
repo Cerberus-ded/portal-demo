@@ -319,7 +319,12 @@
       if (pendingActive) { active = pendingActive; openFacets = {}; Object.keys(active).forEach(function (k) { openFacets[k] = true; }); }
       var it = parts[1] ? ITEMS.filter(function (x) { return x.s === id && x.code === parts[1]; })[0] : null;
       openId = it ? itemId(it) : null;
-      if (it) { selected = nextSel !== null && nextSel < it.vars.length ? nextSel : (it.cover || 0); nextSel = null; }
+      if (it) {
+        // «#раздел-КОД?v=код-модели»: так ведут акции с главной, коллекция открывается на этой модели
+        var named = sq.filters && sq.filters.v ? it.vars.map(function (x) { return x.code; }).indexOf(sq.filters.v[0]) : -1;
+        selected = nextSel !== null && nextSel < it.vars.length ? nextSel : named >= 0 ? named : (it.cover || 0);
+        nextSel = null;
+      }
     } else {
       view = "root"; openId = null;
       if (id === "korzina") cartOpen = true;

@@ -146,6 +146,16 @@
           <h3>Двери Лорд со скидкой 15%</h3>
           <p class="promo__till">до 31 декабря</p>
           <a class="promo__go" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#mezhkomnatnye?brand=%D0%9B%D0%BE%D1%80%D0%B4">Смотреть двери</a>
+          <div class="promo__goods">
+            <ul class="promo__items">
+              <li><a class="promo__good" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#mezhkomnatnye-LORD-PUNTA"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" data-pack="lord/s-punta.json" data-key="punta-1"><b>Пунта</b><span>Лорд</span></a></li>
+              <li><a class="promo__good" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#mezhkomnatnye-LORD-MOON"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" data-pack="lord/s-moon.json" data-key="moon-1"><b>Муна</b><span>Лорд</span></a></li>
+              <li><a class="promo__good" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#mezhkomnatnye-LORD-ZENIT"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" data-pack="lord/s-zenit.json" data-key="zenit-1"><b>Зенит</b><span>Лорд</span></a></li>
+              <li><a class="promo__good" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#mezhkomnatnye-LORD-AREA"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" data-pack="lord/s-area.json" data-key="area-1"><b>Арея</b><span>Лорд</span></a></li>
+              <li><a class="promo__good" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#mezhkomnatnye-LORD-RILIEVO"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" data-pack="lord/s-rilievo.json" data-key="rilievo-1"><b>Рельеф</b><span>Лорд</span></a></li>
+              <li><a class="promo__good" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#mezhkomnatnye-LORD-BAUHAUS"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" data-pack="lord/s-bauhaus.json" data-key="bauhaus-1"><b>Баухаус</b><span>Лорд</span></a></li>
+            </ul>
+          </div>
         </article>
         <article class="promo">
           <h3>Входные двери Торекс: замер бесплатно</h3>
@@ -564,6 +574,58 @@
   })();
 
   // ---- акции, которые салон сохранил в админке ----
+  // Товары акции. Фото лежат пачками, по файлу на коллекцию, поэтому берём их, только когда акция близко к экрану.
+  var goodPacks = {}, BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+  function goodPhoto(img) {
+    var name = img.getAttribute("data-pack");
+    if (!name) return;
+    img.removeAttribute("data-pack");
+    if (!goodPacks[name]) goodPacks[name] = fetch(name).then(function (r) { if (!r.ok) throw new Error("pack " + r.status); return r.json(); });
+    goodPacks[name].then(function (d) { var u = d[img.getAttribute("data-key")]; if (u) img.src = u; }, function () { delete goodPacks[name]; });
+  }
+  var goodSeen = window.IntersectionObserver ? new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { goodSeen.unobserve(e.target); goodPhoto(e.target); } });
+  }, { rootMargin: "400px" }) : null;
+  function goodPhotos(box) { box.querySelectorAll("img[data-pack]").forEach(function (i) { if (goodSeen) goodSeen.observe(i); else goodPhoto(i); }); }
+  goodPhotos(document.querySelector(".promos"));
+
+  var SECS = { mezhkomnatnye: "Двери межкомнатные", vhodnye: "Двери входные", plitka: "Плитка", poly: "Напольные покрытия", oboi: "Обои и фрески", santehnika: "Сантехника и мебель для ванных" };
+  var GOODS_FEW = 6;  // сколько товаров акции видно сразу, остальные открывает кнопка
+  function goodsOf(p) { return Array.isArray(p.goods) ? p.goods : p.sec && p.sec !== "katalog" ? [{ s: p.sec }] : []; }
+  function goodHref(g) { return CAT + "#" + g.s + (g.code ? "-" + g.code + (g.v ? "?v=" + encodeURIComponent(g.v) : "") : g.brand ? "?brand=" + encodeURIComponent(g.brand) : ""); }
+  function goodTitle(g) { return (g.model ? (g.model.indexOf(g.name) === 0 ? g.model : g.name + ", " + g.model) : g.name).replace(/, арт\. .*$/, ""); }
+  function goodTile(g) {
+    var li = make("li"), a = make("a", "promo__good"), img = make("img"), pic = g.pic || {};
+    a.href = goodHref(g);
+    img.alt = ""; img.decoding = "async";
+    if (pic.blob) img.src = window.PortalDemo ? window.PortalDemo.blob(pic.blob) : "/_blob/" + pic.blob;
+    else if (pic.url) { img.loading = "lazy"; img.src = pic.url; }
+    else if (pic.pack) { img.src = BLANK; img.setAttribute("data-pack", pic.pack); img.setAttribute("data-key", pic.key); }
+    a.appendChild(img); a.appendChild(make("b", null, goodTitle(g))); a.appendChild(make("span", null, g.brand));
+    li.appendChild(a);
+    return li;
+  }
+  // раздел или бренд ссылкой, коллекции и модели с фото; один раздел или бренд — кнопка акции, как раньше
+  function goodsBox(places, items) {
+    var box = make("div", "promo__goods");
+    if (places.length) {
+      var row = make("p", "promo__places");
+      places.forEach(function (g) { var a = make("a", "promo__go", g.brand || SECS[g.s] || "Раздел каталога"); a.href = goodHref(g); row.appendChild(a); });
+      box.appendChild(row);
+    }
+    if (items.length) {
+      var ul = make("ul", "promo__items");
+      items.slice(0, GOODS_FEW).forEach(function (g) { ul.appendChild(goodTile(g)); });
+      box.appendChild(ul);
+      if (items.length > GOODS_FEW) {
+        var more = make("button", "btn btn--outline btn--mini", "Показать все товары акции: " + items.length);
+        more.type = "button";
+        more.addEventListener("click", function () { items.slice(GOODS_FEW).forEach(function (g) { ul.appendChild(goodTile(g)); }); more.remove(); goodPhotos(ul); });
+        box.appendChild(more);
+      }
+    }
+    return box;
+  }
   function drawPromos(list) {
     var box = document.querySelector(".promos");
     // постоянная акция всегда первая, её админка не заменяет
@@ -574,13 +636,19 @@
       var art = make("article", "promo");
       art.appendChild(make("h3", null, p.title));
       art.appendChild(make("p", "promo__till", p.till || ""));
-      var a = make("a", "promo__go", p.label || "Смотреть в каталоге");
-      a.href = CAT + "#" + (p.sec || "katalog");
-      art.appendChild(a);
+      var goods = goodsOf(p), items = goods.filter(function (g) { return g.code; }), places = goods.filter(function (g) { return !g.code; });
+      var one = !items.length && places.length < 2;
+      if (one) {
+        var a = make("a", "promo__go", p.label || "Смотреть в каталоге");
+        a.href = places.length ? goodHref(places[0]) : CAT + "#katalog";
+        art.appendChild(a);
+      }
       // условия акции строкой под ней, на всю ширину
       if (p.terms) art.appendChild(make("p", "promo__terms", p.terms));
+      if (!one) art.appendChild(goodsBox(places, items));
       box.appendChild(art);
     });
+    goodPhotos(box);
   }
 
   // Что салон добавил сам, лежит в базе каталога. Главная рядом с каталогом читает её; где базы нет, стоят примеры.

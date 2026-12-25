@@ -36,7 +36,7 @@
         vars: s.vars.map(function (v) {
           var fin = v.fin && F[v.fin] ? v.fin : "none", nm = String(v.name || "").trim() || "Вариант";
           var o = { name: nm, code: String(v.code || "").trim() || nm, fin: fin, finish: String(v.finish || "").trim() || F[fin] || null, model: null };
-          if (v.photo) o.prod = blobUrl(v.photo); else o.none = true;
+          if (v.photo) { o.prod = blobUrl(v.photo); o.blob = v.photo; } else o.none = true;
           return o;
         }) });
     });
@@ -309,6 +309,204 @@
     });
   }
 
+  // ---- что участвует в акции: сколько угодно разделов, брендов, коллекций и отдельных моделей ----
+  // Строка: s раздел, brand бренд, code и name коллекция, v и model её модель, pic где взять фото. Название и фото лежат
+  // в самой акции, чтобы главной не нужен был весь каталог. Так же устроен выбор в app/src/lib/admin/Goods.svelte.
+  var GOODS_MAX = 60, GOODS_STEP = 20;
+  // у акций, сохранённых раньше, был только раздел
+  function goodsOf(p) { return Array.isArray(p.goods) ? p.goods : p.sec && p.sec !== "katalog" ? [{ s: p.sec }] : []; }
+  function goodKey(g) { return [g.s, g.brand, g.code, g.v].map(function (x) { return x || ""; }).join("|"); }
+  function goodTitle(g) {
+    if (!g.code) return g.brand || secName(g.s);
+    return (g.model ? (g.model.indexOf(g.name) === 0 ? g.model : g.name + ", " + g.model) : g.name).replace(/, арт\. .*$/, "");
+  }
+  function goodPic(it, vi) {
+    var x = it.vars[vi >= 0 ? vi : it.cover || 0];
+    if (x.blob) return { blob: x.blob };
+    if (x.none) return null;
+    // обложка коллекции: интерьер или обложка каталога своим файлом, иначе модель с обложки из пачки мелких фото
+    var w = vi < 0 && it.ci ? where(it, 0, "c") : where(it, vi >= 0 ? vi : it.cover || 0, "s");
+    return w.url ? { url: w.url } : { pack: (packAt[w.name.split("/")[0]] || "") + w.name + ".json", key: w.key };
+  }
+  function goodItem(it, vi) {
+    var g = { s: it.s, brand: it.brand, code: it.code, name: it.name }, pic = goodPic(it, vi);
+    if (vi >= 0) { g.v = it.vars[vi].code; g.model = it.vars[vi].name; }
+    if (pic) g.pic = pic;
+    return g;
+  }
+  // «Пунта 3, Торекс и ещё 4»
+  function goodsLine(goods) {
+    var names = goods.map(goodTitle);
+    return !names.length ? "весь каталог" : names.length > 3 ? names.slice(0, 2).join(", ") + " и ещё " + (names.length - 2) : names.join(", ");
+  }
+
+  /** поле формы: поиск, разделы и бренды, под ними уже выбранное. Возвращает функцию, которая отдаёт выбранное */
+  function goodsField(parent, start) {
+    var goods = start.slice(), limit = GOODS_STEP, syncs = [];
+    var finder = window.PortalSeek({ data: { items: ITEMS, sections: SECTIONS, F: F }, cuts: true });
+    var box = el("fieldset", "field field--wide goods");
+    box.appendChild(text("legend", null, "Что участвует в акции"));
+    var grid = el("div", "goods__find");
+    box.appendChild(grid);
+    var q = field(grid, "Найти товар или бренд", line("", "Лорд Пунта или артикул"), true);
+    q.setAttribute("enterkeyhint", "search");
+    var sec = field(grid, "Раздел", choice([["", "Все разделы"]].concat(secPairs()), ""));
+    var brand = field(grid, "Бренд", choice([["", "Все бренды"]], ""));
+    var note = text("p", "adm__hint", ""), found = el("ul", "goods__list goods__list--found"), mine = el("div", "goods__mine");
+    note.setAttribute("role", "status");
+    found.setAttribute("aria-label", "Что нашлось");
+    box.appendChild(note); box.appendChild(found); box.appendChild(mine);
+    parent.appendChild(box);
+
+    function inSec(id) { return ITEMS.filter(function (x) { return x.s === id; }); }
+    function brandsIn(id) {
+      var own = SECTIONS.filter(function (s) { return s.id === id; })[0].brands || [], seen = [];
+      if (own.length) return own.slice().sort(function (a, b) { return a.localeCompare(b, "en", { sensitivity: "base" }); });
+      inSec(id).forEach(function (x) { if (seen.indexOf(x.brand) < 0) seen.push(x.brand); });
+      return seen;
+    }
+    function colls(n) { return n + " " + plural(n, "коллекция", "коллекции", "коллекций"); }
+    function secRow(id) {
+      var n = inSec(id).length, b = brandsIn(id).length;
+      return { good: { s: id }, sub: "весь раздел" + (n ? ", " + colls(n) : b ? ", " + b + " " + plural(b, "бренд", "бренда", "брендов") : "") };
+    }
+    function brandRow(id, name) {
+      var n = inSec(id).filter(function (x) { return x.brand === name; }).length;
+      return { good: { s: id, brand: name }, sub: secName(id) + " · весь бренд" + (n ? ", " + colls(n) : "") };
+    }
+    function itemRow(it, vi) {
+      return { it: it, vi: vi, good: goodItem(it, vi), sub: vi >= 0 ? it.brand + ", " + it.name : it.brand + " · вся коллекция, " + it.vars.length + " " + units(it, it.vars.length) };
+    }
+    function rows() {
+      var s = sec.value, b = brand.value, t = q.value.trim();
+      if (t.length < 2) {
+        if (!s) return [];
+        var list = inSec(s).filter(function (x) { return !b || x.brand === b; }).map(function (x) { return itemRow(x, -1); });
+        return (b ? [brandRow(s, b)] : [secRow(s)].concat(brandsIn(s).map(function (x) { return brandRow(s, x); }))).concat(list);
+      }
+      var r = finder.find(t), out = [];
+      if (!r) return out;
+      r.cuts.forEach(function (c) {
+        var names = (c.pick.brand || []).concat(c.own || []);
+        if (names.length) names.forEach(function (x) { out.push(brandRow(c.sec.id, x)); });
+        else if (!c.keys.length) out.push(secRow(c.sec.id));
+      });
+      r.hits.forEach(function (h) { out.push(itemRow(h.e.it, h.vi)); });
+      return out.filter(function (x) { return (!s || x.good.s === s) && (!b || x.good.brand === b); });
+    }
+    function has(g) { var k = goodKey(g); return goods.some(function (x) { return goodKey(x) === k; }); }
+    function toggle(g) {
+      var k = goodKey(g);
+      if (has(g)) goods = goods.filter(function (x) { return goodKey(x) !== k; });
+      else if (goods.length < GOODS_MAX) goods = goods.concat(g);
+      syncs.forEach(function (f) { f(); });
+      drawNote(); drawMine();
+    }
+    function figure(img) { var f = el("div", "adm__thumb goods__pic"); f.appendChild(img); return f; }
+    // кнопка помнит свою строку и меняется вместе со списком: сам список под пальцем не перерисовывается
+    function live(btn, g, show) {
+      function sync() { var on = has(g); btn.disabled = !on && goods.length >= GOODS_MAX; show(on); }
+      btn.addEventListener("click", function () { toggle(g); });
+      syncs.push(sync); sync();
+      return btn;
+    }
+    function modelsOf(r) {
+      var list = el("div", "goods__models");
+      list.setAttribute("role", "group");
+      list.setAttribute("aria-label", r.it.name + ": модели");
+      function one(g, img, name) {
+        var b = button("", " ");
+        if (img) b.appendChild(figure(img));
+        b.appendChild(text("span", null, name));
+        list.appendChild(live(b, g, function (on) { b.setAttribute("aria-pressed", on ? "true" : "false"); }));
+      }
+      // нашлась одна модель: здесь же можно взять коллекцию целиком
+      if (r.vi >= 0) one(goodItem(r.it, -1), photo("", r.it, r.it.cover || 0, "c", ""), "Вся коллекция");
+      r.it.vars.forEach(function (x, vi) { one(goodItem(r.it, vi), photo("", r.it, vi, "s", ""), x.name); });
+      return list;
+    }
+    function drawNote() {
+      note.textContent = goods.length >= GOODS_MAX ? "В одной акции не больше " + GOODS_MAX + " строк. Чтобы не добавлять по одной, выберите бренд или раздел целиком."
+        : q.value.trim().length > 1 && found.hidden ? "Ничего не нашлось" + (sec.value ? " в этом разделе" : "") + ". Попробуйте одно слово из названия." : "";
+      note.hidden = !note.textContent;
+    }
+    function drawFound() {
+      var all = rows();
+      syncs = [];
+      found.textContent = "";
+      found.hidden = !all.length;
+      drawNote();
+      all.slice(0, limit).forEach(function (r) {
+        var li = el("li"), row = el("div", "goods__row"), t = el("div", "adm__rowtext"), acts = el("div", "adm__acts"), models = null;
+        if (r.it) row.appendChild(figure(photo("", r.it, r.vi >= 0 ? r.vi : r.it.cover || 0, r.vi >= 0 ? "s" : "c", "")));
+        t.appendChild(text("b", null, goodTitle(r.good)));
+        t.appendChild(text("span", null, r.sub));
+        row.appendChild(t);
+        if (r.it && r.it.vars.length > 1) {
+          var more = button("Выбрать модель", null, function () {
+            if (models) { models.remove(); models = null; } else { models = modelsOf(r); li.appendChild(models); }
+            more.setAttribute("aria-expanded", models ? "true" : "false");
+          });
+          more.setAttribute("aria-expanded", "false");
+          acts.appendChild(more);
+        }
+        var add = button("", "btn btn--mini");
+        acts.appendChild(live(add, r.good, function (on) {
+          add.textContent = on ? "Убрать" : "Добавить";
+          add.className = "btn btn--mini" + (on ? " btn--outline" : "");
+          add.setAttribute("aria-label", add.textContent + ": " + goodTitle(r.good));
+        }));
+        row.appendChild(acts);
+        li.appendChild(row);
+        found.appendChild(li);
+      });
+      if (all.length > limit) {
+        var last = el("li", "goods__row");
+        last.appendChild(button("Показать ещё, осталось " + (all.length - limit), null, function () { var y = found.scrollTop; limit += GOODS_STEP; drawFound(); found.scrollTop = y; }));
+        found.appendChild(last);
+      }
+    }
+    // выбранное ниже поиска: иначе после каждого «Добавить» список под пальцем сдвигался бы
+    function drawMine() {
+      mine.textContent = "";
+      if (!goods.length) { mine.appendChild(text("p", "adm__hint", "Пока ничего не выбрано: кнопка акции ведёт во весь каталог.")); return; }
+      mine.appendChild(text("p", "adm__label goods__count", "Уже в акции: " + goods.length));
+      var ul = el("ul", "goods__list");
+      ul.setAttribute("aria-label", "Уже в акции");
+      goods.forEach(function (g) {
+        var li = el("li", "goods__row"), t = el("div", "adm__rowtext");
+        var it = g.code ? ITEMS.filter(function (x) { return x.s === g.s && x.code === g.code; })[0] : null;
+        var vi = it && g.v ? it.vars.map(function (x) { return x.code; }).indexOf(g.v) : -1, gone = g.code && (!it || (g.v && vi < 0));
+        if (it && !gone) li.appendChild(figure(photo("", it, vi >= 0 ? vi : it.cover || 0, vi >= 0 ? "s" : "c", "")));
+        t.appendChild(text("b", null, goodTitle(g)));
+        t.appendChild(text("span", null, !g.code ? (g.brand ? secName(g.s) + " · весь бренд" : "весь раздел") : g.v ? g.brand + ", " + g.name : g.brand + " · вся коллекция"));
+        if (gone) t.appendChild(text("span", "adm__hint--bad", "В каталоге этого больше нет, уберите из акции"));
+        li.appendChild(t);
+        var off = button("Убрать", null, function () { toggle(g); });
+        off.setAttribute("aria-label", "Убрать из акции: " + goodTitle(g));
+        li.appendChild(off);
+        ul.appendChild(li);
+      });
+      mine.appendChild(ul);
+    }
+    function again() { limit = GOODS_STEP; drawFound(); }
+    q.addEventListener("input", again);
+    // Enter в поиске не должен сохранить акцию
+    q.addEventListener("keydown", function (ev) { if (ev.key === "Enter") ev.preventDefault(); });
+    sec.addEventListener("change", function () {
+      brand.textContent = "";
+      [["", "Все бренды"]].concat(sec.value ? brandsIn(sec.value).map(function (x) { return [x, x]; }) : []).forEach(function (p) {
+        var o = el("option"); o.value = p[0]; o.textContent = p[1]; brand.appendChild(o);
+      });
+      brand.disabled = !sec.value;
+      again();
+    });
+    brand.addEventListener("change", again);
+    brand.disabled = true;
+    drawFound(); drawMine();
+    return function () { return goods; };
+  }
+
   // ---- акции ----
   function listPromos(box) {
     var list = SITE.promos || [];
@@ -319,7 +517,7 @@
       var r = el("article", "ticket adm__row");
       var t = el("div", "adm__rowtext");
       t.appendChild(text("b", null, p.title));
-      t.appendChild(text("span", null, [p.till, "ведёт в раздел «" + secName(p.sec) + "»"].filter(Boolean).join(" · ")));
+      t.appendChild(text("span", null, [p.till, goodsLine(goodsOf(p))].filter(Boolean).join(" · ")));
       r.appendChild(t);
       r.appendChild(rowActs("promos", list, i, function () { promoForm(i); }));
       box.appendChild(r);
@@ -327,19 +525,19 @@
   }
   function promoForm(i) {
     closeForm(true);
-    var p = i >= 0 ? (SITE.promos || [])[i] : { title: "", till: "", sec: "katalog", label: "Смотреть в каталоге" };
+    var p = i >= 0 ? (SITE.promos || [])[i] : { title: "", till: "", goods: [], label: "Смотреть в каталоге" };
     adm.form = { key: "promos", i: i, uploaded: [] };
     var s = formShell(i >= 0 ? "Изменить акцию" : "Новая акция");
     var title = field(s.grid, "Что за акция", line(p.title, "Двери Лорд со скидкой 15%"), true);
     // закон о рекламе (ст. 9): у акции должны быть видны сроки; условия можно расписать здесь, иначе их называет менеджер
     var till = field(s.grid, "Срок акции", line(p.till, "до 30 ноября"), false, "Обязательно: по закону о рекламе у акции указывают срок.");
     var terms = field(s.grid, "Условия акции", line(p.terms || "", "Скидка на полотна при заказе от двух дверей"), true, "Если не заполнить, на главной будет сказано, что условия называет менеджер.");
-    var sec = field(s.grid, "Куда ведёт кнопка", choice(secPairs(true), p.sec || "katalog"));
-    var label = field(s.grid, "Надпись на кнопке", line(p.label || "Смотреть в каталоге"), true);
+    var goods = goodsField(s.grid, goodsOf(p));
+    var label = field(s.grid, "Надпись на кнопке", line(p.label || "Смотреть в каталоге"), true, "Кнопка видна, когда в акции весь каталог, один раздел или один бренд. Товары на главной стоят с фото, каждый ведёт на себя.");
     formActs(s.f, i >= 0 ? "Сохранить" : "Добавить на главную", function () {
       if (!title.value.trim()) return bad(title, "Напишите, что за акция.");
       if (!till.value.trim()) return bad(till, "Укажите срок акции: без него по закону о рекламе акцию показывать нельзя.");
-      var item = { id: p.id || newId(), title: title.value.trim(), till: till.value.trim(), terms: terms.value.trim(), sec: sec.value, label: label.value.trim() || "Смотреть в каталоге" };
+      var item = { id: p.id || newId(), title: title.value.trim(), till: till.value.trim(), terms: terms.value.trim(), goods: goods(), label: label.value.trim() || "Смотреть в каталоге" };
       var list = (SITE.promos || []).slice();
       if (i >= 0) list[i] = item; else list.push(item);
       return saveList("promos", list).then(function () { closeForm(false); say("Сохранено. Акция уже на главной."); }, function (e) { say(whyNot(e), true); });

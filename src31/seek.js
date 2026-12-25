@@ -3,6 +3,7 @@
    Им пользуются обе страницы: каталог отдаёт свои данные сразу, главная подгружает их при первом открытии.
    o.load(): данные { items, sections, F, chips } или обещание их.
    o.href(item, vi): ссылка на коллекцию. o.pick(item, vi): открыть её на этой же странице, если можно.
+   o.data вместо o.load: окна нет, только поиск без интерфейса, им пользуется админка (товары в акции).
    o.cuts: показывать ли разделы с фильтрами; o.cut(sectionId, active): открыть такой раздел.
    o.thumb(item, vi): фото для строки результата, адрес или обещание адреса. */
 window.PortalSeek = function (o) {
@@ -215,6 +216,14 @@ window.PortalSeek = function (o) {
     index.forEach(function (e) { var r = score(e, toks, compact.length >= 3 ? compact : ""); if (r) hits.push(r); });
     hits.sort(function (a, b) { return b.s - a.s || b.e.photo - a.e.photo || a.e.it.name.localeCompare(b.e.it.name, "ru"); });
     return { toks: toks, hits: hits, cuts: cutsFor(toks) };
+  }
+
+  if (o.data) {
+    data = o.data; build();
+    return { find: function (q) {
+      var all = [q, swap(q, true), swap(q, false)].map(find).filter(Boolean);
+      return all.filter(function (r) { return r.hits.length || r.cuts.length; })[0] || null;
+    } };
   }
 
   // ---- окно поиска ----
