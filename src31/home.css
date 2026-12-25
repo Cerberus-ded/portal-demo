@@ -21,39 +21,41 @@ h3 { font-size: var(--text-lg); }
 .band--ink .btn--outline:hover { background: var(--color-paper); color: var(--color-ink); }
 .band--ink :focus-visible { outline-color: var(--color-paper); }
 
-/* ---- hero: the VK cover of the salon. A white room across the page, the headline on its bright wall ---- */
-.hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(560px, 44vw, 780px); padding-block: var(--space-2xl); overflow: hidden; }
-.hero__photo { position: absolute; inset: 0; z-index: -1; margin: 0; background: var(--color-paper-2); }
-.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 85% 50%; }
-/* the wall behind the words stays white whatever the width crops off the photograph */
+/* ---- hero: the VK cover of the salon, low enough for the section cards to show on the first screen ---- */
+.hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(290px, 20vw, 400px); padding-block: var(--space-lg); overflow: hidden; }
+.hero__photo { position: absolute; inset: 0; z-index: -1; margin: 0; background: oklch(100% 0 0); }
+/* the photograph stands on the right, its wall fades to white under the words */
+.hero__photo img { width: 72%; height: 100%; margin-left: auto; object-fit: cover; object-position: 100% 62%; }
 .hero__photo::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, oklch(100% 0 0 / 0.82) 0%, oklch(100% 0 0 / 0.62) 30%, oklch(100% 0 0 / 0) 54%); }
-.hero__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-content: center; min-width: 0; max-width: min(620px, 50%); }
-.hero h1 { max-width: none; font-size: clamp(2.75rem, 4.2vw + 1rem, 5.5rem); line-height: 1; letter-spacing: -0.015em; }
+  background: linear-gradient(90deg, oklch(100% 0 0) 28%, oklch(100% 0 0 / 0.7) 42%, oklch(100% 0 0 / 0) 60%); }
+.hero__text { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-lg) var(--space-sm); align-items: center; min-width: 0; max-width: 660px; }
+.hero__head { grid-column: 1 / -1; display: grid; gap: var(--space-md); }
+.hero h1 { max-width: none; font-size: clamp(2.75rem, 2.2vw + 1.25rem, 4rem); line-height: 1; letter-spacing: -0.015em; }
 .hero h1 em { font-style: italic; font-weight: 500; color: var(--color-accent); letter-spacing: -0.01em; padding-right: 0.06em; }
 /* a hairline and the sections in one line, as under the headline of the cover */
-.hero__cats { display: grid; gap: var(--space-md); font-size: var(--text-lg); letter-spacing: 0.02em; color: var(--color-ink-2); }
+.hero__cats { display: grid; gap: var(--space-sm); font-size: var(--text-md); letter-spacing: 0.02em; color: var(--color-ink-2); }
 .hero__cats::before { content: ""; width: 72px; height: 1px; background: var(--color-accent); }
-.hero__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
+.hero__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .hero__act .btn--outline { background: oklch(100% 0 0 / 0.7); }
-.hero__note { font-size: var(--text-xs); color: var(--color-muted); max-width: 46ch; }
+.hero__text .hero__act { flex-wrap: nowrap; }
+.hero__text .btn { padding-inline: var(--space-lg); }
+.hero .seekfield { min-height: 50px; font-size: var(--text-sm); }
 .hero__text > :nth-child(n+2) { animation: rise var(--dur-long) var(--ease-out) backwards; }
 .hero__text > :nth-child(3) { animation-delay: 70ms; }
-.hero__text > :nth-child(4) { animation-delay: 140ms; }
-.hero__text > :nth-child(5) { animation-delay: 210ms; }
-/* tablet and phone: the room first as a wide band, the words under it on the white page */
-@media (max-width: 1100px) {
-  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-block: 0 var(--space-2xl); }
-  .hero__photo { position: relative; inset: auto; z-index: auto; aspect-ratio: 2 / 1; }
-  .hero__photo img { object-position: 100% 50%; }
-  @media (max-width: 720px) { .hero__photo { aspect-ratio: 16 / 10; } }
-  .hero__photo::after { display: none; }
-  .hero__in { padding-top: var(--space-xl); }
-  .hero__text { max-width: none; }
-  .hero h1 { font-size: clamp(2.6rem, 7vw + 1rem, 4rem); }
-  .hero__cats { font-size: var(--text-md); }
+/* phone: the headline on the photograph, the buttons and the search under it */
+@media (max-width: 720px) {
+  .hero { --hero-h: clamp(236px, 64vw, 380px); display: block; min-height: 0; padding-block: 0; }
+  .hero__photo { inset: 0 0 auto; height: var(--hero-h); }
+  .hero__photo img { width: 100%; object-position: 100% 50%; }
+  .hero__photo::after { background: radial-gradient(120% 96% at 0% 0%, oklch(100% 0 0 / 0.92) 0%, oklch(100% 0 0 / 0.78) 48%, oklch(100% 0 0 / 0) 84%); }
+  .hero__text { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); max-width: none; }
+  .hero__head { height: var(--hero-h); padding-top: var(--space-md); gap: var(--space-xs); align-content: start; margin-bottom: var(--space-xs); }
+  .hero h1 { font-size: clamp(2.125rem, 9.6vw, 3.25rem); }
+  .hero__cats { font-size: 0.9rem; letter-spacing: 0; }
+  .hero__cats::before { display: none; }
+  .hero__text .btn { flex: 1 1 auto; padding-inline: var(--space-md); }
 }
-.hero .seekfield { max-width: 520px; width: 100%; min-width: 0; }
+@media (max-width: 380px) { .hero__cats { font-size: var(--text-xs); } }   /* the line ends before the door */
 
 .mat { padding: clamp(var(--space-md), 2vw, var(--space-xl)); }
 .label { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-md); font-size: var(--text-xs); color: var(--color-mat-ink-2); }
@@ -62,6 +64,16 @@ h3 { font-size: var(--text-lg); }
 /* ---- section heads ---- */
 .head { display: grid; gap: var(--space-sm); max-width: 62ch; margin-bottom: var(--space-2xl); }
 .head--flush { margin-bottom: 0; }
+/* the sections stand right under the photograph: the head in one line, close to it */
+#razdely { padding-top: var(--space-lg); }
+#razdely .head { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: var(--space-xl); max-width: none; margin-bottom: var(--space-md); }
+#razdely h2 { font-size: var(--text-title); }
+#razdely .caption { max-width: none; }
+#razdely .note { margin-top: var(--space-lg); font-size: var(--text-xs); color: var(--color-muted); }
+@media (max-width: 720px) {
+  #razdely h2 { font-size: var(--text-2xl); }
+  #razdely .caption { display: none; }
+}
 .caption { font-size: var(--text-sm); color: var(--color-muted); max-width: 58ch; }
 
 /* ---- promotions: dated rows ---- */

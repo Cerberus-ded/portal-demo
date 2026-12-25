@@ -100,12 +100,14 @@
 	<section class="hero" aria-labelledby="h1">
 		<figure class="hero__photo">
 			<img src={src('k-hero')} srcset={srcset('k-hero')} alt="Светлая гостиная: белый диван, стол в зелёной плитке, стеклянная перегородка и открытая бирюзовая дверь" width="1280" height="512"
-				sizes="(max-width: 720px) 160vw, (max-width: 1100px) 125vw, 100vw" fetchpriority="high" decoding="async" />
+				sizes="(max-width: 720px) 165vw, (max-width: 1100px) 100vw, 75vw" fetchpriority="high" decoding="async" />
 		</figure>
 		<div class="container hero__in">
 			<div class="hero__text">
-				<h1 id="h1">Интерьер<br /> начинается <em>здесь</em></h1>
-				<p class="hero__cats">Двери · Плитка · Полы · Обои · Сантехника</p>
+				<div class="hero__head">
+					<h1 id="h1">Интерьер<br /> начинается <em>здесь</em></h1>
+					<p class="hero__cats">Двери · Плитка · Полы · Обои · Сантехника</p>
+				</div>
 				<div class="hero__act">
 					<a class="btn" href={href.catalog()}>Смотреть каталог</a>
 					<a class="btn btn--outline" href="#kontakty">Как доехать</a>
@@ -115,7 +117,6 @@
 						><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg
 					><span>Найти в каталоге: коллекция, фабрика, артикул</span><kbd>/</kbd></button
 				>
-				{#if live.ready && !live.orders}<p class="hero__note">Прототип главной. Число коллекций считается по каталогу, акции и работы демонстрационные.</p>{/if}
 			</div>
 		</div>
 	</section>
@@ -136,6 +137,7 @@
 				</a>
 			{/each}
 		</div>
+		{#if live.ready && !live.orders}<p class="note">Прототип главной. Число коллекций считается по каталогу, акции и работы демонстрационные.</p>{/if}
 	</section>
 
 	{#if promos.length}
