@@ -6,10 +6,10 @@ import { brandCount, collections } from '#lib/text.ts';
 const ROOMS: Record<string, [string, string]> = {
 	mezhkomnatnye: ['dveri', 'Бирюзовая межкомнатная дверь в светлой стене'],
 	vhodnye: ['vhodnye', 'Тёмная входная дверь в светлой стене'],
-	plitka: ['plitka', 'Ванная комната с зелёной плиткой'],
+	plitka: ['plitka', 'Стена из плитки под белый мрамор и бирюзовое кресло'],
 	poly: ['poly', 'Гостиная с полом под дуб'],
 	oboi: ['oboi', 'Стена с серыми обоями, столик с вазой'],
-	santehnika: ['santehnika', 'Накладная раковина и чёрный смеситель']
+	santehnika: ['santehnika', 'Раковина на бирюзовой тумбе и круглое зеркало']
 };
 
 export const load = () => {

@@ -17,7 +17,7 @@
 
 	// фото главной в двух размерах, как их собирает tools/build31.mjs
 	const PICS: Record<string, [number, number]> = {
-		'k-hero': [1280, 1920], 'k-dveri': [640, 960], 'k-plitka': [480, 640], 'k-poly': [640, 1000], 'k-oboi': [640, 1200], 'k-santehnika': [640, 1200]
+		'k-hero': [1280, 1920], 'k-dveri': [640, 960], 'k-plitka': [480, 640], 'k-poly': [640, 1000], 'k-oboi': [640, 1200], 'k-santehnika': [640, 960]
 	};
 	const src = (k: string) => file(`photos/${k}-${PICS[k][1]}.webp`);
 	const srcset = (k: string) => PICS[k].map((w) => `${file(`photos/${k}-${w}.webp`)} ${w}w`).join(', ');
@@ -31,10 +31,10 @@
 	};
 	const rooms = $derived([
 		{ id: 'mezhkomnatnye', fig: fig('mezhkomnatnye', 'vhodnye'), pic: 'k-dveri', alt: 'Бирюзовая межкомнатная дверь в светлой стене', w: 960, h: 1200, name: 'Двери' },
-		{ id: 'plitka', fig: fig('plitka'), pic: 'k-plitka', alt: 'Ванная комната с зелёной плиткой', w: 640, h: 800, name: 'Плитка' },
+		{ id: 'plitka', fig: fig('plitka'), pic: 'k-plitka', alt: 'Стена из плитки под белый мрамор и бирюзовое кресло', w: 640, h: 800, name: 'Плитка' },
 		{ id: 'poly', fig: fig('poly'), pic: 'k-poly', alt: 'Гостиная с полом под дуб', w: 1000, h: 1250, name: 'Полы' },
 		{ id: 'oboi', fig: fig('oboi'), pic: 'k-oboi', alt: 'Стена с серыми обоями, столик с вазой', w: 1369, h: 1369, name: 'Обои' },
-		{ id: 'santehnika', fig: data.rooms.santehnika, pic: 'k-santehnika', alt: 'Накладная раковина и чёрный смеситель', w: 1200, h: 1500, name: 'Сантехника' }
+		{ id: 'santehnika', fig: data.rooms.santehnika, pic: 'k-santehnika', alt: 'Раковина на бирюзовой тумбе и круглое зеркало', w: 960, h: 1200, name: 'Сантехника' }
 	]);
 	const brand = (sec: string, name: string) => href.section(sec, '?brand=' + encodeURIComponent(name));
 	// образец для демо: на сайте с админкой показываем только акции, которые добавил салон

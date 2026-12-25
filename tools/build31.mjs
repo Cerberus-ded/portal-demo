@@ -618,7 +618,7 @@ home = home.replace(/<div class="facts">[\s\S]*?<\/div>/, (block) => block.repla
 if (!linked) throw new Error("homepage factories: none linked to the catalogue");
 // a section still empty: its card says «Скоро» and on a phone folds into a short row under the full ones (src31/home.css)
 for (const [id, n] of Object.entries(ROOM)) if (!n && !BRANDED[id]) home = home.replace(`<a class="room mat lift" href="${CAT}#${id}">`, `<a class="room mat lift room--soon" href="${CAT}#${id}">`);
-const PICS = { "k-hero": [1280, 1920], "k-dveri": [640, 960], "k-plitka": [480, 640], "k-poly": [640, 1000], "k-oboi": [640, 1200], "k-santehnika": [640, 1200], "k-proekt": [720, 1440], "k-proekt-eskiz": [720, 1440] };
+const PICS = { "k-hero": [1280, 1920], "k-dveri": [640, 960], "k-plitka": [480, 640], "k-poly": [640, 1000], "k-oboi": [640, 1200], "k-santehnika": [640, 960], "k-proekt": [720, 1440], "k-proekt-eskiz": [720, 1440] };
 home = home.replace(/<img src="photos\/(k-[a-z-]+)\.jpg"([^>]*?)>/g, (m, k, rest) => {
   const [a, b] = PICS[k];
   const lazyNow = /loading="lazy"/.test(rest);
