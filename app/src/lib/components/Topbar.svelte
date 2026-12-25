@@ -3,7 +3,7 @@
 	// Перенесено из r31/cat.body.html и home.body.html: та же разметка и те же классы base.css.
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { href } from '#lib';
+	import { file, href } from '#lib';
 	import { SALON } from '#lib/site.ts';
 	import { live } from '#lib/live.svelte.ts';
 	import { cart } from '#lib/cart.svelte.ts';

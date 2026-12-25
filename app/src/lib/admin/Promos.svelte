@@ -1,18 +1,24 @@
 <script lang="ts">
-	// Акции на главной: название, последний день, условия, куда ведёт.
+	// Акции на главной: название, последний день, условия, что участвует.
 	import { isOver, untilText } from '#lib/live.svelte.ts';
+	import { goodsOf, goodTitle } from '#lib/goods.ts';
 	import { desk, newId } from './desk.svelte.ts';
+	import Goods from './Goods.svelte';
 	import Sure from './Sure.svelte';
-	import type { Promo } from '#lib/types.ts';
+	import type { Good, Promo } from '#lib/types.ts';
 
-	let { sections }: { sections: { id: string; name: string; brands: string[] }[] } = $props();
+	let { sections }: { sections: { id: string; name: string }[] } = $props();
 
-	const list = $derived(desk.content.promos ?? []);
-	let form = $state<Promo | null>(null);
+	type Full = Promo & { goods: Good[] };
+	const list = $derived((desk.content.promos ?? []).map((p): Full => ({ id: p.id, title: p.title, until: p.until, terms: p.terms, goods: goodsOf(p) })));
+	let form = $state<Full | null>(null);
 	let busy = $state(false);
 	const isNew = $derived(!!form && !list.some((p) => p.id === form!.id));
-	const brands = $derived(sections.find((s) => s.id === form?.sec)?.brands ?? []);
-	const where = (p: Promo) => (p.sec ? (sections.find((s) => s.id === p.sec)?.name ?? p.sec) + (p.brand ? ', ' + p.brand : '') : 'весь каталог');
+	/** «Лорд, Пунта 3 и ещё 4» */
+	function where(goods: Good[]) {
+		const names = goods.map((g) => (g.code || g.brand ? goodTitle(g) : (sections.find((s) => s.id === g.s)?.name ?? g.s)));
+		return !names.length ? 'весь каталог' : names.length > 3 ? `${names.slice(0, 2).join(', ')} и ещё ${names.length - 2}` : names.join(', ');
+	}
 
 	async function save(ev: SubmitEvent) {
 		ev.preventDefault();
@@ -41,23 +47,11 @@
 				<input type="date" id="pr-until" bind:value={form.until} />
 				<p class="adm__hint">После этого дня акция пропадёт с сайта сама. Пусто: без срока.</p>
 			</div>
-			<div class="field">
-				<label for="pr-sec">Куда ведёт</label>
-				<select id="pr-sec" bind:value={form.sec} onchange={() => (form!.brand = '')}>
-					<option value="">Весь каталог</option>
-					{#each sections as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
-				</select>
-				{#if brands.length}
-					<select aria-label="Фабрика" bind:value={form.brand}>
-						<option value="">Все фабрики раздела</option>
-						{#each brands as b (b)}<option value={b}>{b}</option>{/each}
-					</select>
-				{/if}
-			</div>
 			<div class="field field--wide">
 				<label for="pr-terms">Условия, если нужны</label>
 				<textarea id="pr-terms" maxlength="500" bind:value={form.terms} placeholder="Скидка на полотно при заказе от двух дверей"></textarea>
 			</div>
+			<Goods bind:goods={form.goods} {sections} />
 		</div>
 		<div class="adm__acts adm__acts--form">
 			<button type="submit" class="btn" disabled={busy || !form.title.trim()}>{busy ? 'Сохраняем' : 'Сохранить'}</button>
@@ -69,14 +63,14 @@
 <div class="adm__head">
 	<h2>Акции на главной</h2>
 	<span>{list.length || ''}</span>
-	<button type="button" class="btn btn--mini" onclick={() => (form = { id: newId(), title: '', until: '', terms: '', sec: '', brand: '' })}>Добавить акцию</button>
+	<button type="button" class="btn btn--mini" onclick={() => (form = { id: newId(), title: '', until: '', terms: '', goods: [] })}>Добавить акцию</button>
 </div>
 {#if !list.length}<p class="inbox__note">Акций нет, поэтому раздела «Акции» на главной сейчас тоже нет. Добавите первую, и он появится.</p>{/if}
 {#each list as p, i (p.id)}
 	<article class="ticket adm__row">
 		<div class="adm__rowtext">
 			<b>{p.title}</b>
-			<span>{p.until ? untilText(p.until) : 'без срока'} · {where(p)}</span>
+			<span>{p.until ? untilText(p.until) : 'без срока'} · {where(p.goods)}</span>
 			{#if isOver(p)}<span class="adm__hint--bad">Закончилась, на сайте её уже нет</span>{/if}
 		</div>
 		<div class="adm__acts">

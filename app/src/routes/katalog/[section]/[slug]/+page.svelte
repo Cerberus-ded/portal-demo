@@ -37,9 +37,11 @@
 
 	// из поиска пришли к конкретной модели: она в рамке и видна
 	afterNavigate(() => {
-		const m = Number(new URLSearchParams(location.search).get('m'));
-		picked = m > 0 && m < n ? m : item.cover || 0;
-		if (m > 0) tick().then(() => tiles[picked]?.scrollIntoView({ block: 'nearest' }));
+		const q = new URLSearchParams(location.search), v = q.get('v');
+		// ?v=<код модели> ставят акции: номер ?m= после обновления каталога мог бы достаться другой модели
+		const m = v ? item.vars.findIndex((x) => x.code === v) : Number(q.get('m')) || -1;
+		picked = m >= 0 && m < n ? m : item.cover || 0;
+		if (m >= 0) tick().then(() => tiles[picked]?.scrollIntoView({ block: 'nearest' }));
 	});
 
 	// на телефоне кнопка заявки закреплена внизу, пока на экране нет ни верхней кнопки, ни формы

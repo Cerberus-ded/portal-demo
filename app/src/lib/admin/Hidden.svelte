@@ -1,9 +1,10 @@
 <script lang="ts">
 	// Скрыть коллекцию, которую сняли с производства: она пропадает из каталога и поиска, вернуть можно в любой момент.
-	import { file, href } from '#lib';
+	import { href } from '#lib';
+	import type { SeekItem as Row } from '#lib/seek/data.ts';
+	import { catalog } from './catalog.ts';
 	import { desk } from './desk.svelte.ts';
 
-	type Row = { s: string; brand: string; name: string; code: string; slug: string };
 	let { sections }: { sections: { id: string; name: string }[] } = $props();
 
 	let all = $state.raw<Row[]>([]);
@@ -19,18 +20,8 @@
 	const LIMIT = 30;
 
 	// список коллекций большой, поэтому грузим его, только когда начали искать
-	let asked = false;
 	function load() {
-		if (asked) return;
-		asked = true;
-		desk.run(async () => {
-			const r = await fetch(file('seek.json')).catch(() => null);
-			if (!r?.ok) {
-				asked = false;
-				throw new Error('Список коллекций не загрузился. Проверьте интернет и нажмите на поиск ещё раз.');
-			}
-			all = (await r.json()).items;
-		});
+		if (!all.length) catalog().then((d) => (all = d.items), (e) => desk.say(e.message, true));
 	}
 	const hide = (x: Row) => desk.save('hidden', [{ s: x.s, code: x.code, brand: x.brand, name: x.name }, ...hidden], `Скрыта: ${x.brand}, ${x.name}.`);
 	const back = (code: string, name: string) => desk.save('hidden', hidden.filter((x) => x.code !== code), `Снова в каталоге: ${name}.`);
@@ -39,7 +30,7 @@
 <div class="adm__head"><h2>Скрыть коллекцию</h2></div>
 <div class="field">
 	<label for="hd-q">Найдите коллекцию по названию или фабрике</label>
-	<input type="text" id="hd-q" autocomplete="off" bind:value={q} onfocus={load} oninput={load} placeholder="Лорд Неаполь" />
+	<input type="text" id="hd-q" autocomplete="off" bind:value={q} onfocus={load} oninput={load} placeholder="Лорд Пунта" />
 </div>
 {#if q.trim().length > 1 && all.length && !found.length}<p class="inbox__note">Ничего не нашлось. Попробуйте одно слово из названия.</p>{/if}
 {#each found.slice(0, LIMIT) as x (x.code)}

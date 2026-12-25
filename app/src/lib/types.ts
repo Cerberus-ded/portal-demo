@@ -127,9 +127,23 @@ export interface Promo {
 	/** последний день, ГГГГ-ММ-ДД; пусто — без срока */
 	until: string;
 	terms: string;
-	/** куда ведёт: раздел каталога и, если названа, фабрика; пусто — весь каталог */
-	sec: string;
-	brand: string;
+	/** что участвует; пусто — весь каталог */
+	goods?: Good[];
+	/** так место в каталоге называли до goods: читает goodsOf (goods.ts) */
+	sec?: string;
+	brand?: string;
+}
+/** что участвует в акции: раздел s, бренд в нём, коллекция (code, slug, name) или её модель (v — код, model — название) */
+export interface Good {
+	s: string;
+	brand?: string;
+	name?: string;
+	code?: string;
+	slug?: string;
+	v?: string;
+	model?: string;
+	/** фото от корня сайта */
+	pic?: string;
 }
 /** правки салона из админки, как их отдаёт сервер посетителям (static/api/index.php, shown) */
 export interface SalonSite {
