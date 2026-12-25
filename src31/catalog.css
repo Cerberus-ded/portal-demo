@@ -2,7 +2,7 @@
 /* Hallmark · shape: app screen, a catalogue browser · genre: editorial · theme: Atelier (by request: the client picked this direction, light only) · job: visit · draw: n/a
  * screen: breadcrumbs, a filter rail on the left, a sorted grid on the right, a collection sheet over them · states: full, filtered, empty, section not loaded, detail · nav: the same conventional bar as the homepage, menu centred · footer: mast · imagery: factory photographs and scans · signature: the collection card opening to every variant at once, each material moving like itself under the cursor: a door swings into the room, a roll runs out, a floor lies down · atelier: limewash
  * axes: light/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.1.0 */
-/* Hallmark · answered 1: Manrope holds the running face with the full Cyrillic block; its tabular figures carry prices, sizes and articles, so the page loads two families */
+/* Hallmark · answered 1: Golos Text holds every line, headings included, with the full Cyrillic block; its tabular figures carry prices, sizes and articles, so the page loads one family */
 
 /* Layout: a salon folder opened at the sample sheets. A rail of filters on the left, the grid on the right. */
 :root {

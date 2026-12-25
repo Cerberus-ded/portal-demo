@@ -7,7 +7,7 @@ const [site, shots, nm] = process.argv.slice(2);
 mkdirSync(shots, { recursive: true });
 const puppeteer = (await import(pathToFileURL(join(nm, "node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js")).href)).default;
 const T = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".js": "text/javascript", ".json": "application/json" };
-const BLOB = readFileSync(join(site, "photos/k-dveri-1200.webp"));
+const BLOB = readFileSync(join(site, "photos/k-dveri-960.webp"));
 const srv = createServer((q, r) => {
   const u = decodeURIComponent(q.url.split("?")[0]);
   if (u.startsWith("/_blob/")) { r.writeHead(200, { "content-type": "image/webp" }); return r.end(BLOB); }
@@ -20,7 +20,7 @@ const b = await puppeteer.launch({ executablePath: process.env.CHROME || "C:/Pro
 let fails = 0; const ok = (c, m, x) => { console.log((c ? "ok   " : "FAIL ") + m + (c || x === undefined ? "" : " " + JSON.stringify(x))); if (!c) fails++; };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const errs = [];
-const PIC = join(site, "photos/k-dveri-1200.webp"), PIC2 = join(site, "photos/k-hero-1600.webp");
+const PIC = join(site, "photos/k-dveri-960.webp"), PIC2 = join(site, "photos/k-hero-1920.webp");
 // a stand-in for claude.use(): documents in localStorage, uploads answer with an id the server serves at /_blob/
 const MOCK = `(() => {
   const KEY = "mockdb";

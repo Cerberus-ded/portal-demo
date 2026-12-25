@@ -3,7 +3,7 @@
  * hero: Banner, the headline on the bright wall of a white room across the page, as on the salon's VK cover · nav: a conventional bar, wordmark left, menu centred, phone and cart right, catalogue on a drop panel · footer: a mast and three indexes · imagery: factory photographs · signature: every photograph lies in a paper mat with its own wall label, the way a sample sheet lies in a salon folder · atelier: limewash
  * axes: light/high-contrast-serif/cool, bottle green and teal · posture: restrained · contrast: pass · fold: pass · v2.1.0 */
 /* Hallmark · waive 77 · a band of one line and an action, once a page · the close is the salon's address and hours */
-/* Hallmark · answered 1: Manrope holds the running face with the full Cyrillic block; its tabular figures carry the volumes and sizes, so the page loads two families */
+/* Hallmark · answered 1: Golos Text holds every line, headings included, with the full Cyrillic block; its tabular figures carry the volumes and sizes, so the page loads one family */
 
 :root { --section-gap: 112px; }
 html { scroll-behavior: smooth; }

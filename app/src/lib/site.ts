@@ -3,7 +3,6 @@ import type { Contacts } from './types.ts';
 // Салон: адрес и имя. Одно место на весь сайт.
 export const SALON = {
 	name: 'Портал',
-	tagline: 'отделочные материалы',
 	city: 'Димитровград',
 	address: 'Димитровград, улица Гончарова, 11',
 	addressShort: 'Гончарова, 11',

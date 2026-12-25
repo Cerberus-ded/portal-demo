@@ -1,9 +1,5 @@
 <script lang="ts">
-	import '@fontsource/cormorant-garamond/400.css';
-	import '@fontsource/cormorant-garamond/500.css';
-	import '@fontsource/cormorant-garamond/500-italic.css';
-	import '@fontsource/cormorant-garamond/600.css';
-	import '@fontsource-variable/manrope';
+	import '@fontsource-variable/golos-text';
 	import '#lib/styles/generated/base.css';
 	import '#lib/styles/generated/home.css';
 	import '#lib/styles/generated/catalog.css';
@@ -73,7 +69,7 @@
 	{:else}
 		<!-- 404.html: хостинг отдаёт её на любой ненайденный адрес, данных разделов в ней нет, поэтому шапка простая -->
 		<header class="container losthead">
-			<a class="brand" href={href.home()}><b>{SALON.name}</b><span>{SALON.tagline}, {SALON.city}</span></a>
+			<a class="brand" href={href.home()}><img src={file('photos/logo.svg')} alt="Портал, интерьерный салон" width="204" height="54" /></a>
 			<a href={live.tel}>{live.phone}</a>
 		</header>
 		{@render children()}
