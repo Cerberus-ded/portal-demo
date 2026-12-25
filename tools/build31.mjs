@@ -100,13 +100,15 @@ function loadLord() {
 // Zodchij: series with the factory's style, characteristics, and every covering of its models
 const ZOD_STYLE = { "Классические": "Классика", "Неоклассика": "Неоклассика", "Современные": "Современные", "Дизайнерские": "Дизайн",
   "С декором": "С декором", "ЛИ – Лучшая Италия": "Лучшая Италия" };
+// покрытия Зодчего на сайте фабрики — список цветов, вид покрытия виден по ним: «(мэджик ПЭТ)» в названии цвета — ПЭТ, остальные плёнка ПВХ
+const zodCoat = (list) => { const pet = list.filter((x) => /ПЭТ/.test(x)).length; return (list.length > pet ? ["ПВХ"] : []).concat(pet ? ["ПЭТ"] : []); };
 const ZOD_NAMES = { "Доступная высота": "Высота", "Доступная ширина": "Ширина" };
 function loadZod() {
   return JSON.parse(R("web/zodchij/zodchij.json")).map((c) => {
     const styles = c.style_key === "invisible" ? ["Скрытые"] : c.styles.map((s) => ZOD_STYLE[s] || s);
     const specs = c.specs.filter(([k]) => k !== "Дополнительные параметры").map(([k, v]) => [ZOD_NAMES[k] || k, v]);
     if (c.coats.length) specs.push(["Покрытия", variants(c.coats.length), c.coats]);
-    return { slug: c.slug, name: c.name, url: c.url, styles, coat: [], about: c.about, specs,
+    return { slug: c.slug, name: c.name, url: c.url, styles, coat: zodCoat(c.coats), about: c.about, specs,
       vars: c.models.map((m) => ({ name: m.title, code: m.code, on: m.color || undefined })) };
   });
 }
@@ -309,6 +311,10 @@ const aboutUsed = new Set();
 // у плитки Artkera Group тур лежит в её данных (tour), этот файл его дополняет
 const TOURS = existsSync(join(root, "web/tours.json")) ? JSON.parse(R("web/tours.json")) : {};
 delete TOURS._;
+// значения фильтров, которых нет в данных фабрик (web/filters.json): код коллекции → { фильтр: [значения], src: откуда }, главнее данных
+const FILTERS = existsSync(join(root, "web/filters.json")) ? JSON.parse(R("web/filters.json")) : {};
+delete FILTERS._;
+const filtersUsed = new Set();
 const b64 = (p) => "data:image/webp;base64," + readFileSync(p).toString("base64");
 // обои: данные артикулов web/<dir>/designs.json (tools/oboi_photos.py): код → { a: артикул, s: [[характеристика, значение]],
 // g: группа «другие цвета» (артикулы одного рисунка), n: сколько интерьеров }
@@ -344,6 +350,11 @@ for (const fab of FACTORIES) {
     const f = Object.assign({ style: c.styles }, c.f || {});
     if (c.coat.length) f.coat = c.coat;
     const item = { s: fab.s || "mezhkomnatnye", brand: fab.brand, name: c.name, code: fab.tag + "-" + slug.toUpperCase(), pack: fab.dir + "/" + slug, cover: Math.max(0, vars.findIndex((v) => v.code === c.cover)), url: c.url, f, vars };
+    if (FILTERS[item.code]) {
+      const { src, ...own } = FILTERS[item.code];
+      Object.assign(f, own);
+      filtersUsed.add(item.code);
+    }
     if (c.any) item.any = 1;
     if (fab.pair) item.pair = 1;
     if (fab.flat) item.flat = 1;
@@ -449,6 +460,8 @@ for (const fab of FACTORIES) {
 }
 const aboutLost = Object.keys(ABOUT).filter((k) => !aboutUsed.has(k));
 if (aboutLost.length) throw new Error("r31/about.json: no such collection " + aboutLost.join(", "));
+const filtersLost = Object.keys(FILTERS).filter((k) => !filtersUsed.has(k));
+if (filtersLost.length) throw new Error("web/filters.json: no such collection " + filtersLost.join(", "));
 // компаньон плитки, чья коллекция не собралась или собралась без его фото, не показывается (иначе пустая карточка)
 const BUILT = new Map(ITEMS.map((i) => [i.pack, new Set(i.vars.filter((v) => !v.p).map((v) => v.code))]));
 for (const i of ITEMS) i.vars = i.vars.filter((v) => !v.p || (BUILT.get(v.p) || new Set()).has(v.code)
@@ -517,6 +530,11 @@ W("index.html", R("r31/cat.head.html") + "<style>\n" + base + R("src31/catalog.c
 // ---- what the homepage's search reads ----
 const dataSrc = js.slice(js.indexOf("  var F = {"), js.indexOf("  // ---- state ----"));
 const { F, SECTIONS } = new Function("var ITEMS; " + dataSrc + "; return { F: F, SECTIONS: SECTIONS };")();
+// коллекции, которых фильтр раздела не найдёт: у них не заполнено его значение (дополнить можно в web/filters.json)
+for (const s of SECTIONS) for (const x of s.facets) {
+  const gaps = x.id === "brand" ? [] : ITEMS.filter((i) => i.s === s.id && !(i.f[x.id] || []).length).map((i) => i.code);
+  if (gaps.length) console.log("filter not filled:", s.name, "/", x.label, gaps.length + ":", gaps.join(", "));
+}
 const drop = (o) => { for (const k of Object.keys(o)) if (o[k] == null || o[k] === false) delete o[k]; return o; };
 W("x1/seek.json", JSON.stringify({ F, chips: {},
   sections: SECTIONS.map((s) => drop({ id: s.id, name: s.name, short: s.short, brands: s.brands, facets: s.facets.map((f) => drop({ id: f.id, label: f.label, opts: f.opts || null })) })),
