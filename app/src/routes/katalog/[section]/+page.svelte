@@ -17,6 +17,9 @@
 	let { data }: PageProps = $props();
 	const sec = $derived(data.sec);
 	const pool = $derived(live.shown(data.cards));
+	/** межкомнатные и входные: в обзоре каталога они одной карточкой, здесь переключаются */
+	const DOORS = ['mezhkomnatnye', 'vhodnye'];
+	const doors = $derived(DOORS.includes(sec.id) ? live.nav(page.data.nav).filter((s) => DOORS.includes(s.id)) : []);
 
 	const SOON =
 		'Каталог собираем заново, по коллекциям фабрик. Начали с дверей, этот раздел добавим следующим. Пока ассортимент можно посмотреть в салоне или спросить по телефону.';
@@ -169,6 +172,13 @@
 	<div class="pagehead">
 		<h1>{sec.name}</h1>
 		<p>{sec.intro}</p>
+		{#if doors.length}
+			<nav class="doors" aria-label="Какие двери">
+				{#each doors as d (d.id)}
+					<a href={href.section(d.id)} aria-current={d.id === sec.id ? 'page' : undefined}><span>{d.id === 'vhodnye' ? 'Входные' : 'Межкомнатные'}</span><em>{d.mark}</em></a>
+				{/each}
+			</nav>
+		{/if}
 	</div>
 
 	<div class={['layout', { 'layout--empty': bare }]}>

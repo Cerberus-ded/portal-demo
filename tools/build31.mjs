@@ -502,7 +502,7 @@ if (logos.length) mkdirSync(join(OUT, LOGOS), { recursive: true });
 for (const f of logos) copyFileSync(join(root, LOGOS, f), join(OUT, LOGOS, f));
 // the section cards on the catalogue's first screen (ROOMS in cat.js); tools/room_photos.py makes them
 mkdirSync(join(OUT, "photos"), { recursive: true });
-for (const k of ["dveri", "vhodnye", "plitka", "poly", "oboi", "santehnika"]) copyFileSync(join(root, `photos/k-${k}-640.webp`), join(OUT, `photos/k-${k}-640.webp`));
+for (const k of ["dveri", "plitka", "poly", "oboi", "santehnika"]) copyFileSync(join(root, `photos/k-${k}-640.webp`), join(OUT, `photos/k-${k}-640.webp`));
 console.log("bathroom brands", SANT.brands.length, "logos", logos.length);
 // the salon's legal details (r31/legal.json): into the consent and the policy, and into the pages' {{key|hint}} slots;
 // an empty one shows its hint, marked for the salon to fill in

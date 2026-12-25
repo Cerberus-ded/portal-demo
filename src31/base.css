@@ -426,8 +426,6 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
 
 /* ---- the sections of the catalogue: the same cards on the homepage and on the catalogue's first screen ---- */
 .rooms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-lg); }
-/* the catalogue shows six: entrance doors are a section of their own */
-.rooms--all { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); }
 @media (max-width: 1100px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); } }
 .room { display: flex; flex-direction: column; text-decoration: none; }
@@ -436,8 +434,6 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
 @media (hover: hover) { .room:hover .mat__fig img { transform: scale(1.035); } }
 .room__body { display: flex; flex-direction: column; gap: var(--space-xs); padding-top: var(--space-md); flex: 1 1 auto; }
 .room__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.08; transition: color var(--dur-micro) var(--ease-out); }
-.rooms--all .room__name { font-size: var(--text-xl); }
-@media (max-width: 380px), (min-width: 1101px) and (max-width: 1200px) { .rooms--all .room__name { font-size: var(--text-lg); } }
 .room:hover .room__name { color: var(--color-mat-accent); }
 .room__fig { display: flex; align-items: baseline; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-mat-edge); }
 .room__fig b { font-weight: 700; font-size: var(--text-lg); font-variant-numeric: tabular-nums lining-nums; }

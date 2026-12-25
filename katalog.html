@@ -448,8 +448,6 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
 
 /* ---- the sections of the catalogue: the same cards on the homepage and on the catalogue's first screen ---- */
 .rooms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-lg); }
-/* the catalogue shows six: entrance doors are a section of their own */
-.rooms--all { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); }
 @media (max-width: 1100px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); } }
 .room { display: flex; flex-direction: column; text-decoration: none; }
@@ -458,8 +456,6 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
 @media (hover: hover) { .room:hover .mat__fig img { transform: scale(1.035); } }
 .room__body { display: flex; flex-direction: column; gap: var(--space-xs); padding-top: var(--space-md); flex: 1 1 auto; }
 .room__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.08; transition: color var(--dur-micro) var(--ease-out); }
-.rooms--all .room__name { font-size: var(--text-xl); }
-@media (max-width: 380px), (min-width: 1101px) and (max-width: 1200px) { .rooms--all .room__name { font-size: var(--text-lg); } }
 .room:hover .room__name { color: var(--color-mat-accent); }
 .room__fig { display: flex; align-items: baseline; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-mat-edge); }
 .room__fig b { font-weight: 700; font-size: var(--text-lg); font-variant-numeric: tabular-nums lining-nums; }
@@ -615,6 +611,13 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 
 .pagehead { padding-block: var(--space-md) var(--space-xl); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
 .pagehead p { font-size: var(--text-sm); color: var(--color-muted); max-width: 72ch; }
+/* interior and entrance doors share a card in the overview: the pair switches between them */
+.doors { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+.doors[hidden] { display: none; }
+.doors a { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-ctl); font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); text-decoration: none; }
+.doors a:hover { border-color: var(--color-ink); }
+.doors a[aria-current] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.doors em { font-style: normal; font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.75; }
 .pagehead .seekfield { margin-top: var(--space-sm); width: 100%; min-width: 0; }
 
 /* ---- two columns: rail and results ---- */
@@ -1909,6 +1912,7 @@ window.PortalDemo = (function () {
   <div class="pagehead" id="head">
     <h1 id="title">Каталог</h1>
     <p id="intro"></p>
+    <nav class="doors" id="doors" aria-label="Какие двери" hidden></nav>
     <button type="button" class="seekfield" id="seekfield" data-seek><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Найти коллекцию, фабрику, размер или артикул</span><kbd>/</kbd></button>
   </div>
 
@@ -3070,6 +3074,7 @@ window.PortalSeek = function (o) {
     $("browse").hidden = view !== "section" || sheet;
     $("overview").hidden = view !== "root";
     $("intro").hidden = view === "root";
+    renderDoors();
     $("inbox").hidden = view !== "inbox";
     $("admin").hidden = view !== "admin";
     $("project").hidden = view !== "project";
@@ -3110,11 +3115,11 @@ window.PortalSeek = function (o) {
     }
   }
 
-  // ---- обзор каталога: наполненные разделы такими же карточками, как на главной (.room в base.css), остальные строкой «скоро» ----
+  // ---- обзор каталога: те же пять карточек, что на главной (.room в base.css), остальные разделы строкой «скоро» ----
+  // двери одной карточкой, между межкомнатными и входными переключают кнопки под заголовком раздела (renderDoors)
   // фото разделов photos/k-<имя>-640.webp делает tools/room_photos.py
   var ROOMS = {
     mezhkomnatnye: ["dveri", "Бирюзовая межкомнатная дверь в светлой стене"],
-    vhodnye: ["vhodnye", "Тёмная входная дверь в светлой стене"],
     plitka: ["plitka", "Стена из плитки под белый мрамор и бирюзовое кресло"],
     poly: ["poly", "Гостиная с полом под дуб"],
     oboi: ["oboi", "Стена с серыми обоями, столик с вазой"],
@@ -3124,10 +3129,12 @@ window.PortalSeek = function (o) {
     var box = $("overview");
     box.textContent = "";
     if (view !== "root") return;
-    var soon = [], cards = el("div", "rooms rooms--all");
+    var soon = [], cards = el("div", "rooms");
     SECTIONS.forEach(function (s) {
       var n = countIn(s.id);
       if (!n && !s.brands) { soon.push(s); return; }
+      if (s.id === "vhodnye") return;
+      if (s.id === "mezhkomnatnye") n += countIn("vhodnye");
       var card = el("a", "room mat lift");
       card.href = "#" + s.id;
       var fig = el("figure", "mat__fig"), shot = el("img");
@@ -3135,7 +3142,7 @@ window.PortalSeek = function (o) {
       fig.appendChild(shot);
       card.appendChild(fig);
       var body = el("span", "room__body"), num = el("span", "room__fig");
-      body.appendChild(text("span", "room__name", s.short));
+      body.appendChild(text("span", "room__name", s.id === "mezhkomnatnye" ? "Двери" : s.short));
       num.appendChild(text("b", null, String(n || s.brands.length)));
       num.appendChild(text("span", null, n ? plural(n, "коллекция", "коллекции", "коллекций") : plural(s.brands.length, "бренд", "бренда", "брендов")));
       body.appendChild(num);
@@ -3163,6 +3170,26 @@ window.PortalSeek = function (o) {
       next.appendChild(ul);
       box.appendChild(next);
     }
+  }
+
+  function renderDoors() {
+    var box = $("doors"), on = view === "section" && !openedItem() && (current === "mezhkomnatnye" || current === "vhodnye");
+    box.hidden = !on;
+    box.textContent = "";
+    if (!on) return;
+    [["mezhkomnatnye", "Межкомнатные"], ["vhodnye", "Входные"]].forEach(function (d) {
+      var a = el("a");
+      a.href = "#" + d[0];
+      if (d[0] === current) a.setAttribute("aria-current", "page");
+      a.appendChild(text("span", null, d[1]));
+      a.appendChild(text("em", null, String(countIn(d[0]))));
+      a.addEventListener("click", function (ev) {
+        if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        ev.preventDefault();
+        goTo(d[0]);
+      });
+      box.appendChild(a);
+    });
   }
 
   function renderFacets() {

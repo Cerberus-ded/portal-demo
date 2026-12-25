@@ -43,6 +43,13 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 
 .pagehead { padding-block: var(--space-md) var(--space-xl); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
 .pagehead p { font-size: var(--text-sm); color: var(--color-muted); max-width: 72ch; }
+/* interior and entrance doors share a card in the overview: the pair switches between them */
+.doors { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+.doors[hidden] { display: none; }
+.doors a { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-ctl); font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); text-decoration: none; }
+.doors a:hover { border-color: var(--color-ink); }
+.doors a[aria-current] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.doors em { font-style: normal; font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.75; }
 .pagehead .seekfield { margin-top: var(--space-sm); width: 100%; min-width: 0; }
 
 /* ---- two columns: rail and results ---- */

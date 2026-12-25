@@ -396,6 +396,7 @@
     $("browse").hidden = view !== "section" || sheet;
     $("overview").hidden = view !== "root";
     $("intro").hidden = view === "root";
+    renderDoors();
     $("inbox").hidden = view !== "inbox";
     $("admin").hidden = view !== "admin";
     $("project").hidden = view !== "project";
@@ -436,11 +437,11 @@
     }
   }
 
-  // ---- обзор каталога: наполненные разделы такими же карточками, как на главной (.room в base.css), остальные строкой «скоро» ----
+  // ---- обзор каталога: те же пять карточек, что на главной (.room в base.css), остальные разделы строкой «скоро» ----
+  // двери одной карточкой, между межкомнатными и входными переключают кнопки под заголовком раздела (renderDoors)
   // фото разделов photos/k-<имя>-640.webp делает tools/room_photos.py
   var ROOMS = {
     mezhkomnatnye: ["dveri", "Бирюзовая межкомнатная дверь в светлой стене"],
-    vhodnye: ["vhodnye", "Тёмная входная дверь в светлой стене"],
     plitka: ["plitka", "Стена из плитки под белый мрамор и бирюзовое кресло"],
     poly: ["poly", "Гостиная с полом под дуб"],
     oboi: ["oboi", "Стена с серыми обоями, столик с вазой"],
@@ -450,10 +451,12 @@
     var box = $("overview");
     box.textContent = "";
     if (view !== "root") return;
-    var soon = [], cards = el("div", "rooms rooms--all");
+    var soon = [], cards = el("div", "rooms");
     SECTIONS.forEach(function (s) {
       var n = countIn(s.id);
       if (!n && !s.brands) { soon.push(s); return; }
+      if (s.id === "vhodnye") return;
+      if (s.id === "mezhkomnatnye") n += countIn("vhodnye");
       var card = el("a", "room mat lift");
       card.href = "#" + s.id;
       var fig = el("figure", "mat__fig"), shot = el("img");
@@ -461,7 +464,7 @@
       fig.appendChild(shot);
       card.appendChild(fig);
       var body = el("span", "room__body"), num = el("span", "room__fig");
-      body.appendChild(text("span", "room__name", s.short));
+      body.appendChild(text("span", "room__name", s.id === "mezhkomnatnye" ? "Двери" : s.short));
       num.appendChild(text("b", null, String(n || s.brands.length)));
       num.appendChild(text("span", null, n ? plural(n, "коллекция", "коллекции", "коллекций") : plural(s.brands.length, "бренд", "бренда", "брендов")));
       body.appendChild(num);
@@ -489,6 +492,26 @@
       next.appendChild(ul);
       box.appendChild(next);
     }
+  }
+
+  function renderDoors() {
+    var box = $("doors"), on = view === "section" && !openedItem() && (current === "mezhkomnatnye" || current === "vhodnye");
+    box.hidden = !on;
+    box.textContent = "";
+    if (!on) return;
+    [["mezhkomnatnye", "Межкомнатные"], ["vhodnye", "Входные"]].forEach(function (d) {
+      var a = el("a");
+      a.href = "#" + d[0];
+      if (d[0] === current) a.setAttribute("aria-current", "page");
+      a.appendChild(text("span", null, d[1]));
+      a.appendChild(text("em", null, String(countIn(d[0]))));
+      a.addEventListener("click", function (ev) {
+        if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        ev.preventDefault();
+        goTo(d[0]);
+      });
+      box.appendChild(a);
+    });
   }
 
   function renderFacets() {

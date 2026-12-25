@@ -86,10 +86,6 @@ def save(im, name, widths):
 
 inside = packed("lord/l-techno", "techno-1").convert("RGBA")
 save(door_scene(inside, packed("kastamonu/l-floorpan-river", "KS-FLOORPAN-RIVER-DUB-DUNAY"), (226, 229, 227)), "dveri", (640, 960))
-# у входной двери на фото две стороны рядом: берём наружную
-pair = packed("kova/l-katrin", "KV-KATRIN").convert("RGBA")
-outside = pair.crop((0, 0, pair.width // 2, pair.height))
-save(door_scene(outside.crop(outside.getbbox()), packed("aroma/l-marmo-lvt", "AR-MARMO-LVT-BEVERA-003"), (214, 212, 205)), "vhodnye", (640,))
 # фото «Анимы» сероватое: осветляем до белых стен соседних карточек
 marble = photo(os.path.join(ROOT, "globaltile/i/anima.webp"), (0, 330, 696, 1200))
 save(marble.point(lambda v: round(255 * (v / 255) ** 0.76)), "plitka", (480, 640))

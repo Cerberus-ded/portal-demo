@@ -10,7 +10,10 @@
 
 	let { data }: PageProps = $props();
 	/** «216 коллекций» без тех, что салон скрыл */
-	const count = (id: string, was: string) => (live.hiddenIn(id) ? collections(parseInt(was) - live.hiddenIn(id)) : was);
+	const count = (ids: string[], was: string) => {
+		const gone = ids.reduce((n, id) => n + live.hiddenIn(id), 0);
+		return gone ? collections(parseInt(was) - gone) : was;
+	};
 
 	// старые ссылки демо-версии (katalog.html#раздел-КОД, #раздел?brand=…) ведут на новые адреса
 	onMount(() => {
@@ -48,13 +51,13 @@
 	</div>
 
 	<div class="overview">
-		<div class="rooms rooms--all">
+		<div class="rooms">
 			{#each data.full as s (s.id)}
 				<a class="room mat lift" href={href.section(s.id)}>
 					<figure class="mat__fig"><img src={file(`photos/k-${s.pic}-640.webp`)} width="640" height="800" alt={s.alt} decoding="async" /></figure>
 					<span class="room__body">
 						<span class="room__name">{s.short}</span>
-						<span class="room__fig"><b>{count(s.id, s.count).split(' ')[0]}</b><span>{count(s.id, s.count).split(' ')[1]}</span></span>
+						<span class="room__fig"><b>{count(s.ids, s.count).split(' ')[0]}</b><span>{count(s.ids, s.count).split(' ')[1]}</span></span>
 					</span>
 				</a>
 			{/each}
