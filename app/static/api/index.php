@@ -211,6 +211,19 @@ function content(): array
 {
     return read(DATA . '/content.json', []);
 }
+/** раздел, бренд, коллекция или модель в акции. Из этого главная строит ссылку и фото, поэтому адреса проверяем строго */
+function good(array $g): array
+{
+    $r = [];
+    foreach (['brand' => 60, 'name' => 120, 'code' => 80, 'v' => 80, 'model' => 160] as $k => $max) $r[$k] = text($g[$k] ?? '', $max);
+    foreach (['s' => '/^[a-z]{1,30}$/D', 'slug' => '/^[a-z0-9-]{1,120}$/D', 'pic' => '#^foto(/[a-z0-9_][a-z0-9_.-]*)+\.webp$#iD'] as $k => $re) {
+        $x = $g[$k] ?? '';
+        if ($x !== '' && (!is_string($x) || !preg_match($re, $x))) fail(400, 'Не прочитался товар акции «' . ($r['model'] ?: $r['name'] ?: $r['brand']) . '». Уберите его и добавьте снова.');
+        $r[$k] = $x;
+    }
+    if ($r['s'] === '' || ($r['code'] === '') !== ($r['slug'] === '')) fail(400, 'Не прочитался товар акции. Уберите его и добавьте снова.');
+    return array_filter($r, 'strlen');
+}
 function clean(string $part, $v): array
 {
     switch ($part) {
@@ -224,9 +237,8 @@ function clean(string $part, $v): array
                     $d = DateTime::createFromFormat('!Y-m-d', $until);
                     if (!$d || $d->format('Y-m-d') !== $until) fail(400, 'Не прочиталась дата акции «' . $title . '».');
                 }
-                $sec = $p['sec'] ?? '';
                 return ['id' => ident($p['id'] ?? null), 'title' => $title, 'until' => $until, 'terms' => text($p['terms'] ?? '', 500, true),
-                    'sec' => is_string($sec) && preg_match('/^[a-z]{1,30}$/', $sec) ? $sec : '', 'brand' => text($p['brand'] ?? '', 60)];
+                    'goods' => array_map('good', rows($p['goods'] ?? [], 60, 'что участвует в акции «' . $title . '»'))];
             }, rows($v, 30, 'акции'));
         case 'reports':
             return array_map(function (array $r): array {

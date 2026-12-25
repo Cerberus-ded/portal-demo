@@ -17,6 +17,7 @@
 	import { live } from '#lib/live.svelte.ts';
 	import { cookies } from '#lib/cookies.svelte.ts';
 	import { createSeek } from '#lib/seek/seek.js';
+	import { picOf, type SeekItem } from '#lib/seek/data.ts';
 	import Topbar from '#lib/components/Topbar.svelte';
 	import Foot from '#lib/components/Foot.svelte';
 	import CookieBar from '#lib/components/CookieBar.svelte';
@@ -31,13 +32,6 @@
 	const nav = $derived(data.nav && live.nav(data.nav));
 	const hidden = $derived(!INDEXING || !!page.error || PRIVATE.includes(page.route.id || ''));
 
-	type SeekItem = { s: string; slug: string; dir: string; cover?: number; c?: string; vars: { code: string; t?: string }[] };
-	// фото строки поиска: найденная модель, а у коллекции её картинка (интерьер, обложка каталога) или модель с обложки
-	function thumb(it: SeekItem, vi: number) {
-		if (vi < 0 && it.c) return file(it.c);
-		const v = it.vars[vi >= 0 ? vi : it.cover || 0];
-		return file(v.t || `foto/${it.dir}/s/${v.code}.webp`);
-	}
 	const query = (pick: Record<string, string[]>) =>
 		'?' + Object.entries(pick).flatMap(([k, v]) => v.map((x) => encodeURIComponent(k) + '=' + encodeURIComponent(x))).join('&');
 
@@ -55,7 +49,7 @@
 			},
 			home: href.catalog(),
 			cuts: true,
-			thumb,
+			thumb: (it: SeekItem, vi: number) => file(picOf(it, vi)),
 			href: (it: SeekItem, vi: number) => href.item(it.s, it.slug, vi > 0 ? '?m=' + vi : ''),
 			sectionHref: (id: string) => href.section(id),
 			pick: (it: SeekItem, vi: number) => goto(href.item(it.s, it.slug, vi > 0 ? '?m=' + vi : '')),

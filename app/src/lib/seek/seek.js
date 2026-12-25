@@ -1,6 +1,7 @@
 // Поиск по каталогу: перенесён из src31/seek.js демо-версии почти без изменений.
 // Отличия: модуль вместо window.PortalSeek, окно кладётся в o.mount (по умолчанию body),
 // кнопки [data-seek] ловятся одним обработчиком на документе: на страницах Svelte они появляются и исчезают.
+// С o.data вместо o.load окна нет, только поиск без интерфейса: им пользуется админка.
 // @ts-nocheck
 /* Поиск по каталогу. Одна строка ищет коллекцию, фабрику, размер, цвет или артикул,
    а запрос из одних фильтров («керамогранит 60×60», «белая дверь») ведёт в раздел с этими фильтрами.
@@ -218,6 +219,14 @@ export function createSeek(o) {
     index.forEach(function (e) { var r = score(e, toks, compact.length >= 3 ? compact : ""); if (r) hits.push(r); });
     hits.sort(function (a, b) { return b.s - a.s || b.e.photo - a.e.photo || a.e.it.name.localeCompare(b.e.it.name, "ru"); });
     return { toks: toks, hits: hits, cuts: cutsFor(toks) };
+  }
+
+  if (o.data) {
+    data = o.data; build();
+    return { find: function (q) {
+      var all = [q, swap(q, true), swap(q, false)].map(find).filter(Boolean);
+      return all.filter(function (r) { return r.hits.length || r.cuts.length; })[0] || null;
+    } };
   }
 
   // ---- окно поиска ----
