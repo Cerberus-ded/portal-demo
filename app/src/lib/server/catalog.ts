@@ -13,6 +13,8 @@ export const MAX = String(data.max || '');
 export const SITE = String(data.site || '');
 export const SANT = data.sant as unknown as Sant;
 export const FOTO = data.foto as Report[];
+/** страница «3D-проект»: коллекция первого экрана, коллекции примеров, план комнаты (svg) */
+export const PROEKT = data.proekt as { hero: string; examples: string[]; plan: string };
 /** цвета отделки входных дверей: фабрика → номер цвета → название */
 export const COLORS = data.colors as Record<string, Record<string, string>>;
 

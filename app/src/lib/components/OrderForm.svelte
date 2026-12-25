@@ -16,6 +16,9 @@
 		qty = null,
 		hint = 'Что важно знать менеджеру',
 		what = '',
+		title = 'Заявка менеджеру',
+		lead = 'Платить сейчас не нужно. Заявка уйдёт менеджеру, он свяжется с вами, подтвердит наличие и цену.',
+		note = 'Комментарий, если нужно',
 		consentV,
 		lines,
 		ondone
@@ -24,6 +27,10 @@
 		qty?: { unit: string; one: boolean } | null;
 		hint?: string;
 		what?: string;
+		title?: string;
+		lead?: string;
+		/** подпись комментария */
+		note?: string;
 		consentV: string;
 		lines: (q: number | null) => Line[];
 		ondone?: (order: Order) => void;
@@ -138,8 +145,8 @@
 	</div>
 {:else}
 	<form class="order" id={id('order')} novalidate bind:this={form} onsubmit={submit}>
-		<h2>Заявка менеджеру</h2>
-		<p class="order__lead">Платить сейчас не нужно. Заявка уйдёт менеджеру, он свяжется с вами, подтвердит наличие и цену.</p>
+		<h2>{title}</h2>
+		<p class="order__lead">{lead}</p>
 		{#if what}<p class="order__what">{what}</p>{/if}
 		<div class="order__fields">
 			{#if qty}
@@ -172,7 +179,7 @@
 				</div>
 			</fieldset>
 			<div class="field field--wide">
-				<label for={id('note')}>Комментарий, если нужно</label>
+				<label for={id('note')}>{note}</label>
 				<textarea id={id('note')} placeholder={hint} bind:value={draft.comment}></textarea>
 			</div>
 		</div>

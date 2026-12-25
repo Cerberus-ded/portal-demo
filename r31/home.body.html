@@ -39,6 +39,7 @@
             </ul>
           </div>
         </li>
+        <li class="nav__item"><a class="nav__link" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#3d-proekt">3D-проект</a></li>
         <li class="nav__item"><a class="nav__link" href="#akcii">Акции</a></li>
         <li class="nav__item"><a class="nav__link" href="#raboty">Фотоотчёты</a></li>
         <li class="nav__item"><a class="nav__link" href="#o-nas">О нас</a></li>
@@ -153,6 +154,25 @@
       <p class="promos__terms" id="akcii-terms">Организатор акций: {{name|полное наименование ИП или ООО}}, Димитровград, ул. Гончарова, 11. Сроки указаны у каждой акции. Подробные условия, количество товара по акции, порядок и место получения скидки или подарка можно узнать у менеджера по телефону +7 (996) 220-36-22 и в салоне.</p>
     </section>
   </div>
+
+  <section class="container sec" id="proekt" aria-labelledby="h-proekt">
+    <div class="p3d">
+      <div class="p3d__text">
+        <h2 id="h-proekt">3D-проект <em>вашей комнаты</em></h2>
+        <p class="lead">Посмотрите на ванную или кухню до ремонта. Соберём комнату в программе по вашим размерам, разложим плитку и посчитаем, сколько материалов нужно.</p>
+        <p><a class="btn" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#3d-proekt">Подробнее о 3D-проекте</a></p>
+      </div>
+      <figure class="p3d__shot">
+        <div class="cmp">
+          <img src="photos/k-proekt.jpg" alt="Готовая ванная: плитка под камень, зелёная тумба и овальное зеркало" width="1440" height="1008" loading="lazy" sizes="(max-width: 1000px) 94vw, 56vw">
+          <img src="photos/k-proekt-eskiz.jpg" class="cmp__top" alt="Та же ванная эскизом" width="1440" height="1008" loading="lazy" sizes="(max-width: 1000px) 94vw, 56vw">
+          <input type="range" class="cmp__range" min="0" max="100" value="50" aria-label="Сравнить эскиз и готовую комнату">
+          <span class="cmp__line" aria-hidden="true"></span>
+          <span class="cmp__tag" aria-hidden="true">Эскиз</span><span class="cmp__tag cmp__tag--room" aria-hidden="true">Комната</span>
+        </div>
+      </figure>
+    </div>
+  </section>
 
   <section class="container sec" id="raboty" aria-labelledby="h-raboty">
     <div class="head">
@@ -277,6 +297,7 @@
       <h3>Салон</h3>
       <ul>
         <li><a href="#o-nas">О нас</a></li>
+        <li><a href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#3d-proekt">3D-проект</a></li>
         <li><a href="#raboty">Фотоотчёты</a></li>
         <li><a href="#akcii">Акции</a></li>
         <li><a href="#brendy">Фабрики</a></li>
@@ -340,6 +361,11 @@
   burger.addEventListener("click", function () { setMenu(bar.getAttribute("data-open") !== "1"); });
   [].forEach.call(document.querySelectorAll(".nav a"), function (a) {
     a.addEventListener("click", function () { setMenu(false); setDrop(false); });
+  });
+
+  // ---- эскиз и готовая комната: линия между ними идёт за пальцем ----
+  [].forEach.call(document.querySelectorAll(".cmp__range"), function (r) {
+    r.addEventListener("input", function () { r.parentNode.style.setProperty("--v", r.value / 100); });
   });
 
   // Высота шапки: от неё считается отступ при переходе к разделу страницы. Открытое меню на телефоне не в счёт.

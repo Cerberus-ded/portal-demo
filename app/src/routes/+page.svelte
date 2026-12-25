@@ -6,6 +6,7 @@
 	import { SALON } from '#lib/site.ts';
 	import { hourRows, live, untilText } from '#lib/live.svelte.ts';
 	import { collections } from '#lib/text.ts';
+	import Compare from '#lib/components/Compare.svelte';
 	import Fill from '#lib/components/Fill.svelte';
 	import Head from '#lib/components/Head.svelte';
 	import PhotoReports from '#lib/components/PhotoReports.svelte';
@@ -157,6 +158,20 @@
 		</section>
 	</div>
 	{/if}
+
+	<section class="container sec" id="proekt" aria-labelledby="h-proekt">
+		<div class="p3d">
+			<div class="p3d__text">
+				<h2 id="h-proekt">3D-проект <em>вашей комнаты</em></h2>
+				<p class="lead">
+					Посмотрите на ванную или кухню до ремонта. Соберём комнату в программе по вашим размерам, разложим плитку и посчитаем, сколько материалов
+					нужно.
+				</p>
+				<p><a class="btn" href={href.project()}>Подробнее о 3D-проекте</a></p>
+			</div>
+			<figure class="p3d__shot"><Compare lazy /></figure>
+		</div>
+	</section>
 
 	<section class="container sec" id="raboty" aria-labelledby="h-raboty">
 		<div class="head">

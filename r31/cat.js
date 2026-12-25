@@ -85,7 +85,7 @@
   var active = {};
   var openId = null;
   var sortBy = "brand";
-  var view = "root";               // root: все разделы, section: раздел или коллекция, inbox: заявки, admin: админка
+  var view = "root";               // root: все разделы, section: раздел или коллекция, inbox: заявки, admin: админка, project: 3D-проект
   var selected = 0, nextSel = null;  // выбранная модель на странице коллекции
   var backY = 0, backSec = null;     // куда вернуться из коллекции в сетку
   var cart = [];
@@ -308,6 +308,8 @@
       view = "inbox"; openId = null;
     } else if (id === "admin") {
       view = "admin"; openId = null;
+    } else if (id === "3d-proekt") {
+      view = "project"; openId = null;
     } else if (SECTIONS.some(function (x) { return x.id === id; })) {
       if (id !== current) {
         current = id; active = {}; openFacets = {};
@@ -389,19 +391,27 @@
 
   function renderHead() {
     var sheet = view === "section" && !!openId;
-    $("head").hidden = sheet;
+    $("head").hidden = sheet || view === "project";
     $("seekfield").hidden = view !== "root";
     $("browse").hidden = view !== "section" || sheet;
     $("overview").hidden = view !== "root";
     $("intro").hidden = view === "root";
     $("inbox").hidden = view !== "inbox";
     $("admin").hidden = view !== "admin";
+    $("project").hidden = view !== "project";
+    $("crumbCatLi").hidden = view === "project";
+    if (view === "project") { $("navCat").removeAttribute("aria-current"); $("navProj").setAttribute("aria-current", "page"); }
+    else { $("navCat").setAttribute("aria-current", "page"); $("navProj").removeAttribute("aria-current"); }
 
     var now = $("crumbNow"), secLi = $("crumbSecLi"), cat = $("crumbCat"), it = openedItem();
     if (view === "root") {
       now.hidden = true; secLi.hidden = true; cat.setAttribute("aria-current", "page");
       $("title").textContent = "Каталог";
       document.title = "Каталог салона «Портал», Димитровград: межкомнатные и входные двери";
+    } else if (view === "project") {
+      now.hidden = false; secLi.hidden = true;
+      now.textContent = "3D-проект";
+      document.title = "3D-проект комнаты: раскладка плитки и визуализация, салон «Портал», Димитровград";
     } else if (view === "admin") {
       now.hidden = false; secLi.hidden = true; cat.removeAttribute("aria-current");
       now.textContent = "Админка";
@@ -956,6 +966,7 @@
   var CONSENT = DOCS.soglasie;
 
   // o.key: приставка id полей. o.lines(qty): позиции заявки. o.qty: {unit, one} поле количества для одной позиции.
+  // o.title, o.lead, o.note: свой заголовок формы, вступление и подпись комментария.
   // o.what(): подпись выбранного. o.done(order): что показать после отправки. o.hint: подсказка к комментарию.
   function orderForm(o) {
     var box = el("div"), whatEl = null;
@@ -964,8 +975,8 @@
       var f = el("form", "order");
       f.noValidate = true;
       f.id = o.key + "-order";
-      f.appendChild(text("h2", null, "Заявка менеджеру"));
-      f.appendChild(text("p", "order__lead", "Платить сейчас не нужно. Заявка уйдёт менеджеру, он свяжется с вами, подтвердит наличие и цену."));
+      f.appendChild(text("h2", null, o.title || "Заявка менеджеру"));
+      f.appendChild(text("p", "order__lead", o.lead || "Платить сейчас не нужно. Заявка уйдёт менеджеру, он свяжется с вами, подтвердит наличие и цену."));
       whatEl = o.what ? text("p", "order__what", o.what()) : null;
       if (whatEl) f.appendChild(whatEl);
       var grid = el("div", "order__fields"), rows = {};
@@ -1027,7 +1038,7 @@
       note.placeholder = o.hint || "Что важно знать менеджеру";
       note.value = draft.comment;
       note.addEventListener("input", function () { draft.comment = note.value; });
-      row("note", "Комментарий, если нужно", note, true);
+      row("note", o.note || "Комментарий, если нужно", note, true);
       f.appendChild(grid);
 
       var okLabel = el("label", "order__ok"), okBox = el("input");
@@ -2214,6 +2225,34 @@
     $("browse").classList.toggle("layout--empty", view === "section" && !openId && !pool().length);
   }
 
+  // ---- 3D-проект: страница лежит в cat.body.html, здесь её заявка, переходы к блокам и сравнение эскиза с комнатой ----
+  var projDone = false;
+  function renderProject() {
+    var box = $("projForm");
+    if (view !== "project") { if (!projDone) box.textContent = ""; return; }
+    if (box.firstChild) return;
+    box.appendChild(orderForm({
+      key: "project", title: "Заявка на 3D-проект",
+      lead: "Менеджер свяжется с вами, уточнит размеры и расскажет, как пойдёт работа над проектом.",
+      note: "Комната и пожелания", hint: "Например: ванная 2,4 × 1,8 м, высота 2,6 м, нравится светлая плитка под камень",
+      lines: function () { return [{ s: "project", brand: "Услуга салона", coll: "3D-проект", code: "3D-PROEKT", variant: "3D-проект комнаты", vcode: "", finish: "", unit: "", qty: null }]; },
+      done: function (order, slot, again) {
+        projDone = true;
+        slot.textContent = "";
+        var d = doneNote(order, function () { projDone = false; again(); });
+        slot.appendChild(d);
+        d.focus({ preventScroll: true });
+        d.scrollIntoView({ block: "center" });
+      }
+    }).el);
+  }
+  [].forEach.call(document.querySelectorAll("[data-proj]"), function (b) {
+    b.addEventListener("click", function () { $(b.getAttribute("data-proj")).scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+  });
+  [].forEach.call(document.querySelectorAll(".cmp__range"), function (r) {
+    r.addEventListener("input", function () { r.parentNode.style.setProperty("--v", r.value / 100); });
+  });
+
   function renderAll() {
     renderCart();
     renderCats();
@@ -2228,6 +2267,7 @@
     renderDetail();
     renderInbox();
     renderAdmin();
+    renderProject();
     syncHash();
   }
 

@@ -13,7 +13,7 @@ const LIST = join(HERE, 'ported.json');
 const FILES = {
   'r31/home.body.html': 'src/routes/+page.svelte, Topbar.svelte, Foot.svelte, PhotoReports.svelte',
   'r31/home.head.html': 'src/routes/+page.svelte (title, description, разметка салона)',
-  'r31/cat.body.html': 'Topbar.svelte, src/routes/katalog/',
+  'r31/cat.body.html': 'Topbar.svelte, src/routes/katalog/, 3d-proekt/',
   'r31/cat.js': 'src/routes/katalog/, korzina/, zayavki/, src/lib/components/',
   'src31/seek.js': 'src/lib/seek/seek.js',
   'src31/cookies.js': 'src/lib/cookies.svelte.ts, CookieBar.svelte'

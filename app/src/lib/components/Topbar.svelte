@@ -152,6 +152,7 @@
 						</ul>
 					</div>
 				</li>
+				<li class="nav__item"><a class="nav__link" href={href.project()} aria-current={path.endsWith('/3d-proekt/') ? 'page' : undefined}>3D-проект</a></li>
 				{#if live.hasPromos}<li class="nav__item"><a class="nav__link" href={href.home('#akcii')}>Акции</a></li>{/if}
 				<li class="nav__item"><a class="nav__link" href={href.home('#raboty')}>Фотоотчёты</a></li>
 				<li class="nav__item"><a class="nav__link" href={href.home('#o-nas')}>О нас</a></li>

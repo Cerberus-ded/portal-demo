@@ -27,6 +27,7 @@
 			<h3>Салон</h3>
 			<ul>
 				<li><a href={href.home('#o-nas')}>О нас</a></li>
+				<li><a href={href.project()}>3D-проект</a></li>
 				<li><a href={href.home('#raboty')}>Фотоотчёты</a></li>
 				{#if live.hasPromos}<li><a href={href.home('#akcii')}>Акции</a></li>{/if}
 				<li><a href={href.home('#brendy')}>Фабрики</a></li>

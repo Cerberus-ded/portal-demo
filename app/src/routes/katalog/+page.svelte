@@ -23,6 +23,7 @@
 		const at = h.indexOf('?'), path = at < 0 ? h : h.slice(0, at), q = at < 0 ? '' : h.slice(at);
 		const sec = data.full.concat(data.soon as never[]).find((s) => path === s.id || path.startsWith(s.id + '-') || path.startsWith(s.id + '/'));
 		const to = ['soglasie', 'politika', 'cookie'].includes(path) ? href.doc(path)
+			: path === '3d-proekt' ? href.project()
 			: path === 'korzina' ? href.cart()
 			: path === 'zayavki' ? href.desk()
 			: !sec ? null

@@ -56,6 +56,7 @@ const STEPS = [
   } },
   { name: "cat-soon", page: CAT + "#plitka" },
   { name: "cat-santehnika", page: CAT + "#santehnika", full: true },
+  { name: "cat-3d", page: CAT + "#3d-proekt", full: true },
   { name: "cat-doc", page: CAT + "#politika" },
   { name: "cat-inbox", page: CAT + "#inbox" },
   { name: "cat-admin", page: CAT + "#admin" },

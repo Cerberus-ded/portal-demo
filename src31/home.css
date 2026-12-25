@@ -79,6 +79,14 @@ h3 { font-size: var(--text-lg); }
 .promo__go:hover { color: var(--color-accent); border-color: var(--color-accent); }
 .promo__go:hover::after { transform: translateX(3px); }
 
+/* ---- the 3D project: what it is in a few words, and the room under the slider (base.css, .cmp) ---- */
+.p3d { display: grid; gap: var(--space-xl); font-variant-numeric: lining-nums; }
+@media (min-width: 1001px) { .p3d { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; } }
+.p3d__text { display: grid; gap: var(--space-lg); justify-items: start; min-width: 0; }
+.p3d__text em { font-weight: 500; color: var(--color-accent); }
+.p3d .lead { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 46ch; }
+.p3d__shot { margin: 0; min-width: 0; }
+
 /* ---- photo reports: the finished objects one under another, each its own group of photographs; a tap opens them full screen ---- */
 .foto { display: grid; gap: var(--space-md); }
 .foto__obj { display: grid; gap: var(--space-md); border-radius: var(--radius-card); }

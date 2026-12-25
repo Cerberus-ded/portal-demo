@@ -470,8 +470,8 @@ const SANT = JSON.parse(R("r31/santehnika.json"));
 delete SANT._;
 const LOGOS = "photos/brands";
 // the size of a WebP from its header (VP8X, VP8L or VP8)
-const webpSize = (p) => {
-  const b = readFileSync(join(root, p)), kind = b.toString("latin1", 12, 16);
+const webpSize = (p, from = root) => {
+  const b = readFileSync(join(from, p)), kind = b.toString("latin1", 12, 16);
   if (kind === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
   if (kind === "VP8L") { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
   if (kind === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
@@ -509,8 +509,32 @@ const fill = (html) => html.replace(/\{\{(\w+)\|([^}]*)\}\}/g, (m, k, hint) => L
 if (!js.includes("/*ADMIN*/")) throw new Error("ADMIN slot missing");
 js = js.replace(/^ {2}\/\*ADMIN\*\/\r?\n/m, () => R("src31/admin.js"));
 if (!js.includes("function renderAdmin")) throw new Error("admin.js did not go in");
+// ---- 3D-проект (r31/proekt.json): примеры на его странице, коллекции плитки с интерьером и 3D-туром фабрики ----
+const PROEKT = JSON.parse(R("r31/proekt.json"));
+const projItem = (code) => {
+  const i = ITEMS.find((x) => x.code === code);
+  if (!i || !i.tour || i.ci !== 1) throw new Error("r31/proekt.json: " + code + (i ? " has no interior or no 3D tour" : ": no such collection"));
+  return i;
+};
+const projName = (i) => esc(i.name.replace(/\s+\d+[xх×]\d+$/, "")); // «Невада 249x500» here is «Невада»
+const projLink = (i) => `<a href="#${i.s}-${i.code}">${projName(i)}</a>`;
+const tours = PROEKT.examples.map(projItem).map((i) => {
+  const shot = i.pack.replace("/", "/i/") + ".webp", [w, h] = webpSize(shot, OUT);
+  return `\n        <li class="tour"><a class="tour__pic" href="${esc(i.tour)}" target="_blank" rel="noopener" aria-label="Открыть 3D-тур: ${projName(i)}, ${esc(i.brand)}"><img src="${shot}" alt="Интерьер с плиткой ${projName(i)}" width="${w}" height="${h}" loading="lazy" decoding="async"><span>Открыть 3D-тур ↗</span></a>` +
+    `<p class="tour__name">${projLink(i)}<span>${esc(i.brand)}</span></p></li>`;
+}).join("") + "\n      ";
+const toured = ITEMS.filter((i) => i.s === "plitka" && i.tour).length;
+const hero = projItem(PROEKT.hero);
+let catBody = R("r31/cat.body.html");
+for (const [slot, html] of [["PLAN", R("r31/proekt-plan.svg").trim()], ["PROEKT", tours], ["PROEKT-HERO", `плитка ${projLink(hero)}, ${esc(hero.brand)}`],
+  ["PROEKT-COUNT", `Такой тур есть у ${toured} ${toured % 10 === 1 && toured % 100 !== 11 ? "коллекции" : "коллекций"} плитки: кнопка «Посмотреть в 3D-интерьере» на странице коллекции.`]]) {
+  if (!catBody.includes(`<!--${slot}-->`)) throw new Error("catalogue: no place for " + slot);
+  catBody = catBody.replace(`<!--${slot}-->`, () => html);
+}
+const PROEKT_PICS = ["k-proekt", "k-proekt-eskiz"].flatMap((k) => [720, 1440].map((w) => `${k}-${w}.webp`)); // tools/project_sketch.py
+for (const f of PROEKT_PICS) copyFileSync(join(root, "photos", f), join(OUT, "photos", f));
 const seek = R("src31/seek.js"), base = R("src31/base.css");
-W("index.html", R("r31/cat.head.html") + "<style>\n" + base + R("src31/catalog.css") + fill(R("r31/cat.body.html")) + cookies("#cookie") + "<script>\n" + seek + js + "</script>\n");
+W("index.html", R("r31/cat.head.html") + "<style>\n" + base + R("src31/catalog.css") + fill(catBody) + cookies("#cookie") + "<script>\n" + seek + js + "</script>\n");
 
 // ---- what the homepage's search reads ----
 const dataSrc = js.slice(js.indexOf("  var F = {"), js.indexOf("  // ---- state ----"));
@@ -576,7 +600,7 @@ home = home.replace(/<div class="facts">[\s\S]*?<\/div>/, (block) => block.repla
 if (!linked) throw new Error("homepage factories: none linked to the catalogue");
 // a section still empty: its card says «Скоро» and on a phone folds into a short row under the full ones (src31/home.css)
 for (const [id, n] of Object.entries(ROOM)) if (!n && !BRANDED[id]) home = home.replace(`<a class="room mat lift" href="${CAT}#${id}">`, `<a class="room mat lift room--soon" href="${CAT}#${id}">`);
-const PICS = { "k-hero": [1280, 1920], "k-dveri": [640, 960], "k-plitka": [480, 640], "k-poly": [640, 1000], "k-oboi": [640, 1200], "k-santehnika": [640, 1200] };
+const PICS = { "k-hero": [1280, 1920], "k-dveri": [640, 960], "k-plitka": [480, 640], "k-poly": [640, 1000], "k-oboi": [640, 1200], "k-santehnika": [640, 1200], "k-proekt": [720, 1440], "k-proekt-eskiz": [720, 1440] };
 home = home.replace(/<img src="photos\/(k-[a-z-]+)\.jpg"([^>]*?)>/g, (m, k, rest) => {
   const [a, b] = PICS[k];
   const lazyNow = /loading="lazy"/.test(rest);

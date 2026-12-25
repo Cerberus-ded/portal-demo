@@ -32,6 +32,7 @@
             <ul id="catlinks"></ul>
           </div>
         </li>
+        <li class="nav__item"><a class="nav__link" id="navProj" href="#3d-proekt">3D-проект</a></li>
         <li class="nav__item"><a class="nav__link" href="glavnaya.html#akcii">Акции</a></li>
         <li class="nav__item"><a class="nav__link" href="glavnaya.html#raboty">Фотоотчёты</a></li>
         <li class="nav__item"><a class="nav__link" href="glavnaya.html#o-nas">О нас</a></li>
@@ -60,7 +61,7 @@
   <nav class="crumbs" id="crumbs" aria-label="Хлебные крошки">
     <ol>
       <li><a href="glavnaya.html">Главная</a></li>
-      <li><a href="#katalog" id="crumbCat">Каталог</a></li>
+      <li id="crumbCatLi"><a href="#katalog" id="crumbCat">Каталог</a></li>
       <li id="crumbSecLi"><a href="#" id="crumbSec"></a></li>
       <li id="crumbNow" aria-current="page"></li>
     </ol>
@@ -75,6 +76,67 @@
   <div class="cartbox" id="cartbox" hidden></div>
 
   <div class="overview" id="overview" hidden></div>
+  <div class="proj" id="project" hidden>
+    <section class="proj__hero" aria-labelledby="proj-h">
+      <div class="proj__text">
+        <h1 id="proj-h">3D-проект <em>вашей комнаты</em></h1>
+        <p class="proj__lead">Посмотрите на ванную или кухню до ремонта. Соберём комнату в программе по вашим размерам, разложим плитку и посчитаем, сколько материалов нужно.</p>
+        <div class="proj__act">
+          <button type="button" class="btn" data-proj="projAsk">Заказать 3D-проект</button>
+          <button type="button" class="btn btn--outline" data-proj="projExamples">Смотреть примеры</button>
+        </div>
+      </div>
+      <figure class="proj__shot">
+        <div class="cmp">
+          <img src="photos/k-proekt-1440.webp" alt="Готовая ванная: плитка под камень, зелёная тумба и овальное зеркало" srcset="photos/k-proekt-720.webp 720w, photos/k-proekt-1440.webp 1440w" sizes="(max-width: 1000px) 94vw, 56vw" width="1440" height="1008" decoding="async">
+          <img class="cmp__top" src="photos/k-proekt-eskiz-1440.webp" alt="Та же ванная эскизом" srcset="photos/k-proekt-eskiz-720.webp 720w, photos/k-proekt-eskiz-1440.webp 1440w" sizes="(max-width: 1000px) 94vw, 56vw" width="1440" height="1008" decoding="async">
+          <input type="range" class="cmp__range" min="0" max="100" value="50" aria-label="Сравнить эскиз и готовую комнату">
+          <span class="cmp__line" aria-hidden="true"></span>
+          <span class="cmp__tag" aria-hidden="true">Эскиз</span><span class="cmp__tag cmp__tag--room" aria-hidden="true">Комната</span>
+        </div>
+        <figcaption>Потяните линию: слева эскиз, справа готовая комната. На стенах и полу <!--PROEKT-HERO-->.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="proj-steps">
+      <h2 id="proj-steps">Как это работает</h2>
+      <ol class="steps">
+        <li><h3>Выберите материалы</h3><p>В каталоге на сайте или в салоне на Гончарова, 11: там стоят образцы.</p></li>
+        <li><h3>Пришлите размеры</h3><p>Комната, дверь, окно и сантехника. Подойдёт рисунок от руки.</p></li>
+        <li><h3>Получите проект</h3><p>Сделаем раскладку по вашим размерам и визуализации, на которых комната видна целиком.</p></li>
+        <li><h3>Закажите по расчёту</h3><p>Посчитаем, сколько нужно материалов, и привезём их под заказ. Поставка от 3 дней до 2 недель.</p></li>
+      </ol>
+    </section>
+
+    <section class="proj__need" aria-labelledby="proj-need">
+      <figure class="proj__plan"><!--PLAN--></figure>
+      <div>
+        <h2 id="proj-need">Что прислать для проекта</h2>
+        <dl class="need">
+          <div><dt>Размеры комнаты</dt><dd>Длина, ширина и высота, где дверь и окно. Можно нарисовать от руки, как на этом плане, и сфотографировать.</dd></div>
+          <div><dt>Где стоит сантехника</dt><dd>Ванна или душ, раковина, унитаз, стиральная машина: раскладка плитки их учтёт.</dd></div>
+          <div><dt>Что вам нравится</dt><dd>Коллекция из каталога или пара слов о стиле. Плитку, полы, обои и двери поможем подобрать.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="projExamples" aria-labelledby="proj-ex">
+      <h2 id="proj-ex">Примеры в 3D</h2>
+      <p class="proj__note">Интерьеры фабрик с плиткой из нашего каталога. Тур откроется на сайте фабрики: комнату можно рассмотреть со всех сторон.</p>
+      <ul class="tours"><!--PROEKT--></ul>
+      <p class="proj__note proj__note--more"><!--PROEKT-COUNT--> <a href="#plitka">Смотреть плитку</a></p>
+    </section>
+
+    <section class="proj__order" id="projAsk" aria-labelledby="proj-ask">
+      <div>
+        <h2 id="proj-ask">Закажите 3D-проект</h2>
+        <p>Оставьте телефон, и менеджер расспросит о комнате. Рисунок с размерами можно прислать во <a href="https://vk.ru/portaldd" target="_blank" rel="noopener">ВКонтакте</a> или принести в салон.</p>
+        <p><a href="tel:+79962203622">+7 (996) 220-36-22</a><br>Димитровград, улица Гончарова, 11</p>
+      </div>
+      <div id="projForm"></div>
+    </section>
+  </div>
+
   <div class="inbox" id="inbox" hidden></div>
   <div class="admin" id="admin" hidden></div>
 
