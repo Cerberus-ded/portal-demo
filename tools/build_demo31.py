@@ -125,8 +125,8 @@ shutil.copyfile(OG_IMAGE, os.path.join(OUT, OG_IMAGE))
 # what the catalogue shows beside the packs: the pictures of the section cards and the brands' logos (r31/santehnika.json)
 for k in ('dveri', 'vhodnye', 'plitka', 'poly', 'oboi', 'santehnika'):   # the section cards of the catalogue
     shutil.copyfile(os.path.join(SITE, 'photos', f'k-{k}-640.webp'), os.path.join(OUT, 'photos', f'k-{k}-640.webp'))
-for f in sorted(os.listdir(os.path.join(SITE, 'photos'))):               # the room and its drawing on the page «3D-проект»
-    if f.startswith('k-proekt'):
+for f in sorted(os.listdir(os.path.join(SITE, 'photos'))):               # the salon's logo; the room and its drawing on the page «3D-проект»
+    if f == 'logo.svg' or f.startswith('k-proekt'):
         shutil.copyfile(os.path.join(SITE, 'photos', f), os.path.join(OUT, 'photos', f))
 if os.path.isdir(os.path.join(SITE, 'photos', 'brands')):
     shutil.copytree(os.path.join(SITE, 'photos', 'brands'), os.path.join(OUT, 'photos', 'brands'))

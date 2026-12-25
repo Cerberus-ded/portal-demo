@@ -666,12 +666,6 @@
     }
 
     grid.hidden = false; empty.hidden = true;
-    // входные двери: на фото серии две двери рядом, снаружи и изнутри, карточкам нужна ширина
-    grid.classList.toggle("grid--pair", list.some(function (x) { return x.pair; }));
-    // полы: квадратные декоры, на телефоне по два в ряд
-    grid.classList.toggle("grid--flat", list.length > 0 && list.every(function (x) { return x.flat; }));
-    // плитка: карточка коллекции — интерьер во всю ширину, на телефоне по одной в ряд, как у фабрик
-    grid.classList.toggle("grid--tile", list.length > 0 && list.every(tile));
     var lastBrand = null, lastKind = null;
     list.forEach(function (item) {
       if (sortBy === "brand" && item.brand !== lastBrand) {
@@ -692,7 +686,7 @@
         sub.appendChild(text("span", null, inKind + " " + plural(inKind, "серия", "серии", "серий")));
         grid.appendChild(sub);
       }
-      var card = el("article", item.pair ? "card card--pair lift" : tile(item) ? "card card--flat card--tile lift" : item.flat ? "card card--flat lift" : "card lift");
+      var card = el("article", item.pair ? "card card--pair lift" : item.flat ? "card card--flat lift" : "card lift");
       card.setAttribute("data-id", itemId(item));
       // без интерьера на карточке плитка коллекции в своих пропорциях; у обоев — обложка каталога коллекции
       var pic = el("div", picClass(item, tile(item) ? "pic pic--tile" : "pic"));
@@ -1171,144 +1165,16 @@
     box.appendChild(act);
   }
 
-
-  // ---- дверь крупно: снимок на весь экран, листание, заявка и корзина прямо отсюда ----
-  // Приближения (лупы) нет: по просьбе салона снимок показываем целиком.
-  var viewer = null;
-  function buildViewer() {
-    var d = el("dialog", "viewer");
-    d.setAttribute("aria-label", "Дверь крупно");
-    var stage = el("div", "viewer__stage"), img = el("img", "viewer__img");
-    img.decoding = "async";
-    // плитка в масштабе: подписи сторон, как на чертеже (ширина под плиткой, высота сбоку)
-    var fig = el("span", "viewer__fig"), dimW = el("span", "viewer__dim viewer__dim--w"), dimH = el("span", "viewer__dim viewer__dim--h");
-    dimW.appendChild(el("span")); dimH.appendChild(el("span"));
-    dimW.setAttribute("aria-hidden", "true"); dimH.setAttribute("aria-hidden", "true");
-    fig.appendChild(img); fig.appendChild(dimW); fig.appendChild(dimH);
-    stage.appendChild(fig);
-    d.appendChild(stage);
-    var bar = el("div", "viewer__bar"), what = el("div", "viewer__what");
-    var name = text("p", "viewer__name", ""), sub = text("p", "viewer__sub", "");
-    var hint = text("p", "viewer__hint", "");
-    what.appendChild(name); what.appendChild(sub); what.appendChild(hint);
-    bar.appendChild(what);
-    var acts = el("div", "viewer__acts");
-    function btn(label, cls) { var b = text("button", cls || "viewer__btn", label); b.type = "button"; acts.appendChild(b); return b; }
-    var prev = btn("← Предыдущая"), next = btn("Следующая →");
-    var toCart = btn("В корзину"), toForm = btn("Оставить заявку", "viewer__btn viewer__btn--main"), shut = btn("Закрыть");
-    bar.appendChild(acts);
-    d.appendChild(bar);
-    document.body.appendChild(d);
-
-    var st = { item: null, at: 0, big: false };
-    var fit = fitTo(img, stage, d, function (land) {
-      var c = st.item && tile(st.item) && !st.big ? cmOf(st.item.vars[st.at]) : null, ref = c ? tileMax(st.item) : 0;
-      fig.toggleAttribute("data-dims", !!ref);
-      if (!ref) return null;
-      // плитка лежит, как у фабрики на фото: у альбомной длинная сторона по ширине
-      var w = land ? c.long : c.short, h = land ? c.short : c.long;
-      dimW.firstChild.textContent = w.t + " см";
-      dimH.firstChild.textContent = h.t + " см";
-      return { w: w.n, h: h.n, ref: ref, gap: DIM_GAP };
-    });
-    function hintOf() {
-      var n = st.item.vars.length, t = tile(st.item);
-      d.classList.toggle("viewer--tile", t);
-      d.toggleAttribute("data-big", t && st.big);
-      hint.textContent = (t ? (st.big ? "Нажмите на плитку, чтобы вернуть масштаб." : (tileMax(st.item) > TILE_REF ? "Плитки коллекции" : "Все плитки") + " в одном масштабе. Нажмите на плитку, чтобы увеличить.") + " " : "")
-        + (n > 1 ? (t ? "Соседние: " : "Соседние модели: ") + "стрелки или пальцем вбок." : "");
-    }
-    function paint() {
-      var item = st.item, x = item.vars[st.at], n = item.vars.length;
-      // у плитки артикул производителя стоит в строке ниже, в названии он лишний
-      name.textContent = tile(item) && x.a ? x.name.replace(/, арт\. .*$/, "") : x.name;
-      sub.textContent = item.brand + (series(item) ? ", серия " : ", коллекция ") + item.name + (x.on ? " · на фото: " + x.on : "")
-        + (tile(item) ? [x.k, x.a ? "артикул производителя " + x.a : "", x.z ? x.z + " см" : "", x.o ? "из коллекции " + x.o : ""].filter(Boolean).map(function (t) { return " · " + t; }).join("") : "")
-        + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
-      img.alt = (tile(item) ? "Плитка " : wall(item) ? "Обои " : item.flat ? "Декор " : "Дверь ") + x.name + ", " + item.brand;
-      hintOf();
-      // пока большой снимок едет, стоит маленький
-      var big = srcOf(item, st.at, "l"), small = srcOf(item, st.at, "s");
-      img.src = big || small || "";
-      if (!big && !item.vars[st.at].prod) {
-        var at = st.at;
-        pack(where(item, at, "l").name).then(function () { if (st.item === item && st.at === at) img.src = srcOf(item, at, "l") || img.src; }, function () {});
-      }
-      prev.hidden = next.hidden = n < 2;
-      toCart.textContent = "В корзину";
-    }
-    function move(k) {
-      var n = st.item.vars.length;
-      if (n < 2) return;
-      st.at = (st.at + k + n) % n;
-      choose(st.at);
-      paint();
-    }
-    prev.addEventListener("click", function () { move(-1); });
-    next.addEventListener("click", function () { move(1); });
-    shut.addEventListener("click", function () { d.close(); });
-    toCart.addEventListener("click", function () {
-      addToCart(st.item, st.at);
-      toCart.textContent = "Добавлено";
-    });
-    toForm.addEventListener("click", function () {
-      d.close();
-      choose(st.at);
-      if (st.form) st.form.focus();
-    });
-    d.addEventListener("keydown", function (ev) {
-      if (ev.key === "ArrowLeft") { ev.preventDefault(); move(-1); }
-      if (ev.key === "ArrowRight") { ev.preventDefault(); move(1); }
-    });
-    // пальцем вбок: соседняя модель
-    var downX = null, swiped = 0;
-    stage.addEventListener("pointerdown", function (ev) { downX = ev.isPrimary ? ev.clientX : null; });
-    stage.addEventListener("pointercancel", function () { downX = null; });
-    stage.addEventListener("pointerup", function (ev) {
-      if (downX === null) return;
-      var dx = ev.clientX - downX;
-      downX = null;
-      if (Math.abs(dx) > 48) { swiped = Date.now(); move(dx < 0 ? 1 : -1); }
-    });
-    // плитка: нажатие увеличивает её во всю сцену и возвращает масштаб
-    img.addEventListener("click", function () {
-      if (!st.item || !tile(st.item) || Date.now() - swiped < 400) return;
-      st.big = !st.big;
-      hintOf();
-      fit();
-    });
-    // клик мимо снимка и панели закрывает
-    d.addEventListener("click", function (ev) {
-      if (ev.target === d || ev.target === stage) d.close();
-    });
-    st.open = function (item, at, form) {
-      st.item = item; st.at = at; st.form = form; st.big = false;
-      paint();
-      if (!d.open) d.showModal();
-      fit();
-      shut.focus();
-      // соседние большие снимки заранее
-      if (!item.vars[at].prod) pack(where(item, at, "l").name).catch(function () {});
-    };
-    st.el = d;
-    return st;
-  }
   // снимок во всю сцену с сохранением пропорций: мелкий исходник растягивается (не больше чем втрое),
-  // а не стоит маркой посреди экрана; пустое место вокруг остаётся сценой, клик по нему закрывает.
-  // cm(альбомный ли снимок) даёт стороны в см и общий масштаб: тогда снимок встаёт в масштабе, а не во всю сцену
-  function fitTo(img, stage, d, cm) {
+  // а не стоит маркой посреди экрана; пустое место вокруг остаётся сценой, клик по нему закрывает
+  function fitTo(img, stage, d) {
     function fit() {
       var w = img.naturalWidth, h = img.naturalHeight;
       if (!w || !h || !d.open) return;
       var cs = getComputedStyle(stage);
       var aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       var ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      var z = cm ? cm(w >= h) : null, k;
-      if (z) {
-        // самая крупная плитка каталога (по длинной стороне) встаёт во всю сцену в любом положении, остальные меньше во столько же раз, что и в жизни
-        k = Math.min(aw - z.gap, ah - z.gap) / z.ref;
-        w = z.w; h = z.h;
-      } else k = Math.min(aw / w, ah / h, 3);
+      var k = Math.min(aw / w, ah / h, 3);
       if (!(k > 0)) return;
       img.style.width = Math.floor(w * k) + "px";
       img.style.height = Math.floor(h * k) + "px";
@@ -1349,27 +1215,22 @@
     intBox.shut.focus();
   }
   // плитка в масштабе (14.12.2026, владелец: «чтобы видно было соотношение размера»): размер «20×80» в см, длинная и короткая сторона
-  var DIM_GAP = 30, TILE_REF = 120;
+  var TILE_REF = 120;
   function cmOf(x) {
     var p = String(x && x.z || "").split("×").map(function (t) { t = t.trim(); return { t: t, n: parseFloat(t.replace(",", ".")) }; });
     if (p.length !== 2 || !(p[0].n > 0) || !(p[1].n > 0)) return null;
     return p[0].n >= p[1].n ? { long: p[0], short: p[1] } : { long: p[1], short: p[0] };
   }
-  // общий масштаб каталога: 120 см во всю сцену. В коллекциях с крупными плитами (Ennface, до 300 см) масштаб свой, по самой длинной:
+  // общий масштаб каталога: 120 см почти во всё фото карточки. В коллекциях с крупными плитами (Ennface, до 300 см) масштаб свой, по самой длинной:
   // иначе из-за них вся остальная плитка была бы мелкой
   function tileMax(item) {
     return item.vars.reduce(function (m, x) { var c = cmOf(x); return c ? Math.max(m, c.long.n) : m; }, TILE_REF);
   }
-  function openViewer(item, i, form) {
-    if (wall(item) && item.lf) { if (!wcard) wcard = buildWall(); wcard.open(item, i, form); return; }
-    if (!viewer) viewer = buildViewer();
-    viewer.open(item, i, form);
-  }
 
-  // фото обоев крупно поверх карточки: не меньше своего размера (на телефоне шире экрана, его двигают пальцем),
-  // нажатие на фото — целиком на экране и обратно; закрывается кнопкой или Esc
+  // фото крупно поверх карточки. Обои открываются не меньше своего размера (на телефоне шире экрана, их двигают пальцем),
+  // остальное (whole) сразу целиком, так просил салон; нажатие на фото — целиком на экране и обратно; закрывается кнопкой или Esc
   var zoomBox = null;
-  function openZoom(src, alt, host) {
+  function openZoom(src, alt, host, whole) {
     if (!zoomBox) {
       var d = el("dialog", "wzoom"), stage = el("div", "wzoom__stage"), im = el("img", "wzoom__img");
       d.setAttribute("aria-label", "Фото крупно");
@@ -1400,7 +1261,7 @@
       shut.addEventListener("click", function () { d.close(); });
       zoomBox = z;
     }
-    zoomBox.fit = false;
+    zoomBox.fit = !!whole;
     zoomBox.im.alt = alt || "";
     zoomBox.im.style.width = zoomBox.im.style.height = "";
     zoomBox.im.src = src;
@@ -1408,16 +1269,28 @@
     zoomBox.size();
   }
 
-  // ---- карточка обоев (владелец 17.12.2026, по образцу магазина обоев): квадратное фото дизайна с миниатюрами интерьеров,
-  // характеристики артикула, другие цвета того же рисунка; без цены и доставки. Данные артикулов — пачка d-<коллекция>
-  // (tools/oboi_photos.py: s — характеристики, g — рисунок, n — сколько интерьеров), фото — файлы l/<код>.webp и n/<код>-<k>.webp
+  // ---- карточка товара, одна для всех разделов (владелец 25.12.2026: «к общему виду с обоями»; у обоев она с 17.12.2026,
+  // по образцу магазина обоев): квадратное фото с миниатюрами, характеристики, другие цвета или модели, заявка и корзина; без цены.
+  // Обои (item.lf): данные артикулов — пачка d-<коллекция> (tools/oboi_photos.py: s — характеристики, g — рисунок, n — сколько
+  // интерьеров), фото — файлы l/<код>.webp и n/<код>-<k>.webp. У остальных характеристики коллекции, крупное фото в пачке l-<коллекция>
   var wcard = null;
-  // характеристики коллекции, когда у артикула своих нет: как их называет карточка
+  // обои: характеристики коллекции, когда у артикула своих нет: как их называет карточка
   var WALL_KEYS = { "Размер рулона": "Размеры", "Страна": "Производство", "Страна происхождения": "Производство", "Раппорт (см)": "Раппорт" };
   var WALL_ROWS = ["Производство", "Размеры", "Раппорт", "Основа", "Покрытие", "Вес"];
-  function buildWall() {
+  // остальное: тип и размер самой позиции уже стоят выше; в карточку идут первые SPEC_MAX коротких строк, полная таблица на странице
+  var SPEC_SKIP = ["Тип", "Тип покрытия", "Формат, см"], SPEC_MAX = 8, SPEC_LONG = 60, MATES_MAX = 12;
+  // чем позиция раздела зовётся в карточке: t тип товара, id её имя в шапке, alt подпись фото, mates заголовок соседних
+  function cardWords(item, x) {
+    if (wall(item)) return { t: "Обои", id: "артикул производителя", alt: "Обои ", mates: "Другие дизайны коллекции" };
+    if (tile(item)) return { t: x.k || kindOf(item) || "Плитка", id: x.a ? "артикул производителя" : "плитка", alt: "Плитка ", mates: "Плитка коллекции" };
+    if (item.flat) return { t: kindOf(item) || "Напольное покрытие", id: "декор", alt: "Декор ", mates: "Другие декоры коллекции" };
+    if (series(item)) return { t: "Входная дверь" + (kindOf(item) === "Уличные" ? ", уличная" : kindOf(item) === "Квартирные" ? ", квартирная" : ""), id: item.any ? "дизайн" : "модель", alt: "Дверь ", mates: "Другие модели серии" };
+    return { t: "Межкомнатная дверь", id: "модель", alt: "Дверь ", mates: "Другие модели коллекции" };
+  }
+  // «Авеню 1 | стекло гладкое», «Вега-3 · Оазис»: до знака модель, после него её исполнение
+  function baseName(x) { return x.name.split(/ [|·] /)[0]; }
+  function buildCard() {
     var d = el("dialog", "wcard");
-    d.setAttribute("aria-label", "Обои");
     var box = el("div", "wcard__box");
     var head = el("div", "wcard__head"), ids = el("dl", "wcard__ids");
     head.appendChild(ids);
@@ -1426,13 +1299,16 @@
     head.appendChild(shut);
     box.appendChild(head);
     var body = el("div", "wcard__body");
-    var media = el("div", "wcard__media"), main = el("div", "wcard__main"), img = el("img", "wcard__img");
+    var media = el("div", "wcard__media"), main = el("div", "wcard__main"), fig = el("span", "wcard__fig"), img = el("img", "wcard__img");
     img.decoding = "async";
-    main.appendChild(img);
+    fig.appendChild(img);
+    // плитка в масштабе: подписи сторон, как на чертеже (ширина под плиткой, высота сбоку)
+    var dimW = el("span", "wcard__dim wcard__dim--w"), dimH = el("span", "wcard__dim wcard__dim--h");
+    [dimW, dimH].forEach(function (n) { n.appendChild(el("span")); n.setAttribute("aria-hidden", "true"); fig.appendChild(n); });
+    main.appendChild(fig);
     var nav = el("div", "wcard__nav");
-    function arrow(label, cls) { var b = text("button", "wcard__arrow " + cls, label); b.type = "button"; nav.appendChild(b); return b; }
-    var prev = arrow("←", "wcard__arrow--prev"), next = arrow("→", "wcard__arrow--next");
-    prev.setAttribute("aria-label", "Предыдущий дизайн"); next.setAttribute("aria-label", "Следующий дизайн");
+    function arrow(label, cls, say) { var b = text("button", "wcard__arrow " + cls, label); b.type = "button"; b.setAttribute("aria-label", say); nav.appendChild(b); return b; }
+    var prev = arrow("←", "wcard__arrow--prev", "Предыдущая позиция"), next = arrow("→", "wcard__arrow--next", "Следующая позиция");
     main.appendChild(nav);
     // увеличить фото (владелец 17.12.2026): кнопка в углу или нажатие на само фото
     var zoom = text("button", "wcard__zoom", "⤢ Увеличить");
@@ -1447,16 +1323,19 @@
     var tbl = el("table", "wcard__specs"), tb = el("tbody");
     tbl.appendChild(tb);
     info.appendChild(tbl);
-    var cols = el("div", "wcard__colors"), colsList = el("div", "wcard__swatches");
-    cols.appendChild(text("p", "wcard__h", "Другие цвета"));
-    cols.appendChild(colsList);
-    info.appendChild(cols);
+    var allSpecs = text("button", "wcard__more", "Все характеристики");
+    allSpecs.type = "button";
+    info.appendChild(allSpecs);
+    var mates = el("div", "wcard__colors"), matesHead = text("p", "wcard__h", ""), matesList = el("div", "wcard__swatches");
+    mates.appendChild(matesHead);
+    mates.appendChild(matesList);
+    info.appendChild(mates);
     var acts = el("div", "wcard__acts");
     var toForm = text("button", "btn", "Оставить заявку"), toCart = text("button", "btn btn--outline", "В корзину");
     toForm.type = toCart.type = "button";
     acts.appendChild(toForm); acts.appendChild(toCart);
     info.appendChild(acts);
-    var note = text("p", "wcard__note", "Образцы этих обоев можно посмотреть в салоне: цвет и фактуру по экрану не выбрать.");
+    var note = text("p", "wcard__note", "");
     info.appendChild(note);
     body.appendChild(info);
     box.appendChild(body);
@@ -1464,9 +1343,11 @@
     document.body.appendChild(d);
 
     var st = { item: null, at: 0, pic: 0, info: null };
+    // фото позиции: сама она (пока крупное едет, стоит мелкое), дальше её интерьеры
     function pics(x, inf) {
-      var p = String(st.item.pack).split("/"), base = (st.item.at || "") + p[0], out = [base + "/l/" + x.code + ".webp"];
-      for (var k = 1; k <= ((inf || {}).n || 0); k++) out.push(base + "/n/" + x.code + "-" + k + ".webp");
+      var item = st.item, p = String(item.pack).split("/"), out = [srcOf(item, st.at, "l") || srcOf(item, st.at, "s")];
+      if (wall(item)) for (var k = 1; k <= (inf.n || 0); k++) out.push((item.at || "") + p[0] + "/n/" + x.code + "-" + k + ".webp");
+      else if (item.ci === 1 && !x.prod) out.push(where(item, st.at, "c").url);
       return out;
     }
     function row(k, v) {
@@ -1482,59 +1363,140 @@
       g.appendChild(text("dd", null, v));
       ids.appendChild(g);
     }
-    function paint() {
-      var item = st.item, x = item.vars[st.at], inf = (st.info || {})[x.code] || {}, n = item.vars.length;
-      var art = inf.a || x.name.replace(/,.*$/, "");
-      d.setAttribute("aria-label", "Обои " + item.brand + ", " + item.name + ", артикул производителя " + art);
-      ids.textContent = "";
-      idRow("бренд", item.brand); idRow("коллекция", item.name); idRow("артикул производителя", art);
-      // что это за полотно, когда это не рулон: «бордюр», «панно»
-      var what = /,\s*(.+)$/.exec(x.name);
-      // характеристики артикула или, пока их нет, коллекции
-      tb.textContent = "";
-      row("Тип товара", what ? "Обои, " + what[1] : "Обои");
+    // характеристики; возвращает, сколько строк коллекции в карточку не вошло
+    function specRows(item, x, inf, w, art) {
+      var specs = item.specs || [], told = 0;
+      if (wall(item)) {
+        // что это за полотно, когда это не рулон: «бордюр», «панно»
+        var what = /,\s*(.+)$/.exec(x.name), own = {};
+        row("Тип товара", what ? w.t + ", " + what[1] : w.t);
+        row("Бренд", item.brand);
+        row("Коллекция", item.name);
+        row("Артикул производителя", art);
+        // характеристики артикула или, пока их нет, коллекции
+        (inf.s || []).forEach(function (r) { own[r[0]] = r[1]; });
+        specs.forEach(function (r) {
+          var k = WALL_KEYS[r[0]] || r[0];
+          if (WALL_ROWS.indexOf(k) < 0) return;
+          told++;
+          if (!inf.s && !own[k]) own[k] = r[1];
+        });
+        WALL_ROWS.forEach(function (k) { row(k, own[k]); });
+        return specs.length - told;
+      }
+      row("Тип товара", w.t);
       row("Бренд", item.brand);
-      row("Коллекция", item.name);
-      row("Артикул производителя", art);
-      var own = {};
-      (inf.s || []).forEach(function (r) { own[r[0]] = r[1]; });
-      if (!inf.s) (item.specs || []).forEach(function (r) { var k = WALL_KEYS[r[0]] || r[0]; if (WALL_ROWS.indexOf(k) >= 0 && !own[k]) own[k] = r[1]; });
-      WALL_ROWS.forEach(function (k) { row(k, own[k]); });
-      // миниатюры: дизайн и его интерьеры
-      var list = pics(x, inf);
-      if (st.pic >= list.length) st.pic = 0;
-      img.src = list[st.pic];
-      img.alt = (st.pic ? "Интерьер с обоями " : "Обои ") + item.brand + " " + item.name + ", артикул производителя " + art;
-      main.classList.toggle("wcard__main--int", st.pic > 0);
-      thumbs.textContent = "";
-      thumbs.hidden = list.length < 2;
-      list.forEach(function (u, k) {
-        var b = el("button", "wcard__thumb"), t = el("img");
-        b.type = "button";
-        b.setAttribute("aria-label", k ? "Интерьер " + k : "Рисунок обоев");
-        b.setAttribute("aria-pressed", k === st.pic ? "true" : "false");
-        t.alt = ""; t.decoding = "async"; t.loading = "lazy"; t.src = u;
-        b.appendChild(t);
-        b.addEventListener("click", function () { st.pic = k; paint(); });
-        thumbs.appendChild(b);
+      row(series(item) ? "Серия" : "Коллекция", x.o || item.name);
+      if (tile(item) && x.a) { row("Название", art.name); row("Артикул производителя", x.a); }
+      else if (!item.any) row(w.id.charAt(0).toUpperCase() + w.id.slice(1), x.name);
+      row("Размер", x.z ? x.z + " см" : "");
+      row("На фото", x.on);
+      // плитка из другой коллекции: характеристики этой коллекции не про неё
+      if (x.o) return 0;
+      var left = 0, n = 0;
+      specs.forEach(function (r) {
+        if (!r[1] || r[1] === "—" || SPEC_SKIP.indexOf(r[0]) >= 0) return;
+        if (n >= SPEC_MAX || r[1].length > SPEC_LONG) { left++; return; }
+        n++;
+        row(r[0], r[1]);
       });
-      // другие цвета: дизайны коллекции того же рисунка
-      colsList.textContent = "";
-      var same = [];
-      if (inf.g) item.vars.forEach(function (y, i) { if (((st.info || {})[y.code] || {}).g === inf.g) same.push(i); });
-      cols.hidden = same.length < 2;
+      return left;
+    }
+    // соседи: тот же рисунок обоев в других цветах, та же модель двери в других исполнениях, а нет таких — вся коллекция
+    function paintMates(item, x, inf, w) {
+      var same = [], head = w.mates;
+      if (wall(item)) {
+        head = "Другие цвета";
+        if (inf.g) item.vars.forEach(function (y, i) { if (((st.info || {})[y.code] || {}).g === inf.g) same.push(i); });
+      } else {
+        if (!item.flat) item.vars.forEach(function (y, i) { if (baseName(y) === baseName(x)) same.push(i); });
+        if (same.length > 1) head = "Другие исполнения";
+        else same = item.vars.map(function (y, i) { return i; });
+      }
+      var total = same.length;
+      if (total > MATES_MAX && !wall(item)) {
+        var from = Math.min(Math.max(0, same.indexOf(st.at) - 5), total - MATES_MAX);
+        same = same.slice(from, from + MATES_MAX);
+      }
+      mates.hidden = total < 2;
+      matesHead.textContent = head;
+      matesList.className = "wcard__swatches" + (item.pair ? " wcard__swatches--pair" : item.flat ? "" : " wcard__swatches--door");
+      matesList.textContent = "";
+      if (total < 2) return;
       same.forEach(function (i) {
         var y = item.vars[i], b = el("button", "wcard__swatch");
         b.type = "button";
         b.title = y.name;
-        b.setAttribute("aria-label", "Цвет " + y.name);
+        b.setAttribute("aria-label", (wall(item) ? "Цвет " : "") + y.name);
         if (i === st.at) b.setAttribute("aria-current", "true");
         b.appendChild(photo("wcard__swatch-img", item, i, "s", ""));
         b.addEventListener("click", function () { if (i !== st.at) pickAt(i); });
-        colsList.appendChild(b);
+        matesList.appendChild(b);
       });
+      if (same.length === total) return;
+      var all = text("button", "wcard__more", "Все " + total);
+      all.type = "button";
+      all.addEventListener("click", function () { leaveTo(".coll__models"); });
+      matesList.appendChild(all);
+    }
+    // закрыть карточку и показать это место страницы коллекции
+    function leaveTo(sel) {
+      var to = document.querySelector("#detail " + sel);
+      d.close();
+      if (to) to.scrollIntoView({ block: "start" });
+    }
+    // плитка в общем масштабе каталога, остальное во всё фото
+    function scale() {
+      var c = !st.pic && tile(st.item) ? cmOf(st.item.vars[st.at]) : null, w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) c = null;
+      fig.toggleAttribute("data-dims", !!c);
+      fig.style.width = fig.style.height = "";
+      if (!c) return;
+      // плитка лежит, как у фабрики на фото: у альбомной длинная сторона по ширине
+      var a = w >= h ? c.long : c.short, b = w >= h ? c.short : c.long, k = 84 / tileMax(st.item);
+      fig.style.width = a.n * k + "%";
+      fig.style.height = b.n * k + "%";
+      dimW.firstChild.textContent = a.t + " см";
+      dimH.firstChild.textContent = b.t + " см";
+    }
+    img.addEventListener("load", scale);
+    function paint() {
+      var item = st.item, x = item.vars[st.at], inf = (st.info || {})[x.code] || {}, n = item.vars.length, w = cardWords(item, x);
+      // обои и плитка зовутся по артикулу производителя; у плитки в названии он лишний
+      var art = wall(item) ? inf.a || x.name.replace(/,.*$/, "") : { name: x.name.replace(/, арт\. .*$/, "") };
+      var name = wall(item) ? art : tile(item) && x.a ? x.a : item.any ? "на выбор" : x.name;
+      d.setAttribute("aria-label", w.alt + item.brand + ", " + item.name + ", " + w.id + " " + name);
+      ids.textContent = "";
+      idRow("бренд", item.brand); idRow(series(item) ? "серия" : "коллекция", item.name); idRow(w.id, name);
+      tb.textContent = "";
+      allSpecs.hidden = !specRows(item, x, inf, w, art);
+      // миниатюры: сама позиция и её интерьеры
+      var list = pics(x, inf);
+      if (st.pic >= list.length) st.pic = 0;
+      if (list[st.pic]) img.src = list[st.pic]; else img.removeAttribute("src");
+      img.alt = (st.pic ? (wall(item) ? "Интерьер с обоями " : "Интерьер с плиткой ") : w.alt) + item.brand + " " + item.name + ", " + w.id + " " + name;
+      main.className = "wcard__main" + (st.pic ? " wcard__main--int" : tile(item) ? " wcard__main--tile" : item.flat ? "" : " wcard__main--door");
+      scale();
+      thumbs.textContent = "";
+      thumbs.hidden = list.length < 2;
+      if (list.length > 1) list.forEach(function (u, k) {
+        var b = el("button", "wcard__thumb"), t = k ? el("img") : photo("", item, st.at, "s", "");
+        b.type = "button";
+        b.setAttribute("aria-label", k ? "Интерьер " + k : "Фото товара");
+        b.setAttribute("aria-pressed", k === st.pic ? "true" : "false");
+        if (k) { t.alt = ""; t.decoding = "async"; t.loading = "lazy"; t.src = u; }
+        b.appendChild(t);
+        b.addEventListener("click", function () { st.pic = k; paint(); });
+        thumbs.appendChild(b);
+      });
+      paintMates(item, x, inf, w);
       prev.hidden = next.hidden = n < 2;
       toCart.textContent = "В корзину";
+      note.textContent = item.any ? "Дизайн снаружи и изнутри любой на выбор из каталога фабрики. Цена зависит от дизайна, назовём её по запросу."
+        : wall(item) ? "Образцы этих обоев можно посмотреть в салоне: цвет и фактуру по экрану не выбрать." : "Образцы стоят в салоне: цвет и фактуру по экрану не выбрать.";
+      // крупное фото в пачке: пока едет, стоит мелкое
+      var big = where(item, st.at, "l"), at = st.at;
+      if (big.name && !got[big.name]) pack(big.name).then(function () { if (st.item === item && st.at === at && !st.pic) img.src = srcOf(item, at, "l") || img.src; }, function () {});
     }
     function pickAt(i) {
       st.at = i; st.pic = 0;
@@ -1548,6 +1510,7 @@
     prev.addEventListener("click", function () { move(-1); });
     next.addEventListener("click", function () { move(1); });
     shut.addEventListener("click", function () { d.close(); });
+    allSpecs.addEventListener("click", function () { leaveTo(".specs"); });
     toCart.addEventListener("click", function () { addToCart(st.item, st.at); toCart.textContent = "Добавлено"; });
     toForm.addEventListener("click", function () { d.close(); choose(st.at); if (st.form) st.form.focus(); });
     d.addEventListener("keydown", function (ev) {
@@ -1557,7 +1520,7 @@
     });
     // клик мимо карточки закрывает
     d.addEventListener("click", function (ev) { if (ev.target === d) d.close(); });
-    // пальцем вбок по фото: соседний дизайн
+    // пальцем вбок по фото: соседняя позиция
     var downX = null, swiped = 0;
     main.addEventListener("pointerdown", function (ev) { downX = ev.isPrimary ? ev.clientX : null; });
     main.addEventListener("pointercancel", function () { downX = null; });
@@ -1567,20 +1530,24 @@
       downX = null;
       if (Math.abs(dx) > 48) { swiped = Date.now(); move(dx < 0 ? 1 : -1); }
     });
-    function enlarge() { if (img.getAttribute("src")) openZoom(img.currentSrc || img.src, img.alt, d); }
+    function enlarge() { if (img.getAttribute("src")) openZoom(img.currentSrc || img.src, img.alt, d, !wall(st.item)); }
     zoom.addEventListener("click", enlarge);
     img.addEventListener("click", function () { if (Date.now() - swiped > 400) enlarge(); });
     st.open = function (item, at, form) {
       st.item = item; st.at = at; st.form = form; st.pic = 0;
-      var p = String(item.pack).split("/"), name = p[0] + "/d-" + p[1];
+      var p = String(item.pack).split("/"), name = item.lf ? p[0] + "/d-" + p[1] : "";
       st.info = got[name] || null;
       paint();
       if (!d.open) d.showModal();
       body.scrollTop = 0;
       shut.focus();
-      if (!st.info) pack(name).then(function (x) { if (st.item === item) { st.info = x; paint(); } }, function () {});
+      if (name && !st.info) pack(name).then(function (x) { if (st.item === item) { st.info = x; paint(); } }, function () {});
     };
     return st;
+  }
+  function openCard(item, i, form) {
+    if (!wcard) wcard = buildCard();
+    wcard.open(item, i, form);
   }
 
   function addToCart(item, i) {
@@ -1679,7 +1646,7 @@
         });
         b.appendChild(facts);
       }
-      b.addEventListener("click", function () { choose(i); openViewer(item, i, form); });
+      b.addEventListener("click", function () { choose(i); openCard(item, i, form); });
       li.appendChild(b);
       ul.appendChild(li);
       tiles.push(b);
@@ -1711,7 +1678,7 @@
     act.appendChild(add);
     var look = text("button", "btn btn--outline", "Рассмотреть крупно");
     look.type = "button";
-    look.addEventListener("click", function () { openViewer(item, selected, form); });
+    look.addEventListener("click", function () { openCard(item, selected, form); });
     act.appendChild(look);
     pick.appendChild(act);
     side.appendChild(pick);
@@ -2215,7 +2182,6 @@
     box.appendChild(act);
   }
 
-
   /*ADMIN*/
   function resetAll() { active = {}; renderAll(); }
 
@@ -2339,7 +2305,6 @@
   if (proto && window.IntersectionObserver) {
     new IntersectionObserver(function (seen) { bar.setAttribute("data-stuck", seen[0].isIntersecting ? "0" : "1"); }).observe(proto);
   }
-
 
   // ---- поиск: коллекция или раздел с фильтрами открываются здесь же ----
   var seekApi = window.PortalSeek({
