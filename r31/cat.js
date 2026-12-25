@@ -1227,8 +1227,9 @@
     return item.vars.reduce(function (m, x) { var c = cmOf(x); return c ? Math.max(m, c.long.n) : m; }, TILE_REF);
   }
 
-  // фото крупно поверх карточки. Обои открываются не меньше своего размера (на телефоне шире экрана, их двигают пальцем),
-  // остальное (whole) сразу целиком, так просил салон; нажатие на фото — целиком на экране и обратно; закрывается кнопкой или Esc
+  // фото крупно поверх карточки; закрывается кнопкой или Esc. Обои открываются не меньше своего размера (на телефоне шире экрана,
+  // их двигают пальцем), нажатие на фото — целиком на экране и обратно. Остальное (whole) всегда целиком: приближения (лупы)
+  // нет по просьбе салона, нажатие закрывает
   var zoomBox = null;
   function openZoom(src, alt, host, whole) {
     if (!zoomBox) {
@@ -1242,26 +1243,27 @@
       d.appendChild(shut); d.appendChild(hint);
       // внутри карточки: окно поверх окна, стрелки карточки его не листают
       (host || document.body).appendChild(d);
-      var z = { d: d, stage: stage, im: im, fit: false };
+      var z = { d: d, stage: stage, im: im, fit: false, whole: false };
       z.size = function () {
         var w = im.naturalWidth, h = im.naturalHeight;
         if (!w || !h || !d.open) return;
-        var k = Math.min(stage.clientWidth / w, stage.clientHeight / h), big = Math.min(Math.max(1, k), 1.5), s = z.fit ? Math.min(k, big) : big;
+        var k = Math.min(stage.clientWidth / w, stage.clientHeight / h), big = Math.min(Math.max(1, k), 1.5), s = z.whole ? Math.min(k, 3) : z.fit ? Math.min(k, big) : big;
         im.style.width = Math.floor(w * s) + "px";
         im.style.height = Math.floor(h * s) + "px";
         var pan = w * s > stage.clientWidth + 1 || h * s > stage.clientHeight + 1;
-        hint.textContent = pan ? "Двигайте фото пальцем. Нажмите на фото, чтобы увидеть целиком." : big > k + 0.01 ? "Нажмите на фото, чтобы увеличить." : "";
+        hint.textContent = z.whole ? "" : pan ? "Двигайте фото пальцем. Нажмите на фото, чтобы увидеть целиком." : big > k + 0.01 ? "Нажмите на фото, чтобы увеличить." : "";
         hint.hidden = !hint.textContent;
         stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
         stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
       };
       im.addEventListener("load", z.size);
       window.addEventListener("resize", z.size);
-      im.addEventListener("click", function () { z.fit = !z.fit; z.size(); });
+      im.addEventListener("click", function () { if (z.whole) { d.close(); return; } z.fit = !z.fit; z.size(); });
       shut.addEventListener("click", function () { d.close(); });
       zoomBox = z;
     }
-    zoomBox.fit = !!whole;
+    zoomBox.fit = false;
+    zoomBox.whole = !!whole;
     zoomBox.im.alt = alt || "";
     zoomBox.im.style.width = zoomBox.im.style.height = "";
     zoomBox.im.src = src;

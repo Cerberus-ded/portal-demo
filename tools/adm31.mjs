@@ -89,7 +89,7 @@ await open("index.html#mezhkomnatnye-" + code);
 const d = await p.evaluate(() => ({ tiles: [...document.querySelectorAll(".model__name")].map((x) => x.textContent), imgs: [...document.querySelectorAll(".model__img")].map((i) => i.getAttribute("src")) }));
 ok(d.tiles.join() === "Проба 1,Проба 2" && d.imgs.every((u) => /^\/_blob\//.test(u)), "its page shows both models", d);
 await p.click(".models li:nth-child(2) .model"); await wait(600);
-ok(await p.evaluate(() => { const v = document.querySelector(".viewer"); return v.open && /^\/_blob\//.test(v.querySelector(".viewer__img").getAttribute("src")) && v.querySelector(".viewer__name").textContent === "Проба 2"; }), "a model opens large");
+ok(await p.evaluate(() => { const v = document.querySelector(".wcard"); return v.open && /^\/_blob\//.test(v.querySelector(".wcard__img").getAttribute("src")) && v.querySelector(".wcard__ids > :last-child dd").textContent === "Проба 2"; }), "a model opens large");
 await p.screenshot({ path: join(shots, "salon-collection.png") });
 ok(errs.length === 0, "no script errors", errs.slice(0, 3));
 await b.close(); srv.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);

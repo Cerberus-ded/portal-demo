@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 const [site, shots, nm] = process.argv.slice(2);
 mkdirSync(shots, { recursive: true });
 const puppeteer = (await import(pathToFileURL(join(nm, "node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js")).href)).default;
-const T = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".js": "text/javascript", ".json": "application/json" };
+const T = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".svg": "image/svg+xml", ".js": "text/javascript", ".json": "application/json" };
 const miss = new Set();
 const srv = createServer((q, r) => {
   let p = join(site, decodeURIComponent(q.url.split("?")[0]));
@@ -27,6 +27,11 @@ const page = async (w, h) => { const p = await b.newPage(); await p.setViewport(
 const open = async (p, path) => { await p.goto("about:blank"); await p.goto(base + path, { waitUntil: "networkidle0", timeout: 120000 }); await wait(500); };
 const moving = (p) => p.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").map((a) => (a.effect && a.effect.target && a.effect.target.className) || a.animationName || "?"));
 const loadedIn = (p, sel) => p.evaluate((s) => { const im = [...document.querySelectorAll(s)]; return { n: im.length, ok: im.filter((i) => i.complete && i.naturalWidth > 0).length }; }, sel);
+
+// the product card (one for every section, buildCard in cat.js)
+const cardOf = (p) => p.evaluate(() => { const d = document.querySelector(".wcard"), i = d.querySelector(".wcard__img"), dd = [...d.querySelectorAll(".wcard__ids dd")].map((x) => x.textContent);
+  return { open: d.open, ids: dd, name: dd[2], rows: Object.fromEntries([...d.querySelectorAll(".wcard__specs tr")].map((r) => [r.children[0].textContent, r.children[1].textContent])),
+    w: i.naturalWidth, h: i.naturalHeight, pick: document.querySelector(".pick__name").textContent }; });
 
 const p = await page(1280, 900);
 await open(p, "index.html#katalog");
@@ -82,22 +87,24 @@ await p.screenshot({ path: join(shots, "molle.png") });
 // up close
 await p.click(".models li:nth-child(3) .model");
 await wait(900);
-let v = await p.evaluate(() => { const d = document.querySelector(".viewer"), i = d.querySelector(".viewer__img"); return { open: d.open, name: d.querySelector(".viewer__name").textContent, sub: d.querySelector(".viewer__sub").textContent, w: i.naturalWidth, h: i.naturalHeight, shown: Math.round(i.getBoundingClientRect().height), pick: document.querySelector(".pick__name").textContent }; });
-ok(v.open && v.name === "Молле 3" && v.w >= 700 && v.h >= 1500 && v.pick === "Молле 3", "a click on a door opens it large (about 1600 tall, the floor strip cut off) and chooses it", v);
-ok((await moving(p)).length === 0, "the viewer opens without animation");
+let v = await cardOf(p);
+ok(v.open && v.name === "Молле 3" && v.w >= 700 && v.h >= 1500 && v.pick === "Молле 3", "a click on a door opens its card with the large photo (about 1600 tall, the floor strip cut off) and chooses it", v);
+ok((await moving(p)).length === 0, "the card opens without animation");
 await p.screenshot({ path: join(shots, "viewer.png") });
-// no loupe any more (the salon asked): a press on the photo changes nothing, the door stays whole on the screen
-const sh0 = await p.evaluate(() => Math.round(document.querySelector(".viewer__img").getBoundingClientRect().height));
-await p.click(".viewer__img"); await wait(300);
-v = await p.evaluate(() => { const d = document.querySelector(".viewer"), s = d.querySelector(".viewer__stage"), i = d.querySelector(".viewer__img");
-  return { open: d.open, lens: !!d.querySelector(".viewer__lens"), zoom: d.getAttribute("data-zoom"), h: Math.round(i.getBoundingClientRect().height), scroll: s.scrollHeight > s.clientHeight + 2, hint: d.querySelector(".viewer__hint").textContent }; });
-ok(v.open && !v.lens && v.zoom === null && v.h === sh0 && !v.scroll && !/луп|риблиз/i.test(v.hint), "no loupe: no «Приблизить» button, a press keeps the whole door on the screen", v);
+// no loupe any more (the salon asked): «Увеличить» shows the whole door on the screen, a press closes it
+await p.click(".wcard__zoom"); await wait(400);
+v = await p.evaluate(() => { const d = document.querySelector(".wzoom"), s = d.querySelector(".wzoom__stage"), i = d.querySelector(".wzoom__img");
+  return { open: d.open, h: Math.round(i.getBoundingClientRect().height), scroll: s.scrollHeight > s.clientHeight + 2, hint: d.querySelector(".wzoom__hint").textContent }; });
+ok(v.open && v.h > 800 && !v.scroll && !v.hint, "«Увеличить»: the whole door on the screen, no loupe", v);
+await p.click(".wzoom__img"); await wait(200);
+ok(await p.evaluate(() => !document.querySelector(".wzoom").open && document.querySelector(".wcard").open), "a press goes back to the card");
 await p.keyboard.press("ArrowRight"); await wait(500);
-ok(await p.evaluate(() => document.querySelector(".viewer__name").textContent === "Молле 4" && document.querySelector(".pick__name").textContent === "Молле 4"), "arrow key: the next model, chosen on the page too");
-await p.evaluate(() => [...document.querySelectorAll(".viewer__btn")].find((x) => x.textContent === "В корзину").click()); await wait(300);
-ok(await p.evaluate(() => document.getElementById("cartN").textContent === "1"), "«В корзину» from the viewer");
-await p.evaluate(() => [...document.querySelectorAll(".viewer__btn")].find((x) => x.textContent === "Оставить заявку").click()); await wait(500);
-ok(await p.evaluate(() => !document.querySelector(".viewer").open && document.activeElement && /one-/.test(document.activeElement.id) && /Молле 4/.test(document.querySelector(".order__what").textContent)), "«Оставить заявку» closes it and goes to the form for that door");
+v = await cardOf(p);
+ok(v.name === "Молле 4" && v.pick === "Молле 4", "arrow key: the next model, chosen on the page too");
+await p.evaluate(() => [...document.querySelectorAll(".wcard__acts .btn")].find((x) => x.textContent === "В корзину").click()); await wait(300);
+ok(await p.evaluate(() => document.getElementById("cartN").textContent === "1"), "«В корзину» from the card");
+await p.evaluate(() => [...document.querySelectorAll(".wcard__acts .btn")].find((x) => x.textContent === "Оставить заявку").click()); await wait(500);
+ok(await p.evaluate(() => !document.querySelector(".wcard").open && document.activeElement && /one-/.test(document.activeElement.id) && /Молле 4/.test(document.querySelector(".order__what").textContent)), "«Оставить заявку» closes it and goes to the form for that door");
 await p.keyboard.press("Escape");
 
 // the biggest collection and a search
@@ -122,8 +129,8 @@ im = await loadedIn(p, ".model__img");
 ok(im.n === d.tiles.length && im.ok === im.n, "Альфа: every door is shown", im);
 await p.screenshot({ path: join(shots, "zod-alfa.png") });
 await p.click(".models li:nth-child(1) .model"); await wait(900);
-v = await p.evaluate(() => { const d = document.querySelector(".viewer"), i = d.querySelector(".viewer__img"); return { sub: d.querySelector(".viewer__sub").textContent, h: i.naturalHeight }; });
-ok(/Зодчий, коллекция Альфа · на фото: шагрень глясе/.test(v.sub) && v.h >= 1500, "the viewer names the covering on the photo and shows it sharp", v);
+v = await cardOf(p);
+ok(v.ids[0] === "Зодчий" && v.ids[1] === "Альфа" && v.rows["На фото"] === "шагрень глясе" && v.h >= 1500, "the card names the covering on the photo and shows it sharp", v);
 await p.screenshot({ path: join(shots, "zod-viewer.png") });
 await p.keyboard.press("Escape"); await wait(200);
 await open(p, "index.html#mezhkomnatnye-ANDORA-KLASSIK");
@@ -184,7 +191,7 @@ im = await loadedIn(p, ".model__img");
 ok(im.n === 5 && im.ok === 5, "Вега: every door is shown", im);
 await p.screenshot({ path: join(shots, "adema-vega.png") });
 await p.click(".models li:nth-child(1) .model"); await wait(900);
-ok(await p.evaluate(() => document.querySelector(".viewer").open && !document.querySelector(".viewer__lens")), "Вега up close: opens, no loupe");
+ok((await cardOf(p)).open, "Вега: its card opens");
 await p.keyboard.press("Escape"); await wait(200);
 await open(p, "index.html#mezhkomnatnye-CHAMELEON-DESIGN");
 await wait(900);
@@ -351,8 +358,8 @@ ok(["Полотно", "Короб", "Замковая система", "Осно
 ok(/Торекс, Сайбер ПРО, Дизайн на выбор/.test(tx.what) && /Серия на сайте фабрики Торекс/.test(tx.src) && tx.img > 700, "the order names the series, the picture is the salon's own photo", tx);
 ok(!tx.money, "no price on the page", tx.money);
 await p.click(".model"); await wait(700);
-const tv = await p.evaluate(() => ({ open: document.querySelector(".viewer").open, sub: document.querySelector(".viewer__sub").textContent }));
-ok(tv.open && /Торекс, серия Сайбер ПРО/.test(tv.sub) && /снаружи и изнутри/.test(tv.sub), "up close: the series, outside and inside", tv);
+const tv = await cardOf(p);
+ok(tv.open && tv.ids.join() === "Торекс,Сайбер ПРО,на выбор" && /снаружи и изнутри/.test(tv.rows["На фото"]), "up close: the series, outside and inside", tv);
 await p.keyboard.press("Escape"); await wait(300);
 await open(p, "index.html#vhodnye-TOREX-SNEGIR-ARCTIC-S");
 await wait(900);
@@ -423,7 +430,8 @@ await wait(800);
 ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "phone: the collection page fits");
 await m.screenshot({ path: join(shots, "phone-felicia.png") });
 await m.click(".models li:nth-child(2) .model"); await wait(800);
-ok(await m.evaluate(() => { const i = document.querySelector(".viewer__img"); return document.querySelector(".viewer").open && i.naturalWidth >= 700; }), "phone: a door opens large");
+v = await cardOf(m);
+ok(v.open && v.w >= 700, "phone: a door opens large");
 await m.screenshot({ path: join(shots, "phone-viewer.png") });
 await open(m, "index.html#mezhkomnatnye");
 ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "phone: the grid fits");
