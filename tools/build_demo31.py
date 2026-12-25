@@ -53,11 +53,11 @@ button.protolink:hover { background: var(--color-ink); color: var(--color-paper)
   :root:not([data-demo-open]) .modeline__full, :root:not([data-demo-open]) .protobar .protolink { display: none; }
   :root:not([data-demo-open]) .modeline__short { display: inline; }
   :root:not([data-demo-open]) .protobar__in { flex-wrap: nowrap; justify-content: space-between; padding-block: var(--space-xs); }
-  :root:not([data-demo-open]) .modeline { flex: 0 1 auto; font-weight: 600; color: var(--color-ink); }
+  :root:not([data-demo-open]) .modeline { flex: 0 1 auto; font-size: var(--text-xs); font-weight: 600; color: var(--color-ink); }
   .protomore {
     display: inline-flex; align-items: center; gap: var(--space-2xs); flex: 0 0 auto; min-height: 40px; padding: 0 var(--space-sm);
     background: transparent; color: var(--color-ink); border: var(--rule-bar) solid var(--color-rule); border-radius: var(--radius-ctl);
-    font: inherit; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; cursor: pointer;
+    font: inherit; font-size: var(--text-xs); font-weight: 600; white-space: nowrap; cursor: pointer;
   }
   .protomore::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); }
   :root[data-demo-open] .protomore::after { transform: translateY(2px) rotate(-135deg); }
@@ -123,10 +123,10 @@ for f in sorted(used):
     shutil.copyfile(os.path.join('photos', f), os.path.join(OUT, 'photos', f))
 shutil.copyfile(OG_IMAGE, os.path.join(OUT, OG_IMAGE))
 # what the catalogue shows beside the packs: the pictures of the section cards and the brands' logos (r31/santehnika.json)
-for k in ('dveri', 'vhodnye', 'plitka', 'poly', 'oboi', 'santehnika'):   # the section cards of the catalogue
+for k in ('dveri', 'plitka', 'poly', 'oboi', 'santehnika'):   # the section cards of the catalogue
     shutil.copyfile(os.path.join(SITE, 'photos', f'k-{k}-640.webp'), os.path.join(OUT, 'photos', f'k-{k}-640.webp'))
-for f in sorted(os.listdir(os.path.join(SITE, 'photos'))):               # the room and its drawing on the page «3D-проект»
-    if f.startswith('k-proekt'):
+for f in sorted(os.listdir(os.path.join(SITE, 'photos'))):               # the salon's logo; the room and its drawing on the page «3D-проект»
+    if f == 'logo.svg' or f.startswith('k-proekt'):
         shutil.copyfile(os.path.join(SITE, 'photos', f), os.path.join(OUT, 'photos', f))
 if os.path.isdir(os.path.join(SITE, 'photos', 'brands')):
     shutil.copytree(os.path.join(SITE, 'photos', 'brands'), os.path.join(OUT, 'photos', 'brands'))

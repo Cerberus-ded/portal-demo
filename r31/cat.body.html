@@ -17,8 +17,7 @@
   </div>
   <div class="container topbar__main">
     <a class="brand" href="glavnaya.html">
-      <b>Портал</b>
-      <span>отделочные материалы</span>
+      <img src="photos/logo.svg" alt="Портал, интерьерный салон" width="204" height="54">
     </a>
 
     <nav class="nav" id="nav" aria-label="Главное меню">
@@ -51,7 +50,7 @@
         <b>+7 (996) 220-36-22</b>
         <span>позвонить в салон</span>
       </a>
-      <button type="button" class="cart" id="cart">Корзина <b id="cartN">0</b></button>
+      <button type="button" class="cart" id="cart"><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b id="cartN">0</b></button>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span></button>
     </div>
   </div>
@@ -70,6 +69,7 @@
   <div class="pagehead" id="head">
     <h1 id="title">Каталог</h1>
     <p id="intro"></p>
+    <nav class="doors" id="doors" aria-label="Какие двери" hidden></nav>
     <button type="button" class="seekfield" id="seekfield" data-seek><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Найти коллекцию, фабрику, размер или артикул</span><kbd>/</kbd></button>
   </div>
 
@@ -81,6 +81,7 @@
       <div class="proj__text">
         <h1 id="proj-h">3D-проект <em>вашей комнаты</em></h1>
         <p class="proj__lead">Посмотрите на ванную или кухню до ремонта. Соберём комнату в программе по вашим размерам, разложим плитку и посчитаем, сколько материалов нужно.</p>
+        <p class="gift proj__gift">В подарок при покупке плитки</p>
         <div class="proj__act">
           <button type="button" class="btn" data-proj="projAsk">Заказать 3D-проект</button>
           <button type="button" class="btn btn--outline" data-proj="projExamples">Смотреть примеры</button>
@@ -130,7 +131,7 @@
     <section class="proj__order" id="projAsk" aria-labelledby="proj-ask">
       <div>
         <h2 id="proj-ask">Закажите 3D-проект</h2>
-        <p>Оставьте телефон, и менеджер расспросит о комнате. Рисунок с размерами можно прислать во <a href="https://vk.ru/portaldd" target="_blank" rel="noopener">ВКонтакте</a> или принести в салон.</p>
+        <p>При покупке плитки проект в подарок. Оставьте телефон, и менеджер расспросит о комнате. Рисунок с размерами можно прислать во <a href="https://vk.ru/portaldd" target="_blank" rel="noopener">ВКонтакте</a> или принести в салон.</p>
         <p><a href="tel:+79962203622">+7 (996) 220-36-22</a><br>Димитровград, улица Гончарова, 11</p>
       </div>
       <div id="projForm"></div>

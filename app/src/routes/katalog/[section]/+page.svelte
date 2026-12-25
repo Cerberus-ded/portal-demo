@@ -17,6 +17,9 @@
 	let { data }: PageProps = $props();
 	const sec = $derived(data.sec);
 	const pool = $derived(live.shown(data.cards));
+	/** межкомнатные и входные: в обзоре каталога они одной карточкой, здесь переключаются */
+	const DOORS = ['mezhkomnatnye', 'vhodnye'];
+	const doors = $derived(DOORS.includes(sec.id) ? live.nav(page.data.nav).filter((s) => DOORS.includes(s.id)) : []);
 
 	const SOON =
 		'Каталог собираем заново, по коллекциям фабрик. Начали с дверей, этот раздел добавим следующим. Пока ассортимент можно посмотреть в салоне или спросить по телефону.';
@@ -169,6 +172,13 @@
 	<div class="pagehead">
 		<h1>{sec.name}</h1>
 		<p>{sec.intro}</p>
+		{#if doors.length}
+			<nav class="doors" aria-label="Какие двери">
+				{#each doors as d (d.id)}
+					<a href={href.section(d.id)} aria-current={d.id === sec.id ? 'page' : undefined}><span>{d.id === 'vhodnye' ? 'Входные' : 'Межкомнатные'}</span><em>{d.mark}</em></a>
+				{/each}
+			</nav>
+		{/if}
 	</div>
 
 	<div class={['layout', { 'layout--empty': bare }]}>
@@ -243,8 +253,8 @@
 					<button type="button" class="btn" onclick={resetAll}>Сбросить фильтры</button>
 				</div>
 			{:else}
-				<!-- входные двери: на фото серии две двери рядом, карточкам нужна ширина; полы и обои на телефоне по два в ряд, плитка по одной -->
-				<div class={['grid', { 'grid--pair': found.some((x) => x.pair), 'grid--flat': found.every((x) => x.flat), 'grid--tile': found.every(isTile) }]}>
+				<!-- сетка одна для всех разделов: одинаковые карточки с квадратным фото, на телефоне по две в ряд -->
+				<div class="grid">
 					{#each rows as { head, sub, item } (item.code)}
 						{#if head}
 							<div class="grid__group"><h2>{head.brand}</h2><span>{head.n} {unit(item, head.n)}</span></div>
@@ -253,7 +263,7 @@
 							<div class="grid__group grid__group--sub"><h3>{sub.name}</h3><span>{sub.n} {plural(sub.n, 'серия', 'серии', 'серий')}</span></div>
 						{/if}
 						<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-						<article class={item.pair ? 'card card--pair lift' : isTile(item) ? 'card card--flat card--tile lift' : item.flat ? 'card card--flat lift' : 'card lift'} onclick={(ev) => open(ev, href.item(item.s, item.slug))}>
+						<article class={item.pair ? 'card card--pair lift' : item.flat ? 'card card--flat lift' : 'card lift'} onclick={(ev) => open(ev, href.item(item.s, item.slug))}>
 							<!-- без интерьера на карточке плитка коллекции в своих пропорциях -->
 							<div class={picClass(item, isTile(item) ? 'pic pic--tile' : 'pic')}>
 								<img class="pic__img" src={file(item.pic.u)} width={item.pic.w} height={item.pic.h} alt={item.alt} loading="lazy" decoding="async" />

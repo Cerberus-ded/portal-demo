@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 const [dir, shots, nm, remote] = process.argv.slice(2);
 mkdirSync(shots, { recursive: true });
 const puppeteer = (await import(pathToFileURL(join(nm, "node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js")).href)).default;
-const T = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg" };
+const T = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".jpg": "image/jpeg" };
 const miss = new Set();
 let base = remote;
 let srv = null;
@@ -39,7 +39,7 @@ let h = await p.evaluate(() => ({ title: document.title, bar: document.querySele
   promos: document.querySelectorAll(".promo").length, objs: document.querySelectorAll(".foto__obj").length, cat: document.querySelector('.nav a[href^="katalog.html"]') ? true : false,
   claude: /claude\.ai/.test(document.documentElement.innerHTML), noindex: !!document.querySelector('meta[name="robots"][content*="noindex"]'),
   owner: document.querySelectorAll("[data-owner]").length }));
-ok(/^Демо-версия/.test(h.bar) && h.admin && h.promos === 3 && h.objs > 0 && h.cat, "homepage opens first: demo bar, admin link, demo promotions and photo reports", h);
+ok(/^Демо-версия/.test(h.bar) && h.admin && h.promos === 4 && h.objs > 0 && h.cat, "homepage opens first: demo bar, admin link, demo promotions and photo reports", h);
 ok(!h.claude && h.noindex && h.owner === 0, "no claude.ai address, closed to search engines, no owner-only links");
 const img = await p.evaluate(() => [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && i.getAttribute("loading") !== "lazy").map((i) => i.src));
 ok(img.length === 0, "homepage pictures load", img);
@@ -78,12 +78,12 @@ await fill(p, "Заголовок", "Дом в Мулловке");
 await p.click(".adm__form button[type=submit]"); await wait(600);
 ok(/Сохранено/.test(await p.evaluate(() => document.querySelector(".adm__msg").textContent)), "admin: the work is saved");
 await open(p, "");
-h = await p.evaluate(() => ({ promos: [...document.querySelectorAll(".promo h3")].map((x) => x.textContent), href: document.querySelector(".promo__go").getAttribute("href"),
+h = await p.evaluate(() => ({ promos: [...document.querySelectorAll(".promo h3")].map((x) => x.textContent), href: document.querySelector(".promo:not([data-always]) .promo__go").getAttribute("href"),
   note: (document.querySelector(".foto__obj[data-own] h3") || {}).textContent, src: (document.querySelector(".foto__obj[data-own] img") || {}).src || "" }));
 // the photos load lazily: bring the work into view first
 await p.evaluate(() => { const o = document.querySelector(".foto__obj[data-own]"); if (o) o.scrollIntoView(); }); await wait(800);
 const loaded = await p.evaluate(() => { const i = document.querySelector(".foto__obj[data-own] img"); return i && i.complete && i.naturalWidth > 0; });
-ok(h.promos.join() === "Демо-акция салона" && h.href === "katalog.html#oboi", "homepage: the promotion from the admin", h.promos);
+ok(h.promos.join() === "Дизайн-проект в подарок при покупке плитки,Демо-акция салона" && h.href === "katalog.html#oboi", "homepage: the promotion from the admin", h.promos);
 ok(h.note === "Дом в Мулловке" && /^blob:/.test(h.src) && loaded, "homepage: the work with its photo from this browser", { note: h.note, src: h.src.slice(0, 20) });
 // a fresh visit keeps it (IndexedDB)
 await p.reload({ waitUntil: "networkidle0" }); await wait(800);
@@ -96,7 +96,7 @@ ok(await p.evaluate(() => /Стереть/.test(document.querySelector("[data-de
 await Promise.all([p.waitForNavigation({ waitUntil: "networkidle0" }), p.click("[data-demo-reset]")]);
 await wait(800);
 h = await p.evaluate(() => ({ promos: document.querySelectorAll(".promo").length, objs: document.querySelectorAll(".foto__obj").length, own: document.querySelectorAll(".foto__obj[data-own]").length }));
-ok(h.promos === 3 && h.objs > 0 && h.own === 0, "reset: the demo starts over with the example promotions and the photo reports only", h);
+ok(h.promos === 4 && h.objs > 0 && h.own === 0, "reset: the demo starts over with the example promotions and the photo reports only", h);
 await open(p, "katalog.html#zayavki");
 ok(await p.evaluate(() => document.querySelectorAll(".ticket").length === 0), "reset: no orders left");
 

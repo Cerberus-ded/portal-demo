@@ -7,7 +7,7 @@ const [site, shots, nm] = process.argv.slice(2);
 mkdirSync(shots, { recursive: true });
 const puppeteer = (await import(pathToFileURL(join(nm, "node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js")).href)).default;
 const T = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".js": "text/javascript", ".json": "application/json" };
-const BLOB = readFileSync(join(site, "photos/k-dveri-1200.webp"));
+const BLOB = readFileSync(join(site, "photos/k-dveri-960.webp"));
 const srv = createServer((q, r) => {
   const u = decodeURIComponent(q.url.split("?")[0]);
   if (u.startsWith("/_blob/")) { r.writeHead(200, { "content-type": "image/webp" }); return r.end(BLOB); }
@@ -20,7 +20,7 @@ const b = await puppeteer.launch({ executablePath: process.env.CHROME || "C:/Pro
 let fails = 0; const ok = (c, m, x) => { console.log((c ? "ok   " : "FAIL ") + m + (c || x === undefined ? "" : " " + JSON.stringify(x))); if (!c) fails++; };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const errs = [];
-const PIC = join(site, "photos/k-dveri-1200.webp"), PIC2 = join(site, "photos/k-hero-1600.webp");
+const PIC = join(site, "photos/k-dveri-960.webp"), PIC2 = join(site, "photos/k-hero-1920.webp");
 // a stand-in for claude.use(): documents in localStorage, uploads answer with an id the server serves at /_blob/
 const MOCK = `(() => {
   const KEY = "mockdb";
@@ -89,7 +89,7 @@ await open("index.html#mezhkomnatnye-" + code);
 const d = await p.evaluate(() => ({ tiles: [...document.querySelectorAll(".model__name")].map((x) => x.textContent), imgs: [...document.querySelectorAll(".model__img")].map((i) => i.getAttribute("src")) }));
 ok(d.tiles.join() === "Проба 1,Проба 2" && d.imgs.every((u) => /^\/_blob\//.test(u)), "its page shows both models", d);
 await p.click(".models li:nth-child(2) .model"); await wait(600);
-ok(await p.evaluate(() => { const v = document.querySelector(".viewer"); return v.open && /^\/_blob\//.test(v.querySelector(".viewer__img").getAttribute("src")) && v.querySelector(".viewer__name").textContent === "Проба 2"; }), "a model opens large");
+ok(await p.evaluate(() => { const v = document.querySelector(".wcard"); return v.open && /^\/_blob\//.test(v.querySelector(".wcard__img").getAttribute("src")) && v.querySelector(".wcard__ids > :last-child dd").textContent === "Проба 2"; }), "a model opens large");
 await p.screenshot({ path: join(shots, "salon-collection.png") });
 ok(errs.length === 0, "no script errors", errs.slice(0, 3));
 await b.close(); srv.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);

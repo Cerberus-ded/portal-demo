@@ -31,7 +31,7 @@ export function styles({ base, home, catalog }) {
   // шрифты сайта подключает +layout.svelte из @fontsource: те же файлы, но с хешем в имени, их можно кэшировать навсегда
   root.walkAtRules('font-face', (f) => { f.remove(); });
   let body = 0;
-  root.walkDecls('--font-body', (d) => { d.value = '"Manrope Variable", ' + d.value; body++; });
+  root.walkDecls('--font-body', (d) => { d.value = '"Golos Text Variable", ' + d.value; body++; });
   if (!body) throw new Error('import: в src31/base.css нет --font-body');
   return {
     base: root.toString(),

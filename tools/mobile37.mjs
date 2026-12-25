@@ -35,7 +35,11 @@ const STEPS = [
   { name: "cat-filters", page: CAT + "#mezhkomnatnye", run: () => { const t = document.getElementById("railtoggle"); if (t) t.click(); } },
   { name: "cat-coll", page: CAT + "#mezhkomnatnye-LORD-NOVITA-FELICIA", full: true },
   { name: "cat-coll-bar", page: CAT + "#mezhkomnatnye-LORD-NOVITA-FELICIA", run: () => window.scrollTo(0, 900) },
-  { name: "cat-viewer", page: CAT + "#mezhkomnatnye-LORD-NOVITA-FELICIA", run: () => document.querySelector(".model").click() },
+  // the product card, one for every section
+  { name: "cat-card", page: CAT + "#mezhkomnatnye-LORD-NOVITA-FELICIA", run: () => document.querySelector(".model").click() },
+  { name: "cat-card-plitka", page: CAT + "#plitka-GLOBALTILE-AVENTURA", run: () => document.querySelector(".model").click() },
+  { name: "cat-card-poly", page: CAT + "#poly-TARKETT-GLAMROCK", run: () => document.querySelector(".model").click() },
+  { name: "cat-card-oboi", page: CAT + "#oboi-GRANDECO-ANGELIKA", run: () => document.querySelector(".model").click() },
   { name: "cat-cart", page: CAT + "#mezhkomnatnye-ZODCHIJ-NUAR", run: async () => {
     [...document.querySelectorAll(".pick__act button")].find((x) => /корзину/i.test(x.textContent)).click();
     await new Promise((r) => setTimeout(r, 300));
@@ -44,7 +48,7 @@ const STEPS = [
   { name: "cat-order", page: CAT + "#mezhkomnatnye-ANDORA-ASTRA", run: () => { const f = document.querySelector(".coll__form"); f.scrollIntoView(); } },
   { name: "cat-vhodnye", page: CAT + "#vhodnye", full: true },
   { name: "cat-torex", page: CAT + "#vhodnye-TOREX-CYBER-PRO", full: true },
-  { name: "cat-torex-viewer", page: CAT + "#vhodnye-TOREX-DELTA-PRO", run: () => document.querySelector(".model").click() },
+  { name: "cat-torex-card", page: CAT + "#vhodnye-TOREX-DELTA-PRO", run: () => document.querySelector(".model").click() },
   { name: "cat-torex-kit", page: CAT + "#vhodnye-TOREX-SNEGIR-ARCTIC", run: () => document.querySelector(".kit").scrollIntoView({ block: "start", behavior: "instant" }) },
   { name: "cat-torex-opts", page: CAT + "#vhodnye-TOREX-DELTA-PRO", run: () => { document.querySelectorAll(".kit__tab")[1].click(); document.querySelector(".kit__tabs").scrollIntoView({ block: "start", behavior: "instant" }); } },
   { name: "cat-vhodnye", page: CAT + "#vhodnye" },
@@ -102,7 +106,7 @@ if (existsSync(MASTINO)) {
   const first = CAT + "#vhodnye-" + Object.keys(JSON.parse(readFileSync(MASTINO, "utf8")))[0];
   STEPS.splice(STEPS.findIndex((s) => s.name === "cat-search"), 0,
     { name: "cat-mastino", page: first, full: true },
-    { name: "cat-mastino-viewer", page: first, run: () => document.querySelector(".model").click() });
+    { name: "cat-mastino-card", page: first, run: () => document.querySelector(".model").click() });
 }
 
 for (const w of WIDTHS) {
@@ -128,9 +132,9 @@ for (const w of WIDTHS) {
         let q = n.parentElement, clipped = false;
         while (q && q !== document.body) { const o = getComputedStyle(q).overflowX; if (o !== "visible") { clipped = true; break; } q = q.parentElement; }
         if (!clipped && (r.right > vw + 1 || r.left < -1) && getComputedStyle(n).position !== "fixed") out.push("wider than the screen " + label(n) + " " + Math.round(r.left) + ".." + Math.round(r.right));
-        // text cut by its own box
+        // text cut by its own box (a word kept for the screen reader only is clipped on purpose)
         const s = getComputedStyle(n);
-        if (n.children.length === 0 && n.textContent.trim() && s.overflowX !== "visible" && s.textOverflow !== "ellipsis" && n.scrollWidth > n.clientWidth + 2 && !/^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName)) out.push("text cut " + label(n));
+        if (n.children.length === 0 && n.textContent.trim() && s.clipPath !== "inset(50%)" && s.overflowX !== "visible" && s.textOverflow !== "ellipsis" && n.scrollWidth > n.clientWidth + 2 && !/^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName)) out.push("text cut " + label(n));
       }
       // finger-size controls: buttons, inputs, and links that are not words inside running text
       for (const n of all.filter((x) => x.matches("button, [role=button], input:not([type=hidden]), select, a[href]"))) {

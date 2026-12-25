@@ -169,7 +169,7 @@ const FOTO = JSON.parse(R("r31/foto.json")).objects.map((o) => ({ id: o.id, phot
   return { s: copy("foto/otchety/" + small, join(MEDIA, "foto", small)), l: copy("foto/otchety/" + big, join(MEDIA, "foto", big)), w, h };
 }) }));
 let photos = 0;
-for (const f of readdirSync(join(ROOT, "photos")).filter((f) => /^(k-[a-z-]+-\d+\.webp|og-[a-z0-9-]+\.jpg)$/.test(f))) { copy("photos/" + f, join(ROOT, "photos", f)); photos++; }
+for (const f of readdirSync(join(ROOT, "photos")).filter((f) => /^(k-[a-z-]+-\d+\.webp|og-[a-z0-9-]+\.jpg|logo\.svg)$/.test(f))) { copy("photos/" + f, join(ROOT, "photos", f)); photos++; }
 for (const b of SANT.brands) if (b.logo) copy(`photos/brands/${b.id}.webp`, join(ROOT, "photos/brands", b.id + ".webp"));
 
 // 3D-проект: какие коллекции стоят на его странице (r31/proekt.json) и план комнаты, те же, что в демо

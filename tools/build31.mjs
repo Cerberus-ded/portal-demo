@@ -502,7 +502,7 @@ if (logos.length) mkdirSync(join(OUT, LOGOS), { recursive: true });
 for (const f of logos) copyFileSync(join(root, LOGOS, f), join(OUT, LOGOS, f));
 // the section cards on the catalogue's first screen (ROOMS in cat.js); tools/room_photos.py makes them
 mkdirSync(join(OUT, "photos"), { recursive: true });
-for (const k of ["dveri", "vhodnye", "plitka", "poly", "oboi", "santehnika"]) copyFileSync(join(root, `photos/k-${k}-640.webp`), join(OUT, `photos/k-${k}-640.webp`));
+for (const k of ["dveri", "plitka", "poly", "oboi", "santehnika"]) copyFileSync(join(root, `photos/k-${k}-640.webp`), join(OUT, `photos/k-${k}-640.webp`));
 console.log("bathroom brands", SANT.brands.length, "logos", logos.length);
 // the salon's legal details (r31/legal.json): into the consent and the policy, and into the pages' {{key|hint}} slots;
 // an empty one shows its hint, marked for the salon to fill in
@@ -545,7 +545,7 @@ for (const [slot, html] of [["PLAN", R("r31/proekt-plan.svg").trim()], ["PROEKT"
   catBody = catBody.replace(`<!--${slot}-->`, () => html);
 }
 const PROEKT_PICS = ["k-proekt", "k-proekt-eskiz"].flatMap((k) => [720, 1440].map((w) => `${k}-${w}.webp`)); // tools/project_sketch.py
-for (const f of PROEKT_PICS) copyFileSync(join(root, "photos", f), join(OUT, "photos", f));
+for (const f of [...PROEKT_PICS, "logo.svg"]) copyFileSync(join(root, "photos", f), join(OUT, "photos", f)); // logo.svg: the header of both pages
 const seek = R("src31/seek.js"), base = R("src31/base.css");
 W("index.html", R("r31/cat.head.html") + "<style>\n" + base + R("src31/catalog.css") + fill(catBody) + cookies("#cookie") + "<script>\n" + seek + js + "</script>\n");
 
@@ -618,7 +618,7 @@ home = home.replace(/<div class="facts">[\s\S]*?<\/div>/, (block) => block.repla
 if (!linked) throw new Error("homepage factories: none linked to the catalogue");
 // a section still empty: its card says «Скоро» and on a phone folds into a short row under the full ones (src31/home.css)
 for (const [id, n] of Object.entries(ROOM)) if (!n && !BRANDED[id]) home = home.replace(`<a class="room mat lift" href="${CAT}#${id}">`, `<a class="room mat lift room--soon" href="${CAT}#${id}">`);
-const PICS = { "k-hero": [1280, 1920], "k-dveri": [640, 960], "k-plitka": [480, 640], "k-poly": [640, 1000], "k-oboi": [640, 1200], "k-santehnika": [640, 1200], "k-proekt": [720, 1440], "k-proekt-eskiz": [720, 1440] };
+const PICS = { "k-hero": [1280, 1920], "k-dveri": [640, 960], "k-plitka": [480, 640], "k-poly": [640, 1000], "k-oboi": [640, 1200], "k-santehnika": [640, 960], "k-proekt": [720, 1440], "k-proekt-eskiz": [720, 1440] };
 home = home.replace(/<img src="photos\/(k-[a-z-]+)\.jpg"([^>]*?)>/g, (m, k, rest) => {
   const [a, b] = PICS[k];
   const lazyNow = /loading="lazy"/.test(rest);

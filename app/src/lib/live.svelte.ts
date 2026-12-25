@@ -41,8 +41,6 @@ class Live {
 	/** сайт принимает заявки: они уходят на сервер салона */
 	orders = $derived(!!this.site?.orders);
 	promos = $derived((this.site?.promos ?? []).filter((p) => !isOver(p)));
-	/** пункт меню «Акции»: пока ответа нет или это демо, он на месте */
-	hasPromos = $derived(!this.site || this.promos.length > 0);
 	private codes = $derived(new Set((this.site?.hidden ?? []).map((x) => x.code)));
 
 	/** прочитать правки один раз; повторный вызов отдаёт то же обещание */

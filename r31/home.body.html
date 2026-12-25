@@ -16,8 +16,7 @@
   </div>
   <div class="container topbar__main">
     <a class="brand" href="#top">
-      <b>Портал</b>
-      <span>отделочные материалы</span>
+      <img src="photos/logo.svg" alt="Портал, интерьерный салон" width="204" height="54">
     </a>
 
     <nav class="nav" id="nav" aria-label="Главное меню">
@@ -58,7 +57,7 @@
         <b>+7 (996) 220-36-22</b>
         <span>позвонить в салон</span>
       </a>
-      <a class="cart" id="cart" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#korzina">Корзина <b>0</b></a>
+      <a class="cart" id="cart" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#korzina"><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b>0</b></a>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span></button>
     </div>
   </div>
@@ -67,18 +66,19 @@
 <main id="top">
   <section class="hero" aria-labelledby="h1">
     <figure class="hero__photo">
-      <img src="photos/k-hero.jpg" alt="Светлая гостиная: белый диван, стол в зелёной плитке, стеклянная перегородка и открытая бирюзовая дверь" width="1280" height="512" sizes="(max-width: 720px) 160vw, (max-width: 1100px) 125vw, 100vw">
+      <img src="photos/k-hero.jpg" alt="Светлая гостиная: белый диван, стол в зелёной плитке, стеклянная перегородка и открытая бирюзовая дверь" width="1280" height="512" sizes="(max-width: 720px) 165vw, (max-width: 1100px) 100vw, 75vw">
     </figure>
     <div class="container hero__in">
       <div class="hero__text">
-        <h1 id="h1">Интерьер<br> начинается <em>здесь</em></h1>
-        <p class="hero__cats">Двери · Плитка · Полы · Обои · Сантехника</p>
+        <div class="hero__head">
+          <h1 id="h1">Интерьер<br> начинается <em>здесь</em></h1>
+          <p class="hero__cats">Двери · Плитка · Полы · Обои · Сантехника</p>
+        </div>
         <div class="hero__act">
           <a class="btn" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#katalog">Смотреть каталог</a>
           <a class="btn btn--outline" href="#kontakty">Как доехать</a>
         </div>
         <button type="button" class="seekfield" data-seek><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Найти в каталоге: коллекция, фабрика, артикул</span><kbd>/</kbd></button>
-        <p class="hero__note">Прототип главной. Число коллекций считается по каталогу, акции и работы демонстрационные.</p>
       </div>
     </div>
   </section>
@@ -97,7 +97,7 @@
         </span>
       </a>
       <a class="room mat" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#plitka">
-        <figure class="mat__fig"><img src="photos/k-plitka.jpg" alt="Ванная комната с зелёной плиткой" width="640" height="800" loading="lazy" sizes="(max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw"></figure>
+        <figure class="mat__fig"><img src="photos/k-plitka.jpg" alt="Стена из плитки под белый мрамор и бирюзовое кресло" width="640" height="800" loading="lazy" sizes="(max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw"></figure>
         <span class="room__body">
           <span class="room__name">Плитка</span>
           <span class="room__fig"><b>226</b><span>коллекций</span></span>
@@ -118,22 +118,30 @@
         </span>
       </a>
       <a class="room mat" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#santehnika">
-        <figure class="mat__fig"><img src="photos/k-santehnika.jpg" alt="Накладная раковина и чёрный смеситель" width="1200" height="1500" loading="lazy" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 30vw, 18vw"></figure>
+        <figure class="mat__fig"><img src="photos/k-santehnika.jpg" alt="Раковина на бирюзовой тумбе и круглое зеркало" width="960" height="1200" loading="lazy" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 30vw, 18vw"></figure>
         <span class="room__body">
           <span class="room__name">Сантехника</span>
           <span class="room__fig"><b>47</b><span>коллекций</span></span>
         </span>
       </a>
     </div>
+    <p class="note">Прототип главной. Число коллекций считается по каталогу, акции со сроком и работы демонстрационные.</p>
   </section>
 
   <div class="band">
     <section class="container sec" id="akcii" aria-labelledby="h-akcii">
       <div class="head">
         <h2 id="h-akcii">Что сейчас по акции</h2>
-        <p class="caption" id="akcii-note">Каждая строка ведёт в каталог, уже отфильтрованный по фабрике. Строки ниже демонстрационные.</p>
+        <p class="caption" id="akcii-note">Первая акция постоянная. Остальные строки демонстрационные: каждая ведёт в каталог, уже отфильтрованный по фабрике.</p>
       </div>
       <div class="promos">
+        <!-- постоянная акция салона (владелец, 25.12.2026): остаётся и тогда, когда акции заданы в админке -->
+        <article class="promo" data-always>
+          <h3>Дизайн-проект в подарок при покупке плитки</h3>
+          <p class="promo__till">постоянная акция</p>
+          <a class="promo__go" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#3d-proekt">Подробнее о проекте</a>
+          <p class="promo__terms">Дарим раскладку плитки по размерам вашей комнаты и визуализации. Подарок действует при покупке плитки в салоне «Портал», срок акции не ограничен.</p>
+        </article>
         <article class="promo">
           <h3>Двери Лорд со скидкой 15%</h3>
           <p class="promo__till">до 31 декабря</p>
@@ -159,6 +167,7 @@
       <div class="p3d__text">
         <h2 id="h-proekt">3D-проект <em>вашей комнаты</em></h2>
         <p class="lead">Посмотрите на ванную или кухню до ремонта. Соберём комнату в программе по вашим размерам, разложим плитку и посчитаем, сколько материалов нужно.</p>
+        <p class="gift">В подарок при покупке плитки</p>
         <p><a class="btn" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#3d-proekt">Подробнее о 3D-проекте</a></p>
       </div>
       <figure class="p3d__shot">
@@ -557,9 +566,9 @@
   // ---- акции, которые салон сохранил в админке ----
   function drawPromos(list) {
     var box = document.querySelector(".promos");
-    box.textContent = "";
-    $("akcii-note").textContent = list.length ? "Каждая строка ведёт в каталог." : "Сейчас акций нет. Загляните позже или спросите в салоне.";
-    $("akcii-terms").hidden = !list.length;
+    // постоянная акция всегда первая, её админка не заменяет
+    box.querySelectorAll(".promo:not([data-always])").forEach(function (x) { x.remove(); });
+    $("akcii-note").textContent = "Сроки и условия указаны у каждой акции.";
     list.forEach(function (p) {
       if (!p || !p.title) return;
       var art = make("article", "promo");
