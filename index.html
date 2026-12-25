@@ -581,7 +581,7 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
  * hero: Banner, the headline on the bright wall of a white room across the page, as on the salon's VK cover · nav: a conventional bar, wordmark left, menu centred, phone and cart right, catalogue on a drop panel · footer: a mast and three indexes · imagery: factory photographs · signature: every photograph lies in a paper mat with its own wall label, the way a sample sheet lies in a salon folder · atelier: limewash
  * axes: light/high-contrast-serif/cool, bottle green and teal · posture: restrained · contrast: pass · fold: pass · v2.1.0 */
 /* Hallmark · waive 77 · a band of one line and an action, once a page · the close is the salon's address and hours */
-/* Hallmark · answered 1: Manrope holds the running face with the full Cyrillic block; its tabular figures carry the volumes and sizes, so the page loads two families */
+/* Hallmark · answered 1: Golos Text holds every line, headings included, with the full Cyrillic block; its tabular figures carry the volumes and sizes, so the page loads one family */
 
 :root { --section-gap: 112px; }
 html { scroll-behavior: smooth; }
@@ -602,7 +602,7 @@ h3 { font-size: var(--text-lg); }
 /* ---- hero: the VK cover of the salon. A white room across the page, the headline on its bright wall ---- */
 .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(560px, 44vw, 780px); padding-block: var(--space-2xl); overflow: hidden; }
 .hero__photo { position: absolute; inset: 0; z-index: -1; margin: 0; background: var(--color-paper-2); }
-.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 85% 50%; }
 /* the wall behind the words stays white whatever the width crops off the photograph */
 .hero__photo::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, oklch(100% 0 0 / 0.82) 0%, oklch(100% 0 0 / 0.62) 30%, oklch(100% 0 0 / 0) 54%); }
@@ -622,7 +622,7 @@ h3 { font-size: var(--text-lg); }
 @media (max-width: 1100px) {
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-block: 0 var(--space-2xl); }
   .hero__photo { position: relative; inset: auto; z-index: auto; aspect-ratio: 2 / 1; }
-  .hero__photo img { object-position: 74% 50%; }
+  .hero__photo img { object-position: 100% 50%; }
   @media (max-width: 720px) { .hero__photo { aspect-ratio: 16 / 10; } }
   .hero__photo::after { display: none; }
   .hero__in { padding-top: var(--space-xl); }
@@ -1035,7 +1035,7 @@ window.PortalDemo = (function () {
 <main id="top">
   <section class="hero" aria-labelledby="h1">
     <figure class="hero__photo">
-      <img src="photos/k-hero-1920.webp" srcset="photos/k-hero-1280.webp 1280w, photos/k-hero-1920.webp 1920w" alt="Светлая комната: бирюзовая двустворчатая дверь, мраморный стол и белые стулья" width="1280" height="511" sizes="(max-width: 720px) 160vw, (max-width: 1100px) 125vw, 100vw" fetchpriority="high" decoding="async">
+      <img src="photos/k-hero-1920.webp" srcset="photos/k-hero-1280.webp 1280w, photos/k-hero-1920.webp 1920w" alt="Светлая гостиная: белый диван, стол в зелёной плитке, стеклянная перегородка и открытая бирюзовая дверь" width="1280" height="512" sizes="(max-width: 720px) 160vw, (max-width: 1100px) 125vw, 100vw" fetchpriority="high" decoding="async">
     </figure>
     <div class="container hero__in">
       <div class="hero__text">
