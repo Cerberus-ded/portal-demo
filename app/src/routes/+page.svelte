@@ -30,7 +30,7 @@
 	const rooms = $derived([
 		{ id: 'mezhkomnatnye', fig: fig('mezhkomnatnye', 'vhodnye'), pic: 'k-dveri', alt: 'Бирюзовая межкомнатная дверь в светлой стене', w: 960, h: 1200, name: 'Двери' },
 		{ id: 'plitka', fig: fig('plitka'), pic: 'k-plitka', alt: 'Ванная комната с зелёной плиткой', w: 640, h: 800, name: 'Плитка' },
-		{ id: 'poly', fig: fig('poly'), pic: 'k-poly', alt: 'Кухня с полом под дуб', w: 1000, h: 1250, name: 'Полы' },
+		{ id: 'poly', fig: fig('poly'), pic: 'k-poly', alt: 'Гостиная с полом под дуб', w: 1000, h: 1250, name: 'Полы' },
 		{ id: 'oboi', fig: fig('oboi'), pic: 'k-oboi', alt: 'Стена с серыми обоями, столик с вазой', w: 1369, h: 1369, name: 'Обои' },
 		{ id: 'santehnika', fig: data.rooms.santehnika, pic: 'k-santehnika', alt: 'Накладная раковина и чёрный смеситель', w: 1200, h: 1500, name: 'Сантехника' }
 	]);
@@ -96,10 +96,6 @@
 			<div class="hero__text">
 				<h1 id="h1">Интерьер<br /> начинается <em>здесь</em></h1>
 				<p class="hero__cats">Двери · Плитка · Полы · Обои · Сантехника</p>
-				<p class="lead">
-					Салон отделочных материалов в Димитровграде. Коллекция целиком, а не одна дверь: карточка открывает каждый цвет, каждый размер, каждый
-					артикул.
-				</p>
 				<div class="hero__act">
 					<a class="btn" href={href.catalog()}>Смотреть каталог</a>
 					<a class="btn btn--outline" href="#kontakty">Как доехать</a>
