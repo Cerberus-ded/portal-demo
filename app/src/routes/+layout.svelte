@@ -68,10 +68,10 @@
 		<Foot {nav} legal={data.legal} onCookies={() => (cookies.shown = true)} />
 	{:else}
 		<!-- 404.html: хостинг отдаёт её на любой ненайденный адрес, данных разделов в ней нет, поэтому шапка простая -->
-		<header class="losthead"><div class="container">
+		<header class="container losthead">
 			<a class="brand" href={href.home()}><img src={file('photos/logo.svg')} alt="Портал, интерьерный салон" width="204" height="54" /></a>
 			<a href={live.tel}>{live.phone}</a>
-		</div></header>
+		</header>
 		{@render children()}
 	{/if}
 	{#if !admin}<CookieBar />{/if}

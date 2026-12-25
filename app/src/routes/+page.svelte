@@ -1,6 +1,9 @@
 <script lang="ts">
 	// Главная: перенесена из r31/home.body.html демо-версии. Акции, контакты и свои фотоотчёты салон меняет в админке
 	// (src/lib/live.svelte.ts).
+	// заголовок первого экрана прежним шрифтом (--font-hero), остальной сайт одним Golos Text
+	import '@fontsource/cormorant-garamond/cyrillic-400.css';
+	import '@fontsource/cormorant-garamond/cyrillic-500-italic.css';
 	import { onMount, tick } from 'svelte';
 	import { href, file } from '#lib';
 	import { SALON } from '#lib/site.ts';
