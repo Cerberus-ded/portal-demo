@@ -79,6 +79,7 @@
   --color-accent: oklch(50% 0.07 188);
   --color-accent-soft: oklch(92.5% 0.028 185);
   --color-accent-ink: oklch(100% 0 0);
+  --color-head: oklch(40% 0.066 188); /* the header: white on it reads at 8.9:1 */
   --color-ok: oklch(46% 0.09 150);
   --color-bad: oklch(46% 0.15 28);
 
@@ -192,11 +193,17 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md);
 .protolink:hover { background: var(--color-ink); color: var(--color-paper); }
 .protolink b { font-weight: 700; font-variant-numeric: tabular-nums; }
 
-/* ---- header: wordmark left, menu centred, contact and cart right ---- */
+/* ---- header: logo left, menu centred, contact and cart right ----
+   Green with white letters (owner, 25.12.2026). The page's tokens turn over inside it, so every control here,
+   the phone menu included, stays readable; the sections panel (.nav__drop) keeps its white mat. */
+.topbar, .losthead {
+  --color-paper: var(--color-head); --color-ink: oklch(100% 0 0); --color-ink-2: oklch(100% 0 0);
+  --color-muted: oklch(100% 0 0 / 0.86); --color-rule: oklch(100% 0 0 / 0.5); --color-hair: oklch(100% 0 0 / 0.2);
+  --color-accent: oklch(100% 0 0); --color-accent-ink: var(--color-head); --color-accent-soft: oklch(100% 0 0 / 0.14);
+  background: var(--color-head); color: var(--color-ink);
+}
 .topbar {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: var(--z-sticky-nav);
-  background: var(--color-paper);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
   transition: box-shadow var(--dur-short) var(--ease-out);
 }
 .topbar[data-stuck="1"] { box-shadow: 0 10px 24px -20px oklch(30% 0.03 195 / 0.5); }
@@ -213,9 +220,9 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md);
   .topbar .nav__top, .topbar .nav__link { padding-inline: var(--space-xs); }
   .topbar .tools { gap: var(--space-xs); }
 }
-/* the salon's logo from its own print file, without the green plate: the header is white (owner, 25.12.2026) */
+/* the salon's logo from its own print file: white, as on its green plate */
 .brand { display: block; justify-self: start; min-width: 0; }
-.brand img { display: block; width: auto; height: 52px; max-width: 100%; object-fit: contain; object-position: 0 50%; }
+.brand img { display: block; width: auto; height: 44px; max-width: 100%; object-fit: contain; object-position: 0 50%; }
 
 .nav { justify-self: center; min-width: 0; }
 .nav__list { display: flex; align-items: center; gap: var(--space-3xs); }
@@ -227,7 +234,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md);
   transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
 }
 .nav__top:hover, .nav__link:hover { background: var(--color-accent-soft); color: var(--color-ink); }
-.nav__top[aria-current="page"], .nav__link[aria-current="page"] { color: var(--color-accent); }
+.nav__top[aria-current="page"], .nav__link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
 /* the tab is a real link to the catalogue; the caret beside it unfolds the sections */
 .nav__split { display: inline-flex; align-items: stretch; }
 .nav__split .nav__top { padding-right: var(--space-2xs); border-radius: var(--radius-ctl) 0 0 var(--radius-ctl); }
@@ -530,7 +537,8 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
   .tools__tel { display: none; }
   /* on a phone the sticky header keeps only the name and the menu: the address and hours are on the page itself */
   .topbar__strip { display: none; }
-  .brand img { height: 42px; }
+  .brand { padding-block: var(--space-2xs); } /* the logo is 36 high, a finger needs 40 */
+  .brand img { height: 36px; }
   /* корзина значком со счётчиком: слово оставалось бы за счёт логотипа */
   .cart { position: relative; padding: 0 var(--space-sm); }
   .cart__ico { display: block; }

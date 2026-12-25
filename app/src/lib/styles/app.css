@@ -30,7 +30,7 @@ a.protolink { text-decoration: none; }
 /* колонка фильтров на узком экране свёрнута, пока её не открыли кнопкой «Фильтры»: решает CSS, без мигания при загрузке */
 @media (max-width: 1180px) { :where(.pg-cat) .rail:not([data-open]) { display: none; } }
 :where(.pg-cat) .cats a { text-decoration: none; }
-.losthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.losthead > .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-lg); padding-block: var(--space-sm); }
 /* на телефоне нажимать пальцем: не меньше 40 px */
 @media (max-width: 900px) {
 	.pg-cat .chip { min-height: 40px; }
