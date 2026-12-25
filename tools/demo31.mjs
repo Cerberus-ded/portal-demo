@@ -68,7 +68,15 @@ await open(p, "katalog.html#admin");
 await clickText(p, ".adm__head .btn", "Добавить акцию"); await wait(200);
 await fill(p, "Что за акция", "Демо-акция салона");
 await fill(p, "Срок акции", "до 31 декабря");
-await fill(p, "Куда ведёт кнопка", "oboi");
+// what takes part: a brand and two models found by search, then a section picked from the list
+await fill(p, "Найти товар или бренд", "лорд пунта"); await wait(300);
+await clickText(p, ".goods__list--found button", "Выбрать модель"); await wait(300);
+await p.evaluate(() => [...document.querySelectorAll(".goods__models button")].slice(1, 3).forEach((b) => b.click()));
+await p.select(".goods__find select", "oboi");
+await p.$eval(".goods__find input", (n) => { n.value = ""; n.dispatchEvent(new Event("input")); }); await wait(300);
+await clickText(p, ".goods__list--found button", "Добавить"); await wait(200);
+const mine = await p.$$eval(".goods__mine li b", (l) => l.map((x) => x.textContent));
+ok(mine.length === 3 && mine.slice(0, 2).every((x) => /Пунта/.test(x)) && mine[2] === "Обои и фрески", "admin: two models and a section in one promotion", mine);
 await p.click(".adm__form button[type=submit]"); await wait(500);
 await clickText(p, ".adm__tabs button", "Наши работы"); await wait(200);
 await clickText(p, ".adm__head .btn", "Добавить работу"); await wait(200);
@@ -79,11 +87,15 @@ await p.click(".adm__form button[type=submit]"); await wait(600);
 ok(/Сохранено/.test(await p.evaluate(() => document.querySelector(".adm__msg").textContent)), "admin: the work is saved");
 await open(p, "");
 h = await p.evaluate(() => ({ promos: [...document.querySelectorAll(".promo h3")].map((x) => x.textContent), href: document.querySelector(".promo:not([data-always]) .promo__go").getAttribute("href"),
+  goods: [...document.querySelectorAll(".promo:not([data-always]) .promo__good")].map((x) => x.getAttribute("href")),
   note: (document.querySelector(".foto__obj[data-own] h3") || {}).textContent, src: (document.querySelector(".foto__obj[data-own] img") || {}).src || "" }));
 // the photos load lazily: bring the work into view first
 await p.evaluate(() => { const o = document.querySelector(".foto__obj[data-own]"); if (o) o.scrollIntoView(); }); await wait(800);
 const loaded = await p.evaluate(() => { const i = document.querySelector(".foto__obj[data-own] img"); return i && i.complete && i.naturalWidth > 0; });
 ok(h.promos.join() === "Дизайн-проект в подарок при покупке плитки,Демо-акция салона" && h.href === "katalog.html#oboi", "homepage: the promotion from the admin", h.promos);
+ok(h.goods.length === 2 && h.goods.every((x) => /^katalog\.html#mezhkomnatnye-LORD-PUNTA\?v=/.test(x)), "homepage: the goods of the promotion lead to their models", h.goods);
+await p.evaluate(() => document.querySelector(".promos").scrollIntoView()); await wait(800);
+ok(await p.$$eval(".promo:not([data-always]) .promo__good img", (l) => l.every((i) => i.complete && i.naturalWidth > 0)), "homepage: the goods have their photos");
 ok(h.note === "Дом в Мулловке" && /^blob:/.test(h.src) && loaded, "homepage: the work with its photo from this browser", { note: h.note, src: h.src.slice(0, 20) });
 // a fresh visit keeps it (IndexedDB)
 await p.reload({ waitUntil: "networkidle0" }); await wait(800);
