@@ -99,7 +99,7 @@
 <main id="top">
 	<section class="hero" aria-labelledby="h1">
 		<figure class="hero__photo">
-			<img src={src('k-hero')} srcset={srcset('k-hero')} alt="Светлая комната: бирюзовая двустворчатая дверь, мраморный стол и белые стулья" width="1280" height="511"
+			<img src={src('k-hero')} srcset={srcset('k-hero')} alt="Светлая гостиная: белый диван, стол в зелёной плитке, стеклянная перегородка и открытая бирюзовая дверь" width="1280" height="512"
 				sizes="(max-width: 720px) 160vw, (max-width: 1100px) 125vw, 100vw" fetchpriority="high" decoding="async" />
 		</figure>
 		<div class="container hero__in">
