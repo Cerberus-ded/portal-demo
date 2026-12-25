@@ -313,8 +313,8 @@
   function listPromos(box) {
     var list = SITE.promos || [];
     headRow(box, "Акции на главной", list.length ? list.length + " " + plural(list.length, "акция", "акции", "акций") : "", "Добавить акцию", function () { promoForm(-1); });
-    if (!SITE.promos) box.appendChild(text("p", "inbox__note", "На главной сейчас демонстрационные акции. Добавьте первую свою, и вместо них встанут ваши."));
-    else if (!list.length) box.appendChild(text("p", "inbox__note", "Акций нет: на главной написано, что сейчас акций нет."));
+    if (!SITE.promos) box.appendChild(text("p", "inbox__note", "На главной сейчас постоянная акция «Дизайн-проект в подарок» и демонстрационные. Добавьте первую свою, и вместо демонстрационных встанут ваши."));
+    else if (!list.length) box.appendChild(text("p", "inbox__note", "Своих акций нет: на главной только постоянная, «Дизайн-проект в подарок»."));
     list.forEach(function (p, i) {
       var r = el("article", "ticket adm__row");
       var t = el("div", "adm__rowtext");

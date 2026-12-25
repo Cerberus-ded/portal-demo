@@ -126,16 +126,23 @@
         </span>
       </a>
     </div>
-    <p class="note">Прототип главной. Число коллекций считается по каталогу, акции и работы демонстрационные.</p>
+    <p class="note">Прототип главной. Число коллекций считается по каталогу, акции со сроком и работы демонстрационные.</p>
   </section>
 
   <div class="band">
     <section class="container sec" id="akcii" aria-labelledby="h-akcii">
       <div class="head">
         <h2 id="h-akcii">Что сейчас по акции</h2>
-        <p class="caption" id="akcii-note">Каждая строка ведёт в каталог, уже отфильтрованный по фабрике. Строки ниже демонстрационные.</p>
+        <p class="caption" id="akcii-note">Первая акция постоянная. Остальные строки демонстрационные: каждая ведёт в каталог, уже отфильтрованный по фабрике.</p>
       </div>
       <div class="promos">
+        <!-- постоянная акция салона (владелец, 25.12.2026): остаётся и тогда, когда акции заданы в админке -->
+        <article class="promo" data-always>
+          <h3>Дизайн-проект в подарок при покупке плитки</h3>
+          <p class="promo__till">постоянная акция</p>
+          <a class="promo__go" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#3d-proekt">Подробнее о проекте</a>
+          <p class="promo__terms">Дарим раскладку плитки по размерам вашей комнаты и визуализации. Подарок действует при покупке плитки в салоне «Портал», срок акции не ограничен.</p>
+        </article>
         <article class="promo">
           <h3>Двери Лорд со скидкой 15%</h3>
           <p class="promo__till">до 31 декабря</p>
@@ -161,6 +168,7 @@
       <div class="p3d__text">
         <h2 id="h-proekt">3D-проект <em>вашей комнаты</em></h2>
         <p class="lead">Посмотрите на ванную или кухню до ремонта. Соберём комнату в программе по вашим размерам, разложим плитку и посчитаем, сколько материалов нужно.</p>
+        <p class="gift">В подарок при покупке плитки</p>
         <p><a class="btn" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#3d-proekt">Подробнее о 3D-проекте</a></p>
       </div>
       <figure class="p3d__shot">
@@ -559,9 +567,9 @@
   // ---- акции, которые салон сохранил в админке ----
   function drawPromos(list) {
     var box = document.querySelector(".promos");
-    box.textContent = "";
-    $("akcii-note").textContent = list.length ? "Каждая строка ведёт в каталог." : "Сейчас акций нет. Загляните позже или спросите в салоне.";
-    $("akcii-terms").hidden = !list.length;
+    // постоянная акция всегда первая, её админка не заменяет
+    box.querySelectorAll(".promo:not([data-always])").forEach(function (x) { x.remove(); });
+    $("akcii-note").textContent = "Сроки и условия указаны у каждой акции.";
     list.forEach(function (p) {
       if (!p || !p.title) return;
       var art = make("article", "promo");

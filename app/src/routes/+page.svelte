@@ -37,14 +37,20 @@
 		{ id: 'santehnika', fig: data.rooms.santehnika, pic: 'k-santehnika', alt: 'Раковина на бирюзовой тумбе и круглое зеркало', w: 960, h: 1200, name: 'Сантехника' }
 	]);
 	const brand = (sec: string, name: string) => href.section(sec, '?brand=' + encodeURIComponent(name));
+	// постоянная акция салона (владелец, 25.12.2026): стоит первой всегда, админка её не заменяет
+	const ALWAYS = {
+		id: 'dizain-proekt', title: 'Дизайн-проект в подарок при покупке плитки', till: 'постоянная акция', to: href.project(), label: 'Подробнее о проекте',
+		terms: 'Дарим раскладку плитки по размерам вашей комнаты и визуализации. Подарок действует при покупке плитки в салоне «Портал», срок акции не ограничен.',
+		items: [], places: []
+	};
 	// образец для демо: на сайте с админкой показываем только акции, которые добавил салон
 	const SAMPLE = [
 		{ title: 'Двери Лорд со скидкой 15%', till: 'до 31 декабря', to: brand('mezhkomnatnye', 'Лорд'), label: 'Смотреть двери' },
 		{ title: 'Входные двери Торекс: замер бесплатно', till: 'до 31 декабря', to: href.section('vhodnye'), label: 'Смотреть входные двери' },
 		{ title: 'Двери Хамелеон: наличники в подарок к комплекту', till: 'до конца года', to: brand('mezhkomnatnye', 'Хамелеон'), label: 'Смотреть двери' }
 	];
-	// до ответа сервера акций на странице нет: чужие строки не должны мелькнуть ни у покупателя, ни у поисковика
-	const promos = $derived(
+	// до ответа сервера на странице только постоянная акция: чужие строки не должны мелькнуть ни у покупателя, ни у поисковика
+	const promos = $derived([ALWAYS, ...(
 		!live.ready ? []
 			: !live.site ? SAMPLE.map((p) => ({ ...p, id: p.title, terms: '', items: [], places: [] }))
 			: live.promos.map((p) => {
@@ -54,7 +60,7 @@
 				const one = goods.length ? (places.length === 1 && !items.length ? goodHref(places[0]) : '') : all.length ? href.section(all[0].s) : href.catalog();
 				return { id: p.id, title: p.title, till: untilText(p.until), terms: p.terms, label: 'Смотреть в каталоге', to: one, items, places: one ? [] : places };
 			})
-	);
+	)]);
 	/** сколько товаров акции видно сразу; остальные открывает кнопка */
 	const FEW = 6;
 	let wide = $state<Record<string, boolean>>({});
@@ -137,23 +143,22 @@
 				</a>
 			{/each}
 		</div>
-		{#if live.ready && !live.orders}<p class="note">Прототип главной. Число коллекций считается по каталогу, акции и работы демонстрационные.</p>{/if}
+		{#if live.ready && !live.orders}<p class="note">Прототип главной. Число коллекций считается по каталогу, акции со сроком и работы демонстрационные.</p>{/if}
 	</section>
 
-	{#if promos.length}
 	<div class="band">
 		<section class="container sec" id="akcii" aria-labelledby="h-akcii">
 			<div class="head">
 				<h2 id="h-akcii">Что сейчас по акции</h2>
-				<p class="caption">{#if live.site}Нажмите на товар или ссылку, чтобы открыть их в каталоге.{:else}Каждая строка ведёт в каталог, уже открытый на нужном разделе. Строки ниже демонстрационные.{/if}</p>
+				<p class="caption">{#if live.ready && !live.site}Первая акция постоянная. Остальные строки демонстрационные: каждая ведёт в каталог, уже открытый на нужном разделе.{:else}Сроки и условия указаны у каждой акции.{/if}</p>
 			</div>
 			<div class="promos">
 				{#each promos as p (p.id)}
 					<article class="promo">
 						<h3>{p.title}</h3>
 						<p class="promo__till">{p.till}</p>
-						{#if p.terms}<p class="promo__terms">{p.terms}</p>{/if}
 						{#if p.to}<a class="promo__go" href={p.to}>{p.label}</a>{/if}
+						{#if p.terms}<p class="promo__terms">{p.terms}</p>{/if}
 						{#if p.items.length || p.places.length}
 							<div class="promo__goods">
 								{#if p.places.length}
@@ -184,7 +189,6 @@
 			</p>
 		</section>
 	</div>
-	{/if}
 
 	<section class="container sec" id="proekt" aria-labelledby="h-proekt">
 		<div class="p3d">
@@ -194,6 +198,7 @@
 					Посмотрите на ванную или кухню до ремонта. Соберём комнату в программе по вашим размерам, разложим плитку и посчитаем, сколько материалов
 					нужно.
 				</p>
+				<p class="gift">В подарок при покупке плитки</p>
 				<p><a class="btn" href={href.project()}>Подробнее о 3D-проекте</a></p>
 			</div>
 			<figure class="p3d__shot"><Compare lazy /></figure>

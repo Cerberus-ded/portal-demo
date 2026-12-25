@@ -65,7 +65,7 @@
 	<span>{list.length || ''}</span>
 	<button type="button" class="btn btn--mini" onclick={() => (form = { id: newId(), title: '', until: '', terms: '', goods: [] })}>Добавить акцию</button>
 </div>
-{#if !list.length}<p class="inbox__note">Акций нет, поэтому раздела «Акции» на главной сейчас тоже нет. Добавите первую, и он появится.</p>{/if}
+<p class="inbox__note">Первой на главной всегда стоит постоянная акция «Дизайн-проект в подарок при покупке плитки». Ваши акции идут под ней.</p>
 {#each list as p, i (p.id)}
 	<article class="ticket adm__row">
 		<div class="adm__rowtext">
