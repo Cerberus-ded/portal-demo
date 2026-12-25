@@ -5,8 +5,8 @@
 #   surgaz.json  [{brand, name «Земля | Terra», slug, url, about, specs [[«МАТЕРИАЛ ОСНОВЫ», …], [«РАЗМЕР РУЛОНА», «10.05 X 0.53»]],
 #                  items: [{art, material, size, img, file}]}]; цен и остатков на сайте нет
 #   src/<БРЕНД>/<slug>/<артикул>.jpg  фото артикула (текстура из галереи сайта)
-# Пишет web/<dir>/<dir>.json как tools/oboi_data.py (формат плитки: kind — основа, surf — покрытие, size — рулоны «0,53 × 10,05 м»
-# для калькулятора рулонов) и фото дизайна квадратом из середины: s 400, l 640 (у маленьких исходников l = s), cover — дизайн
+# Пишет web/<dir>/<dir>.json как tools/oboi_data.py (формат плитки: kind — основа, surf — покрытие, size — рулоны «0,53 × 10,05 м»)
+# и фото дизайна квадратом из середины: s 400, l 640 (у маленьких исходников l = s), cover — дизайн
 # с самым контрастным рисунком. Пакеты этих фабрик лежат в репозитории portal-media (tools/build31.mjs, at).
 import json, os, re, sys
 from multiprocessing import Pool
@@ -98,7 +98,7 @@ for c in json.load(open(os.path.join(SRC, 'surgaz.json'), encoding='utf-8')):
     if not any(sizes.values()) and roll(head.get('РАЗМЕР РУЛОНА'))[0]:
         x, k = roll(head.get('РАЗМЕР РУЛОНА'))
         sizes[k].append(x)
-    if main and main[0] in sizes['рулон']:  # основной рулон коллекции первым: его калькулятор берёт сам
+    if main and main[0] in sizes['рулон']:  # основной рулон коллекции первым
         sizes['рулон'].remove(main[0])
         sizes['рулон'].insert(0, main[0])
     col = {'slug': slug, 'name': name, 'url': '', 'about': cap(c.get('about')), 'kind': [], 'surf': [], 'specs': [], 'models': models}
@@ -107,7 +107,7 @@ for c in json.load(open(os.path.join(SRC, 'surgaz.json'), encoding='utf-8')):
     col['surf'] = sorted({coat(m) for m in allm if coat(m)})
     if allm:
         col['specs'].append(['Основа', ', '.join(allm)])
-    # калькулятор рулонов: только рулоны шириной от 0,5 м; панно и бордюры считает менеджер
+    # размер рулона (f.size): только рулоны шириной от 0,5 м, без панно и бордюров
     calc = [x for x in sizes['рулон'] if float(x.split()[0].replace(',', '.')) >= 0.5]
     if calc:
         col['size'] = calc if len(calc) > 1 else calc[0]

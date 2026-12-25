@@ -22,17 +22,6 @@ export const kitOf = (item: Item): Kit | null => (item.kit ? kits[`./generated/k
 export const section = (id: string) => SECTIONS.find((s) => s.id === id);
 export const itemsIn = (id: string) => ITEMS.filter((i) => i.s === id);
 
-function brandsOf(id: string) {
-	const seen: string[] = [];
-	for (const x of itemsIn(id)) if (!seen.includes(x.brand)) seen.push(x.brand);
-	return seen.length ? seen : section(id)?.brands || [];
-}
-// Подпись под разделом: четыре фабрики и сколько ещё, чтобы строка не разрасталась в абзац.
-export function brandLine(id: string) {
-	const all = brandsOf(id),
-		more = all.length - 4;
-	return more > 0 ? all.slice(0, 4).join(', ') + ' и ещё ' + more : all.join(', ');
-}
 /** раздел каталога, где есть коллекции фабрики */
 export const sectionOfBrand = (brand: string) => ITEMS.find((i) => i.brand === brand)?.s;
 
@@ -40,7 +29,7 @@ export const nav = (): NavSection[] =>
 	SECTIONS.map((s) => {
 		const n = itemsIn(s.id).length;
 		return {
-			id: s.id, name: s.name, short: s.short, n, brands: brandLine(s.id),
+			id: s.id, name: s.name, short: s.short, n,
 			tag: n ? collections(n) : s.brands ? brandCount(s.brands.length) : 'скоро',
 			mark: n ? String(n) : s.brands ? 'бренды' : 'скоро'
 		};

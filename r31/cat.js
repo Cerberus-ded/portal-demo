@@ -37,7 +37,7 @@
       ] },
     // плитка тоже наполняется из данных (tools/tiles_data.py): без её коллекций раздел «скоро»
     { id: "plitka", name: "Плитка", short: "Плитка", soonIf: true,
-      intro: "Керамогранит и керамическая плитка брендов Global Tile, LB Ceramics, Artkera Group, AltaCera, Delacora, NewTrend, LCM, ALMA ceramica, ITACA, Ennface и Eternal. На карточке коллекция в интерьере, внутри все позиции: основная плитка, декоры и бордюры, каждая в пропорциях своего размера, с типом и артикулом. Нажмите на плитку, чтобы рассмотреть крупно. Сколько метров нужно на пол или стены, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
+      intro: "Керамогранит и керамическая плитка брендов Global Tile, LB Ceramics, Artkera Group, AltaCera, Delacora, NewTrend, LCM, ALMA ceramica, ITACA, Ennface и Eternal. На карточке коллекция в интерьере, внутри все позиции: основная плитка, декоры и бордюры, каждая в пропорциях своего размера, с типом и артикулом. Нажмите на плитку, чтобы рассмотреть крупно. Количество, цену и наличие назовёт менеджер.",
       facets: [
         { id: "brand", label: "Бренд", opts: [] },
         // формат основной плитки (60×60, 30×60, 60×120), по возрастанию сторон
@@ -47,7 +47,7 @@
       ] },
     // полы наполняются, когда в данных появились их коллекции; без них раздел, как остальные, «скоро»
     { id: "poly", name: "Напольные покрытия", short: "Полы", soonIf: true,
-      intro: "Ламинат, SPC и ПВХ-плитка фабрик Таркетт, Laminext, Кастамону, Арома и Royal Floor. Ламинат и SPC собираются на замок, ПВХ-плитку клеят к основанию. Карточка показывает один декор коллекции, внутри все декоры: нажмите, чтобы рассмотреть крупно. Сколько метров нужно на комнату, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
+      intro: "Ламинат, SPC и ПВХ-плитка фабрик Таркетт, Laminext, Кастамону, Арома и Royal Floor. Ламинат и SPC собираются на замок, ПВХ-плитку клеят к основанию. Карточка показывает один декор коллекции, внутри все декоры: нажмите, чтобы рассмотреть крупно. Количество, цену и наличие назовёт менеджер.",
       facets: [
         { id: "brand", label: "Фабрика", opts: [] },
         { id: "kind", label: "Тип покрытия" },
@@ -55,7 +55,7 @@
       ] },
     // обои наполняются из данных поставщика (tools/oboi_data.py): без их коллекций раздел «скоро»
     { id: "oboi", name: "Обои и фрески", short: "Обои", soonIf: true,
-      intro: "Обои Marburg, Grandeco, Rasch, Artsimple, Hygge и итальянские Andrea Rossi, Alessandro Allori, Bernardo Bartalucci, Roberto Borzagi. Карточка показывает один дизайн коллекции, внутри все дизайны: нажмите, чтобы рассмотреть крупно. Сколько рулонов нужно на комнату, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
+      intro: "Обои Marburg, Grandeco, Rasch, Artsimple, Hygge и итальянские Andrea Rossi, Alessandro Allori, Bernardo Bartalucci, Roberto Borzagi. Карточка показывает один дизайн коллекции, внутри все дизайны: нажмите, чтобы рассмотреть крупно. Количество, цену и наличие назовёт менеджер.",
       facets: [
         { id: "brand", label: "Бренд", opts: [] },
         { id: "kind", label: "Основа" },
@@ -368,7 +368,6 @@
     all.setAttribute("aria-current", view === "root" ? "true" : "false");
     all.appendChild(text("b", null, "Весь каталог"));
     all.appendChild(text("em", null, ITEMS.length + " " + plural(ITEMS.length, "коллекция", "коллекции", "коллекций")));
-    all.appendChild(text("span", null, "Все разделы на одной странице"));
     all.addEventListener("click", function (ev) { ev.preventDefault(); setDrop(false); setMenu(false); go("katalog"); });
     allLi.appendChild(all);
     links.appendChild(allLi);
@@ -380,23 +379,10 @@
       b.setAttribute("aria-current", view === "section" && s.id === current ? "true" : "false");
       b.appendChild(text("b", null, s.name));
       b.appendChild(text("em", null, n ? n + " " + plural(n, "коллекция", "коллекции", "коллекций") : (s.empty ? s.empty.line || s.empty.tag : "")));
-      b.appendChild(text("span", null, brandLine(s.id) || s.facets.map(function (f) { return f.label.toLowerCase(); }).join(", ")));
       b.addEventListener("click", function (ev) { ev.preventDefault(); setDrop(false); setMenu(false); goTo(s.id); });
       li.appendChild(b);
       links.appendChild(li);
     });
-  }
-
-  function brandsOf(id) {
-    var seen = [];
-    ITEMS.forEach(function (x) { if (x.s === id && seen.indexOf(x.brand) < 0) seen.push(x.brand); });
-    if (!seen.length) SECTIONS.forEach(function (s) { if (s.id === id && s.brands) seen = s.brands; });
-    return seen.join(", ");
-  }
-  // Подпись под разделом: четыре фабрики и сколько ещё, чтобы строка не разрасталась в абзац.
-  function brandLine(id) {
-    var all = brandsOf(id).split(", ").filter(Boolean), more = all.length - 4;
-    return more > 0 ? all.slice(0, 4).join(", ") + " и ещё " + more : all.join(", ");
   }
 
   function openedItem() { return openId ? ITEMS.filter(function (i) { return itemId(i) === openId; })[0] : null; }
@@ -407,6 +393,7 @@
     $("seekfield").hidden = view !== "root";
     $("browse").hidden = view !== "section" || sheet;
     $("overview").hidden = view !== "root";
+    $("intro").hidden = view === "root";
     $("inbox").hidden = view !== "inbox";
     $("admin").hidden = view !== "admin";
 
@@ -414,7 +401,6 @@
     if (view === "root") {
       now.hidden = true; secLi.hidden = true; cat.setAttribute("aria-current", "page");
       $("title").textContent = "Каталог";
-      $("intro").textContent = "Каталог собираем заново, по коллекциям фабрик. Межкомнатные двери: Лорд, Зодчий, Андора, Хамелеон, Адема и серия «Лайн», у каждой коллекции все её модели. Входные: двери Торекс, Мастино, Кова и TRX в квартиру и в частный дом. Плитка: керамогранит и керамическая плитка Global Tile, LB Ceramics, шести брендов Artkera Group, ITACA, Ennface и Eternal. Полы: ламинат, SPC и ПВХ-плитка Таркетт, Laminext, Кастамону, Арома и Royal Floor. Сантехника: бренды по категориям, от ванн до кухонных моек.";
       document.title = "Каталог салона «Портал», Димитровград: межкомнатные и входные двери";
     } else if (view === "admin") {
       now.hidden = false; secLi.hidden = true; cat.removeAttribute("aria-current");
@@ -440,45 +426,44 @@
     }
   }
 
-  // ---- обзор каталога: наполненные разделы карточками, остальные строкой «скоро» ----
-  var LEAD = { mezhkomnatnye: "LORD-NOVITA-FELICIA", vhodnye: "TOREX-ULTIMATUM-PRO" };
+  // ---- обзор каталога: наполненные разделы такими же карточками, как на главной (.room в base.css), остальные строкой «скоро» ----
+  // фото разделов photos/k-<имя>-640.webp делает tools/room_photos.py
+  var ROOMS = {
+    mezhkomnatnye: ["dveri", "Бирюзовая межкомнатная дверь в светлой стене"],
+    vhodnye: ["vhodnye", "Тёмная входная дверь в светлой стене"],
+    plitka: ["plitka", "Ванная комната с зелёной плиткой"],
+    poly: ["poly", "Кухня с полом под дуб"],
+    oboi: ["oboi", "Стена с серыми обоями, столик с вазой"],
+    santehnika: ["santehnika", "Накладная раковина и чёрный смеситель"]
+  };
   function renderOverview() {
     var box = $("overview");
     box.textContent = "";
     if (view !== "root") return;
-    var soon = [];
+    var soon = [], cards = el("div", "rooms rooms--all");
     SECTIONS.forEach(function (s) {
-      var items = ITEMS.filter(function (x) { return x.s === s.id; }), n = items.length;
+      var n = countIn(s.id);
       if (!n && !s.brands) { soon.push(s); return; }
-      var lead = items.filter(function (x) { return x.code === LEAD[s.id]; })[0] || items[0];
-      var card = el("article", "card card--sec lift");
-      var pic = el("div", lead ? picClass(lead) : "pic pic--int");
-      if (lead) pic.appendChild(photo("pic__img", lead, lead.cover || 0, "c", lead.name + ", " + lead.brand));
-      else {
-        // раздел из одних брендов: своего товара нет, на карточке фото раздела с главной
-        var shot = el("img", "pic__img");
-        shot.src = "photos/k-santehnika-640.webp"; shot.alt = s.name; shot.loading = "lazy"; shot.decoding = "async";
-        pic.appendChild(shot);
-      }
-      card.appendChild(pic);
-      var body = el("div", "card__body"), h = el("h2"), link = text("a", "card__link", s.short);
-      link.href = "#" + s.id;
-      h.appendChild(link);
-      body.appendChild(h);
-      body.appendChild(text("p", "card__brand", brandLine(s.id)));
-      var meta = el("div", "card__meta"), mv = el("span");
-      mv.appendChild(text("b", null, String(n || s.brands.length)));
-      mv.appendChild(document.createTextNode(" " + (n ? plural(n, "коллекция", "коллекции", "коллекций") : plural(s.brands.length, "бренд", "бренда", "брендов"))));
-      meta.appendChild(mv);
-      body.appendChild(meta);
+      var card = el("a", "room mat lift");
+      card.href = "#" + s.id;
+      var fig = el("figure", "mat__fig"), shot = el("img");
+      shot.src = "photos/k-" + ROOMS[s.id][0] + "-640.webp"; shot.alt = ROOMS[s.id][1]; shot.width = 640; shot.height = 800; shot.decoding = "async";
+      fig.appendChild(shot);
+      card.appendChild(fig);
+      var body = el("span", "room__body"), num = el("span", "room__fig");
+      body.appendChild(text("span", "room__name", s.short));
+      num.appendChild(text("b", null, String(n || s.brands.length)));
+      num.appendChild(text("span", null, n ? plural(n, "коллекция", "коллекции", "коллекций") : plural(s.brands.length, "бренд", "бренда", "брендов")));
+      body.appendChild(num);
       card.appendChild(body);
       card.addEventListener("click", function (ev) {
         if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
         ev.preventDefault();
         goTo(s.id);
       });
-      box.appendChild(card);
+      cards.appendChild(card);
     });
+    box.appendChild(cards);
     if (soon.length) {
       var next = el("section", "soon");
       next.appendChild(text("h2", null, "Скоро в каталоге"));
@@ -735,15 +720,15 @@
     return "шт.";
   }
 
-  function lineOf(item, x, qty, calc) {
+  function lineOf(item, x, qty) {
     return { s: item.s, brand: item.brand, coll: item.name, code: item.code, variant: (x.model ? x.model + ", " : "") + x.name, vcode: x.code,
-             finish: x.finish || F[x.fin], unit: qtyUnit(item), qty: qty, calc: calc || null };
+             finish: x.finish || F[x.fin], unit: qtyUnit(item), qty: qty };
   }
   function qtyText(q) { return String(q).replace(".", ","); }
 
   function lineText(l) {
     var name = (String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ", " + l.variant).replace(", арт. ", ", артикул производителя ");
-    return l.brand + ", " + name + (l.finish ? ", " + l.finish : "") + (l.qty ? ", " + qtyText(l.qty) + " " + l.unit : "") + (l.qty && l.calc ? " (" + l.calc + ")" : "");
+    return l.brand + ", " + name + (l.finish ? ", " + l.finish : "") + (l.qty ? ", " + qtyText(l.qty) + " " + l.unit : "");
   }
 
   // как покупатель просит связаться; старые заявки прототипа могли прийти со способом «Телеграм»
@@ -973,12 +958,7 @@
   // o.key: приставка id полей. o.lines(qty): позиции заявки. o.qty: {unit, one} поле количества для одной позиции.
   // o.what(): подпись выбранного. o.done(order): что показать после отправки. o.hint: подсказка к комментарию.
   function orderForm(o) {
-    var box = el("div"), whatEl = null, preset = null, qtyEl = null, qtyHint = null;
-    function showPreset() {
-      if (!qtyEl) return;
-      if (preset) { qtyEl.value = String(preset.q); qtyHint.textContent = "Посчитано: " + preset.note; }
-      qtyHint.hidden = !preset;
-    }
+    var box = el("div"), whatEl = null;
     function mount() {
       box.textContent = "";
       var f = el("form", "order");
@@ -1018,12 +998,6 @@
         qty.inputMode = o.qty.one ? "numeric" : "decimal";
         if (o.qty.one) qty.value = "1"; else qty.placeholder = "посчитает менеджер";
         row("qty", "Количество, " + o.qty.unit, qty, true);
-        qtyEl = qty;
-        qtyHint = el("p", "field__hint");
-        qty.parentNode.insertBefore(qtyHint, qty.nextSibling);
-        // поменяли число руками: это уже не расчёт
-        qty.addEventListener("input", function () { if (preset && Number(qty.value) !== preset.q) { preset = null; showPreset(); } });
-        showPreset();
       }
       var name = el("input");
       name.type = "text"; name.autocomplete = "name"; name.value = draft.name;
@@ -1116,10 +1090,9 @@
         var bad = check();
         if (bad) { bad.focus(); return; }
         var q = qty && qty.value !== "" ? Number(qty.value) : null;
-        var how = preset && q === preset.q ? preset.note : null;
         var at = new Date().toISOString();
         var order = {
-          id: orderNo(), at: at, lines: o.lines(q, how),
+          id: orderNo(), at: at, lines: o.lines(q),
           name: name.value.trim(), phone: phoneNice(phone.value), via: draft.via, comment: note.value.trim(),
           // какую редакцию согласия человек принял и когда
           consent: { given: true, v: CONSENT.v, at: at }
@@ -1128,7 +1101,7 @@
         fail.hidden = true;
         sendOrder(order).then(function () {
           if (window.PortalCookies) window.PortalCookies.goal("order");
-          draft.comment = ""; draft.ok = false; preset = null;
+          draft.comment = ""; draft.ok = false;
           o.done(order, box, mount);
         }, function (err) {
           send.disabled = false; send.textContent = "Отправить заявку менеджеру";
@@ -1138,7 +1111,6 @@
     }
     mount();
     return { el: box, what: function () { if (whatEl && o.what) whatEl.textContent = o.what(); },
-      setQty: function (q, note) { preset = q ? { q: q, note: note } : null; showPreset(); },
       focus: function () {
       var f = box.querySelector("form");
       if (!f) return;
@@ -1601,7 +1573,7 @@
   }
 
   function addToCart(item, i) {
-    cart.push(lineOf(item, item.vars[i], qtyUnit(item) === "м²" ? null : 1, null));
+    cart.push(lineOf(item, item.vars[i], qtyUnit(item) === "м²" ? null : 1));
     saveCart();
     cartDone = null;
     renderCart();
@@ -1732,14 +1704,6 @@
     act.appendChild(look);
     pick.appendChild(act);
     side.appendChild(pick);
-    // полы: сколько метров нужно на комнату (src31/calc.js); посчитанное уходит в заявку или в корзину
-    var calc = item.s === "poly" || tile(item) || wall(item) ? calcFor(item, function (q, note, where) {
-      if (where === "form") { form.setQty(q, note); form.focus(); return; }
-      cart.push(lineOf(item, item.vars[selected], q, note));
-      saveCart(); cartDone = null; renderCart();
-    }) : null;
-    if (calc) side.appendChild(calc.el);
-
     // что фабрика пишет о коллекции
     var specs = el("section", "specs");
     specs.appendChild(text("h2", null, series(item) ? "О серии" : "О коллекции"));
@@ -1834,12 +1798,12 @@
 
     var form = orderForm({
       key: "one",
-      // полы в м²: сколько, посчитает калькулятор или менеджер
+      // плитка и полы в м², обои в рулонах: сколько, посчитает менеджер
       qty: qtyUnit(item) === "м²" ? { unit: "м²", one: false } : wall(item) ? { unit: "рулонов", one: false } : { unit: "шт.", one: true },
       hint: tile(item) ? "Площадь пола или стен, какая плитка нравится, нужны ли клей, затирка и укладка" : wall(item) ? "Размеры комнаты, какой дизайн нравится, нужны ли клей и поклейка" : item.flat ? "Площадь комнаты, какой декор нравится, нужны ли подложка, плинтус и укладка" : item.any ? "Размер проёма, сторона открывания, какой дизайн нравится снаружи и изнутри, нужен ли замер"
         : series(item) ? "Размер проёма, сторона открывания, какая модель и цвет нравятся, нужен ли замер" : "Размер проёма, сторона открывания, покрытие и цвет, нужен ли замер",
       what: function () { return lineText(lineOf(item, item.vars[selected], null)); },
-      lines: function (q, how) { return [lineOf(item, item.vars[selected], q, how)]; },
+      lines: function (q) { return [lineOf(item, item.vars[selected], q)]; },
       done: function (order, into, again) {
         into.textContent = "";
         var note = doneNote(order, again);
@@ -1879,7 +1843,6 @@
       nm.textContent = item.vars[i].name;
       barName.textContent = item.vars[i].name;
       form.what();
-      if (calc) calc.refresh(item.vars[i]);
     };
     choose(selected);
     // из поиска пришли к конкретной модели: она в рамке и видна
@@ -2196,13 +2159,13 @@
         var tr = el("tr");
         var c1 = el("td");
         c1.appendChild(document.createTextNode(l.brand + ", " + (String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ", " + l.variant)));
-        c1.appendChild(text("small", null, (l.finish || "") + (l.calc ? "; посчитано: " + l.calc : "")));
+        c1.appendChild(text("small", null, l.finish || ""));
         tr.appendChild(c1);
         var c2 = el("td"), q = el("input");
         q.type = "number"; q.min = "0"; q.step = "any"; q.value = l.qty || "";
         q.placeholder = l.unit;
         q.setAttribute("aria-label", "Количество, " + l.unit);
-        q.addEventListener("input", function () { l.qty = q.value === "" ? null : Number(q.value); l.calc = null; saveCart(); });
+        q.addEventListener("input", function () { l.qty = q.value === "" ? null : Number(q.value); saveCart(); });
         c2.appendChild(q);
         c2.appendChild(text("span", "lines__unit", l.unit));
         tr.appendChild(c2);
@@ -2242,7 +2205,6 @@
   }
 
 
-  /*CALC*/
   /*ADMIN*/
   function resetAll() { active = {}; renderAll(); }
 

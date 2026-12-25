@@ -39,11 +39,11 @@
 							<tr>
 								<td>
 									{#if l.slug}<a href={href.item(l.s, l.slug)}>{name(l)}</a>{:else}{name(l)}{/if}
-									<small>{(l.finish || '') + (l.calc ? '; посчитано: ' + l.calc : '')}</small>
+									<small>{l.finish || ''}</small>
 								</td>
 								<td>
 									<input type="number" min="0" step="any" placeholder={l.unit} aria-label={'Количество, ' + l.unit} value={l.qty ?? ''}
-										oninput={(ev) => { const v = (ev.currentTarget as HTMLInputElement).value; l.qty = v === '' ? null : Number(v); l.calc = null; cart.save(); }} />
+										oninput={(ev) => { const v = (ev.currentTarget as HTMLInputElement).value; l.qty = v === '' ? null : Number(v); cart.save(); }} />
 									<span class="lines__unit">{l.unit}</span>
 								</td>
 								<td><button type="button" class="btn btn--outline btn--mini" onclick={() => cart.remove(i)}>Убрать</button></td>

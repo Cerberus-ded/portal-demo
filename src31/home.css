@@ -57,8 +57,6 @@ h3 { font-size: var(--text-lg); }
 .hero .seekfield { max-width: 520px; width: 100%; min-width: 0; }
 
 .mat { padding: clamp(var(--space-md), 2vw, var(--space-xl)); }
-.mat__fig { margin: 0; overflow: hidden; background: var(--color-mat-2); }
-.mat__fig img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; transition: transform 900ms var(--ease-out); }
 .label { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-md); font-size: var(--text-xs); color: var(--color-mat-ink-2); }
 .label b { font-weight: 600; color: var(--color-mat-ink); }
 
@@ -66,34 +64,6 @@ h3 { font-size: var(--text-lg); }
 .head { display: grid; gap: var(--space-sm); max-width: 62ch; margin-bottom: var(--space-2xl); }
 .head--flush { margin-bottom: 0; }
 .caption { font-size: var(--text-sm); color: var(--color-muted); max-width: 58ch; }
-
-/* ---- the sections of the catalogue ---- */
-.rooms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-lg); }
-@media (max-width: 1100px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .rooms { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
-.room { display: flex; flex-direction: column; text-decoration: none; }
-.room.mat { padding: var(--space-md); }
-.room .mat__fig { aspect-ratio: 4 / 5; }
-@media (max-width: 720px) { .room .mat__fig { aspect-ratio: 4 / 3; } }
-@media (hover: hover) { .room:hover .mat__fig img { transform: scale(1.035); } }
-.room__body { display: flex; flex-direction: column; gap: var(--space-2xs); padding-top: var(--space-md); flex: 1 1 auto; }
-.room__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.08; transition: color var(--dur-micro) var(--ease-out); }
-.room:hover .room__name { color: var(--color-mat-accent); }
-.room__sub { font-size: var(--text-sm); color: var(--color-mat-ink-2); line-height: 1.5; }
-.room__fig { display: flex; align-items: baseline; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-mat-edge); }
-.room__body > .room__sub { margin-bottom: var(--space-xs); flex: 1 1 auto; }
-.room__fig b { font-weight: 700; font-size: var(--text-lg); font-variant-numeric: tabular-nums lining-nums; }
-.room__fig span { font-size: var(--text-xs); color: var(--color-mat-ink-2); }
-/* A section still empty («Скоро», the build marks it): on a phone a short row under the full cards, not a whole screen of its own */
-@media (max-width: 720px) {
-  .room.room--soon { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--space-md); padding: var(--space-sm); }
-  .room--soon .mat__fig { flex: 0 0 auto; width: 88px; aspect-ratio: 1; }
-  .room--soon .room__body { padding-top: 0; gap: 2px; }
-  .room--soon .room__name { font-size: var(--text-xl); }
-  .room--soon .room__body > .room__sub { margin-bottom: 0; flex: 0 0 auto; }
-  .room--soon .room__fig { margin-top: 0; padding-top: var(--space-2xs); border-top: 0; }
-  .room--soon .room__fig b { font-size: var(--text-sm); }
-}
 
 /* ---- promotions: dated rows ---- */
 .promos { border-top: var(--rule-bar) solid var(--color-ink); }

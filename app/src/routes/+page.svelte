@@ -15,11 +15,12 @@
 
 	// фото главной в двух размерах, как их собирает tools/build31.mjs
 	const PICS: Record<string, [number, number]> = {
-		'k-hero': [1280, 1920], 'k-dveri': [480, 960], 'k-plitka': [480, 960], 'k-poly': [640, 1000], 'k-oboi': [640, 1200], 'k-santehnika': [640, 1200]
+		'k-hero': [1280, 1920], 'k-dveri': [640, 960], 'k-plitka': [480, 640], 'k-poly': [640, 1000], 'k-oboi': [640, 1200], 'k-santehnika': [640, 1200]
 	};
 	const src = (k: string) => file(`photos/${k}-${PICS[k][1]}.webp`);
 	const srcset = (k: string) => PICS[k].map((w) => `${file(`photos/${k}-${w}.webp`)} ${w}w`).join(', ');
-	const ROOM_SIZES = '(max-width: 720px) 90vw, (max-width: 1100px) 30vw, 18vw';
+	// на телефоне карточки по две в ряд, пятая во всю ширину
+	const roomSizes = (id: string) => `(max-width: 720px) ${id === 'santehnika' ? 90 : 45}vw, (max-width: 1100px) 30vw, 18vw`;
 
 	// число коллекций на карточке раздела: без тех, что салон скрыл
 	const fig = (id: keyof typeof data.rooms, ...ids: string[]) => {
@@ -27,11 +28,11 @@
 		return was && off ? collections(parseInt(was) - off) : was;
 	};
 	const rooms = $derived([
-		{ id: 'mezhkomnatnye', fig: fig('mezhkomnatnye', 'vhodnye'), pic: 'k-dveri', alt: 'Арочная дверь с бирюзовым рифлёным стеклом в белой стене', w: 960, h: 1200, name: 'Двери', sub: 'Межкомнатные и входные, коллекциями фабрик.' },
-		{ id: 'plitka', fig: fig('plitka'), pic: 'k-plitka', alt: 'Кухонный остров, облицованный бирюзовой глянцевой плиткой', w: 960, h: 1200, name: 'Плитка', sub: 'Керамогранит и плитка: Global Tile, LB Ceramics, Artkera, ITACA.' },
-		{ id: 'poly', fig: fig('poly'), pic: 'k-poly', alt: 'Ламинат под дуб, вид сверху', w: 1000, h: 1000, name: 'Полы', sub: 'Ламинат, SPC и ПВХ-плитка: Таркетт, Laminext, Кастамону, Арома, Royal Floor.' },
-		{ id: 'oboi', fig: fig('oboi'), pic: 'k-oboi', alt: 'Стена с серыми обоями, столик с вазой', w: 1369, h: 1369, name: 'Обои', sub: 'Обои Marburg, Grandeco, Rasch, Artsimple, Hygge, итальянские Andrea Rossi и другие.' },
-		{ id: 'santehnika', fig: data.rooms.santehnika, pic: 'k-santehnika', alt: 'Душевой уголок с чёрным профилем', w: 1200, h: 1200, name: 'Сантехника', sub: 'Смесители, ванны, унитазы, раковины, мебель для ванных.' }
+		{ id: 'mezhkomnatnye', fig: fig('mezhkomnatnye', 'vhodnye'), pic: 'k-dveri', alt: 'Бирюзовая межкомнатная дверь в светлой стене', w: 960, h: 1200, name: 'Двери' },
+		{ id: 'plitka', fig: fig('plitka'), pic: 'k-plitka', alt: 'Ванная комната с зелёной плиткой', w: 640, h: 800, name: 'Плитка' },
+		{ id: 'poly', fig: fig('poly'), pic: 'k-poly', alt: 'Кухня с полом под дуб', w: 1000, h: 1250, name: 'Полы' },
+		{ id: 'oboi', fig: fig('oboi'), pic: 'k-oboi', alt: 'Стена с серыми обоями, столик с вазой', w: 1369, h: 1369, name: 'Обои' },
+		{ id: 'santehnika', fig: data.rooms.santehnika, pic: 'k-santehnika', alt: 'Накладная раковина и чёрный смеситель', w: 1200, h: 1500, name: 'Сантехника' }
 	]);
 	const brand = (sec: string, name: string) => href.section(sec, '?brand=' + encodeURIComponent(name));
 	// образец для демо: на сайте с админкой показываем только акции, которые добавил салон
@@ -121,10 +122,9 @@
 		<div class="rooms">
 			{#each rooms as r (r.id)}
 				<a class={r.fig ? 'room mat lift' : 'room mat lift room--soon'} href={href.section(r.id)}>
-					<figure class="mat__fig"><img src={src(r.pic)} srcset={srcset(r.pic)} alt={r.alt} width={r.w} height={r.h} sizes={ROOM_SIZES} loading="lazy" decoding="async" /></figure>
+					<figure class="mat__fig"><img src={src(r.pic)} srcset={srcset(r.pic)} alt={r.alt} width={r.w} height={r.h} sizes={roomSizes(r.id)} loading="lazy" decoding="async" /></figure>
 					<span class="room__body">
 						<span class="room__name">{r.name}</span>
-						<span class="room__sub">{r.sub}</span>
 						<span class="room__fig"><b>{r.fig ? r.fig.split(' ')[0] : 'Скоро'}</b><span>{r.fig ? r.fig.split(' ')[1] : 'наполняем раздел'}</span></span>
 					</span>
 				</a>

@@ -291,7 +291,6 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md);
 .nav__drop a[aria-current="true"] b { color: var(--color-mat-accent); }
 .nav__drop b { font-weight: 600; font-size: var(--text-sm); }
 .nav__drop em { font-style: normal; font-size: var(--text-xs); color: var(--color-mat-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.nav__drop a span { grid-column: 1 / -1; font-size: var(--text-xs); color: var(--color-mat-ink-2); }
 
 .tools { justify-self: end; display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
 .tools__tel { display: grid; gap: 0; text-align: right; text-decoration: none; }
@@ -452,6 +451,44 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
   .lift:hover { transform: translateY(-4px); }
   .lift:hover::after { opacity: 1; }
 }
+
+/* ---- a photograph in its paper mat ---- */
+.mat__fig { margin: 0; overflow: hidden; background: var(--color-mat-2); }
+.mat__fig img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; transition: transform 900ms var(--ease-out); }
+
+/* ---- the sections of the catalogue: the same cards on the homepage and on the catalogue's first screen ---- */
+.rooms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-lg); }
+/* the catalogue shows six: entrance doors are a section of their own */
+.rooms--all { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); }
+@media (max-width: 1100px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); } }
+.room { display: flex; flex-direction: column; text-decoration: none; }
+.room.mat { padding: var(--space-md); }
+.room .mat__fig { aspect-ratio: 4 / 5; }
+@media (hover: hover) { .room:hover .mat__fig img { transform: scale(1.035); } }
+.room__body { display: flex; flex-direction: column; gap: var(--space-xs); padding-top: var(--space-md); flex: 1 1 auto; }
+.room__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.08; transition: color var(--dur-micro) var(--ease-out); }
+.rooms--all .room__name { font-size: var(--text-xl); }
+@media (max-width: 380px), (min-width: 1101px) and (max-width: 1200px) { .rooms--all .room__name { font-size: var(--text-lg); } }
+.room:hover .room__name { color: var(--color-mat-accent); }
+.room__fig { display: flex; align-items: baseline; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-mat-edge); }
+.room__fig b { font-weight: 700; font-size: var(--text-lg); font-variant-numeric: tabular-nums lining-nums; }
+.room__fig span { font-size: var(--text-xs); color: var(--color-mat-ink-2); }
+@media (max-width: 720px) {
+  .room.mat { padding: var(--space-sm); }
+  .room__body { padding-top: var(--space-sm); }
+  .room__name { font-size: var(--text-xl); }
+  /* five cards two to a row: the last one takes the whole row, its photograph lies wide */
+  .room:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .room:last-child:nth-child(odd) .mat__fig { aspect-ratio: 16 / 10; }
+  .room:last-child:nth-child(odd) .mat__fig img { object-position: 50% 78%; }
+  /* A section still empty («Скоро», the build marks it): a short row under the full cards, not a whole screen of its own */
+  .room.room--soon { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--space-md); }
+  .room.room--soon .mat__fig { flex: 0 0 auto; width: 88px; aspect-ratio: 1; }
+  .room--soon .room__body { padding-top: 0; gap: 2px; }
+  .room--soon .room__fig { margin-top: 0; padding-top: var(--space-2xs); border-top: 0; }
+  .room--soon .room__fig b { font-size: var(--text-sm); }
+}
 .lift:active { transform: translateY(-1px); transition-duration: var(--dur-micro); }
 
 /* ---- the header on a narrow screen: the menu folds under the burger ---- */
@@ -580,8 +617,6 @@ h3 { font-size: var(--text-lg); }
 .hero .seekfield { max-width: 520px; width: 100%; min-width: 0; }
 
 .mat { padding: clamp(var(--space-md), 2vw, var(--space-xl)); }
-.mat__fig { margin: 0; overflow: hidden; background: var(--color-mat-2); }
-.mat__fig img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; transition: transform 900ms var(--ease-out); }
 .label { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-md); font-size: var(--text-xs); color: var(--color-mat-ink-2); }
 .label b { font-weight: 600; color: var(--color-mat-ink); }
 
@@ -589,34 +624,6 @@ h3 { font-size: var(--text-lg); }
 .head { display: grid; gap: var(--space-sm); max-width: 62ch; margin-bottom: var(--space-2xl); }
 .head--flush { margin-bottom: 0; }
 .caption { font-size: var(--text-sm); color: var(--color-muted); max-width: 58ch; }
-
-/* ---- the sections of the catalogue ---- */
-.rooms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-lg); }
-@media (max-width: 1100px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .rooms { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
-.room { display: flex; flex-direction: column; text-decoration: none; }
-.room.mat { padding: var(--space-md); }
-.room .mat__fig { aspect-ratio: 4 / 5; }
-@media (max-width: 720px) { .room .mat__fig { aspect-ratio: 4 / 3; } }
-@media (hover: hover) { .room:hover .mat__fig img { transform: scale(1.035); } }
-.room__body { display: flex; flex-direction: column; gap: var(--space-2xs); padding-top: var(--space-md); flex: 1 1 auto; }
-.room__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.08; transition: color var(--dur-micro) var(--ease-out); }
-.room:hover .room__name { color: var(--color-mat-accent); }
-.room__sub { font-size: var(--text-sm); color: var(--color-mat-ink-2); line-height: 1.5; }
-.room__fig { display: flex; align-items: baseline; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-mat-edge); }
-.room__body > .room__sub { margin-bottom: var(--space-xs); flex: 1 1 auto; }
-.room__fig b { font-weight: 700; font-size: var(--text-lg); font-variant-numeric: tabular-nums lining-nums; }
-.room__fig span { font-size: var(--text-xs); color: var(--color-mat-ink-2); }
-/* A section still empty («Скоро», the build marks it): on a phone a short row under the full cards, not a whole screen of its own */
-@media (max-width: 720px) {
-  .room.room--soon { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--space-md); padding: var(--space-sm); }
-  .room--soon .mat__fig { flex: 0 0 auto; width: 88px; aspect-ratio: 1; }
-  .room--soon .room__body { padding-top: 0; gap: 2px; }
-  .room--soon .room__name { font-size: var(--text-xl); }
-  .room--soon .room__body > .room__sub { margin-bottom: 0; flex: 0 0 auto; }
-  .room--soon .room__fig { margin-top: 0; padding-top: var(--space-2xs); border-top: 0; }
-  .room--soon .room__fig b { font-size: var(--text-sm); }
-}
 
 /* ---- promotions: dated rows ---- */
 .promos { border-top: var(--rule-bar) solid var(--color-ink); }
@@ -891,7 +898,7 @@ window.PortalDemo = (function () {
 
   // ---- «Начать демо заново»: в два нажатия стирает заявки, правки, корзину и фото ----
   function reset() {
-    try { ["cart", "calc", KEY].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+    try { ["cart", KEY].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
     mem = {};
     try { if (idb) idb.close(); } catch (e) {}
     var done = false;
@@ -967,13 +974,13 @@ window.PortalDemo = (function () {
           </span>
           <div class="nav__drop" id="catmenu" hidden>
             <ul>
-              <li><a href="katalog.html#katalog"><b>Весь каталог</b><em>1369 коллекций</em><span>Собираем заново: межкомнатные и входные двери</span></a></li>
-              <li><a href="katalog.html#mezhkomnatnye"><b>Двери межкомнатные</b><em>163 коллекции</em><span>Лорд, Зодчий, Андора, Хамелеон, Адема, Разные производители</span></a></li>
-              <li><a href="katalog.html#vhodnye"><b>Двери входные</b><em>57 коллекций</em><span>Торекс, Мастино, Кова, TRX</span></a></li>
-              <li><a href="katalog.html#plitka"><b>Плитка</b><em>970 коллекций</em><span>Global Tile, LB Ceramics, Artkera Group, AltaCera, Delacora, NewTrend, LCM, ALMA ceramica, ITACA, Ennface, Eternal</span></a></li>
-              <li><a href="katalog.html#poly"><b>Напольные покрытия</b><em>40 коллекций</em><span>Таркетт, Laminext, Кастамону, Арома, Royal Floor</span></a></li>
-              <li><a href="katalog.html#oboi"><b>Обои и фрески</b><em>139 коллекций</em><span>Andrea Rossi, Alessandro Allori, Bernardo Bartalucci, Roberto Borzagi, Marburg, Grandeco, Rasch, Artsimple, Hygge</span></a></li>
-              <li><a href="katalog.html#santehnika"><b>Сантехника и мебель для ванных</b><em>55 брендов</em><span>Lemark, IDDIS, Milardo, Aquanet, Aquatek и другие</span></a></li>
+              <li><a href="katalog.html#katalog"><b>Весь каталог</b><em>1369 коллекций</em></a></li>
+              <li><a href="katalog.html#mezhkomnatnye"><b>Двери межкомнатные</b><em>163 коллекции</em></a></li>
+              <li><a href="katalog.html#vhodnye"><b>Двери входные</b><em>57 коллекций</em></a></li>
+              <li><a href="katalog.html#plitka"><b>Плитка</b><em>970 коллекций</em></a></li>
+              <li><a href="katalog.html#poly"><b>Напольные покрытия</b><em>40 коллекций</em></a></li>
+              <li><a href="katalog.html#oboi"><b>Обои и фрески</b><em>139 коллекций</em></a></li>
+              <li><a href="katalog.html#santehnika"><b>Сантехника и мебель для ванных</b><em>55 брендов</em></a></li>
             </ul>
           </div>
         </li>
@@ -1028,42 +1035,37 @@ window.PortalDemo = (function () {
     </div>
     <div class="rooms">
       <a class="room mat lift" href="katalog.html#mezhkomnatnye">
-        <figure class="mat__fig"><img src="photos/k-dveri-960.webp" srcset="photos/k-dveri-480.webp 480w, photos/k-dveri-960.webp 960w" alt="Арочная дверь с бирюзовым рифлёным стеклом в белой стене" width="960" height="1200" sizes="(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
+        <figure class="mat__fig"><img src="photos/k-dveri-960.webp" srcset="photos/k-dveri-640.webp 640w, photos/k-dveri-960.webp 960w" alt="Бирюзовая межкомнатная дверь в светлой стене" width="960" height="1200" sizes="(max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
         <span class="room__body">
           <span class="room__name">Двери</span>
-          <span class="room__sub">Межкомнатные и входные, коллекциями фабрик.</span>
           <span class="room__fig"><b>220</b><span>коллекций</span></span>
         </span>
       </a>
       <a class="room mat lift" href="katalog.html#plitka">
-        <figure class="mat__fig"><img src="photos/k-plitka-960.webp" srcset="photos/k-plitka-480.webp 480w, photos/k-plitka-960.webp 960w" alt="Кухонный остров, облицованный бирюзовой глянцевой плиткой" width="960" height="1200" sizes="(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
+        <figure class="mat__fig"><img src="photos/k-plitka-640.webp" srcset="photos/k-plitka-480.webp 480w, photos/k-plitka-640.webp 640w" alt="Ванная комната с зелёной плиткой" width="640" height="800" sizes="(max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
         <span class="room__body">
           <span class="room__name">Плитка</span>
-          <span class="room__sub">Керамогранит и плитка: Global Tile, LB Ceramics, Artkera, ITACA.</span>
           <span class="room__fig"><b>970</b><span>коллекций</span></span>
         </span>
       </a>
       <a class="room mat lift" href="katalog.html#poly">
-        <figure class="mat__fig"><img src="photos/k-poly-1000.webp" srcset="photos/k-poly-640.webp 640w, photos/k-poly-1000.webp 1000w" alt="Ламинат под дуб, вид сверху" width="1000" height="1000" sizes="(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
+        <figure class="mat__fig"><img src="photos/k-poly-1000.webp" srcset="photos/k-poly-640.webp 640w, photos/k-poly-1000.webp 1000w" alt="Кухня с полом под дуб" width="1000" height="1250" sizes="(max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
         <span class="room__body">
           <span class="room__name">Полы</span>
-          <span class="room__sub">Ламинат, SPC и ПВХ-плитка: Таркетт, Laminext, Кастамону, Арома, Royal Floor.</span>
           <span class="room__fig"><b>40</b><span>коллекций</span></span>
         </span>
       </a>
       <a class="room mat lift" href="katalog.html#oboi">
-        <figure class="mat__fig"><img src="photos/k-oboi-1200.webp" srcset="photos/k-oboi-640.webp 640w, photos/k-oboi-1200.webp 1200w" alt="Стена с серыми обоями, столик с вазой" width="1369" height="1369" sizes="(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
+        <figure class="mat__fig"><img src="photos/k-oboi-1200.webp" srcset="photos/k-oboi-640.webp 640w, photos/k-oboi-1200.webp 1200w" alt="Стена с серыми обоями, столик с вазой" width="1369" height="1369" sizes="(max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
         <span class="room__body">
           <span class="room__name">Обои</span>
-          <span class="room__sub">Обои Marburg, Grandeco, Rasch, Artsimple, Hygge, итальянские Andrea Rossi и другие.</span>
           <span class="room__fig"><b>139</b><span>коллекций</span></span>
         </span>
       </a>
       <a class="room mat lift" href="katalog.html#santehnika">
-        <figure class="mat__fig"><img src="photos/k-santehnika-1200.webp" srcset="photos/k-santehnika-640.webp 640w, photos/k-santehnika-1200.webp 1200w" alt="Душевой уголок с чёрным профилем" width="1200" height="1200" sizes="(max-width: 480px) 90vw, (max-width: 720px) 45vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
+        <figure class="mat__fig"><img src="photos/k-santehnika-1200.webp" srcset="photos/k-santehnika-640.webp 640w, photos/k-santehnika-1200.webp 1200w" alt="Накладная раковина и чёрный смеситель" width="1200" height="1500" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 30vw, 18vw" loading="lazy" decoding="async"></figure>
         <span class="room__body">
           <span class="room__name">Сантехника</span>
-          <span class="room__sub">Смесители, ванны, унитазы, раковины, мебель для ванных.</span>
           <span class="room__fig"><b>55</b><span>брендов</span></span>
         </span>
       </a>

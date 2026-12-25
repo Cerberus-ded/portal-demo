@@ -279,7 +279,6 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md);
 .nav__drop a[aria-current="true"] b { color: var(--color-mat-accent); }
 .nav__drop b { font-weight: 600; font-size: var(--text-sm); }
 .nav__drop em { font-style: normal; font-size: var(--text-xs); color: var(--color-mat-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.nav__drop a span { grid-column: 1 / -1; font-size: var(--text-xs); color: var(--color-mat-ink-2); }
 
 .tools { justify-self: end; display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
 .tools__tel { display: grid; gap: 0; text-align: right; text-decoration: none; }
@@ -439,6 +438,44 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
 @media (hover: hover) {
   .lift:hover { transform: translateY(-4px); }
   .lift:hover::after { opacity: 1; }
+}
+
+/* ---- a photograph in its paper mat ---- */
+.mat__fig { margin: 0; overflow: hidden; background: var(--color-mat-2); }
+.mat__fig img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; transition: transform 900ms var(--ease-out); }
+
+/* ---- the sections of the catalogue: the same cards on the homepage and on the catalogue's first screen ---- */
+.rooms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-lg); }
+/* the catalogue shows six: entrance doors are a section of their own */
+.rooms--all { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); }
+@media (max-width: 1100px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); } }
+.room { display: flex; flex-direction: column; text-decoration: none; }
+.room.mat { padding: var(--space-md); }
+.room .mat__fig { aspect-ratio: 4 / 5; }
+@media (hover: hover) { .room:hover .mat__fig img { transform: scale(1.035); } }
+.room__body { display: flex; flex-direction: column; gap: var(--space-xs); padding-top: var(--space-md); flex: 1 1 auto; }
+.room__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.08; transition: color var(--dur-micro) var(--ease-out); }
+.rooms--all .room__name { font-size: var(--text-xl); }
+@media (max-width: 380px), (min-width: 1101px) and (max-width: 1200px) { .rooms--all .room__name { font-size: var(--text-lg); } }
+.room:hover .room__name { color: var(--color-mat-accent); }
+.room__fig { display: flex; align-items: baseline; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-mat-edge); }
+.room__fig b { font-weight: 700; font-size: var(--text-lg); font-variant-numeric: tabular-nums lining-nums; }
+.room__fig span { font-size: var(--text-xs); color: var(--color-mat-ink-2); }
+@media (max-width: 720px) {
+  .room.mat { padding: var(--space-sm); }
+  .room__body { padding-top: var(--space-sm); }
+  .room__name { font-size: var(--text-xl); }
+  /* five cards two to a row: the last one takes the whole row, its photograph lies wide */
+  .room:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .room:last-child:nth-child(odd) .mat__fig { aspect-ratio: 16 / 10; }
+  .room:last-child:nth-child(odd) .mat__fig img { object-position: 50% 78%; }
+  /* A section still empty («Скоро», the build marks it): a short row under the full cards, not a whole screen of its own */
+  .room.room--soon { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--space-md); }
+  .room.room--soon .mat__fig { flex: 0 0 auto; width: 88px; aspect-ratio: 1; }
+  .room--soon .room__body { padding-top: 0; gap: 2px; }
+  .room--soon .room__fig { margin-top: 0; padding-top: var(--space-2xs); border-top: 0; }
+  .room--soon .room__fig b { font-size: var(--text-sm); }
 }
 .lift:active { transform: translateY(-1px); transition-duration: var(--dur-micro); }
 
@@ -855,13 +892,8 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .card__meta b { font-weight: 700; color: var(--color-mat-ink); }
 .card__hit { color: var(--color-mat-accent); font-weight: 600; }
 
-/* ---- the catalogue overview: one card to each section, each still alive ---- */
-/* six sections stand three to a row, so no card is left alone at the end */
-.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); padding-bottom: var(--space-3xl); }
-@media (max-width: 900px) { .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.card--sec .frame { aspect-ratio: 1 / 1.05; }
-.card--sec .card__brand { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-height: calc(2 * 1.6em); }
-.card--sec h2 { max-width: none; }
+/* ---- the catalogue overview: the section cards of base.css, then what is still to come ---- */
+.overview { display: grid; gap: var(--space-xl); padding-bottom: var(--space-3xl); }
 
 /* ---- empty states ---- */
 .empty { display: grid; gap: var(--space-md); justify-items: start; padding-top: var(--space-2xl); max-width: 68ch; }
@@ -945,7 +977,6 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .field textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
 .field ::placeholder { color: var(--color-muted); opacity: 1; }
 .field [aria-invalid="true"] { border-color: var(--color-bad); border-width: 2px; }
-.field__hint { font-size: var(--text-xs); color: var(--color-ok); font-weight: 600; }
 .field select { cursor: pointer; }
 .field__err { font-size: var(--text-xs); color: var(--color-bad); font-weight: 600; }
 .via { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); padding-top: var(--space-2xs); }
@@ -1090,36 +1121,6 @@ html:has(.show[open]) { overflow: hidden; }
   .pick__name { font-size: var(--text-xl); }
 }
 
-/* ---- how much to buy: room sizes in, metres or rolls out ---- */
-.calc { display: grid; gap: var(--space-md); }
-.calc__where { margin-top: var(--space-3xs); }
-.calc__fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: var(--space-md); }
-.calc__fields input { font-variant-numeric: tabular-nums; }
-.calc__lay .via { padding-top: 0; }
-.calc__out {
-  display: grid; gap: var(--space-2xs); align-content: center; min-height: 104px;
-  padding: var(--space-md) var(--space-lg); background: var(--color-mat); color: var(--color-mat-ink);
-  border-radius: var(--radius-card); box-shadow: var(--shadow-mat);
-}
-.calc__out[data-fresh] .calc__big { }
-.calc__big { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3xs) var(--space-md); }
-.calc__big b {
-  font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 1.2vw + 1.6rem, 2.625rem); line-height: 1.05;
-  font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.01em;
-}
-.calc__big span { font-size: var(--text-sm); font-weight: 600; color: var(--color-mat-ink-2); font-variant-numeric: tabular-nums; }
-.calc__how { font-size: var(--text-xs); color: var(--color-mat-ink-2); max-width: 70ch; }
-.calc__wait { font-size: var(--text-sm); color: var(--color-mat-ink-2); }
-.calc__err { font-size: var(--text-sm); font-weight: 600; color: var(--color-bad); }
-.calc__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.calc__note { font-size: var(--text-xs); color: var(--color-muted); max-width: 70ch; }
-@media (max-width: 720px) {
-  .calc__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
-  .calc__where { width: 100%; }
-  .calc__where button { flex: 1 1 0; padding-inline: var(--space-xs); }
-  .calc__act .btn { flex: 1 1 100%; white-space: normal; text-align: center; }
-}
-
 /* ---- after the full check ---- */
 /* plumbing: a photograph of a scene lies on the mat like a print; a product on white keeps its white sheet */
 .leaf[data-prod][data-scene] { background-color: transparent; outline: 0; filter: drop-shadow(1px 4px 7px var(--color-door-drop)); }
@@ -1189,7 +1190,6 @@ html:has(.show[open]) { overflow: hidden; }
 
 /* ---- the catalogue from scratch: a door on its mat, nothing moves but the card lifting under the cursor ---- */
 .pic { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1.3; padding: var(--space-md) var(--space-lg); background: var(--color-leaf-ground); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; overflow: hidden; }
-.card--sec .pic { aspect-ratio: 1 / 1.05; }
 .pic__img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .pic__img:not([src]), .model__img:not([src]), .viewer__img:not([src]) { visibility: hidden; }
 .soon { grid-column: 1 / -1; display: grid; gap: var(--space-sm); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
@@ -1400,8 +1400,6 @@ html:has(.wcard[open]) { overflow: hidden; }
 }
 /* doors are narrow: four cards a row, and the coming sections stand beside the filled one */
 .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-.overview .soon { grid-column: span 2; align-self: start; }
-@media (max-width: 900px) { .overview .soon { grid-column: 1 / -1; } }
 /* согласие на обработку персональных данных: документ поверх страницы */
 .doc {
   width: min(760px, calc(100% - 2 * var(--space-md))); max-width: none;
@@ -1689,7 +1687,7 @@ window.PortalDemo = (function () {
 
   // ---- «Начать демо заново»: в два нажатия стирает заявки, правки, корзину и фото ----
   function reset() {
-    try { ["cart", "calc", KEY].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+    try { ["cart", KEY].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
     mem = {};
     try { if (idb) idb.close(); } catch (e) {}
     var done = false;
@@ -2517,7 +2515,7 @@ window.PortalSeek = function (o) {
       ] },
     // плитка тоже наполняется из данных (tools/tiles_data.py): без её коллекций раздел «скоро»
     { id: "plitka", name: "Плитка", short: "Плитка", soonIf: true,
-      intro: "Керамогранит и керамическая плитка брендов Global Tile, LB Ceramics, Artkera Group, AltaCera, Delacora, NewTrend, LCM, ALMA ceramica, ITACA, Ennface и Eternal. На карточке коллекция в интерьере, внутри все позиции: основная плитка, декоры и бордюры, каждая в пропорциях своего размера, с типом и артикулом. Нажмите на плитку, чтобы рассмотреть крупно. Сколько метров нужно на пол или стены, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
+      intro: "Керамогранит и керамическая плитка брендов Global Tile, LB Ceramics, Artkera Group, AltaCera, Delacora, NewTrend, LCM, ALMA ceramica, ITACA, Ennface и Eternal. На карточке коллекция в интерьере, внутри все позиции: основная плитка, декоры и бордюры, каждая в пропорциях своего размера, с типом и артикулом. Нажмите на плитку, чтобы рассмотреть крупно. Количество, цену и наличие назовёт менеджер.",
       facets: [
         { id: "brand", label: "Бренд", opts: [] },
         // формат основной плитки (60×60, 30×60, 60×120), по возрастанию сторон
@@ -2527,7 +2525,7 @@ window.PortalSeek = function (o) {
       ] },
     // полы наполняются, когда в данных появились их коллекции; без них раздел, как остальные, «скоро»
     { id: "poly", name: "Напольные покрытия", short: "Полы", soonIf: true,
-      intro: "Ламинат, SPC и ПВХ-плитка фабрик Таркетт, Laminext, Кастамону, Арома и Royal Floor. Ламинат и SPC собираются на замок, ПВХ-плитку клеят к основанию. Карточка показывает один декор коллекции, внутри все декоры: нажмите, чтобы рассмотреть крупно. Сколько метров нужно на комнату, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
+      intro: "Ламинат, SPC и ПВХ-плитка фабрик Таркетт, Laminext, Кастамону, Арома и Royal Floor. Ламинат и SPC собираются на замок, ПВХ-плитку клеят к основанию. Карточка показывает один декор коллекции, внутри все декоры: нажмите, чтобы рассмотреть крупно. Количество, цену и наличие назовёт менеджер.",
       facets: [
         { id: "brand", label: "Фабрика", opts: [] },
         { id: "kind", label: "Тип покрытия" },
@@ -2535,7 +2533,7 @@ window.PortalSeek = function (o) {
       ] },
     // обои наполняются из данных поставщика (tools/oboi_data.py): без их коллекций раздел «скоро»
     { id: "oboi", name: "Обои и фрески", short: "Обои", soonIf: true,
-      intro: "Обои Marburg, Grandeco, Rasch, Artsimple, Hygge и итальянские Andrea Rossi, Alessandro Allori, Bernardo Bartalucci, Roberto Borzagi. Карточка показывает один дизайн коллекции, внутри все дизайны: нажмите, чтобы рассмотреть крупно. Сколько рулонов нужно на комнату, посчитает калькулятор на странице коллекции, цену и наличие назовёт менеджер.",
+      intro: "Обои Marburg, Grandeco, Rasch, Artsimple, Hygge и итальянские Andrea Rossi, Alessandro Allori, Bernardo Bartalucci, Roberto Borzagi. Карточка показывает один дизайн коллекции, внутри все дизайны: нажмите, чтобы рассмотреть крупно. Количество, цену и наличие назовёт менеджер.",
       facets: [
         { id: "brand", label: "Бренд", opts: [] },
         { id: "kind", label: "Основа" },
@@ -2848,7 +2846,6 @@ window.PortalSeek = function (o) {
     all.setAttribute("aria-current", view === "root" ? "true" : "false");
     all.appendChild(text("b", null, "Весь каталог"));
     all.appendChild(text("em", null, ITEMS.length + " " + plural(ITEMS.length, "коллекция", "коллекции", "коллекций")));
-    all.appendChild(text("span", null, "Все разделы на одной странице"));
     all.addEventListener("click", function (ev) { ev.preventDefault(); setDrop(false); setMenu(false); go("katalog"); });
     allLi.appendChild(all);
     links.appendChild(allLi);
@@ -2860,23 +2857,10 @@ window.PortalSeek = function (o) {
       b.setAttribute("aria-current", view === "section" && s.id === current ? "true" : "false");
       b.appendChild(text("b", null, s.name));
       b.appendChild(text("em", null, n ? n + " " + plural(n, "коллекция", "коллекции", "коллекций") : (s.empty ? s.empty.line || s.empty.tag : "")));
-      b.appendChild(text("span", null, brandLine(s.id) || s.facets.map(function (f) { return f.label.toLowerCase(); }).join(", ")));
       b.addEventListener("click", function (ev) { ev.preventDefault(); setDrop(false); setMenu(false); goTo(s.id); });
       li.appendChild(b);
       links.appendChild(li);
     });
-  }
-
-  function brandsOf(id) {
-    var seen = [];
-    ITEMS.forEach(function (x) { if (x.s === id && seen.indexOf(x.brand) < 0) seen.push(x.brand); });
-    if (!seen.length) SECTIONS.forEach(function (s) { if (s.id === id && s.brands) seen = s.brands; });
-    return seen.join(", ");
-  }
-  // Подпись под разделом: четыре фабрики и сколько ещё, чтобы строка не разрасталась в абзац.
-  function brandLine(id) {
-    var all = brandsOf(id).split(", ").filter(Boolean), more = all.length - 4;
-    return more > 0 ? all.slice(0, 4).join(", ") + " и ещё " + more : all.join(", ");
   }
 
   function openedItem() { return openId ? ITEMS.filter(function (i) { return itemId(i) === openId; })[0] : null; }
@@ -2887,6 +2871,7 @@ window.PortalSeek = function (o) {
     $("seekfield").hidden = view !== "root";
     $("browse").hidden = view !== "section" || sheet;
     $("overview").hidden = view !== "root";
+    $("intro").hidden = view === "root";
     $("inbox").hidden = view !== "inbox";
     $("admin").hidden = view !== "admin";
 
@@ -2894,7 +2879,6 @@ window.PortalSeek = function (o) {
     if (view === "root") {
       now.hidden = true; secLi.hidden = true; cat.setAttribute("aria-current", "page");
       $("title").textContent = "Каталог";
-      $("intro").textContent = "Каталог собираем заново, по коллекциям фабрик. Межкомнатные двери: Лорд, Зодчий, Андора, Хамелеон, Адема и серия «Лайн», у каждой коллекции все её модели. Входные: двери Торекс, Мастино, Кова и TRX в квартиру и в частный дом. Плитка: керамогранит и керамическая плитка Global Tile, LB Ceramics, шести брендов Artkera Group, ITACA, Ennface и Eternal. Полы: ламинат, SPC и ПВХ-плитка Таркетт, Laminext, Кастамону, Арома и Royal Floor. Сантехника: бренды по категориям, от ванн до кухонных моек.";
       document.title = "Каталог салона «Портал», Димитровград: межкомнатные и входные двери";
     } else if (view === "admin") {
       now.hidden = false; secLi.hidden = true; cat.removeAttribute("aria-current");
@@ -2920,45 +2904,44 @@ window.PortalSeek = function (o) {
     }
   }
 
-  // ---- обзор каталога: наполненные разделы карточками, остальные строкой «скоро» ----
-  var LEAD = { mezhkomnatnye: "LORD-NOVITA-FELICIA", vhodnye: "TOREX-ULTIMATUM-PRO" };
+  // ---- обзор каталога: наполненные разделы такими же карточками, как на главной (.room в base.css), остальные строкой «скоро» ----
+  // фото разделов photos/k-<имя>-640.webp делает tools/room_photos.py
+  var ROOMS = {
+    mezhkomnatnye: ["dveri", "Бирюзовая межкомнатная дверь в светлой стене"],
+    vhodnye: ["vhodnye", "Тёмная входная дверь в светлой стене"],
+    plitka: ["plitka", "Ванная комната с зелёной плиткой"],
+    poly: ["poly", "Кухня с полом под дуб"],
+    oboi: ["oboi", "Стена с серыми обоями, столик с вазой"],
+    santehnika: ["santehnika", "Накладная раковина и чёрный смеситель"]
+  };
   function renderOverview() {
     var box = $("overview");
     box.textContent = "";
     if (view !== "root") return;
-    var soon = [];
+    var soon = [], cards = el("div", "rooms rooms--all");
     SECTIONS.forEach(function (s) {
-      var items = ITEMS.filter(function (x) { return x.s === s.id; }), n = items.length;
+      var n = countIn(s.id);
       if (!n && !s.brands) { soon.push(s); return; }
-      var lead = items.filter(function (x) { return x.code === LEAD[s.id]; })[0] || items[0];
-      var card = el("article", "card card--sec lift");
-      var pic = el("div", lead ? picClass(lead) : "pic pic--int");
-      if (lead) pic.appendChild(photo("pic__img", lead, lead.cover || 0, "c", lead.name + ", " + lead.brand));
-      else {
-        // раздел из одних брендов: своего товара нет, на карточке фото раздела с главной
-        var shot = el("img", "pic__img");
-        shot.src = "photos/k-santehnika-640.webp"; shot.alt = s.name; shot.loading = "lazy"; shot.decoding = "async";
-        pic.appendChild(shot);
-      }
-      card.appendChild(pic);
-      var body = el("div", "card__body"), h = el("h2"), link = text("a", "card__link", s.short);
-      link.href = "#" + s.id;
-      h.appendChild(link);
-      body.appendChild(h);
-      body.appendChild(text("p", "card__brand", brandLine(s.id)));
-      var meta = el("div", "card__meta"), mv = el("span");
-      mv.appendChild(text("b", null, String(n || s.brands.length)));
-      mv.appendChild(document.createTextNode(" " + (n ? plural(n, "коллекция", "коллекции", "коллекций") : plural(s.brands.length, "бренд", "бренда", "брендов"))));
-      meta.appendChild(mv);
-      body.appendChild(meta);
+      var card = el("a", "room mat lift");
+      card.href = "#" + s.id;
+      var fig = el("figure", "mat__fig"), shot = el("img");
+      shot.src = "photos/k-" + ROOMS[s.id][0] + "-640.webp"; shot.alt = ROOMS[s.id][1]; shot.width = 640; shot.height = 800; shot.decoding = "async";
+      fig.appendChild(shot);
+      card.appendChild(fig);
+      var body = el("span", "room__body"), num = el("span", "room__fig");
+      body.appendChild(text("span", "room__name", s.short));
+      num.appendChild(text("b", null, String(n || s.brands.length)));
+      num.appendChild(text("span", null, n ? plural(n, "коллекция", "коллекции", "коллекций") : plural(s.brands.length, "бренд", "бренда", "брендов")));
+      body.appendChild(num);
       card.appendChild(body);
       card.addEventListener("click", function (ev) {
         if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
         ev.preventDefault();
         goTo(s.id);
       });
-      box.appendChild(card);
+      cards.appendChild(card);
     });
+    box.appendChild(cards);
     if (soon.length) {
       var next = el("section", "soon");
       next.appendChild(text("h2", null, "Скоро в каталоге"));
@@ -3215,15 +3198,15 @@ window.PortalSeek = function (o) {
     return "шт.";
   }
 
-  function lineOf(item, x, qty, calc) {
+  function lineOf(item, x, qty) {
     return { s: item.s, brand: item.brand, coll: item.name, code: item.code, variant: (x.model ? x.model + ", " : "") + x.name, vcode: x.code,
-             finish: x.finish || F[x.fin], unit: qtyUnit(item), qty: qty, calc: calc || null };
+             finish: x.finish || F[x.fin], unit: qtyUnit(item), qty: qty };
   }
   function qtyText(q) { return String(q).replace(".", ","); }
 
   function lineText(l) {
     var name = (String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ", " + l.variant).replace(", арт. ", ", артикул производителя ");
-    return l.brand + ", " + name + (l.finish ? ", " + l.finish : "") + (l.qty ? ", " + qtyText(l.qty) + " " + l.unit : "") + (l.qty && l.calc ? " (" + l.calc + ")" : "");
+    return l.brand + ", " + name + (l.finish ? ", " + l.finish : "") + (l.qty ? ", " + qtyText(l.qty) + " " + l.unit : "");
   }
 
   // как покупатель просит связаться; старые заявки прототипа могли прийти со способом «Телеграм»
@@ -3453,12 +3436,7 @@ window.PortalSeek = function (o) {
   // o.key: приставка id полей. o.lines(qty): позиции заявки. o.qty: {unit, one} поле количества для одной позиции.
   // o.what(): подпись выбранного. o.done(order): что показать после отправки. o.hint: подсказка к комментарию.
   function orderForm(o) {
-    var box = el("div"), whatEl = null, preset = null, qtyEl = null, qtyHint = null;
-    function showPreset() {
-      if (!qtyEl) return;
-      if (preset) { qtyEl.value = String(preset.q); qtyHint.textContent = "Посчитано: " + preset.note; }
-      qtyHint.hidden = !preset;
-    }
+    var box = el("div"), whatEl = null;
     function mount() {
       box.textContent = "";
       var f = el("form", "order");
@@ -3498,12 +3476,6 @@ window.PortalSeek = function (o) {
         qty.inputMode = o.qty.one ? "numeric" : "decimal";
         if (o.qty.one) qty.value = "1"; else qty.placeholder = "посчитает менеджер";
         row("qty", "Количество, " + o.qty.unit, qty, true);
-        qtyEl = qty;
-        qtyHint = el("p", "field__hint");
-        qty.parentNode.insertBefore(qtyHint, qty.nextSibling);
-        // поменяли число руками: это уже не расчёт
-        qty.addEventListener("input", function () { if (preset && Number(qty.value) !== preset.q) { preset = null; showPreset(); } });
-        showPreset();
       }
       var name = el("input");
       name.type = "text"; name.autocomplete = "name"; name.value = draft.name;
@@ -3596,10 +3568,9 @@ window.PortalSeek = function (o) {
         var bad = check();
         if (bad) { bad.focus(); return; }
         var q = qty && qty.value !== "" ? Number(qty.value) : null;
-        var how = preset && q === preset.q ? preset.note : null;
         var at = new Date().toISOString();
         var order = {
-          id: orderNo(), at: at, lines: o.lines(q, how),
+          id: orderNo(), at: at, lines: o.lines(q),
           name: name.value.trim(), phone: phoneNice(phone.value), via: draft.via, comment: note.value.trim(),
           // какую редакцию согласия человек принял и когда
           consent: { given: true, v: CONSENT.v, at: at }
@@ -3608,7 +3579,7 @@ window.PortalSeek = function (o) {
         fail.hidden = true;
         sendOrder(order).then(function () {
           if (window.PortalCookies) window.PortalCookies.goal("order");
-          draft.comment = ""; draft.ok = false; preset = null;
+          draft.comment = ""; draft.ok = false;
           o.done(order, box, mount);
         }, function (err) {
           send.disabled = false; send.textContent = "Отправить заявку менеджеру";
@@ -3618,7 +3589,6 @@ window.PortalSeek = function (o) {
     }
     mount();
     return { el: box, what: function () { if (whatEl && o.what) whatEl.textContent = o.what(); },
-      setQty: function (q, note) { preset = q ? { q: q, note: note } : null; showPreset(); },
       focus: function () {
       var f = box.querySelector("form");
       if (!f) return;
@@ -4081,7 +4051,7 @@ window.PortalSeek = function (o) {
   }
 
   function addToCart(item, i) {
-    cart.push(lineOf(item, item.vars[i], qtyUnit(item) === "м²" ? null : 1, null));
+    cart.push(lineOf(item, item.vars[i], qtyUnit(item) === "м²" ? null : 1));
     saveCart();
     cartDone = null;
     renderCart();
@@ -4212,14 +4182,6 @@ window.PortalSeek = function (o) {
     act.appendChild(look);
     pick.appendChild(act);
     side.appendChild(pick);
-    // полы: сколько метров нужно на комнату (src31/calc.js); посчитанное уходит в заявку или в корзину
-    var calc = item.s === "poly" || tile(item) || wall(item) ? calcFor(item, function (q, note, where) {
-      if (where === "form") { form.setQty(q, note); form.focus(); return; }
-      cart.push(lineOf(item, item.vars[selected], q, note));
-      saveCart(); cartDone = null; renderCart();
-    }) : null;
-    if (calc) side.appendChild(calc.el);
-
     // что фабрика пишет о коллекции
     var specs = el("section", "specs");
     specs.appendChild(text("h2", null, series(item) ? "О серии" : "О коллекции"));
@@ -4314,12 +4276,12 @@ window.PortalSeek = function (o) {
 
     var form = orderForm({
       key: "one",
-      // полы в м²: сколько, посчитает калькулятор или менеджер
+      // плитка и полы в м², обои в рулонах: сколько, посчитает менеджер
       qty: qtyUnit(item) === "м²" ? { unit: "м²", one: false } : wall(item) ? { unit: "рулонов", one: false } : { unit: "шт.", one: true },
       hint: tile(item) ? "Площадь пола или стен, какая плитка нравится, нужны ли клей, затирка и укладка" : wall(item) ? "Размеры комнаты, какой дизайн нравится, нужны ли клей и поклейка" : item.flat ? "Площадь комнаты, какой декор нравится, нужны ли подложка, плинтус и укладка" : item.any ? "Размер проёма, сторона открывания, какой дизайн нравится снаружи и изнутри, нужен ли замер"
         : series(item) ? "Размер проёма, сторона открывания, какая модель и цвет нравятся, нужен ли замер" : "Размер проёма, сторона открывания, покрытие и цвет, нужен ли замер",
       what: function () { return lineText(lineOf(item, item.vars[selected], null)); },
-      lines: function (q, how) { return [lineOf(item, item.vars[selected], q, how)]; },
+      lines: function (q) { return [lineOf(item, item.vars[selected], q)]; },
       done: function (order, into, again) {
         into.textContent = "";
         var note = doneNote(order, again);
@@ -4359,7 +4321,6 @@ window.PortalSeek = function (o) {
       nm.textContent = item.vars[i].name;
       barName.textContent = item.vars[i].name;
       form.what();
-      if (calc) calc.refresh(item.vars[i]);
     };
     choose(selected);
     // из поиска пришли к конкретной модели: она в рамке и видна
@@ -4676,13 +4637,13 @@ window.PortalSeek = function (o) {
         var tr = el("tr");
         var c1 = el("td");
         c1.appendChild(document.createTextNode(l.brand + ", " + (String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ", " + l.variant)));
-        c1.appendChild(text("small", null, (l.finish || "") + (l.calc ? "; посчитано: " + l.calc : "")));
+        c1.appendChild(text("small", null, l.finish || ""));
         tr.appendChild(c1);
         var c2 = el("td"), q = el("input");
         q.type = "number"; q.min = "0"; q.step = "any"; q.value = l.qty || "";
         q.placeholder = l.unit;
         q.setAttribute("aria-label", "Количество, " + l.unit);
-        q.addEventListener("input", function () { l.qty = q.value === "" ? null : Number(q.value); l.calc = null; saveCart(); });
+        q.addEventListener("input", function () { l.qty = q.value === "" ? null : Number(q.value); saveCart(); });
         c2.appendChild(q);
         c2.appendChild(text("span", "lines__unit", l.unit));
         tr.appendChild(c2);
@@ -4722,256 +4683,6 @@ window.PortalSeek = function (o) {
   }
 
 
-  // ---- сколько нужно: плитка и полы в метрах с запасом, обои в рулонах ----
-  // Введённые размеры помнятся, пока человек листает коллекции: комнату меряют один раз.
-  var calcIn = { tile: { where: "floor", lay: "straight" }, poly: { where: "floor", lay: "straight" }, roll: { where: "room" } };
-  try {
-    var savedCalc = JSON.parse(localStorage.getItem("calc") || "null");
-    if (savedCalc && savedCalc.tile && savedCalc.poly && savedCalc.roll) calcIn = savedCalc;
-  } catch (e) {}
-  function saveCalc() { try { localStorage.setItem("calc", JSON.stringify(calcIn)); } catch (e) {} }
-  var nf = function (n) { return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(n); };
-  function num(v) { var n = parseFloat(String(v == null ? "" : v).replace(/\s/g, "").replace(",", ".")); return isFinite(n) && n > 0 ? n : null; }
-  function mmSize(s) { var m = /(\d+(?:[.,]\d+)?)\s*[×xх]\s*(\d+(?:[.,]\d+)?)\s*мм/.exec(s || ""); return m ? [num(m[1]), num(m[2])] : null; }
-  function rollSize(s) { var m = /(\d+[.,]\d+)\s*×\s*(\d+[.,]\d+)\s*м(?![а-я])/.exec(s || ""); return m ? [num(m[1]), num(m[2])] : null; }
-  // размер плитки: у варианта, а если его нет, у коллекции с одним размером
-  function tileSize(item, x) {
-    var a = mmSize(x.finish), all = [].concat(item.f.size || []);
-    if (!a && all.length === 1) a = mmSize(all[0] + " мм");
-    return a && a[0] >= 20 && a[1] >= 20 ? a : null;
-  }
-  function rollsOf(item) { return [].concat(item.f.size || []).map(rollSize).filter(Boolean); }
-
-  // use(q, note, where): положить посчитанное в заявку ("form") или в корзину ("cart")
-  function calcFor(item, use) {
-    var kind = item.s === "plitka" ? "tile" : item.s === "poly" ? "poly" : item.s === "oboi" && item.f.mural !== "Да" && rollsOf(item).length ? "roll" : null;
-    if (!kind) return null;
-    var st = calcIn[kind], x = item.vars[0], res = null;
-    var lino = kind === "poly" && [].concat(item.f.kind || []).every(function (k) { return k === "Линолеум"; });
-    var decor = kind === "tile" && [].concat(item.f.kind || []).indexOf("Декор и бордюр") >= 0;
-    var box = el("section", "calc");
-    box.setAttribute("aria-labelledby", "calc-h");
-    var hd = el("div", "variants__head"), h = text("h2", null, "Сколько нужно");
-    h.id = "calc-h";
-    hd.appendChild(h);
-    hd.appendChild(text("span", "count", kind === "roll" ? "в рулонах" : lino ? "в м²" : "в м², с запасом"));
-    box.appendChild(hd);
-
-    var WHERE = kind === "tile" ? [["floor", "Пол"], ["walls", "Стены"], ["area", "Знаю площадь"]]
-      : kind === "poly" ? (lino ? [["floor", "Комната"]] : [["floor", "Комната"], ["area", "Знаю площадь"]])
-      : [["room", "Комната"], ["wall", "Одна стена"]];
-    if (!WHERE.some(function (w) { return w[0] === st.where; })) st.where = WHERE[0][0];
-    var seg = null;
-    if (WHERE.length > 1) {
-      seg = el("div", "modes calc__where");
-      seg.setAttribute("role", "group");
-      seg.setAttribute("aria-label", "Что считаем");
-      WHERE.forEach(function (w) {
-        var b = text("button", null, w[1]);
-        b.type = "button";
-        b.setAttribute("data-w", w[0]);
-        b.addEventListener("click", function () { if (st.where === w[0]) return; st.where = w[0]; saveCalc(); draw(); count(); });
-        seg.appendChild(b);
-      });
-      box.appendChild(seg);
-    }
-    var fields = el("div", "calc__fields");
-    box.appendChild(fields);
-
-    var FIELDS = {
-      len: ["Длина комнаты, м", "4,2"], wid: ["Ширина комнаты, м", "3,1"],
-      hgt: [kind === "roll" ? "Высота стен, м" : "Высота облицовки, м", "2,7"],
-      gap: ["Двери и окна, м²", "дверь ≈ 1,6"], area: ["Площадь, м²", "18,5"],
-      wall: ["Ширина стены, м", "3,6"], gapw: ["Ширина дверей и окон, м", "дверь ≈ 0,8"],
-      rap: ["Раппорт рисунка, см", "если есть"]
-    };
-    var SET = {
-      floor: ["len", "wid"], walls: ["len", "wid", "hgt", "gap"], area: ["area"],
-      room: ["len", "wid", "hgt", "gapw", "rap"], wall: ["wall", "hgt", "rap"]
-    };
-    var inputs = {}, rollPick = null;
-    function draw() {
-      fields.textContent = "";
-      inputs = {};
-      if (seg) [].forEach.call(seg.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-w") === st.where ? "true" : "false"); });
-      SET[st.where].forEach(function (k) {
-        var w = el("div", "field"), l = text("label", null, FIELDS[k][0]), inp = el("input");
-        inp.type = "text"; inp.inputMode = "decimal"; inp.autocomplete = "off";
-        inp.id = "calc-" + k; l.htmlFor = inp.id;
-        inp.placeholder = FIELDS[k][1];
-        inp.value = st[k] || "";
-        inp.addEventListener("input", function () { st[k] = inp.value; saveCalc(); count(); });
-        w.appendChild(l); w.appendChild(inp);
-        fields.appendChild(w);
-        inputs[k] = inp;
-      });
-      // у коллекции несколько размеров рулона, а вариант свой не называет: выбирают здесь
-      var sizes = rollsOf(item);
-      rollPick = null;
-      if (kind === "roll" && sizes.length > 1 && !rollSize(x.finish)) {
-        var w = el("div", "field"), l = text("label", null, "Рулон"), sel = el("select");
-        sel.id = "calc-roll"; l.htmlFor = sel.id;
-        sizes.forEach(function (r, i) { var op = text("option", null, nf(r[0]) + " × " + nf(r[1]) + " м"); op.value = String(i); sel.appendChild(op); });
-        sel.value = String(Math.min(st.pick || 0, sizes.length - 1));
-        sel.addEventListener("change", function () { st.pick = Number(sel.value); saveCalc(); count(); });
-        w.appendChild(l); w.appendChild(sel);
-        fields.appendChild(w);
-        rollPick = sel;
-      }
-    }
-
-    if (kind !== "roll" && !lino) {
-      var pct0 = kind === "tile" ? 10 : 7;
-      var lay = el("fieldset", "field calc__lay");
-      lay.appendChild(text("legend", null, "Укладка"));
-      var via = el("div", "via");
-      [["straight", "Прямая, запас " + pct0 + "%"], ["diag", (kind === "tile" ? "По диагонали" : "Ёлочкой или по диагонали") + ", запас 15%"]].forEach(function (p) {
-        var lb = el("label"), r = el("input");
-        r.type = "radio"; r.name = "calc-lay"; r.value = p[0]; r.checked = st.lay === p[0];
-        r.addEventListener("change", function () { st.lay = p[0]; saveCalc(); count(); });
-        lb.appendChild(r); lb.appendChild(document.createTextNode(p[1]));
-        via.appendChild(lb);
-      });
-      lay.appendChild(via);
-      box.appendChild(lay);
-    }
-
-    var out = el("div", "calc__out");
-    out.setAttribute("aria-live", "polite");
-    box.appendChild(out);
-    var act = el("div", "calc__act");
-    var toForm = text("button", "btn", "Добавить в заявку");
-    toForm.type = "button";
-    toForm.addEventListener("click", function () { if (res && res.qty) use(res.qty, res.note, "form"); });
-    act.appendChild(toForm);
-    var toCart = text("button", "btn btn--outline", "В корзину");
-    toCart.type = "button";
-    toCart.addEventListener("click", function () {
-      if (!res || !res.qty) return;
-      use(res.qty, res.note, "cart");
-      toCart.textContent = "Добавлено";
-      setTimeout(function () { toCart.textContent = "В корзину"; }, 1400);
-    });
-    act.appendChild(toCart);
-    box.appendChild(act);
-    box.appendChild(text("p", "calc__note",
-      kind === "roll" ? "Возьмите ещё один рулон в запас из той же партии: у разных партий может отличаться оттенок. Если у рисунка большой раппорт, менеджер пересчитает."
-      : lino ? "Линолеум отрезают от рулона: менеджер подберёт ширину, чтобы пол лёг без шва."
-      : kind === "poly" ? "Ламинат и кварцвинил продают упаковками: сколько метров в упаковке, скажет менеджер, и количество округлят до целых упаковок."
-      : "Сколько плиток в коробке, скажет менеджер, и количество округлят до целых коробок. Берите плитку из одной партии: из другой она может отличаться тоном." +
-        (decor ? " Декор и бордюр считают штуками: напишите в комментарии, сколько нужно." : "")));
-
-    function meters(v) {
-      var base, how, room;
-      if (st.where === "area") {
-        if (!v.area) return null;
-        base = v.area; how = "Площадь " + nf(base) + " м²"; room = "площадь " + nf(base) + " м²";
-      } else if (st.where === "floor") {
-        if (!v.len || !v.wid) return null;
-        base = v.len * v.wid; how = "Пол " + nf(v.len) + " × " + nf(v.wid) + " м = " + nf(base) + " м²"; room = "пол " + nf(v.len) + " × " + nf(v.wid) + " м";
-      } else {
-        if (!v.len || !v.wid || !v.hgt) return null;
-        var per = 2 * (v.len + v.wid);
-        base = per * v.hgt - (v.gap || 0);
-        how = "Стены: периметр " + nf(per) + " м × " + nf(v.hgt) + " м" + (v.gap ? " минус проёмы " + nf(v.gap) + " м²" : "") + " = " + nf(Math.max(base, 0)) + " м²";
-        room = "стены " + nf(v.len) + " × " + nf(v.wid) + " м, высота " + nf(v.hgt) + " м" + (v.gap ? ", без проёмов " + nf(v.gap) + " м²" : "");
-      }
-      if (base <= 0) return { err: "Проёмов получилось больше, чем стен: проверьте размеры." };
-      if (base > 3000) return { err: "Это больше 3000 м²: такой объём менеджер посчитает отдельно." };
-      if (lino) {
-        var need0 = st.where === "floor" ? (v.len + 0.1) * (v.wid + 0.1) : base;
-        var q0 = Math.ceil(need0 * 10 - 1e-9) / 10;
-        return { qty: q0, big: nf(q0) + " м²", sub: "", how: how + ", плюс по 10 см на подрезку по длине и ширине.", note: room + ", с подрезкой" };
-      }
-      var pct = st.lay === "diag" ? 15 : kind === "tile" ? 10 : 7;
-      var need = base * (1 + pct / 100);
-      var r = {
-        how: how + ", плюс " + pct + "% " + (kind === "tile" ? "на подрезку и бой" : "на подрезку") + ".",
-        note: room + ", " + (st.lay === "diag" ? "по диагонали" : "прямая укладка") + ", запас " + pct + "%"
-      };
-      var ts = kind === "tile" ? tileSize(item, x) : null;
-      if (ts) {
-        // считаем целыми плитками: метры в заявке ровно столько, сколько лягут плитки
-        var one = ts[0] * ts[1] / 1e6, pieces = Math.ceil(need / one - 1e-9);
-        r.qty = Math.round(pieces * one * 100) / 100;
-        // размер плитки пишут как на коробке: 600 × 1200, без пробела в тысячах
-        r.sub = pieces + " " + plural(pieces, "плитка", "плитки", "плиток") + " " + String(ts[0]).replace(".", ",") + " × " + String(ts[1]).replace(".", ",") + " мм";
-      } else {
-        r.qty = Math.ceil(need * 10 - 1e-9) / 10;
-        r.sub = "";
-      }
-      r.big = nf(r.qty) + " м²";
-      return r;
-    }
-    function rolls(v) {
-      var sizes = rollsOf(item), rs = rollSize(x.finish) || sizes[rollPick ? Number(rollPick.value) : 0] || sizes[0];
-      var width, how, room;
-      if (st.where === "room") {
-        if (!v.len || !v.wid || !v.hgt) return null;
-        var per = 2 * (v.len + v.wid);
-        width = per - (v.gapw || 0);
-        how = "Периметр " + nf(per) + " м" + (v.gapw ? " минус проёмы " + nf(v.gapw) + " м" : "");
-        room = "комната " + nf(v.len) + " × " + nf(v.wid) + " м, высота " + nf(v.hgt) + " м" + (v.gapw ? ", без проёмов " + nf(v.gapw) + " м" : "");
-      } else {
-        if (!v.wall || !v.hgt) return null;
-        width = v.wall;
-        how = "Стена " + nf(v.wall) + " м";
-        room = "стена " + nf(v.wall) + " × " + nf(v.hgt) + " м";
-      }
-      if (width <= 0) return { err: "Проёмов получилось больше, чем стен: проверьте размеры." };
-      if (v.hgt > 6) return { err: "Стены выше 6 метров: такой объём менеджер посчитает отдельно." };
-      var strip = v.hgt + 0.1 + (v.rap || 0) / 100;
-      var perRoll = Math.floor(rs[1] / strip + 1e-9);
-      if (perRoll < 1) return { err: "Полоса выходит длиннее рулона: менеджер подскажет, как быть." };
-      var strips = Math.ceil(width / rs[0] - 1e-9), n = Math.ceil(strips / perRoll);
-      if (n > 500) return { err: "Это больше 500 рулонов: такой объём менеджер посчитает отдельно." };
-      return {
-        qty: n, big: n + " " + plural(n, "рулон", "рулона", "рулонов"), sub: "рулон " + nf(rs[0]) + " × " + nf(rs[1]) + " м",
-        how: how + ": " + strips + " " + plural(strips, "полоса", "полосы", "полос") + " по " + nf(strip) + " м с запасом на подрезку" +
-          (v.rap ? " и раппорт" : "") + ", из рулона выходит " + perRoll + " " + plural(perRoll, "полоса", "полосы", "полос") + ".",
-        note: room + (v.rap ? ", раппорт " + nf(v.rap) + " см" : "")
-      };
-    }
-    function count() {
-      var v = {}, bad = false;
-      Object.keys(inputs).forEach(function (k) {
-        var raw = inputs[k].value.trim(), n = num(raw);
-        var wrong = raw !== "" && (n === null || n > (k === "area" ? 5000 : k === "rap" ? 200 : 100));
-        if (wrong) { inputs[k].setAttribute("aria-invalid", "true"); bad = true; } else inputs[k].removeAttribute("aria-invalid");
-        v[k] = wrong ? null : n;
-      });
-      var was = !!(res && res.qty);
-      res = bad ? { err: "Введите размеры числами, например 3,5." } : kind === "roll" ? rolls(v) : meters(v);
-      out.textContent = "";
-      if (!res) out.appendChild(text("p", "calc__wait", "Введите размеры: количество появится здесь сразу."));
-      else if (res.err) out.appendChild(text("p", "calc__err", res.err));
-      else {
-        var big = el("p", "calc__big");
-        big.appendChild(text("b", null, res.big));
-        if (res.sub) big.appendChild(text("span", null, res.sub));
-        out.appendChild(big);
-        out.appendChild(text("p", "calc__how", res.how));
-        // первое число появляется мягко, дальше меняется на месте
-        if (!was) { out.removeAttribute("data-fresh"); void out.offsetWidth; out.setAttribute("data-fresh", "1"); }
-      }
-      var ok = !!(res && res.qty);
-      toForm.disabled = !ok;
-      toCart.disabled = !ok;
-      toForm.textContent = ok ? "Добавить в заявку: " + res.big : "Добавить в заявку";
-    }
-    draw();
-    count();
-    return {
-      el: box,
-      refresh: function (vx) {
-        x = vx;
-        if (kind === "roll" && (rollPick !== null) !== (rollsOf(item).length > 1 && !rollSize(x.finish))) draw();
-        count();
-      },
-      qty: function () { return res && res.qty ? res.qty : null; },
-      note: function () { return res && res.qty ? res.note : null; }
-    };
-  }
   // ---- то, что салон добавляет сам, без разработчика ----
   // Всё лежит в базе этой страницы: site/promos и site/works показывает главная, site/items и site/photos каталог.
   // Фото лежат в хранилище файлов страницы, в базе только их номера. Читают все, кто открыл сайт со входом, меняют редакторы.

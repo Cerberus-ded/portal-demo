@@ -57,8 +57,8 @@ export function watchOrders(cb: () => void) {
 	};
 }
 
-// «Начать демо заново»: стирает заявки, статусы, корзину и размеры калькулятора в этом браузере
+// «Начать демо заново»: стирает заявки, статусы и корзину в этом браузере
 export function resetDemo() {
-	for (const k of [ORDERS, MARKS, 'cart', 'calc']) localStorage.removeItem(k);
+	for (const k of [ORDERS, MARKS, 'cart']) localStorage.removeItem(k);
 	window.dispatchEvent(new CustomEvent('portal-orders'));
 }

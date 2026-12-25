@@ -154,7 +154,6 @@ export interface NavSection {
 	name: string;
 	short: string;
 	n: number;
-	brands: string;
 	/** что писать вместо числа коллекций: «55 брендов», «скоро» */
 	tag: string;
 	/** то же коротко, для колонки разделов: «бренды», «скоро» */
@@ -197,7 +196,6 @@ export interface Line {
 	finish?: string;
 	unit: string;
 	qty: number | null;
-	calc: string | null;
 }
 
 export interface Order {

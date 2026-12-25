@@ -344,13 +344,8 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .card__meta b { font-weight: 700; color: var(--color-mat-ink); }
 .card__hit { color: var(--color-mat-accent); font-weight: 600; }
 
-/* ---- the catalogue overview: one card to each section, each still alive ---- */
-/* six sections stand three to a row, so no card is left alone at the end */
-.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); padding-bottom: var(--space-3xl); }
-@media (max-width: 900px) { .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.card--sec .frame { aspect-ratio: 1 / 1.05; }
-.card--sec .card__brand { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-height: calc(2 * 1.6em); }
-.card--sec h2 { max-width: none; }
+/* ---- the catalogue overview: the section cards of base.css, then what is still to come ---- */
+.overview { display: grid; gap: var(--space-xl); padding-bottom: var(--space-3xl); }
 
 /* ---- empty states ---- */
 .empty { display: grid; gap: var(--space-md); justify-items: start; padding-top: var(--space-2xl); max-width: 68ch; }
@@ -434,7 +429,6 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .field textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
 .field ::placeholder { color: var(--color-muted); opacity: 1; }
 .field [aria-invalid="true"] { border-color: var(--color-bad); border-width: 2px; }
-.field__hint { font-size: var(--text-xs); color: var(--color-ok); font-weight: 600; }
 .field select { cursor: pointer; }
 .field__err { font-size: var(--text-xs); color: var(--color-bad); font-weight: 600; }
 .via { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); padding-top: var(--space-2xs); }
@@ -579,36 +573,6 @@ html:has(.show[open]) { overflow: hidden; }
   .pick__name { font-size: var(--text-xl); }
 }
 
-/* ---- how much to buy: room sizes in, metres or rolls out ---- */
-.calc { display: grid; gap: var(--space-md); }
-.calc__where { margin-top: var(--space-3xs); }
-.calc__fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: var(--space-md); }
-.calc__fields input { font-variant-numeric: tabular-nums; }
-.calc__lay .via { padding-top: 0; }
-.calc__out {
-  display: grid; gap: var(--space-2xs); align-content: center; min-height: 104px;
-  padding: var(--space-md) var(--space-lg); background: var(--color-mat); color: var(--color-mat-ink);
-  border-radius: var(--radius-card); box-shadow: var(--shadow-mat);
-}
-.calc__out[data-fresh] .calc__big { }
-.calc__big { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3xs) var(--space-md); }
-.calc__big b {
-  font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 1.2vw + 1.6rem, 2.625rem); line-height: 1.05;
-  font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.01em;
-}
-.calc__big span { font-size: var(--text-sm); font-weight: 600; color: var(--color-mat-ink-2); font-variant-numeric: tabular-nums; }
-.calc__how { font-size: var(--text-xs); color: var(--color-mat-ink-2); max-width: 70ch; }
-.calc__wait { font-size: var(--text-sm); color: var(--color-mat-ink-2); }
-.calc__err { font-size: var(--text-sm); font-weight: 600; color: var(--color-bad); }
-.calc__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.calc__note { font-size: var(--text-xs); color: var(--color-muted); max-width: 70ch; }
-@media (max-width: 720px) {
-  .calc__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
-  .calc__where { width: 100%; }
-  .calc__where button { flex: 1 1 0; padding-inline: var(--space-xs); }
-  .calc__act .btn { flex: 1 1 100%; white-space: normal; text-align: center; }
-}
-
 /* ---- after the full check ---- */
 /* plumbing: a photograph of a scene lies on the mat like a print; a product on white keeps its white sheet */
 .leaf[data-prod][data-scene] { background-color: transparent; outline: 0; filter: drop-shadow(1px 4px 7px var(--color-door-drop)); }
@@ -678,7 +642,6 @@ html:has(.show[open]) { overflow: hidden; }
 
 /* ---- the catalogue from scratch: a door on its mat, nothing moves but the card lifting under the cursor ---- */
 .pic { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1.3; padding: var(--space-md) var(--space-lg); background: var(--color-leaf-ground); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; overflow: hidden; }
-.card--sec .pic { aspect-ratio: 1 / 1.05; }
 .pic__img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .pic__img:not([src]), .model__img:not([src]), .viewer__img:not([src]) { visibility: hidden; }
 .soon { grid-column: 1 / -1; display: grid; gap: var(--space-sm); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
@@ -889,8 +852,6 @@ html:has(.wcard[open]) { overflow: hidden; }
 }
 /* doors are narrow: four cards a row, and the coming sections stand beside the filled one */
 .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-.overview .soon { grid-column: span 2; align-self: start; }
-@media (max-width: 900px) { .overview .soon { grid-column: 1 / -1; } }
 /* согласие на обработку персональных данных: документ поверх страницы */
 .doc {
   width: min(760px, calc(100% - 2 * var(--space-md))); max-width: none;

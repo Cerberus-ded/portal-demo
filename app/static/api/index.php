@@ -336,8 +336,7 @@ function line_text(array $l): string
 {
     $name = $l['coll'] !== '' && mb_strpos($l['variant'], $l['coll']) === 0 ? $l['variant'] : $l['coll'] . ', ' . $l['variant'];
     return $l['brand'] . ', ' . $name . ($l['finish'] !== '' ? ', ' . $l['finish'] : '')
-        . ($l['qty'] ? ', ' . str_replace('.', ',', (string) $l['qty']) . ' ' . $l['unit'] : '')
-        . ($l['qty'] && $l['calc'] ? ' (' . $l['calc'] . ')' : '');
+        . ($l['qty'] ? ', ' . str_replace('.', ',', (string) $l['qty']) . ' ' . $l['unit'] : '');
 }
 function letter(string $subject, string $body): bool
 {
@@ -383,7 +382,7 @@ switch (($post ? 'POST ' : 'GET ') . $do) {
         if (($consent['given'] ?? null) !== true) fail(400, 'Без согласия на обработку данных заявку принять нельзя.');
         $lines = array_map(function (array $l): array {
             $r = [];
-            foreach (['s' => 30, 'brand' => 60, 'coll' => 120, 'code' => 80, 'slug' => 80, 'variant' => 160, 'vcode' => 80, 'finish' => 80, 'unit' => 12, 'calc' => 300] as $k => $max)
+            foreach (['s' => 30, 'brand' => 60, 'coll' => 120, 'code' => 80, 'slug' => 80, 'variant' => 160, 'vcode' => 80, 'finish' => 80, 'unit' => 12] as $k => $max)
                 $r[$k] = text($l[$k] ?? '', $max);
             $q = $l['qty'] ?? null;
             $r['qty'] = (is_int($q) || is_float($q)) && $q > 0 && $q < 1000000 ? $q : null;

@@ -200,7 +200,7 @@ const loadFloor = (dir) => () => JSON.parse(R("web/" + dir + "/" + dir + ".json"
     f: { kind, cls: [...new Set(cls.split(/[^0-9]+/).filter(Boolean))] }, vars: c.models.map((m) => ({ name: m.title, code: m.code })) };
 });
 // tiles (tools/tiles_data.py from the factories' dealer files): the same as floors, a type and a surface for the filters,
-// the size of the collection's tiles (one for all its plain tiles) for the meterage calculator
+// the size of the collection's tiles (one for all its plain tiles)
 // cover: the code of the model on the collection's card (wallpaper: the most patterned design), else the first
 // плитка: у позиции тип, артикул, размер и коллекция компаньона (k, a, z, o: from, tools/tile_compose.py) для списка плиток (артикул — код позиции, если art не сказан, art "" — артикула нет);
 // у коллекции интерьер (web/<dir>/interiors.json: код коллекции → откуда снимок,
@@ -287,7 +287,7 @@ const FACTORIES = [
   // Ennface и Eternal с сайтов ennface.ru и eternaltiles.ru (tools/tiles_winer.py)
   { dir: "ennface", brand: "Ennface", tag: "ENNFACE", s: "plitka", flat: true, skip: true, load: loadTile("ennface"), opt: true },
   { dir: "eternal", brand: "Eternal", tag: "ETERNAL", s: "plitka", flat: true, skip: true, load: loadTile("eternal"), opt: true },
-  // обои поставщика «Студия 106» (tools/oboi_data.py): как плитка, f.size — размер рулона («1,06 × 10,05 м») для калькулятора рулонов
+  // обои поставщика «Студия 106» (tools/oboi_data.py): как плитка, f.size — размер рулона («1,06 × 10,05 м»)
   { dir: "andrearossi", brand: "Andrea Rossi", tag: "ANDREAROSSI", s: "oboi", flat: true, skip: true, load: loadTile("andrearossi"), opt: true, at: WALLS, lf: true },
   { dir: "allori", brand: "Alessandro Allori", tag: "ALLORI", s: "oboi", flat: true, skip: true, load: loadTile("allori"), opt: true, at: WALLS, lf: true },
   { dir: "bartalucci", brand: "Bernardo Bartalucci", tag: "BARTALUCCI", s: "oboi", flat: true, skip: true, load: loadTile("bartalucci"), opt: true, at: WALLS, lf: true },
@@ -487,7 +487,9 @@ js = js.replace("/*SANT*/{ cats: [], brands: [] }", () => JSON.stringify(SANT));
 const logos = SANT.brands.filter((b) => b.logo).map((b) => b.id + ".webp");
 if (logos.length) mkdirSync(join(OUT, LOGOS), { recursive: true });
 for (const f of logos) copyFileSync(join(root, LOGOS, f), join(OUT, LOGOS, f));
-copyFileSync(join(root, "photos/k-santehnika-640.webp"), join(OUT, "photos/k-santehnika-640.webp"));   // the section's card in the catalogue
+// the section cards on the catalogue's first screen (ROOMS in cat.js); tools/room_photos.py makes them
+mkdirSync(join(OUT, "photos"), { recursive: true });
+for (const k of ["dveri", "vhodnye", "plitka", "poly", "oboi", "santehnika"]) copyFileSync(join(root, `photos/k-${k}-640.webp`), join(OUT, `photos/k-${k}-640.webp`));
 console.log("bathroom brands", SANT.brands.length, "logos", logos.length);
 // the salon's legal details (r31/legal.json): into the consent and the policy, and into the pages' {{key|hint}} slots;
 // an empty one shows its hint, marked for the salon to fill in
@@ -504,10 +506,6 @@ if (!js.includes("/*LEGAL*/{}")) throw new Error("LEGAL slot missing");
 js = js.replace("/*LEGAL*/{}", () => JSON.stringify(LEGAL));
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const fill = (html) => html.replace(/\{\{(\w+)\|([^}]*)\}\}/g, (m, k, hint) => LEGAL[k] ? esc(LEGAL[k]) : `<mark class="legal-fill">${hint}</mark>`);
-// the meterage calculator for floors (src31/calc.js) goes into the catalogue script
-if (!/^ {2}\/\*CALC\*\/\r?\n/m.test(js)) throw new Error("CALC slot missing");
-js = js.replace(/^ {2}\/\*CALC\*\/\r?\n/m, () => R("src31/calc.js").replace(/\r\n/g, "\n"));
-if (!js.includes("function calcFor")) throw new Error("calc.js did not go in");
 if (!js.includes("/*ADMIN*/")) throw new Error("ADMIN slot missing");
 js = js.replace(/^ {2}\/\*ADMIN\*\/\r?\n/m, () => R("src31/admin.js"));
 if (!js.includes("function renderAdmin")) throw new Error("admin.js did not go in");
@@ -527,11 +525,10 @@ W("x1/seek.json", JSON.stringify({ F, chips: {},
 const count = (id) => ITEMS.filter((x) => x.s === id).length;
 const CAT = "https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih";
 const coll = (n) => n + " " + plural(n, "коллекция", "коллекции", "коллекций");
-const brands = (id) => [...new Set(ITEMS.filter((x) => x.s === id).map((x) => x.brand))].join(", ");
-let menu = `<li><a href="${CAT}#katalog"><b>Весь каталог</b><em>${coll(ITEMS.length)}</em><span>Собираем заново: межкомнатные и входные двери</span></a></li>\n`;
+let menu = `<li><a href="${CAT}#katalog"><b>Весь каталог</b><em>${coll(ITEMS.length)}</em></a></li>\n`;
 for (const s of SECTIONS) {
   const n = count(s.id), own = !n && s.brands;   // own: a section shown by its brands, no collections yet
-  menu += `              <li><a href="${CAT}#${s.id}"><b>${s.name}</b><em>${n ? coll(n) : own ? own.length + " " + plural(own.length, "бренд", "бренда", "брендов") : "скоро"}</em><span>${n ? brands(s.id) : own ? own.slice(0, 5).join(", ") + " и другие" : "раздел наполняем"}</span></a></li>\n`;
+  menu += `              <li><a href="${CAT}#${s.id}"><b>${s.name}</b><em>${n ? coll(n) : own ? own.length + " " + plural(own.length, "бренд", "бренда", "брендов") : "скоро"}</em></a></li>\n`;
 }
 let home = fill(R("r31/home.body.html")).replace("<!--SEEK-->", () => "<script>\n" + seek + "</script>\n" + cookies(CAT + "#cookie"));
 // ---- фотоотчёты (r31/foto.json): готовые объекты из постов группы ВК, каждый своей группой фото, как на странице работ у Весты ----
@@ -579,7 +576,7 @@ home = home.replace(/<div class="facts">[\s\S]*?<\/div>/, (block) => block.repla
 if (!linked) throw new Error("homepage factories: none linked to the catalogue");
 // a section still empty: its card says «Скоро» and on a phone folds into a short row under the full ones (src31/home.css)
 for (const [id, n] of Object.entries(ROOM)) if (!n && !BRANDED[id]) home = home.replace(`<a class="room mat lift" href="${CAT}#${id}">`, `<a class="room mat lift room--soon" href="${CAT}#${id}">`);
-const PICS = { "k-hero": [1280, 1920], "k-dveri": [480, 960], "k-plitka": [480, 960], "k-poly": [640, 1000], "k-oboi": [640, 1200], "k-santehnika": [640, 1200] };
+const PICS = { "k-hero": [1280, 1920], "k-dveri": [640, 960], "k-plitka": [480, 640], "k-poly": [640, 1000], "k-oboi": [640, 1200], "k-santehnika": [640, 1200] };
 home = home.replace(/<img src="photos\/(k-[a-z-]+)\.jpg"([^>]*?)>/g, (m, k, rest) => {
   const [a, b] = PICS[k];
   const lazyNow = /loading="lazy"/.test(rest);

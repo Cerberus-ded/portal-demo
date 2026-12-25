@@ -107,7 +107,7 @@ window.PortalDemo = (function () {
 
   // ---- «Начать демо заново»: в два нажатия стирает заявки, правки, корзину и фото ----
   function reset() {
-    try { ["cart", "calc", KEY].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+    try { ["cart", KEY].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
     mem = {};
     try { if (idb) idb.close(); } catch (e) {}
     var done = false;

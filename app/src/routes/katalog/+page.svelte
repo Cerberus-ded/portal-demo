@@ -30,11 +30,6 @@
 			: href.item(sec.id, path.slice(sec.id.length + 1).toLowerCase());
 		if (to) goto(to, { replaceState: true });
 	});
-
-	function open(ev: MouseEvent, to: string) {
-		if (ev.ctrlKey || ev.metaKey || ev.shiftKey || (ev.target as Element).closest('a')) return;
-		goto(to);
-	}
 </script>
 
 <Head title="Каталог салона «Портал», Димитровград: двери, плитка, полы, обои, сантехника" og="Каталог салона «Портал», Димитровград"
@@ -44,12 +39,6 @@
 	<Crumbs trail={[['Каталог']]} />
 	<div class="pagehead">
 		<h1>Каталог</h1>
-		<p>
-			Каталог собираем заново, по коллекциям фабрик. Межкомнатные двери: Лорд, Зодчий, Андора, Хамелеон, Адема и серия «Лайн», у каждой
-			коллекции все её модели. Входные: двери Торекс, Мастино, Кова и TRX в квартиру и в частный дом. Плитка: керамогранит и керамическая плитка
-			Global Tile, LB Ceramics, шести брендов Artkera Group, ITACA, Ennface и Eternal. Полы: ламинат, SPC и ПВХ-плитка Таркетт, Laminext, Кастамону, Арома
-			и Royal Floor. Сантехника: бренды по категориям, от ванн до кухонных моек.
-		</p>
 		<button type="button" class="seekfield" data-seek
 			><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"
 				><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg
@@ -58,19 +47,17 @@
 	</div>
 
 	<div class="overview">
-		{#each data.full as s (s.id)}
-			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-			<article class="card card--sec lift" onclick={(ev) => open(ev, href.section(s.id))}>
-				<div class={s.cls}>
-					<img class="pic__img" src={file(s.pic.u)} width={s.pic.w} height={s.pic.h} alt={s.alt} decoding="async" />
-				</div>
-				<div class="card__body">
-					<h2><a class="card__link" href={href.section(s.id)}>{s.short}</a></h2>
-					<p class="card__brand">{s.brands}</p>
-					<div class="card__meta"><span><b>{count(s.id, s.count).split(' ')[0]}</b> {count(s.id, s.count).split(' ')[1]}</span></div>
-				</div>
-			</article>
-		{/each}
+		<div class="rooms rooms--all">
+			{#each data.full as s (s.id)}
+				<a class="room mat lift" href={href.section(s.id)}>
+					<figure class="mat__fig"><img src={file(`photos/k-${s.pic}-640.webp`)} width="640" height="800" alt={s.alt} decoding="async" /></figure>
+					<span class="room__body">
+						<span class="room__name">{s.short}</span>
+						<span class="room__fig"><b>{count(s.id, s.count).split(' ')[0]}</b><span>{count(s.id, s.count).split(' ')[1]}</span></span>
+					</span>
+				</a>
+			{/each}
+		</div>
 		{#if data.soon.length}
 			<section class="soon">
 				<h2>Скоро в каталоге</h2>

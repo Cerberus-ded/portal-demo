@@ -10,7 +10,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 
 Где править:
 - Разметка страниц: `r31/home.body.html` (главная), `r31/cat.body.html` (каталог), заголовки `r31/*.head.html`.
-- Логика каталога: `r31/cat.js`. Поиск: `src31/seek.js`. Калькулятор: `src31/calc.js`. Админка: `src31/admin.js`. Cookie и Метрика: `src31/cookies.js`. Хранилище демо: `src31/demo.js`.
+- Логика каталога: `r31/cat.js`. Поиск: `src31/seek.js`. Админка: `src31/admin.js`. Cookie и Метрика: `src31/cookies.js`. Хранилище демо: `src31/demo.js`.
 - Стили: `src31/base.css` (токены и общее), `src31/home.css`, `src31/catalog.css`. Используй существующие CSS-переменные (`--color-*`, `--space-*`, `--text-*`), не вводи новые цвета без нужды.
 - Сборка страниц: `tools/build31.mjs`, `tools/build_demo31.py`.
 

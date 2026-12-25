@@ -37,7 +37,7 @@ const mails = () => (existsSync(MAIL) ? readFileSync(MAIL, 'utf8') : '');
 const unthrottle = () => rmSync(join(DATA, 'throttle'), { recursive: true, force: true });
 const order = (more = {}) => ({
 	id: '2412-AB12', name: 'Иван', phone: '8 (900) 111-22-33', via: 'max', comment: 'Позвоните\nпосле шести', consent: { given: true, v: '24 декабря 2026' },
-	lines: [{ s: 'poly', brand: 'Арома', coll: 'Albero SPC', code: 'X', variant: 'Brugge 111', vcode: 'Y', unit: 'м²', qty: 10.5, calc: null, finish: '' }], ...more
+	lines: [{ s: 'poly', brand: 'Арома', coll: 'Albero SPC', code: 'X', variant: 'Brugge 111', vcode: 'Y', unit: 'м²', qty: 10.5, finish: '' }], ...more
 });
 // 1×1 PNG: сервер проверяет, что пришла картинка
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
