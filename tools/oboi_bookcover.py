@@ -4,7 +4,7 @@
 # альбом образцов, как на остальных обложках (tools/oboi_covers.py), с рисунком самой коллекции на крышке и её названием.
 # Рисунок — большое фото дизайна web/<dir>/l/<код>.webp (по умолчанию дизайн с самым заметным рельефом). Пишет web/<dir>/i/<slug>.webp
 # (554×720, прозрачный фон) и отмечает коллекцию в web/<dir>/books.json, чтобы карточка показала её обложкой (ci 2 в tools/build31.mjs).
-# Шрифты сайта (fonts/*.woff2) PIL не читает: <fonts ttf dir> — они же в TTF (fontTools: TTFont(woff2).flavor = None, save).
+# Обложки набраны Cormorant Garamond и Manrope (шрифты сайта до 25.12.2026, теперь только в npm: @fontsource). PIL не читает woff2: <fonts ttf dir> — они же в TTF (fontTools: TTFont(woff2).flavor = None, save).
 import json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps

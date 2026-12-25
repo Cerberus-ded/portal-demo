@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 const [dir, shots, nm, remote] = process.argv.slice(2);
 mkdirSync(shots, { recursive: true });
 const puppeteer = (await import(pathToFileURL(join(nm, "node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js")).href)).default;
-const T = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg" };
+const T = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".jpg": "image/jpeg" };
 const miss = new Set();
 let base = remote;
 let srv = null;

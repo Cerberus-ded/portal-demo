@@ -17,8 +17,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Каталог салона «Портал», Димитровград">
 <meta property="og:description" content="Двери и напольные покрытия коллекциями фабрик: все модели и декоры каждой коллекции на одной странице.">
-<link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/cormorant-garamond-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 
 /* Shared by the homepage and the catalogue: tokens, type, controls, the header and its menu.
@@ -26,27 +25,15 @@
    The site has one theme, the light one the client picked. */
 /* Fonts from the site itself, not from Google: the visitor's address goes nowhere else (152-FZ). fonts/, SIL OFL 1.1.
    Two subsets each, Cyrillic and Latin: the browser fetches only the one a page's text needs. */
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url("fonts/golos-text-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url("fonts/golos-text-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* the headline of the first screen only (owner, 25.12.2026: «здесь верни старый шрифт»); its words are Cyrillic, so one subset */
 @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("fonts/cormorant-garamond-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap;
-  src: url("fonts/cormorant-garamond-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap;
-  src: url("fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap;
-  src: url("fonts/cormorant-garamond-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap;
-  src: url("fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-/* the italic: one word of a headline, the way the VK cover writes «здесь» */
+  src: url("fonts/cormorant-garamond-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0020, U+0400-045F; }
 @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
-  src: url("fonts/cormorant-garamond-cyrillic-500-italic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
-  src: url("fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 700; font-display: swap;
-  src: url("fonts/manrope-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 700; font-display: swap;
-  src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  src: url("fonts/cormorant-garamond-cyrillic-500-italic.woff2") format("woff2"); unicode-range: U+0020, U+0400-045F; }
 :root {
   color-scheme: light;
 
@@ -54,22 +41,23 @@
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
   --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
 
-  /* type: two faces. The serif carries names and headings, the sans carries everything read and every number */
-  --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
-  --font-body: "Manrope", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --text-2xs: 0.75rem;   /* 12: tags on a photograph */
-  --text-xs: 0.8125rem;  /* 13: captions, counts, notes */
-  --text-sm: 0.875rem;   /* 14: controls and running UI text */
+  /* type: one face for the whole site (owner, 25.12.2026: readable and the same everywhere). Headings differ by size and weight only;
+     the one exception is the headline of the first screen, --font-hero */
+  --font-body: "Golos Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-hero: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --text-2xs: 0.8125rem; /* 13: tags on a photograph */
+  --text-xs: 0.875rem;   /* 14: captions, counts, notes */
+  --text-sm: 0.9375rem;  /* 15: controls and running UI text */
   --text-md: 1rem;       /* 16: body */
   --text-lg: 1.125rem;   /* 18 */
-  --text-xl: 1.375rem;   /* 22: a name in a list */
-  --text-card: 1.5rem;   /* 24: a collection name on its card */
-  --text-2xl: 1.75rem;   /* 28 */
-  --text-title: clamp(1.5rem, 0.9vw + 1.1rem, 2rem);
-  --text-section: clamp(2.125rem, 2.4vw + 1.1rem, 3.25rem);
-  --text-display: clamp(2.75rem, 4vw + 1.2rem, 4.75rem);
+  --text-xl: 1.25rem;    /* 20: a name in a list */
+  --text-card: 1.125rem; /* 18: a collection name on its card */
+  --text-2xl: 1.375rem;  /* 22 */
+  --text-title: clamp(1.25rem, 0.5vw + 1.1rem, 1.625rem);
+  --text-section: clamp(1.625rem, 1.5vw + 1.1rem, 2.5rem);
+  --text-display: clamp(2rem, 2.8vw + 1.1rem, 3.5rem);
   --text-lead: clamp(1.0625rem, 0.35vw + 1rem, 1.25rem);
-  --lh-tight: 1.06; --lh-snug: 1.3; --lh-body: 1.6;
+  --lh-tight: 1.15; --lh-snug: 1.3; --lh-body: 1.6;
   --track-label: 0.04em;
 
   /* motion: one curve for things arriving, one for things moving between two places */
@@ -92,7 +80,7 @@
   --color-paper-3: oklch(93.8% 0.006 195);
   --color-ink: oklch(28% 0.045 188);
   --color-ink-2: oklch(36% 0.035 190);
-  --color-muted: oklch(48% 0.02 195);
+  --color-muted: oklch(42% 0.024 195);
   --color-rule: oklch(84% 0.008 190);
   --color-hair: oklch(91% 0.005 190);
   --color-accent: oklch(50% 0.07 188);
@@ -157,7 +145,9 @@ table { border-collapse: collapse; width: 100%; color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 
 h1, h2, h3 { margin: 0; overflow-wrap: break-word; min-width: 0; }
-h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.012em; line-height: var(--lh-tight); text-wrap: balance; }
+h1, h2 { font-weight: 600; letter-spacing: -0.015em; line-height: var(--lh-tight); text-wrap: balance; }
+/* a word of a headline in the accent colour, upright like the rest */
+:is(h1, h2) em { font-style: normal; color: var(--color-accent); }
 h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md); line-height: 1.25; letter-spacing: -0.005em; text-wrap: balance; }
 /* figures that line up: prices, sizes, counts, articles */
 .mono, .num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; letter-spacing: 0.01em; }
@@ -225,10 +215,15 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md);
 .topbar__strip b { font-weight: 600; color: var(--color-ink-2); }
 .topbar__main { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-lg); padding-block: var(--space-sm); }
 /* a small desktop: the menu takes the room left between the name and the buttons, not the middle of the page */
-@media (min-width: 1181px) and (max-width: 1360px) { .topbar__main { grid-template-columns: auto minmax(0, 1fr) auto; } }
-.brand { display: grid; gap: 1px; text-decoration: none; justify-self: start; min-width: 0; }
-.brand b { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); line-height: 1.1; letter-spacing: -0.005em; }
-.brand span { font-size: var(--text-xs); color: var(--color-muted); }
+@media (min-width: 1181px) and (max-width: 1360px) {
+  .topbar__main { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-md); }
+  .topbar .nav__top, .topbar .nav__link { padding-inline: var(--space-xs); }
+  .topbar .tools { gap: var(--space-xs); }
+}
+/* the salon's logo from its own print file, without the green plate: the header is white and the logo small
+   (owner, 25.12.2026, after trying a green one). The link stays tall enough for a finger */
+.brand { display: flex; align-items: center; min-height: 44px; justify-self: start; min-width: 0; }
+.brand img { display: block; width: auto; height: 36px; max-width: 100%; object-fit: contain; object-position: 0 50%; }
 
 .nav { justify-self: center; min-width: 0; }
 .nav__list { display: flex; align-items: center; gap: var(--space-3xs); }
@@ -298,6 +293,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md);
 }
 .cart:hover { background: var(--color-ink); color: var(--color-paper); }
 .cart b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cart__ico { display: none; }
 
 .burger { display: none; align-items: center; justify-content: center; width: 46px; height: 46px; background: transparent; border: var(--rule-bar) solid var(--color-rule); border-radius: var(--radius-ctl); color: var(--color-ink); cursor: pointer; }
 .burger span { display: block; width: 18px; height: 1.5px; background: currentColor; position: relative; transition: background-color var(--dur-micro) var(--ease-out); }
@@ -393,11 +389,11 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
 .seek__sw[data-empty] { background-image: linear-gradient(135deg, transparent 47%, oklch(30% 0.03 195 / 0.12) 48% 52%, transparent 53%); }
 .seek__sw--icon {
   display: grid; place-items: center; background: var(--color-mat-2); color: var(--color-mat-accent);
-  font-family: var(--font-display); font-size: var(--text-xl); font-weight: 500;
+  font-size: var(--text-xl); font-weight: 600;
 }
 .seek__txt { display: grid; gap: 1px; min-width: 0; }
 .seek__name {
-  font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); line-height: 1.15;
+  font-weight: 600; font-size: var(--text-lg); line-height: 1.25;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color var(--dur-micro) var(--ease-out);
 }
 .seek__sub, .seek__var { font-size: var(--text-xs); color: var(--color-mat-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -455,7 +451,7 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
 .room .mat__fig { aspect-ratio: 4 / 5; }
 @media (hover: hover) { .room:hover .mat__fig img { transform: scale(1.035); } }
 .room__body { display: flex; flex-direction: column; gap: var(--space-xs); padding-top: var(--space-md); flex: 1 1 auto; }
-.room__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.08; transition: color var(--dur-micro) var(--ease-out); }
+.room__name { font-weight: 600; font-size: var(--text-xl); line-height: 1.2; transition: color var(--dur-micro) var(--ease-out); }
 .room:hover .room__name { color: var(--color-mat-accent); }
 .room__fig { display: flex; align-items: baseline; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-mat-edge); }
 .room__fig b { font-weight: 700; font-size: var(--text-lg); font-variant-numeric: tabular-nums lining-nums; }
@@ -541,6 +537,13 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
   .tools__tel { display: none; }
   /* on a phone the sticky header keeps only the name and the menu: the address and hours are on the page itself */
   .topbar__strip { display: none; }
+  .brand img { height: 30px; }
+  /* корзина значком со счётчиком: слово оставалось бы за счёт логотипа */
+  .cart { position: relative; padding: 0 var(--space-sm); }
+  .cart__ico { display: block; }
+  .cart span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .topbar__main { gap: var(--space-sm); }
+  .tools { gap: var(--space-xs); }
 }
 @keyframes drop-in { from { opacity: 0; transform: translateY(-6px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
@@ -572,7 +575,7 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
 /* Hallmark · shape: app screen, a catalogue browser · genre: editorial · theme: Atelier (by request: the client picked this direction, light only) · job: visit · draw: n/a
  * screen: breadcrumbs, a filter rail on the left, a sorted grid on the right, a collection sheet over them · states: full, filtered, empty, section not loaded, detail · nav: the same conventional bar as the homepage, menu centred · footer: mast · imagery: factory photographs and scans · signature: the collection card opening to every variant at once, each material moving like itself under the cursor: a door swings into the room, a roll runs out, a floor lies down · atelier: limewash
  * axes: light/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.1.0 */
-/* Hallmark · answered 1: Manrope holds the running face with the full Cyrillic block; its tabular figures carry prices, sizes and articles, so the page loads two families */
+/* Hallmark · answered 1: Golos Text holds every line, headings included, with the full Cyrillic block; its tabular figures carry prices, sizes and articles, so the page loads one family */
 
 /* Layout: a salon folder opened at the sample sheets. A rail of filters on the left, the grid on the right. */
 :root {
@@ -600,7 +603,7 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
 /* the page is drawn by its script: until the first screen is ready, the empty frame does not show and nothing jumps */
 body:not([data-ready]) main, body:not([data-ready]) .foot { visibility: hidden; }
 h1 { font-size: var(--text-section); max-width: 20ch; }
-h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
+h2 { font-size: var(--text-title); max-width: 26ch; }
 .card :focus-visible, .ticket :focus-visible { outline-color: var(--color-mat-accent); }
 
 /* ---- breadcrumbs and page head ---- */
@@ -878,7 +881,7 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .rest__list span { font-size: var(--text-xs); color: var(--color-muted); }
 
 /* ---- the grid of collections ---- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--gap-columns); padding-top: var(--space-xl); align-items: stretch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--gap-columns); padding-top: var(--space-xl); align-items: stretch; }
 /* a door is tall: its frame is too, so the door fills the card */
 .grid .frame[data-tall="1"] { aspect-ratio: 1 / 1.3; }
 /* the grid reads by factory: each opens with its name and how much it holds */
@@ -905,12 +908,12 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .card__chip[data-more="1"] { width: auto; height: auto; padding: 0 var(--space-3xs); background: transparent; outline: 0; font-size: var(--text-2xs); color: var(--color-mat-ink-2); font-variant-numeric: tabular-nums; }
 .card__body { display: flex; flex-direction: column; gap: var(--space-3xs); padding-top: var(--space-sm); flex: 1 1 auto; min-width: 0; }
 .card__link {
-  font-family: var(--font-display); font-weight: 500; font-size: var(--text-card); line-height: 1.08;
+  font-weight: 600; font-size: var(--text-card); line-height: 1.25;
   letter-spacing: -0.005em; text-decoration: none; transition: color var(--dur-micro) var(--ease-out);
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere;
 }
 .card:hover .card__link { color: var(--color-mat-accent); }
-.card__brand { font-size: var(--text-xs); color: var(--color-mat-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card__brand { font-size: var(--text-xs); line-height: 1.35; color: var(--color-mat-ink-2); overflow-wrap: anywhere; }
 .card__price { font-weight: 600; color: var(--color-mat-ink); font-variant-numeric: tabular-nums; }
 .card__meta {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); margin-top: auto;
@@ -926,25 +929,22 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 
 /* ---- the 3D project: a page of its own, for what the salon does and not for goods ---- */
 .proj { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(72px, 8vw, 112px); padding-block: var(--space-md) var(--space-3xl); }
-/* «3D»: figures as tall as the capitals, the serif's own old-style 3 reads as a letter */
-.proj { font-variant-numeric: lining-nums; }
-.proj h2 { font-size: var(--text-section); font-weight: 400; }
+.proj h2 { font-size: var(--text-section); }
 .proj h3 { font-size: var(--text-lg); }
 .proj > section { min-width: 0; scroll-margin-top: calc(var(--bar-h) + var(--space-lg)); }
 .proj__hero { display: grid; gap: var(--space-xl); }
 .proj__text { display: grid; gap: var(--space-lg); align-content: center; min-width: 0; }
-.proj__text h1 { max-width: none; font-size: clamp(2.6rem, 3.4vw + 1rem, 4.5rem); line-height: 1; }
-.proj__text em { font-weight: 500; color: var(--color-accent); }
+.proj__text h1 { max-width: none; font-size: clamp(2rem, 2.6vw + 0.9rem, 3.5rem); line-height: 1.1; }
 .proj__lead { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 44ch; }
 .proj__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .proj__shot { margin: 0; display: grid; gap: var(--space-sm); min-width: 0; }
 .proj__shot figcaption, .proj__note { font-size: var(--text-sm); color: var(--color-muted); max-width: 68ch; }
 .proj a:not(.btn, .tour__pic) { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-rule); transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out); }
 .proj a:not(.btn, .tour__pic):hover { color: var(--color-accent); text-decoration-color: currentColor; }
-/* four steps in their order: the number is the salon's serif, the rule above it runs on through the row */
+/* four steps in their order: the number stands large, the rule above it runs on through the row */
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-ink); }
 .steps li { counter-increment: step; display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-lg) var(--space-lg) 0 0; }
-.steps li::before { content: counter(step); font-family: var(--font-display); font-size: 3.5rem; line-height: 1; color: var(--color-accent); font-variant-numeric: lining-nums; }
+.steps li::before { content: counter(step); font-size: 2.75rem; font-weight: 600; line-height: 1.1; color: var(--color-accent); }
 .steps p { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 34ch; }
 /* what to send: a hand plan of the room and three lines about it */
 .proj__need { display: grid; gap: var(--space-xl); }
@@ -968,7 +968,7 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .tour__pic:hover span { background: var(--color-ink); color: var(--color-paper); }
 @media (hover: hover) { .tour__pic:hover img { transform: scale(1.035); } }
 .tour__name { display: grid; justify-items: start; }
-.tour__name a { display: inline-block; font-family: var(--font-display); font-weight: 500; font-size: var(--text-card); line-height: 1.1; padding-block: var(--space-2xs); }
+.tour__name a { display: inline-block; font-weight: 600; font-size: var(--text-card); line-height: 1.25; padding-block: var(--space-2xs); }
 .tour__name span { font-size: var(--text-sm); color: var(--color-muted); }
 .proj__note--more { margin-top: var(--space-xl); }
 .proj__note--more a { font-weight: 600; color: var(--color-ink); white-space: nowrap; }
@@ -977,7 +977,7 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .proj__order > div:first-child { display: grid; gap: var(--space-md); align-content: start; color: var(--color-ink-2); }
 .proj__order h2 { color: var(--color-ink); }
 .proj__order > div:first-child p { max-width: 46ch; }
-.proj__order .order h2 { font-size: var(--text-title); font-weight: 500; }
+.proj__order .order h2 { font-size: var(--text-title); }
 @media (min-width: 1001px) {
   .proj__hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); }
   .proj__need { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
@@ -1030,7 +1030,7 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .pick { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md) var(--space-lg); padding-bottom: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .pick__info { display: grid; gap: var(--space-2xs); min-width: 0; flex: 1 1 260px; }
 .pick__tag { font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--color-muted); }
-.pick__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-2xl); line-height: 1.1; letter-spacing: -0.005em; }
+.pick__name { font-weight: 600; font-size: var(--text-2xl); line-height: 1.2; letter-spacing: -0.01em; }
 .pick__fin { font-size: var(--text-sm); color: var(--color-ink-2); }
 .pick__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .detail__more { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-xl); align-items: start; }
@@ -1130,7 +1130,7 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .ticket[data-status="closed"] { opacity: 0.72; }
 
 /* ---- the cart: several positions in one order ---- */
-.cartbox { display: grid; gap: var(--space-md); padding: var(--space-xl); margin-block: var(--space-xl); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
+.cartbox { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding: var(--space-xl); margin-block: var(--space-xl); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
 .lines td { padding: var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); vertical-align: middle; }
 .lines__unit { margin-left: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
 .lines td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1140,6 +1140,13 @@ h2 { font-size: var(--text-title); max-width: 26ch; font-weight: 500; }
 .lines input { width: 88px; min-height: 40px; padding: 0 var(--space-xs); background: var(--color-paper); color: var(--color-ink); font-variant-numeric: tabular-nums; font-size: var(--text-sm); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-ctl); }
 .lines small { display: block; font-size: var(--text-xs); color: var(--color-muted); }
 .cartbox__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+@media (max-width: 560px) {
+  .cartbox { padding: var(--space-md); }
+  .lines td + td { padding-left: var(--space-xs); }
+  .lines td:nth-child(2) { white-space: nowrap; }
+  .lines input { width: 56px; }
+  .lines__unit { margin-left: var(--space-2xs); }
+}
 
 /* ---- footer ---- */
 .foot { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-xl); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-lg); font-size: var(--text-xs); color: var(--color-muted); }
@@ -1179,7 +1186,7 @@ html:has(.show[open]) { overflow: hidden; }
 .show__img { display: block; width: 100%; height: 100%; object-fit: contain; transition: opacity var(--dur-short) var(--ease-out); }
 .show__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-lg); padding: var(--space-sm) max(var(--space-lg), env(safe-area-inset-right, 0px)) calc(var(--space-sm) + env(safe-area-inset-bottom, 0px)) max(var(--space-lg), env(safe-area-inset-left, 0px)); }
 .show__what { flex: 1 1 260px; min-width: 0; margin: 0; display: grid; gap: var(--space-3xs); }
-.show__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); line-height: 1.15; }
+.show__name { font-weight: 600; font-size: var(--text-xl); line-height: 1.15; }
 .show__fin { font-size: var(--text-sm); color: var(--color-show-ink-2); }
 .show__n { font-size: var(--text-sm); color: var(--color-show-ink-2); font-variant-numeric: tabular-nums; }
 .show__btn {
@@ -1221,10 +1228,10 @@ html:has(.show[open]) { overflow: hidden; }
 }
 @keyframes bar-up { from { transform: translateY(100%); } }
 @media (max-width: 720px) {
-  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-md) var(--space-sm); }
   .grid > .card { contain-intrinsic-size: auto 320px; }
   .card { padding: var(--space-xs); }
-  .card__link { font-size: var(--text-xl); }
+  .card__link { font-size: var(--text-md); }
   .variants { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
   .order__fields { grid-template-columns: minmax(0, 1fr); }
   .order { padding: var(--space-md); }
@@ -1299,8 +1306,9 @@ html:has(.show[open]) { overflow: hidden; }
   .adm__pic, .adm__pic img { width: calc(50vw - 40px); }
 }
 
-/* ---- the catalogue from scratch: a door on its mat, nothing moves but the card lifting under the cursor ---- */
-.pic { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1.3; padding: var(--space-md) var(--space-lg); background: var(--color-leaf-ground); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; overflow: hidden; }
+/* ---- the catalogue from scratch: a door on its mat, nothing moves but the card lifting under the cursor.
+   Every section has the same card: a square picture, the name and the facts under it (owner, 25.12.2026) ---- */
+.pic { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; padding: var(--space-md); background: var(--color-leaf-ground); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; overflow: hidden; }
 .pic__img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .pic__img:not([src]), .model__img:not([src]), .viewer__img:not([src]) { visibility: hidden; }
 .soon { grid-column: 1 / -1; display: grid; gap: var(--space-sm); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
@@ -1316,9 +1324,9 @@ html:has(.show[open]) { overflow: hidden; }
 .coll__side { display: grid; gap: var(--space-xl); min-width: 0; position: sticky; top: calc(var(--bar-h) + var(--space-md)); }
 .coll__side .pick { border-bottom: 0; padding-bottom: 0; }
 .coll__form { max-width: 860px; padding-top: var(--space-xl); }
-.models { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--space-md) var(--space-sm); }
+.models { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-md) var(--space-sm); }
 .model {
-  display: grid; gap: var(--space-xs); width: 100%; padding: var(--space-xs) var(--space-xs) var(--space-sm);
+  display: grid; align-content: start; gap: var(--space-xs); width: 100%; height: 100%; padding: var(--space-xs) var(--space-xs) var(--space-sm);
   background: var(--color-mat); color: var(--color-mat-ink); border: var(--rule-hair) solid var(--color-mat-edge); border-radius: var(--radius-card);
   font: inherit; text-align: center; cursor: zoom-in;
 }
@@ -1354,7 +1362,7 @@ html:has(.show[open]) { overflow: hidden; }
 }
 @media (max-width: 560px) { .models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ---- the door up close: the whole door at once, a press shows it at full size ---- */
+/* ---- the interior of a tile collection on the whole screen ---- */
 html:has(.viewer[open]) { overflow: hidden; }
 .viewer {
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
@@ -1368,32 +1376,14 @@ html:has(.viewer[open]) { overflow: hidden; }
   touch-action: pan-y pinch-zoom;
 }
 .viewer__img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; -webkit-user-drag: none; user-select: none; }
-/* the view on white: a soft shadow keeps a white tile or a white door off the white ground */
-.viewer__fig { position: relative; display: block; flex: none; max-width: 100%; max-height: 100%; }
-.viewer__fig .viewer__img { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.18)) drop-shadow(0 6px 16px rgb(0 0 0 / 0.1)); }
-/* tile at one scale for the whole catalogue (owner, 14.12.2026): the largest, 120 cm, fills the stage, a 20×80 or a 30×60 stands smaller
-   by as much as in life; its sides are signed like a drawing, the width under it and the height beside it (DIM_GAP in cat.js = 30px) */
-.viewer--tile .viewer__img { cursor: zoom-in; }
-.viewer--tile[data-big] .viewer__img { cursor: zoom-out; }
-.viewer__fig[data-dims] { margin: 0 30px 30px 0; }
-.viewer__dim { display: none; position: absolute; align-items: center; justify-content: center; color: var(--color-show-ink-2); pointer-events: none; }
-.viewer__fig[data-dims] .viewer__dim { display: flex; }
-.viewer__dim::before { content: ""; position: absolute; background: currentColor; opacity: 0.45; }
-.viewer__dim > span { position: relative; padding: 2px 5px; background: var(--color-show); font-size: var(--text-xs); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.viewer__dim--w { left: 0; right: 0; top: calc(100% + 8px); height: 14px; border-inline: 1px solid color-mix(in oklch, currentColor 45%, transparent); }
-.viewer__dim--w::before { left: 0; right: 0; top: 50%; height: 1px; }
-.viewer__dim--h { top: 0; bottom: 0; left: calc(100% + 8px); width: 14px; border-block: 1px solid color-mix(in oklch, currentColor 45%, transparent); }
-.viewer__dim--h::before { top: 0; bottom: 0; left: 50%; width: 1px; }
-.viewer__dim--h > span { writing-mode: vertical-rl; padding: 5px 2px; }
 .viewer__bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-lg);
   padding: var(--space-sm) max(var(--space-lg), env(safe-area-inset-right, 0px)) calc(var(--space-sm) + env(safe-area-inset-bottom, 0px)) max(var(--space-lg), env(safe-area-inset-left, 0px));
   border-top: var(--rule-hair) solid var(--color-show-btn-on);
 }
 .viewer__what { display: grid; gap: var(--space-3xs); min-width: 0; flex: 1 1 220px; }
-.viewer__name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); line-height: 1.15; }
+.viewer__name { font-weight: 600; font-size: var(--text-xl); line-height: 1.15; }
 .viewer__sub { font-size: var(--text-sm); color: var(--color-show-ink-2); font-variant-numeric: tabular-nums; }
-.viewer__hint { font-size: var(--text-xs); color: var(--color-show-ink-2); }
 .viewer__acts { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .viewer__btn {
   min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-show-btn-on); border-radius: var(--radius-ctl);
@@ -1401,15 +1391,12 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 .viewer__btn:hover { background: var(--color-show-btn); }
 .viewer__btn:focus-visible { outline: 2px solid var(--color-show-ink); outline-offset: 2px; }
-.viewer__btn--main { background: var(--color-show-ink); color: var(--color-show); border-color: var(--color-show-ink); }
-.viewer__btn--main:hover { background: var(--color-show-ink-2); }
-.viewer__btn[hidden] { display: none; }
 @media (max-width: 560px) {
   .viewer__acts { width: 100%; }
   .viewer__btn { flex: 1 1 auto; padding: 0 var(--space-sm); }
 }
-/* ---- карточка обоев (владелец 17.12.2026, по образцу магазина обоев): квадратное фото с миниатюрами, характеристики артикула,
-   другие цвета того же рисунка; на телефоне во весь экран одной колонкой ---- */
+/* ---- карточка товара, одна для всех разделов (владелец 25.12.2026; у обоев с 17.12.2026, по образцу магазина обоев): квадратное фото
+   с миниатюрами, характеристики, другие цвета или модели; на телефоне во весь экран одной колонкой ---- */
 html:has(.wcard[open]) { overflow: hidden; }
 .wcard {
   width: min(1000px, calc(100% - 2 * var(--space-md))); max-width: none; max-height: calc(100dvh - 2 * var(--space-md));
@@ -1426,20 +1413,39 @@ html:has(.wcard[open]) { overflow: hidden; }
 .wcard__ids { display: flex; flex-wrap: wrap; gap: var(--space-3xs) var(--space-md); margin: 0; min-width: 0; }
 .wcard__ids > div { display: grid; min-width: 0; }
 .wcard__ids dt { font-size: var(--text-xs); color: var(--color-muted); }
-.wcard__ids dd { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); line-height: 1.15; overflow-wrap: anywhere; }
+.wcard__ids dd { margin: 0; font-weight: 600; font-size: var(--text-lg); line-height: 1.25; overflow-wrap: anywhere; }
 .wcard__x {
   flex: none; min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-ctl);
   background: transparent; color: inherit; font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer;
 }
 .wcard__x:hover { background: var(--color-paper-2); }
 .wcard__body {
-  display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: var(--space-md) var(--space-lg); align-items: start;
+  display: grid; grid-template-columns: minmax(0, min(420px, 44%)) minmax(0, 1fr); gap: var(--space-md) var(--space-lg); align-items: start;
   padding: var(--space-md); overflow: auto; overscroll-behavior: contain;
 }
 .wcard__media { display: grid; gap: var(--space-xs); min-width: 0; }
 .wcard__main { position: relative; aspect-ratio: 1; border-radius: var(--radius-card); overflow: hidden; background: var(--color-paper-2); touch-action: pan-y pinch-zoom; }
 .wcard__img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; }
+.wcard__fig { position: absolute; inset: 0; display: block; }
 .wcard__main--int .wcard__img { object-fit: contain; }
+/* дверь целиком на белом, как на её карточке */
+.wcard__main--door, .wcard__main--tile { background: var(--color-show); outline: var(--rule-hair) solid var(--color-mat-edge); outline-offset: -1px; }
+.wcard__main--door .wcard__fig { inset: var(--space-md); }
+.wcard__main--door .wcard__img, .wcard__main--tile .wcard__img { object-fit: contain; }
+.wcard__main--tile .wcard__img { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.18)) drop-shadow(0 6px 16px rgb(0 0 0 / 0.1)); }
+/* плитка в одном масштабе на весь каталог (владелец, 14.12.2026): 120 см почти во всё фото, 20×80 или 30×60 меньше во столько же раз,
+   что и в жизни; стороны подписаны, как на чертеже. Стрелки внизу, чтобы не закрывали подписи */
+.wcard__fig[data-dims] { inset: calc(50% - 10px) auto auto calc(50% - 10px); translate: -50% -50%; }
+.wcard__main--tile .wcard__nav { inset: auto 0 var(--space-xs) 0; translate: none; }
+.wcard__dim { display: none; position: absolute; align-items: center; justify-content: center; color: var(--color-muted); pointer-events: none; }
+.wcard__fig[data-dims] .wcard__dim { display: flex; }
+.wcard__dim::before { content: ""; position: absolute; background: currentColor; opacity: 0.45; }
+.wcard__dim > span { position: relative; padding: 2px 5px; background: var(--color-show); font-size: var(--text-xs); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wcard__dim--w { left: 0; right: 0; top: calc(100% + 6px); height: 14px; border-inline: 1px solid color-mix(in oklch, currentColor 45%, transparent); }
+.wcard__dim--w::before { left: 0; right: 0; top: 50%; height: 1px; }
+.wcard__dim--h { top: 0; bottom: 0; left: calc(100% + 6px); width: 14px; border-block: 1px solid color-mix(in oklch, currentColor 45%, transparent); }
+.wcard__dim--h::before { top: 0; bottom: 0; left: 50%; width: 1px; }
+.wcard__dim--h > span { writing-mode: vertical-rl; padding: 5px 2px; }
 .wcard__img:not([src]) { visibility: hidden; }
 .wcard__nav { position: absolute; inset: auto 0 50% 0; display: flex; justify-content: space-between; padding: 0 var(--space-xs); pointer-events: none; translate: 0 50%; }
 .wcard__arrow {
@@ -1455,7 +1461,7 @@ html:has(.wcard[open]) { overflow: hidden; }
   font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: zoom-in; box-shadow: 0 1px 3px oklch(24% 0.04 190 / 0.25);
 }
 .wcard__zoom:hover { background: oklch(100% 0 0 / 0.97); }
-/* фото обоев крупно: во весь экран поверх карточки, большое фото двигается пальцем */
+/* фото крупно: во весь экран поверх карточки, большое фото двигается пальцем */
 .wzoom {
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
   background: var(--color-show); color: var(--color-show-ink); overflow: hidden;
@@ -1487,9 +1493,9 @@ html:has(.wcard[open]) { overflow: hidden; }
 .wcard__info { display: grid; gap: var(--space-sm); min-width: 0; align-content: start; }
 .wcard__h { font-size: var(--text-sm); font-weight: 700; }
 .wcard__specs { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.wcard__specs th, .wcard__specs td { padding: var(--space-3xs) 0; vertical-align: bottom; border-bottom: 1px dotted var(--color-rule); }
+.wcard__specs th, .wcard__specs td { padding: var(--space-3xs) 0; vertical-align: baseline; border-bottom: 1px dotted var(--color-rule); }
 .wcard__specs th { text-align: left; font-weight: 400; color: var(--color-muted); padding-right: var(--space-sm); }
-.wcard__specs td { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.wcard__specs td { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .wcard__colors { display: grid; gap: var(--space-xs); }
 .wcard__colors[hidden] { display: none; }
 .wcard__swatches { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
@@ -1497,6 +1503,15 @@ html:has(.wcard[open]) { overflow: hidden; }
   width: 48px; height: 48px; padding: 0; border: var(--rule-hair) solid var(--color-rule); border-radius: 50%; overflow: hidden;
   background: var(--color-paper-2); cursor: pointer;
 }
+/* двери: фото целиком, межкомнатная стоит в рост, у входной две стороны рядом */
+.wcard__swatches--door .wcard__swatch { width: 44px; height: 84px; padding: 3px; border-radius: var(--radius-ctl); }
+.wcard__swatches--pair .wcard__swatch { width: 64px; height: 64px; padding: 3px; border-radius: var(--radius-ctl); }
+.wcard__swatches--door .wcard__swatch-img, .wcard__swatches--pair .wcard__swatch-img { object-fit: contain; }
+.wcard__more {
+  justify-self: start; align-self: center; min-height: 40px; padding: 0 var(--space-3xs); border: 0; background: transparent; color: var(--color-accent);
+  font: inherit; font-size: var(--text-sm); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.wcard__more[hidden] { display: none; }
 .wcard__swatch[aria-current] { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 .wcard__swatch-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .wcard__swatch-img:not([src]) { visibility: hidden; }
@@ -1505,12 +1520,10 @@ html:has(.wcard[open]) { overflow: hidden; }
 @media (max-width: 720px) {
   .wcard { width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; }
   .wcard__head { padding: calc(var(--space-xs) + env(safe-area-inset-top, 0px)) var(--space-sm) var(--space-xs); }
-  .wcard__ids dd { font-size: var(--text-lg); }
+  .wcard__ids dd { font-size: var(--text-md); }
   .wcard__body { grid-template-columns: minmax(0, 1fr); padding: var(--space-sm) var(--space-sm) calc(var(--space-md) + env(safe-area-inset-bottom, 0px)); }
   .wcard__acts .btn { flex: 1 1 auto; }
 }
-/* doors are narrow: four cards a row, and the coming sections stand beside the filled one */
-.grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 /* согласие на обработку персональных данных: документ поверх страницы */
 .doc {
   width: min(760px, calc(100% - 2 * var(--space-md))); max-width: none;
@@ -1538,21 +1551,16 @@ mark.legal-fill { background: color-mix(in oklab, var(--color-accent) 22%, trans
 .order__policy { font-size: var(--text-xs); color: var(--color-muted); }
 .order__policy a { color: var(--color-ink-2); text-decoration: underline; text-underline-offset: 2px; }
 /* входные двери сериями: на фото дверь снаружи и изнутри рядом, кадр почти квадратный; дизайн любой, о чём говорит плашка */
-.grid.grid--pair { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.card--pair .pic { aspect-ratio: 1 / 1.02; padding: var(--space-sm); }
+.card--pair .pic { padding: var(--space-sm); }
 .models--pair { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
 /* полы: декор квадратом во весь кадр */
-.card--flat .pic { aspect-ratio: 1 / 1; padding: 0; }
+.card--flat .pic { padding: 0; }
 .card--flat .pic__img, .models--flat .model__img { width: 100%; height: 100%; object-fit: cover; }
-.models--flat .model__pic { aspect-ratio: 1 / 1; }
-@media (max-width: 720px) { .grid.grid--flat { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-sm); } }
+.models--flat .model__pic { aspect-ratio: 1; }
 .model--pair .model__pic { aspect-ratio: 1560 / 1600; }
-/* плитка (12.12.2026, по образцу каталогов фабрик): карточка коллекции — интерьер во весь кадр, на телефоне по одной в ряд;
+/* плитка (12.12.2026, по образцу каталогов фабрик): карточка коллекции — интерьер во весь кадр;
    без интерьера на карточке плитка в своих пропорциях на подложке. В коллекции каждая плитка в пропорциях своего размера
    (30×60, 20×120, 60×60), под ней тип, артикул и размер */
-.grid.grid--tile { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-@media (max-width: 560px) { .grid.grid--flat.grid--tile { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
-.card--tile .pic { aspect-ratio: 4 / 3; }
 .pic.pic--int { padding: 0; }
 .pic--int .pic__img, .card--flat .pic--int .pic__img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
 /* обои: обложка каталога коллекции целиком, как альбом на полке салона (owner, 14.12.2026) */
@@ -1569,12 +1577,9 @@ mark.legal-fill { background: color-mix(in oklab, var(--color-accent) 22%, trans
 .detail__hero-zoom { position: absolute; right: var(--space-sm); bottom: var(--space-sm); padding: var(--space-3xs) var(--space-xs); border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font-size: var(--text-xs); line-height: 1.6; pointer-events: none; }
 .viewer--int .viewer__img { cursor: zoom-out; }
 .detail__tour { margin-top: var(--space-sm); width: fit-content; max-width: 100%; }
-.models--tile { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-@media (max-width: 720px) { .models--tile { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.model--tile { align-content: start; text-align: left; }
-.model--tile .model__pic { aspect-ratio: 4 / 3; align-items: center; padding: var(--space-xs); }
+.model--tile .model__pic { aspect-ratio: 1; align-items: center; padding: var(--space-xs); }
 .model--tile .model__name { overflow-wrap: anywhere; }
-.model__facts { display: grid; gap: var(--space-3xs); font-size: var(--text-xs); line-height: 1.35; }
+.model__facts { display: grid; gap: var(--space-3xs); font-size: var(--text-xs); line-height: 1.35; text-align: left; }
 .model__fact { display: flex; flex-wrap: wrap; gap: 0 var(--space-2xs); }
 .model__fact span:first-child { color: var(--color-mat-ink-2); }
 .model__fact span:first-child::after { content: ":"; }
@@ -1651,7 +1656,7 @@ html:has(.viewer[open]) .askbar, html:has(.wcard[open]) .askbar, body:has(#cartb
 /* линии сетки общие у соседних плиток */
 .brands__item { display: flex; align-items: center; justify-content: center; height: 64px; margin: 0 -1px -1px 0; padding: var(--space-xs) var(--space-sm); min-width: 0; background: var(--color-mat); border: var(--rule-hair) solid var(--color-hair); }
 .brands__item img { width: 100%; height: 100%; object-fit: contain; }
-.brands__item span { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: 1.05; text-align: center; overflow-wrap: anywhere; font-variant-numeric: lining-nums; }
+.brands__item span { font-weight: 600; font-size: var(--text-md); line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
 .brands__jump { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block: var(--space-xl); }
 .brands__ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-xl); padding: var(--space-lg); background: var(--color-paper-2); border-radius: var(--radius-card); }
 .brands__ask p { max-width: 52ch; }
@@ -1673,11 +1678,11 @@ button.protolink:hover { background: var(--color-ink); color: var(--color-paper)
   :root:not([data-demo-open]) .modeline__full, :root:not([data-demo-open]) .protobar .protolink { display: none; }
   :root:not([data-demo-open]) .modeline__short { display: inline; }
   :root:not([data-demo-open]) .protobar__in { flex-wrap: nowrap; justify-content: space-between; padding-block: var(--space-xs); }
-  :root:not([data-demo-open]) .modeline { flex: 0 1 auto; font-weight: 600; color: var(--color-ink); }
+  :root:not([data-demo-open]) .modeline { flex: 0 1 auto; font-size: var(--text-xs); font-weight: 600; color: var(--color-ink); }
   .protomore {
     display: inline-flex; align-items: center; gap: var(--space-2xs); flex: 0 0 auto; min-height: 40px; padding: 0 var(--space-sm);
     background: transparent; color: var(--color-ink); border: var(--rule-bar) solid var(--color-rule); border-radius: var(--radius-ctl);
-    font: inherit; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; cursor: pointer;
+    font: inherit; font-size: var(--text-xs); font-weight: 600; white-space: nowrap; cursor: pointer;
   }
   .protomore::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); }
   :root[data-demo-open] .protomore::after { transform: translateY(2px) rotate(-135deg); }
@@ -1861,8 +1866,7 @@ window.PortalDemo = (function () {
   </div>
   <div class="container topbar__main">
     <a class="brand" href="index.html">
-      <b>Портал</b>
-      <span>отделочные материалы</span>
+      <img src="photos/logo.svg" alt="Портал, интерьерный салон" width="204" height="54">
     </a>
 
     <nav class="nav" id="nav" aria-label="Главное меню">
@@ -1895,7 +1899,7 @@ window.PortalDemo = (function () {
         <b>+7 (996) 220-36-22</b>
         <span>позвонить в салон</span>
       </a>
-      <button type="button" class="cart" id="cart">Корзина <b id="cartN">0</b></button>
+      <button type="button" class="cart" id="cart"><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b id="cartN">0</b></button>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span></button>
     </div>
   </div>
@@ -3370,12 +3374,6 @@ window.PortalSeek = function (o) {
     }
 
     grid.hidden = false; empty.hidden = true;
-    // входные двери: на фото серии две двери рядом, снаружи и изнутри, карточкам нужна ширина
-    grid.classList.toggle("grid--pair", list.some(function (x) { return x.pair; }));
-    // полы: квадратные декоры, на телефоне по два в ряд
-    grid.classList.toggle("grid--flat", list.length > 0 && list.every(function (x) { return x.flat; }));
-    // плитка: карточка коллекции — интерьер во всю ширину, на телефоне по одной в ряд, как у фабрик
-    grid.classList.toggle("grid--tile", list.length > 0 && list.every(tile));
     var lastBrand = null, lastKind = null;
     list.forEach(function (item) {
       if (sortBy === "brand" && item.brand !== lastBrand) {
@@ -3396,7 +3394,7 @@ window.PortalSeek = function (o) {
         sub.appendChild(text("span", null, inKind + " " + plural(inKind, "серия", "серии", "серий")));
         grid.appendChild(sub);
       }
-      var card = el("article", item.pair ? "card card--pair lift" : tile(item) ? "card card--flat card--tile lift" : item.flat ? "card card--flat lift" : "card lift");
+      var card = el("article", item.pair ? "card card--pair lift" : item.flat ? "card card--flat lift" : "card lift");
       card.setAttribute("data-id", itemId(item));
       // без интерьера на карточке плитка коллекции в своих пропорциях; у обоев — обложка каталога коллекции
       var pic = el("div", picClass(item, tile(item) ? "pic pic--tile" : "pic"));
@@ -3875,144 +3873,16 @@ window.PortalSeek = function (o) {
     box.appendChild(act);
   }
 
-
-  // ---- дверь крупно: снимок на весь экран, листание, заявка и корзина прямо отсюда ----
-  // Приближения (лупы) нет: по просьбе салона снимок показываем целиком.
-  var viewer = null;
-  function buildViewer() {
-    var d = el("dialog", "viewer");
-    d.setAttribute("aria-label", "Дверь крупно");
-    var stage = el("div", "viewer__stage"), img = el("img", "viewer__img");
-    img.decoding = "async";
-    // плитка в масштабе: подписи сторон, как на чертеже (ширина под плиткой, высота сбоку)
-    var fig = el("span", "viewer__fig"), dimW = el("span", "viewer__dim viewer__dim--w"), dimH = el("span", "viewer__dim viewer__dim--h");
-    dimW.appendChild(el("span")); dimH.appendChild(el("span"));
-    dimW.setAttribute("aria-hidden", "true"); dimH.setAttribute("aria-hidden", "true");
-    fig.appendChild(img); fig.appendChild(dimW); fig.appendChild(dimH);
-    stage.appendChild(fig);
-    d.appendChild(stage);
-    var bar = el("div", "viewer__bar"), what = el("div", "viewer__what");
-    var name = text("p", "viewer__name", ""), sub = text("p", "viewer__sub", "");
-    var hint = text("p", "viewer__hint", "");
-    what.appendChild(name); what.appendChild(sub); what.appendChild(hint);
-    bar.appendChild(what);
-    var acts = el("div", "viewer__acts");
-    function btn(label, cls) { var b = text("button", cls || "viewer__btn", label); b.type = "button"; acts.appendChild(b); return b; }
-    var prev = btn("← Предыдущая"), next = btn("Следующая →");
-    var toCart = btn("В корзину"), toForm = btn("Оставить заявку", "viewer__btn viewer__btn--main"), shut = btn("Закрыть");
-    bar.appendChild(acts);
-    d.appendChild(bar);
-    document.body.appendChild(d);
-
-    var st = { item: null, at: 0, big: false };
-    var fit = fitTo(img, stage, d, function (land) {
-      var c = st.item && tile(st.item) && !st.big ? cmOf(st.item.vars[st.at]) : null, ref = c ? tileMax(st.item) : 0;
-      fig.toggleAttribute("data-dims", !!ref);
-      if (!ref) return null;
-      // плитка лежит, как у фабрики на фото: у альбомной длинная сторона по ширине
-      var w = land ? c.long : c.short, h = land ? c.short : c.long;
-      dimW.firstChild.textContent = w.t + " см";
-      dimH.firstChild.textContent = h.t + " см";
-      return { w: w.n, h: h.n, ref: ref, gap: DIM_GAP };
-    });
-    function hintOf() {
-      var n = st.item.vars.length, t = tile(st.item);
-      d.classList.toggle("viewer--tile", t);
-      d.toggleAttribute("data-big", t && st.big);
-      hint.textContent = (t ? (st.big ? "Нажмите на плитку, чтобы вернуть масштаб." : (tileMax(st.item) > TILE_REF ? "Плитки коллекции" : "Все плитки") + " в одном масштабе. Нажмите на плитку, чтобы увеличить.") + " " : "")
-        + (n > 1 ? (t ? "Соседние: " : "Соседние модели: ") + "стрелки или пальцем вбок." : "");
-    }
-    function paint() {
-      var item = st.item, x = item.vars[st.at], n = item.vars.length;
-      // у плитки артикул производителя стоит в строке ниже, в названии он лишний
-      name.textContent = tile(item) && x.a ? x.name.replace(/, арт\. .*$/, "") : x.name;
-      sub.textContent = item.brand + (series(item) ? ", серия " : ", коллекция ") + item.name + (x.on ? " · на фото: " + x.on : "")
-        + (tile(item) ? [x.k, x.a ? "артикул производителя " + x.a : "", x.z ? x.z + " см" : "", x.o ? "из коллекции " + x.o : ""].filter(Boolean).map(function (t) { return " · " + t; }).join("") : "")
-        + (n > 1 ? " · " + (st.at + 1) + " из " + n : "");
-      img.alt = (tile(item) ? "Плитка " : wall(item) ? "Обои " : item.flat ? "Декор " : "Дверь ") + x.name + ", " + item.brand;
-      hintOf();
-      // пока большой снимок едет, стоит маленький
-      var big = srcOf(item, st.at, "l"), small = srcOf(item, st.at, "s");
-      img.src = big || small || "";
-      if (!big && !item.vars[st.at].prod) {
-        var at = st.at;
-        pack(where(item, at, "l").name).then(function () { if (st.item === item && st.at === at) img.src = srcOf(item, at, "l") || img.src; }, function () {});
-      }
-      prev.hidden = next.hidden = n < 2;
-      toCart.textContent = "В корзину";
-    }
-    function move(k) {
-      var n = st.item.vars.length;
-      if (n < 2) return;
-      st.at = (st.at + k + n) % n;
-      choose(st.at);
-      paint();
-    }
-    prev.addEventListener("click", function () { move(-1); });
-    next.addEventListener("click", function () { move(1); });
-    shut.addEventListener("click", function () { d.close(); });
-    toCart.addEventListener("click", function () {
-      addToCart(st.item, st.at);
-      toCart.textContent = "Добавлено";
-    });
-    toForm.addEventListener("click", function () {
-      d.close();
-      choose(st.at);
-      if (st.form) st.form.focus();
-    });
-    d.addEventListener("keydown", function (ev) {
-      if (ev.key === "ArrowLeft") { ev.preventDefault(); move(-1); }
-      if (ev.key === "ArrowRight") { ev.preventDefault(); move(1); }
-    });
-    // пальцем вбок: соседняя модель
-    var downX = null, swiped = 0;
-    stage.addEventListener("pointerdown", function (ev) { downX = ev.isPrimary ? ev.clientX : null; });
-    stage.addEventListener("pointercancel", function () { downX = null; });
-    stage.addEventListener("pointerup", function (ev) {
-      if (downX === null) return;
-      var dx = ev.clientX - downX;
-      downX = null;
-      if (Math.abs(dx) > 48) { swiped = Date.now(); move(dx < 0 ? 1 : -1); }
-    });
-    // плитка: нажатие увеличивает её во всю сцену и возвращает масштаб
-    img.addEventListener("click", function () {
-      if (!st.item || !tile(st.item) || Date.now() - swiped < 400) return;
-      st.big = !st.big;
-      hintOf();
-      fit();
-    });
-    // клик мимо снимка и панели закрывает
-    d.addEventListener("click", function (ev) {
-      if (ev.target === d || ev.target === stage) d.close();
-    });
-    st.open = function (item, at, form) {
-      st.item = item; st.at = at; st.form = form; st.big = false;
-      paint();
-      if (!d.open) d.showModal();
-      fit();
-      shut.focus();
-      // соседние большие снимки заранее
-      if (!item.vars[at].prod) pack(where(item, at, "l").name).catch(function () {});
-    };
-    st.el = d;
-    return st;
-  }
   // снимок во всю сцену с сохранением пропорций: мелкий исходник растягивается (не больше чем втрое),
-  // а не стоит маркой посреди экрана; пустое место вокруг остаётся сценой, клик по нему закрывает.
-  // cm(альбомный ли снимок) даёт стороны в см и общий масштаб: тогда снимок встаёт в масштабе, а не во всю сцену
-  function fitTo(img, stage, d, cm) {
+  // а не стоит маркой посреди экрана; пустое место вокруг остаётся сценой, клик по нему закрывает
+  function fitTo(img, stage, d) {
     function fit() {
       var w = img.naturalWidth, h = img.naturalHeight;
       if (!w || !h || !d.open) return;
       var cs = getComputedStyle(stage);
       var aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       var ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      var z = cm ? cm(w >= h) : null, k;
-      if (z) {
-        // самая крупная плитка каталога (по длинной стороне) встаёт во всю сцену в любом положении, остальные меньше во столько же раз, что и в жизни
-        k = Math.min(aw - z.gap, ah - z.gap) / z.ref;
-        w = z.w; h = z.h;
-      } else k = Math.min(aw / w, ah / h, 3);
+      var k = Math.min(aw / w, ah / h, 3);
       if (!(k > 0)) return;
       img.style.width = Math.floor(w * k) + "px";
       img.style.height = Math.floor(h * k) + "px";
@@ -4053,27 +3923,23 @@ window.PortalSeek = function (o) {
     intBox.shut.focus();
   }
   // плитка в масштабе (14.12.2026, владелец: «чтобы видно было соотношение размера»): размер «20×80» в см, длинная и короткая сторона
-  var DIM_GAP = 30, TILE_REF = 120;
+  var TILE_REF = 120;
   function cmOf(x) {
     var p = String(x && x.z || "").split("×").map(function (t) { t = t.trim(); return { t: t, n: parseFloat(t.replace(",", ".")) }; });
     if (p.length !== 2 || !(p[0].n > 0) || !(p[1].n > 0)) return null;
     return p[0].n >= p[1].n ? { long: p[0], short: p[1] } : { long: p[1], short: p[0] };
   }
-  // общий масштаб каталога: 120 см во всю сцену. В коллекциях с крупными плитами (Ennface, до 300 см) масштаб свой, по самой длинной:
+  // общий масштаб каталога: 120 см почти во всё фото карточки. В коллекциях с крупными плитами (Ennface, до 300 см) масштаб свой, по самой длинной:
   // иначе из-за них вся остальная плитка была бы мелкой
   function tileMax(item) {
     return item.vars.reduce(function (m, x) { var c = cmOf(x); return c ? Math.max(m, c.long.n) : m; }, TILE_REF);
   }
-  function openViewer(item, i, form) {
-    if (wall(item) && item.lf) { if (!wcard) wcard = buildWall(); wcard.open(item, i, form); return; }
-    if (!viewer) viewer = buildViewer();
-    viewer.open(item, i, form);
-  }
 
-  // фото обоев крупно поверх карточки: не меньше своего размера (на телефоне шире экрана, его двигают пальцем),
-  // нажатие на фото — целиком на экране и обратно; закрывается кнопкой или Esc
+  // фото крупно поверх карточки; закрывается кнопкой или Esc. Обои открываются не меньше своего размера (на телефоне шире экрана,
+  // их двигают пальцем), нажатие на фото — целиком на экране и обратно. Остальное (whole) всегда целиком: приближения (лупы)
+  // нет по просьбе салона, нажатие закрывает
   var zoomBox = null;
-  function openZoom(src, alt, host) {
+  function openZoom(src, alt, host, whole) {
     if (!zoomBox) {
       var d = el("dialog", "wzoom"), stage = el("div", "wzoom__stage"), im = el("img", "wzoom__img");
       d.setAttribute("aria-label", "Фото крупно");
@@ -4085,26 +3951,27 @@ window.PortalSeek = function (o) {
       d.appendChild(shut); d.appendChild(hint);
       // внутри карточки: окно поверх окна, стрелки карточки его не листают
       (host || document.body).appendChild(d);
-      var z = { d: d, stage: stage, im: im, fit: false };
+      var z = { d: d, stage: stage, im: im, fit: false, whole: false };
       z.size = function () {
         var w = im.naturalWidth, h = im.naturalHeight;
         if (!w || !h || !d.open) return;
-        var k = Math.min(stage.clientWidth / w, stage.clientHeight / h), big = Math.min(Math.max(1, k), 1.5), s = z.fit ? Math.min(k, big) : big;
+        var k = Math.min(stage.clientWidth / w, stage.clientHeight / h), big = Math.min(Math.max(1, k), 1.5), s = z.whole ? Math.min(k, 3) : z.fit ? Math.min(k, big) : big;
         im.style.width = Math.floor(w * s) + "px";
         im.style.height = Math.floor(h * s) + "px";
         var pan = w * s > stage.clientWidth + 1 || h * s > stage.clientHeight + 1;
-        hint.textContent = pan ? "Двигайте фото пальцем. Нажмите на фото, чтобы увидеть целиком." : big > k + 0.01 ? "Нажмите на фото, чтобы увеличить." : "";
+        hint.textContent = z.whole ? "" : pan ? "Двигайте фото пальцем. Нажмите на фото, чтобы увидеть целиком." : big > k + 0.01 ? "Нажмите на фото, чтобы увеличить." : "";
         hint.hidden = !hint.textContent;
         stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
         stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
       };
       im.addEventListener("load", z.size);
       window.addEventListener("resize", z.size);
-      im.addEventListener("click", function () { z.fit = !z.fit; z.size(); });
+      im.addEventListener("click", function () { if (z.whole) { d.close(); return; } z.fit = !z.fit; z.size(); });
       shut.addEventListener("click", function () { d.close(); });
       zoomBox = z;
     }
     zoomBox.fit = false;
+    zoomBox.whole = !!whole;
     zoomBox.im.alt = alt || "";
     zoomBox.im.style.width = zoomBox.im.style.height = "";
     zoomBox.im.src = src;
@@ -4112,16 +3979,28 @@ window.PortalSeek = function (o) {
     zoomBox.size();
   }
 
-  // ---- карточка обоев (владелец 17.12.2026, по образцу магазина обоев): квадратное фото дизайна с миниатюрами интерьеров,
-  // характеристики артикула, другие цвета того же рисунка; без цены и доставки. Данные артикулов — пачка d-<коллекция>
-  // (tools/oboi_photos.py: s — характеристики, g — рисунок, n — сколько интерьеров), фото — файлы l/<код>.webp и n/<код>-<k>.webp
+  // ---- карточка товара, одна для всех разделов (владелец 25.12.2026: «к общему виду с обоями»; у обоев она с 17.12.2026,
+  // по образцу магазина обоев): квадратное фото с миниатюрами, характеристики, другие цвета или модели, заявка и корзина; без цены.
+  // Обои (item.lf): данные артикулов — пачка d-<коллекция> (tools/oboi_photos.py: s — характеристики, g — рисунок, n — сколько
+  // интерьеров), фото — файлы l/<код>.webp и n/<код>-<k>.webp. У остальных характеристики коллекции, крупное фото в пачке l-<коллекция>
   var wcard = null;
-  // характеристики коллекции, когда у артикула своих нет: как их называет карточка
+  // обои: характеристики коллекции, когда у артикула своих нет: как их называет карточка
   var WALL_KEYS = { "Размер рулона": "Размеры", "Страна": "Производство", "Страна происхождения": "Производство", "Раппорт (см)": "Раппорт" };
   var WALL_ROWS = ["Производство", "Размеры", "Раппорт", "Основа", "Покрытие", "Вес"];
-  function buildWall() {
+  // остальное: тип и размер самой позиции уже стоят выше; в карточку идут первые SPEC_MAX коротких строк, полная таблица на странице
+  var SPEC_SKIP = ["Тип", "Тип покрытия", "Формат, см"], SPEC_MAX = 8, SPEC_LONG = 60, MATES_MAX = 12;
+  // чем позиция раздела зовётся в карточке: t тип товара, id её имя в шапке, alt подпись фото, mates заголовок соседних
+  function cardWords(item, x) {
+    if (wall(item)) return { t: "Обои", id: "артикул производителя", alt: "Обои ", mates: "Другие дизайны коллекции" };
+    if (tile(item)) return { t: x.k || kindOf(item) || "Плитка", id: x.a ? "артикул производителя" : "плитка", alt: "Плитка ", mates: "Плитка коллекции" };
+    if (item.flat) return { t: kindOf(item) || "Напольное покрытие", id: "декор", alt: "Декор ", mates: "Другие декоры коллекции" };
+    if (series(item)) return { t: "Входная дверь" + (kindOf(item) === "Уличные" ? ", уличная" : kindOf(item) === "Квартирные" ? ", квартирная" : ""), id: item.any ? "дизайн" : "модель", alt: "Дверь ", mates: "Другие модели серии" };
+    return { t: "Межкомнатная дверь", id: "модель", alt: "Дверь ", mates: "Другие модели коллекции" };
+  }
+  // «Авеню 1 | стекло гладкое», «Вега-3 · Оазис»: до знака модель, после него её исполнение
+  function baseName(x) { return x.name.split(/ [|·] /)[0]; }
+  function buildCard() {
     var d = el("dialog", "wcard");
-    d.setAttribute("aria-label", "Обои");
     var box = el("div", "wcard__box");
     var head = el("div", "wcard__head"), ids = el("dl", "wcard__ids");
     head.appendChild(ids);
@@ -4130,13 +4009,16 @@ window.PortalSeek = function (o) {
     head.appendChild(shut);
     box.appendChild(head);
     var body = el("div", "wcard__body");
-    var media = el("div", "wcard__media"), main = el("div", "wcard__main"), img = el("img", "wcard__img");
+    var media = el("div", "wcard__media"), main = el("div", "wcard__main"), fig = el("span", "wcard__fig"), img = el("img", "wcard__img");
     img.decoding = "async";
-    main.appendChild(img);
+    fig.appendChild(img);
+    // плитка в масштабе: подписи сторон, как на чертеже (ширина под плиткой, высота сбоку)
+    var dimW = el("span", "wcard__dim wcard__dim--w"), dimH = el("span", "wcard__dim wcard__dim--h");
+    [dimW, dimH].forEach(function (n) { n.appendChild(el("span")); n.setAttribute("aria-hidden", "true"); fig.appendChild(n); });
+    main.appendChild(fig);
     var nav = el("div", "wcard__nav");
-    function arrow(label, cls) { var b = text("button", "wcard__arrow " + cls, label); b.type = "button"; nav.appendChild(b); return b; }
-    var prev = arrow("←", "wcard__arrow--prev"), next = arrow("→", "wcard__arrow--next");
-    prev.setAttribute("aria-label", "Предыдущий дизайн"); next.setAttribute("aria-label", "Следующий дизайн");
+    function arrow(label, cls, say) { var b = text("button", "wcard__arrow " + cls, label); b.type = "button"; b.setAttribute("aria-label", say); nav.appendChild(b); return b; }
+    var prev = arrow("←", "wcard__arrow--prev", "Предыдущая позиция"), next = arrow("→", "wcard__arrow--next", "Следующая позиция");
     main.appendChild(nav);
     // увеличить фото (владелец 17.12.2026): кнопка в углу или нажатие на само фото
     var zoom = text("button", "wcard__zoom", "⤢ Увеличить");
@@ -4151,16 +4033,19 @@ window.PortalSeek = function (o) {
     var tbl = el("table", "wcard__specs"), tb = el("tbody");
     tbl.appendChild(tb);
     info.appendChild(tbl);
-    var cols = el("div", "wcard__colors"), colsList = el("div", "wcard__swatches");
-    cols.appendChild(text("p", "wcard__h", "Другие цвета"));
-    cols.appendChild(colsList);
-    info.appendChild(cols);
+    var allSpecs = text("button", "wcard__more", "Все характеристики");
+    allSpecs.type = "button";
+    info.appendChild(allSpecs);
+    var mates = el("div", "wcard__colors"), matesHead = text("p", "wcard__h", ""), matesList = el("div", "wcard__swatches");
+    mates.appendChild(matesHead);
+    mates.appendChild(matesList);
+    info.appendChild(mates);
     var acts = el("div", "wcard__acts");
     var toForm = text("button", "btn", "Оставить заявку"), toCart = text("button", "btn btn--outline", "В корзину");
     toForm.type = toCart.type = "button";
     acts.appendChild(toForm); acts.appendChild(toCart);
     info.appendChild(acts);
-    var note = text("p", "wcard__note", "Образцы этих обоев можно посмотреть в салоне: цвет и фактуру по экрану не выбрать.");
+    var note = text("p", "wcard__note", "");
     info.appendChild(note);
     body.appendChild(info);
     box.appendChild(body);
@@ -4168,9 +4053,11 @@ window.PortalSeek = function (o) {
     document.body.appendChild(d);
 
     var st = { item: null, at: 0, pic: 0, info: null };
+    // фото позиции: сама она (пока крупное едет, стоит мелкое), дальше её интерьеры
     function pics(x, inf) {
-      var p = String(st.item.pack).split("/"), base = (st.item.at || "") + p[0], out = [base + "/l/" + x.code + ".webp"];
-      for (var k = 1; k <= ((inf || {}).n || 0); k++) out.push(base + "/n/" + x.code + "-" + k + ".webp");
+      var item = st.item, p = String(item.pack).split("/"), out = [srcOf(item, st.at, "l") || srcOf(item, st.at, "s")];
+      if (wall(item)) for (var k = 1; k <= (inf.n || 0); k++) out.push((item.at || "") + p[0] + "/n/" + x.code + "-" + k + ".webp");
+      else if (item.ci === 1 && !x.prod) out.push(where(item, st.at, "c").url);
       return out;
     }
     function row(k, v) {
@@ -4186,59 +4073,140 @@ window.PortalSeek = function (o) {
       g.appendChild(text("dd", null, v));
       ids.appendChild(g);
     }
-    function paint() {
-      var item = st.item, x = item.vars[st.at], inf = (st.info || {})[x.code] || {}, n = item.vars.length;
-      var art = inf.a || x.name.replace(/,.*$/, "");
-      d.setAttribute("aria-label", "Обои " + item.brand + ", " + item.name + ", артикул производителя " + art);
-      ids.textContent = "";
-      idRow("бренд", item.brand); idRow("коллекция", item.name); idRow("артикул производителя", art);
-      // что это за полотно, когда это не рулон: «бордюр», «панно»
-      var what = /,\s*(.+)$/.exec(x.name);
-      // характеристики артикула или, пока их нет, коллекции
-      tb.textContent = "";
-      row("Тип товара", what ? "Обои, " + what[1] : "Обои");
+    // характеристики; возвращает, сколько строк коллекции в карточку не вошло
+    function specRows(item, x, inf, w, art) {
+      var specs = item.specs || [], told = 0;
+      if (wall(item)) {
+        // что это за полотно, когда это не рулон: «бордюр», «панно»
+        var what = /,\s*(.+)$/.exec(x.name), own = {};
+        row("Тип товара", what ? w.t + ", " + what[1] : w.t);
+        row("Бренд", item.brand);
+        row("Коллекция", item.name);
+        row("Артикул производителя", art);
+        // характеристики артикула или, пока их нет, коллекции
+        (inf.s || []).forEach(function (r) { own[r[0]] = r[1]; });
+        specs.forEach(function (r) {
+          var k = WALL_KEYS[r[0]] || r[0];
+          if (WALL_ROWS.indexOf(k) < 0) return;
+          told++;
+          if (!inf.s && !own[k]) own[k] = r[1];
+        });
+        WALL_ROWS.forEach(function (k) { row(k, own[k]); });
+        return specs.length - told;
+      }
+      row("Тип товара", w.t);
       row("Бренд", item.brand);
-      row("Коллекция", item.name);
-      row("Артикул производителя", art);
-      var own = {};
-      (inf.s || []).forEach(function (r) { own[r[0]] = r[1]; });
-      if (!inf.s) (item.specs || []).forEach(function (r) { var k = WALL_KEYS[r[0]] || r[0]; if (WALL_ROWS.indexOf(k) >= 0 && !own[k]) own[k] = r[1]; });
-      WALL_ROWS.forEach(function (k) { row(k, own[k]); });
-      // миниатюры: дизайн и его интерьеры
-      var list = pics(x, inf);
-      if (st.pic >= list.length) st.pic = 0;
-      img.src = list[st.pic];
-      img.alt = (st.pic ? "Интерьер с обоями " : "Обои ") + item.brand + " " + item.name + ", артикул производителя " + art;
-      main.classList.toggle("wcard__main--int", st.pic > 0);
-      thumbs.textContent = "";
-      thumbs.hidden = list.length < 2;
-      list.forEach(function (u, k) {
-        var b = el("button", "wcard__thumb"), t = el("img");
-        b.type = "button";
-        b.setAttribute("aria-label", k ? "Интерьер " + k : "Рисунок обоев");
-        b.setAttribute("aria-pressed", k === st.pic ? "true" : "false");
-        t.alt = ""; t.decoding = "async"; t.loading = "lazy"; t.src = u;
-        b.appendChild(t);
-        b.addEventListener("click", function () { st.pic = k; paint(); });
-        thumbs.appendChild(b);
+      row(series(item) ? "Серия" : "Коллекция", x.o || item.name);
+      if (tile(item) && x.a) { row("Название", art.name); row("Артикул производителя", x.a); }
+      else if (!item.any) row(w.id.charAt(0).toUpperCase() + w.id.slice(1), x.name);
+      row("Размер", x.z ? x.z + " см" : "");
+      row("На фото", x.on);
+      // плитка из другой коллекции: характеристики этой коллекции не про неё
+      if (x.o) return 0;
+      var left = 0, n = 0;
+      specs.forEach(function (r) {
+        if (!r[1] || r[1] === "—" || SPEC_SKIP.indexOf(r[0]) >= 0) return;
+        if (n >= SPEC_MAX || r[1].length > SPEC_LONG) { left++; return; }
+        n++;
+        row(r[0], r[1]);
       });
-      // другие цвета: дизайны коллекции того же рисунка
-      colsList.textContent = "";
-      var same = [];
-      if (inf.g) item.vars.forEach(function (y, i) { if (((st.info || {})[y.code] || {}).g === inf.g) same.push(i); });
-      cols.hidden = same.length < 2;
+      return left;
+    }
+    // соседи: тот же рисунок обоев в других цветах, та же модель двери в других исполнениях, а нет таких — вся коллекция
+    function paintMates(item, x, inf, w) {
+      var same = [], head = w.mates;
+      if (wall(item)) {
+        head = "Другие цвета";
+        if (inf.g) item.vars.forEach(function (y, i) { if (((st.info || {})[y.code] || {}).g === inf.g) same.push(i); });
+      } else {
+        if (!item.flat) item.vars.forEach(function (y, i) { if (baseName(y) === baseName(x)) same.push(i); });
+        if (same.length > 1) head = "Другие исполнения";
+        else same = item.vars.map(function (y, i) { return i; });
+      }
+      var total = same.length;
+      if (total > MATES_MAX && !wall(item)) {
+        var from = Math.min(Math.max(0, same.indexOf(st.at) - 5), total - MATES_MAX);
+        same = same.slice(from, from + MATES_MAX);
+      }
+      mates.hidden = total < 2;
+      matesHead.textContent = head;
+      matesList.className = "wcard__swatches" + (item.pair ? " wcard__swatches--pair" : item.flat ? "" : " wcard__swatches--door");
+      matesList.textContent = "";
+      if (total < 2) return;
       same.forEach(function (i) {
         var y = item.vars[i], b = el("button", "wcard__swatch");
         b.type = "button";
         b.title = y.name;
-        b.setAttribute("aria-label", "Цвет " + y.name);
+        b.setAttribute("aria-label", (wall(item) ? "Цвет " : "") + y.name);
         if (i === st.at) b.setAttribute("aria-current", "true");
         b.appendChild(photo("wcard__swatch-img", item, i, "s", ""));
         b.addEventListener("click", function () { if (i !== st.at) pickAt(i); });
-        colsList.appendChild(b);
+        matesList.appendChild(b);
       });
+      if (same.length === total) return;
+      var all = text("button", "wcard__more", "Все " + total);
+      all.type = "button";
+      all.addEventListener("click", function () { leaveTo(".coll__models"); });
+      matesList.appendChild(all);
+    }
+    // закрыть карточку и показать это место страницы коллекции
+    function leaveTo(sel) {
+      var to = document.querySelector("#detail " + sel);
+      d.close();
+      if (to) to.scrollIntoView({ block: "start" });
+    }
+    // плитка в общем масштабе каталога, остальное во всё фото
+    function scale() {
+      var c = !st.pic && tile(st.item) ? cmOf(st.item.vars[st.at]) : null, w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) c = null;
+      fig.toggleAttribute("data-dims", !!c);
+      fig.style.width = fig.style.height = "";
+      if (!c) return;
+      // плитка лежит, как у фабрики на фото: у альбомной длинная сторона по ширине
+      var a = w >= h ? c.long : c.short, b = w >= h ? c.short : c.long, k = 84 / tileMax(st.item);
+      fig.style.width = a.n * k + "%";
+      fig.style.height = b.n * k + "%";
+      dimW.firstChild.textContent = a.t + " см";
+      dimH.firstChild.textContent = b.t + " см";
+    }
+    img.addEventListener("load", scale);
+    function paint() {
+      var item = st.item, x = item.vars[st.at], inf = (st.info || {})[x.code] || {}, n = item.vars.length, w = cardWords(item, x);
+      // обои и плитка зовутся по артикулу производителя; у плитки в названии он лишний
+      var art = wall(item) ? inf.a || x.name.replace(/,.*$/, "") : { name: x.name.replace(/, арт\. .*$/, "") };
+      var name = wall(item) ? art : tile(item) && x.a ? x.a : item.any ? "на выбор" : x.name;
+      d.setAttribute("aria-label", w.alt + item.brand + ", " + item.name + ", " + w.id + " " + name);
+      ids.textContent = "";
+      idRow("бренд", item.brand); idRow(series(item) ? "серия" : "коллекция", item.name); idRow(w.id, name);
+      tb.textContent = "";
+      allSpecs.hidden = !specRows(item, x, inf, w, art);
+      // миниатюры: сама позиция и её интерьеры
+      var list = pics(x, inf);
+      if (st.pic >= list.length) st.pic = 0;
+      if (list[st.pic]) img.src = list[st.pic]; else img.removeAttribute("src");
+      img.alt = (st.pic ? (wall(item) ? "Интерьер с обоями " : "Интерьер с плиткой ") : w.alt) + item.brand + " " + item.name + ", " + w.id + " " + name;
+      main.className = "wcard__main" + (st.pic ? " wcard__main--int" : tile(item) ? " wcard__main--tile" : item.flat ? "" : " wcard__main--door");
+      scale();
+      thumbs.textContent = "";
+      thumbs.hidden = list.length < 2;
+      if (list.length > 1) list.forEach(function (u, k) {
+        var b = el("button", "wcard__thumb"), t = k ? el("img") : photo("", item, st.at, "s", "");
+        b.type = "button";
+        b.setAttribute("aria-label", k ? "Интерьер " + k : "Фото товара");
+        b.setAttribute("aria-pressed", k === st.pic ? "true" : "false");
+        if (k) { t.alt = ""; t.decoding = "async"; t.loading = "lazy"; t.src = u; }
+        b.appendChild(t);
+        b.addEventListener("click", function () { st.pic = k; paint(); });
+        thumbs.appendChild(b);
+      });
+      paintMates(item, x, inf, w);
       prev.hidden = next.hidden = n < 2;
       toCart.textContent = "В корзину";
+      note.textContent = item.any ? "Дизайн снаружи и изнутри любой на выбор из каталога фабрики. Цена зависит от дизайна, назовём её по запросу."
+        : wall(item) ? "Образцы этих обоев можно посмотреть в салоне: цвет и фактуру по экрану не выбрать." : "Образцы стоят в салоне: цвет и фактуру по экрану не выбрать.";
+      // крупное фото в пачке: пока едет, стоит мелкое
+      var big = where(item, st.at, "l"), at = st.at;
+      if (big.name && !got[big.name]) pack(big.name).then(function () { if (st.item === item && st.at === at && !st.pic) img.src = srcOf(item, at, "l") || img.src; }, function () {});
     }
     function pickAt(i) {
       st.at = i; st.pic = 0;
@@ -4252,6 +4220,7 @@ window.PortalSeek = function (o) {
     prev.addEventListener("click", function () { move(-1); });
     next.addEventListener("click", function () { move(1); });
     shut.addEventListener("click", function () { d.close(); });
+    allSpecs.addEventListener("click", function () { leaveTo(".specs"); });
     toCart.addEventListener("click", function () { addToCart(st.item, st.at); toCart.textContent = "Добавлено"; });
     toForm.addEventListener("click", function () { d.close(); choose(st.at); if (st.form) st.form.focus(); });
     d.addEventListener("keydown", function (ev) {
@@ -4261,7 +4230,7 @@ window.PortalSeek = function (o) {
     });
     // клик мимо карточки закрывает
     d.addEventListener("click", function (ev) { if (ev.target === d) d.close(); });
-    // пальцем вбок по фото: соседний дизайн
+    // пальцем вбок по фото: соседняя позиция
     var downX = null, swiped = 0;
     main.addEventListener("pointerdown", function (ev) { downX = ev.isPrimary ? ev.clientX : null; });
     main.addEventListener("pointercancel", function () { downX = null; });
@@ -4271,20 +4240,24 @@ window.PortalSeek = function (o) {
       downX = null;
       if (Math.abs(dx) > 48) { swiped = Date.now(); move(dx < 0 ? 1 : -1); }
     });
-    function enlarge() { if (img.getAttribute("src")) openZoom(img.currentSrc || img.src, img.alt, d); }
+    function enlarge() { if (img.getAttribute("src")) openZoom(img.currentSrc || img.src, img.alt, d, !wall(st.item)); }
     zoom.addEventListener("click", enlarge);
     img.addEventListener("click", function () { if (Date.now() - swiped > 400) enlarge(); });
     st.open = function (item, at, form) {
       st.item = item; st.at = at; st.form = form; st.pic = 0;
-      var p = String(item.pack).split("/"), name = p[0] + "/d-" + p[1];
+      var p = String(item.pack).split("/"), name = item.lf ? p[0] + "/d-" + p[1] : "";
       st.info = got[name] || null;
       paint();
       if (!d.open) d.showModal();
       body.scrollTop = 0;
       shut.focus();
-      if (!st.info) pack(name).then(function (x) { if (st.item === item) { st.info = x; paint(); } }, function () {});
+      if (name && !st.info) pack(name).then(function (x) { if (st.item === item) { st.info = x; paint(); } }, function () {});
     };
     return st;
+  }
+  function openCard(item, i, form) {
+    if (!wcard) wcard = buildCard();
+    wcard.open(item, i, form);
   }
 
   function addToCart(item, i) {
@@ -4383,7 +4356,7 @@ window.PortalSeek = function (o) {
         });
         b.appendChild(facts);
       }
-      b.addEventListener("click", function () { choose(i); openViewer(item, i, form); });
+      b.addEventListener("click", function () { choose(i); openCard(item, i, form); });
       li.appendChild(b);
       ul.appendChild(li);
       tiles.push(b);
@@ -4415,7 +4388,7 @@ window.PortalSeek = function (o) {
     act.appendChild(add);
     var look = text("button", "btn btn--outline", "Рассмотреть крупно");
     look.type = "button";
-    look.addEventListener("click", function () { openViewer(item, selected, form); });
+    look.addEventListener("click", function () { openCard(item, selected, form); });
     act.appendChild(look);
     pick.appendChild(act);
     side.appendChild(pick);
@@ -4918,7 +4891,6 @@ window.PortalSeek = function (o) {
     act.appendChild(hide);
     box.appendChild(act);
   }
-
 
   // ---- то, что салон добавляет сам, без разработчика ----
   // Всё лежит в базе этой страницы: site/promos и site/works показывает главная, site/items и site/photos каталог.
@@ -5685,7 +5657,6 @@ window.PortalSeek = function (o) {
   if (proto && window.IntersectionObserver) {
     new IntersectionObserver(function (seen) { bar.setAttribute("data-stuck", seen[0].isIntersecting ? "0" : "1"); }).observe(proto);
   }
-
 
   // ---- поиск: коллекция или раздел с фильтрами открываются здесь же ----
   var seekApi = window.PortalSeek({

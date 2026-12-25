@@ -44,7 +44,7 @@ body[data-askbar] .cookies { bottom: calc(72px + var(--space-md) + env(safe-area
 
 /* ---- админка: основа (.adm__*) из каталога демо, здесь то, чего там не было ---- */
 .admbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); padding-block: var(--space-md); margin-bottom: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.admbar__name b { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; }
+.admbar__name b { font-size: var(--text-xl); font-weight: 600; }
 .admbar__name span { color: var(--color-muted); font-size: var(--text-sm); }
 .admin h1 { font-size: var(--text-title); }
 .admin [hidden] { display: none; }

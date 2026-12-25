@@ -19,7 +19,7 @@
 		"check:server": "node scripts/server-check.mjs"
 	},
 	"devDependencies": {
-		"@fontsource-variable/manrope": "^5.3.0",
+		"@fontsource-variable/golos-text": "^5.3.1",
 		"@fontsource/cormorant-garamond": "^5.3.0",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.2.0",

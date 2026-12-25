@@ -545,7 +545,7 @@ for (const [slot, html] of [["PLAN", R("r31/proekt-plan.svg").trim()], ["PROEKT"
   catBody = catBody.replace(`<!--${slot}-->`, () => html);
 }
 const PROEKT_PICS = ["k-proekt", "k-proekt-eskiz"].flatMap((k) => [720, 1440].map((w) => `${k}-${w}.webp`)); // tools/project_sketch.py
-for (const f of PROEKT_PICS) copyFileSync(join(root, "photos", f), join(OUT, "photos", f));
+for (const f of [...PROEKT_PICS, "logo.svg"]) copyFileSync(join(root, "photos", f), join(OUT, "photos", f)); // logo.svg: the header of both pages
 const seek = R("src31/seek.js"), base = R("src31/base.css");
 W("index.html", R("r31/cat.head.html") + "<style>\n" + base + R("src31/catalog.css") + fill(catBody) + cookies("#cookie") + "<script>\n" + seek + js + "</script>\n");
 

@@ -15,8 +15,7 @@
 	import Interior from '#lib/components/Interior.svelte';
 	import Kit from '#lib/components/Kit.svelte';
 	import OrderForm from '#lib/components/OrderForm.svelte';
-	import Viewer from '#lib/components/Viewer.svelte';
-	import WallCard from '#lib/components/WallCard.svelte';
+	import ProductCard from '#lib/components/ProductCard.svelte';
 	import type { Spec } from '#lib/types.ts';
 	import type { PageProps } from './$types';
 
@@ -30,7 +29,7 @@
 	const selected = $derived(picked < n ? picked : 0);
 	let added = $state(false);
 	let barShown = $state(false);
-	let viewer: { open: (i: number) => void } | undefined = $state();
+	let card: { open: (i: number) => void } | undefined = $state();
 	let form: OrderForm | undefined = $state();
 	let ask: HTMLButtonElement | undefined = $state();
 	let tiles: HTMLButtonElement[] = $state([]);
@@ -195,7 +194,7 @@
 					{#each item.vars as x, i (i)}
 						<li>
 							<button type="button" class={item.pair ? 'model model--pair' : tile ? 'model model--tile' : 'model'} aria-pressed={i === selected} aria-label={'Рассмотреть крупно: ' + x.name}
-								bind:this={tiles[i]} onclick={() => { picked = i; viewer?.open(i); }}>
+								bind:this={tiles[i]} onclick={() => { picked = i; card?.open(i); }}>
 								<span class="model__pic"><img class="model__img" src={file(x.s)} width={x.sw} height={x.sh} alt={say.alt + x.name} loading={i < 8 ? 'eager' : 'lazy'} decoding="async" /></span>
 								<span class="model__name">{nameOf(item, x)}</span>
 								{#if tile}
@@ -227,7 +226,7 @@
 					<div class="pick__act">
 						<button type="button" class="btn" bind:this={ask} onclick={() => form?.focus()}>Оставить заявку</button>
 						<button type="button" class="btn btn--outline" onclick={toCart}>{added ? 'Добавлено' : 'В корзину'}</button>
-						<button type="button" class="btn btn--outline" onclick={() => viewer?.open(selected)}>Рассмотреть крупно</button>
+						<button type="button" class="btn btn--outline" onclick={() => card?.open(selected)}>Рассмотреть крупно</button>
 					</div>
 				</div>
 
@@ -268,9 +267,5 @@
 </main>
 
 {#key item.code}
-	{#if wall && item.lf}
-		<WallCard {item} bind:this={viewer} bind:at={() => selected, (i) => (picked = i)} onCart={addToCart} onForm={toForm} />
-	{:else}
-		<Viewer {item} bind:this={viewer} bind:at={() => selected, (i) => (picked = i)} onCart={addToCart} onForm={toForm} />
-	{/if}
+	<ProductCard {item} bind:this={card} bind:at={() => selected, (i) => (picked = i)} onCart={addToCart} onForm={toForm} />
 {/key}

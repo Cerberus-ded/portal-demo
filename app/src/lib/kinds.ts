@@ -38,6 +38,21 @@ export function words(i: Kind) {
 	};
 }
 
+const kindOf = (i: Pick<Item, 'f'>) => ([] as string[]).concat(i.f.kind || [])[0] || '';
+/** чем позиция раздела зовётся в карточке товара: t тип товара, id её имя в шапке, alt подпись фото, mates заголовок соседних */
+export function cardWords(i: Kind & Pick<Item, 'f'>, x: Pick<Variant, 'k' | 'a'>) {
+	if (isWall(i)) return { t: 'Обои', id: 'артикул производителя', alt: 'Обои ', mates: 'Другие дизайны коллекции' };
+	if (isTile(i)) return { t: x.k || kindOf(i) || 'Плитка', id: x.a ? 'артикул производителя' : 'плитка', alt: 'Плитка ', mates: 'Плитка коллекции' };
+	if (i.flat) return { t: kindOf(i) || 'Напольное покрытие', id: 'декор', alt: 'Декор ', mates: 'Другие декоры коллекции' };
+	if (isSeries(i)) {
+		const where = kindOf(i) === 'Уличные' ? ', уличная' : kindOf(i) === 'Квартирные' ? ', квартирная' : '';
+		return { t: 'Входная дверь' + where, id: i.any ? 'дизайн' : 'модель', alt: 'Дверь ', mates: 'Другие модели серии' };
+	}
+	return { t: 'Межкомнатная дверь', id: 'модель', alt: 'Дверь ', mates: 'Другие модели коллекции' };
+}
+/** «Авеню 1 | стекло гладкое», «Вега-3 · Оазис»: до знака модель, после него её исполнение */
+export const baseName = (x: Pick<Variant, 'name'>) => x.name.split(/ [|·] /)[0];
+
 /** у плитки артикул стоит отдельной строкой, в названии он лишний */
 export const nameOf = (i: Kind, x: Pick<Variant, 'name' | 'a'>) => (isTile(i) && x.a ? x.name.replace(/, арт\. .*$/, '') : x.name);
 
@@ -45,8 +60,8 @@ export const nameOf = (i: Kind, x: Pick<Variant, 'name' | 'a'>) => (isTile(i) &&
 export const picClass = (i: Kind, other = 'pic') => (i.ci === 2 ? 'pic pic--book' : i.ci ? 'pic pic--int' : other);
 
 type Side = { t: string; n: number };
-/** общий масштаб плитки, см: столько помещается во всю сцену */
-export const TILE_REF = 120;
+/** общий масштаб плитки, см: столько помещается почти во всё фото карточки */
+const TILE_REF = 120;
 /** в коллекциях с крупными плитами (Ennface, до 300 см) масштаб свой, по самой длинной: иначе вся остальная плитка была бы мелкой */
 export const tileMax = (item: Item) => Math.max(TILE_REF, ...item.vars.map((x) => sidesOf(x)?.long.n || 0));
 /** размер «20×80» в см: длинная и короткая сторона */

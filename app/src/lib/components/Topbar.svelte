@@ -3,7 +3,7 @@
 	// Перенесено из r31/cat.body.html и home.body.html: та же разметка и те же классы base.css.
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { href } from '#lib';
+	import { file, href } from '#lib';
 	import { SALON } from '#lib/site.ts';
 	import { live } from '#lib/live.svelte.ts';
 	import { cart } from '#lib/cart.svelte.ts';
@@ -124,8 +124,7 @@
 	</div>
 	<div class="container topbar__main">
 		<a class="brand" href={href.home()}>
-			<b>{SALON.name}</b>
-			<span>{SALON.tagline}</span>
+			<img src={file('photos/logo.svg')} alt="Портал, интерьерный салон" width="204" height="54" />
 		</a>
 
 		<nav class="nav" id="nav" aria-label="Главное меню">
@@ -184,7 +183,7 @@
 				<b>{live.phone}</b>
 				<span>позвонить в салон</span>
 			</a>
-			<a class="cart" href={href.cart()} aria-current={path.endsWith('/korzina/') ? 'page' : undefined}>Корзина <b>{cart.lines.length}</b></a>
+			<a class="cart" href={href.cart()} aria-current={path.endsWith('/korzina/') ? 'page' : undefined}><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b>{cart.lines.length}</b></a>
 			<button type="button" class="burger" aria-expanded={menu} aria-controls="nav" aria-label="Меню" onclick={() => (menu = !menu)}><span></span></button>
 		</div>
 	</div>
