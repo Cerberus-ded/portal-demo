@@ -44,7 +44,8 @@
 	</div>
 	<div class="foot__legal">
 		<p class="foot__docs">
-			<a href={href.doc('soglasie')}>Согласие на обработку персональных данных</a>
+			<!-- это согласие дают в форме заявки: без неё показывать его незачем -->
+			{#if live.orders}<a href={href.doc('soglasie')}>Согласие на обработку персональных данных</a>{/if}
 			<a href={href.doc('politika')}>Политика обработки персональных данных</a>
 			<a href={href.doc('cookie')} onclick={(ev) => { ev.preventDefault(); onCookies(); }}>Настройки cookie</a>
 		</p>

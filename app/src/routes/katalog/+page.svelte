@@ -28,7 +28,6 @@
 		const to = ['soglasie', 'politika', 'cookie'].includes(path) ? href.doc(path)
 			: path === '3d-proekt' ? href.project()
 			: path === 'korzina' ? href.cart()
-			: path === 'zayavki' ? href.desk()
 			: !sec ? null
 			: path === sec.id ? href.section(sec.id, q)
 			: href.item(sec.id, path.slice(sec.id.length + 1).toLowerCase());

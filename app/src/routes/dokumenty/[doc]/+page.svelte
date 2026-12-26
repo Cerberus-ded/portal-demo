@@ -48,6 +48,10 @@
 	<article class="docpage">
 		<h1>{data.doc.title}</h1>
 		<p class="doc__ver">Редакция от {data.doc.v}</p>
+		<!-- тексты написаны для сайта с заявками: пока приём выключен, говорим об этом сразу -->
+		{#if live.ready && !live.orders}
+			<p class="doc__note">Сейчас сайт не принимает заявки: формы заявки и корзины на нём нет. Сказанное ниже о заявках начнёт действовать, когда салон включит их приём.</p>
+		{/if}
 		{#each data.doc.blocks as b, i (i)}
 			{#if b[0] === 'ul'}
 				<ul>{#each b[1] as s, j (j)}<li>{@render rich(s)}</li>{/each}</ul>

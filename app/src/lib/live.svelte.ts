@@ -1,6 +1,6 @@
 // Правки салона из админки поверх собранного сайта: акции, фотоотчёты, телефон, часы, скрытые коллекции, приём заявок.
 // Страницы собраны заранее, а правки лежат на сервере файлом salon/site.json: он читается при открытии сайта, поэтому
-// изменения видны сразу, без пересборки. Нет сервера (локальный просмотр, хостинг без PHP): сайт работает как демо.
+// изменения видны сразу, без пересборки. Нет сервера (локальный просмотр, хостинг без PHP): сайт работает без правок и без приёма заявок.
 import { file } from '#lib';
 import { CONTACTS } from './site.ts';
 import { collections, phoneNice } from './text.ts';
@@ -38,7 +38,7 @@ class Live {
 	tel = $derived('tel:+' + this.contacts.phone);
 	hours = $derived(hourRows(this.contacts).map(([d, h]) => d.toLowerCase() + ' ' + h).join(', '));
 	everyDay = $derived(!!(this.contacts.week && this.contacts.sat && this.contacts.sun));
-	/** сайт принимает заявки: они уходят на сервер салона */
+	/** сайт принимает заявки: они уходят на сервер салона. Пока нет, ни форм, ни корзины на страницах нет, вместо них телефон */
 	orders = $derived(!!this.site?.orders);
 	promos = $derived((this.site?.promos ?? []).filter((p) => !isOver(p)));
 	private codes = $derived(new Set((this.site?.hidden ?? []).map((x) => x.code)));

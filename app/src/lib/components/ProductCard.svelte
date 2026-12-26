@@ -1,9 +1,10 @@
 <script lang="ts">
 	// Карточка товара, одна для всех разделов (владелец 25.12.2026: «к общему виду с обоями»): квадратное фото с миниатюрами,
-	// характеристики, другие цвета или модели, заявка и корзина; цены нет. У обоев данные артикулов грузятся файлом при первом
+	// характеристики, другие цвета или модели, заявка и корзина (без приёма заявок звонок в салон); цены нет. У обоев данные артикулов грузятся файлом при первом
 	// открытии (item.designs), у остальных характеристики коллекции. Перенесено из r31/cat.js (buildCard).
 	import { file } from '#lib';
 	import { swiper } from '#lib/fit.ts';
+	import { live } from '#lib/live.svelte.ts';
 	import { baseName, cardWords, isSeries, isTile, isWall, nameOf, sidesOf, tileMax } from '#lib/kinds.ts';
 	import Zoom from './Zoom.svelte';
 	import type { Design, Item } from '#lib/types.ts';
@@ -204,8 +205,10 @@
 					</div>
 				</div>
 				<div class="wcard__acts">
-					<button type="button" class="btn" onclick={() => { dlg.close(); onForm(at); }}>Оставить заявку</button>
-					<button type="button" class="btn btn--outline" onclick={() => { onCart(at); added = true; }}>{added ? 'Добавлено' : 'В корзину'}</button>
+					{#if live.orders}
+						<button type="button" class="btn" onclick={() => { dlg.close(); onForm(at); }}>Оставить заявку</button>
+						<button type="button" class="btn btn--outline" onclick={() => { onCart(at); added = true; }}>{added ? 'Добавлено' : 'В корзину'}</button>
+					{:else}<a class="btn" href={live.tel}>Позвонить: {live.phone}</a>{/if}
 				</div>
 				<p class="wcard__note">
 					{#if item.any}Дизайн снаружи и изнутри любой на выбор из каталога фабрики. Цена зависит от дизайна, назовём её по запросу.

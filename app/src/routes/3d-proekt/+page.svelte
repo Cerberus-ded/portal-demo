@@ -4,6 +4,7 @@
 	import { SALON } from '#lib/site.ts';
 	import { live } from '#lib/live.svelte.ts';
 	import { plural } from '#lib/text.ts';
+	import CallSalon from '#lib/components/CallSalon.svelte';
 	import Compare from '#lib/components/Compare.svelte';
 	import Crumbs from '#lib/components/Crumbs.svelte';
 	import Head from '#lib/components/Head.svelte';
@@ -91,15 +92,19 @@
 			<div>
 				<h2 id="proj-ask">Закажите 3D-проект</h2>
 				<p>
-					При покупке плитки проект в подарок. Оставьте телефон, и менеджер расспросит о комнате. Рисунок с размерами можно прислать во <a href={SALON.vk} target="_blank" rel="noopener">ВКонтакте</a> или
+					При покупке плитки проект в подарок. {live.orders ? 'Оставьте телефон' : 'Позвоните'}, и менеджер расспросит о комнате. Рисунок с размерами можно прислать во <a href={SALON.vk} target="_blank" rel="noopener">ВКонтакте</a> или
 					принести в салон.
 				</p>
 				<p><a href={live.tel}>{live.phone}</a><br />{SALON.address}</p>
 			</div>
 			<div>
-				<OrderForm key="project" consentV={data.consentV} title="Заявка на 3D-проект" note="Комната и пожелания"
-					lead="Менеджер свяжется с вами, уточнит размеры и расскажет, как пойдёт работа над проектом."
-					hint="Например: ванная 2,4 × 1,8 м, высота 2,6 м, нравится светлая плитка под камень" lines={() => [LINE]} />
+				{#if live.orders}
+					<OrderForm key="project" consentV={data.consentV} title="Заявка на 3D-проект" note="Комната и пожелания"
+						lead="Менеджер свяжется с вами, уточнит размеры и расскажет, как пойдёт работа над проектом."
+						hint="Например: ванная 2,4 × 1,8 м, высота 2,6 м, нравится светлая плитка под камень" lines={() => [LINE]} />
+				{:else}
+					<CallSalon title="Обсудить проект" lead="Менеджер уточнит размеры и расскажет, как пойдёт работа над проектом." />
+				{/if}
 			</div>
 		</section>
 	</div>

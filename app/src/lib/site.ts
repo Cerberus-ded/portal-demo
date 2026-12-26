@@ -19,5 +19,5 @@ export const CONTACTS: Contacts = { phone: '79962203622', max: '', note: '', wee
 // Откроем (true) уже на хостинге, по слову владельца (24.12.2026). Фото для сайта дали сами фабрики.
 // robots.txt и sitemap.xml пишет scripts/import.mjs, он читает этот переключатель отсюда.
 export const INDEXING = false;
-// Корзина, экран менеджера и админка в поиске не нужны никогда.
-export const PRIVATE = ['/korzina', '/zayavki', '/admin'];
+// Корзина и админка в поиске не нужны никогда.
+export const PRIVATE = ['/korzina', '/admin'];

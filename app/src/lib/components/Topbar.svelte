@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Верхняя полоса демо и шапка: салон, меню с разделами каталога, поиск, телефон, корзина.
+	// Шапка: салон, меню с разделами каталога, поиск, телефон, корзина (она только при включённом приёме заявок).
 	// Перенесено из r31/cat.body.html и home.body.html: та же разметка и те же классы base.css.
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -8,18 +8,14 @@
 	import { live } from '#lib/live.svelte.ts';
 	import { cart } from '#lib/cart.svelte.ts';
 	import { collections } from '#lib/text.ts';
-	import { freshCount, resetDemo, watchOrders } from '#lib/orders.ts';
 	import type { NavSection } from '#lib/types.ts';
 
 	let { nav, total }: { nav: NavSection[]; total: number } = $props();
 
 	let drop = $state(false),
 		menu = $state(false),
-		stuck = $state(false),
-		fresh = $state(0),
-		armed = $state(false),
-		unfolded = $state(false);
-	let bar: HTMLElement, item: HTMLElement, proto: HTMLElement;
+		stuck = $state(false);
+	let bar: HTMLElement, item: HTMLElement, top: HTMLElement;
 
 	const path = $derived(page.url.pathname);
 	const inCatalog = $derived(page.route.id?.startsWith('/katalog') ?? false);
@@ -39,7 +35,7 @@
 		measure();
 		// шапка прилипла к верху: под ней появляется лёгкая тень
 		const io = new IntersectionObserver((seen) => (stuck = !seen[0].isIntersecting));
-		io.observe(proto);
+		io.observe(top);
 
 		let over = false,
 			shut: ReturnType<typeof setTimeout>;
@@ -64,15 +60,11 @@
 		document.addEventListener('click', outside);
 		document.addEventListener('keydown', esc);
 
-		const count = () => (fresh = freshCount());
-		count();
-		const unwatch = watchOrders(count);
 		return () => {
 			ro.disconnect();
 			io.disconnect();
 			document.removeEventListener('click', outside);
 			document.removeEventListener('keydown', esc);
-			unwatch();
 		};
 	});
 	let caret = () => (drop = !drop);
@@ -82,40 +74,12 @@
 		void path;
 		drop = menu = false;
 	});
-
-	function reset() {
-		if (!armed) {
-			armed = true;
-			setTimeout(() => (armed = false), 4000);
-			return;
-		}
-		resetDemo();
-		cart.clear();
-		armed = false;
-		location.reload();
-	}
 </script>
 
-<!-- пока сайт не принимает заявки (их включают в админке), это видно каждому посетителю -->
-<div class={['protobar', { 'protobar--open': unfolded }]} hidden={!live.ready || live.orders} bind:this={proto}>
-	<div class="container protobar__in">
-		<!-- на телефоне полоса свёрнута в строку, «Как попробовать» её раскрывает -->
-		<p class="modeline">
-			<span class="modeline__short">Новая версия сайта</span>
-			<span class="modeline__full"
-				>Новая версия сайта салона «Портал», пока демонстрационная. Цен нет: покупатель собирает позиции в корзину или оставляет заявку,
-				менеджер называет цену. Заявки сохраняются только в этом браузере и никуда не отправляются.</span
-			>
-		</p>
-		<button type="button" class="protomore" aria-expanded={unfolded} onclick={() => (unfolded = !unfolded)}>{unfolded ? 'Свернуть' : 'Как попробовать'}</button>
-		<a class="protolink" href={href.desk()}>Заявки менеджеру <b>{fresh}</b></a>
-		<button type="button" class="protolink" data-demo-reset data-armed={armed || undefined} onclick={reset}>
-			{armed ? 'Точно стереть? Нажмите ещё раз' : 'Начать демо заново'}
-		</button>
-	</div>
-</div>
+<!-- пока эта метка на экране, страница не прокручена и тени под шапкой нет -->
+<div bind:this={top}></div>
 
-<header class="topbar" bind:this={bar} data-open={menu ? '1' : '0'} data-stuck={stuck ? '1' : '0'}>
+<header class="topbar" bind:this={bar} data-cart={live.orders ? '1' : '0'} data-open={menu ? '1' : '0'} data-stuck={stuck ? '1' : '0'}>
 	<div class="topbar__strip">
 		<div class="container">
 			<span>{SALON.address}</span>
@@ -183,7 +147,9 @@
 				<b>{live.phone}</b>
 				<span>позвонить в салон</span>
 			</a>
-			<a class="cart" href={href.cart()} aria-current={path.endsWith('/korzina/') ? 'page' : undefined}><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b>{cart.lines.length}</b></a>
+			{#if live.orders}
+				<a class="cart" href={href.cart()} aria-current={path.endsWith('/korzina/') ? 'page' : undefined}><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b>{cart.lines.length}</b></a>
+			{/if}
 			<button type="button" class="burger" aria-expanded={menu} aria-controls="nav" aria-label="Меню" onclick={() => (menu = !menu)}><span></span></button>
 		</div>
 	</div>
