@@ -53,7 +53,7 @@
 <div class="adm__state" data-on={cfg?.on || undefined}>
 	<p>
 		{#if cfg?.on}<b>Сайт принимает заявки.</b> Они приходят сюда и на почту: {cfg.mail.join(', ')}.
-		{:else}<b>Сайт пока не принимает заявки.</b> Он работает как демо: заявка остаётся в браузере покупателя.{/if}
+		{:else}<b>Сайт пока не принимает заявки.</b> Вместо формы и корзины покупатель видит телефон салона и ссылку на ВКонтакте.{/if}
 	</p>
 	<button type="button" class="btn btn--outline btn--mini" aria-expanded={setup} onclick={open}>{setup ? 'Свернуть' : 'Настроить'}</button>
 </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Страница коллекции: все модели, крупно по нажатию, заявка на выбранную. Перенесено из r31/cat.js (renderDetail).
+	// Страница коллекции: все модели, крупно по нажатию, заявка на выбранную (без приёма заявок телефон салона). Перенесено из r31/cat.js (renderDetail).
 	// ?m=3 в адресе: открыть с выбранной моделью (так ведёт поиск).
 	import { tick } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
@@ -9,6 +9,7 @@
 	import { cart } from '#lib/cart.svelte.ts';
 	import { isSeries, isTile, isWall, nameOf, units, words } from '#lib/kinds.ts';
 	import { lineOf, lineText, qtyUnit } from '#lib/text.ts';
+	import CallSalon from '#lib/components/CallSalon.svelte';
 	import Crumbs from '#lib/components/Crumbs.svelte';
 	import Finishes from '#lib/components/Finishes.svelte';
 	import Head from '#lib/components/Head.svelte';
@@ -30,8 +31,8 @@
 	let added = $state(false);
 	let barShown = $state(false);
 	let card: { open: (i: number) => void } | undefined = $state();
-	let form: OrderForm | undefined = $state();
-	let ask: HTMLButtonElement | undefined = $state();
+	let form: OrderForm | undefined = $state(), contacts: CallSalon | undefined = $state();
+	let ask: HTMLElement | undefined = $state();
 	let tiles: HTMLButtonElement[] = $state([]);
 
 	// из поиска пришли к конкретной модели: она в рамке и видна
@@ -43,9 +44,9 @@
 		if (m >= 0) tick().then(() => tiles[picked]?.scrollIntoView({ block: 'nearest' }));
 	});
 
-	// на телефоне кнопка заявки закреплена внизу, пока на экране нет ни верхней кнопки, ни формы
+	// на телефоне кнопка заявки (или звонка) закреплена внизу, пока на экране нет ни верхней кнопки, ни формы
 	$effect(() => {
-		const formEl = form?.root();
+		const formEl = (form ?? contacts)?.root();
 		if (!ask || !formEl) return;
 		const seen: Record<string, boolean> = {};
 		const io = new IntersectionObserver((list) => {
@@ -224,8 +225,10 @@
 						<p class="pick__note">Дизайн снаружи и изнутри любой на выбор из каталога фабрики. Цена зависит от выбранного дизайна, назовём её по запросу.</p>
 					{/if}
 					<div class="pick__act">
-						<button type="button" class="btn" bind:this={ask} onclick={() => form?.focus()}>Оставить заявку</button>
-						<button type="button" class="btn btn--outline" onclick={toCart}>{added ? 'Добавлено' : 'В корзину'}</button>
+						{#if live.orders}
+							<button type="button" class="btn" bind:this={ask} onclick={() => form?.focus()}>Оставить заявку</button>
+							<button type="button" class="btn btn--outline" onclick={toCart}>{added ? 'Добавлено' : 'В корзину'}</button>
+						{:else}<a class="btn" bind:this={ask} href={live.tel}>Позвонить: {live.phone}</a>{/if}
 						<button type="button" class="btn btn--outline" onclick={() => card?.open(selected)}>Рассмотреть крупно</button>
 					</div>
 				</div>
@@ -252,16 +255,19 @@
 		{#if data.kit}{#key item.code}<Kit {item} kit={data.kit} />{/key}{/if}
 
 		<div class="coll__form">
-			{#key item.code}
-				<OrderForm bind:this={form} key="one" {qty} consentV={data.consentV} hint={say.hint}
-					what={lineText(line(selected, null))}
-					lines={(q) => [line(selected, q)]} />
-			{/key}
+			{#if live.orders}
+				{#key item.code}
+					<OrderForm bind:this={form} key="one" {qty} consentV={data.consentV} hint={say.hint}
+						what={lineText(line(selected, null))}
+						lines={(q) => [line(selected, q)]} />
+				{/key}
+			{:else}<CallSalon bind:this={contacts} what={lineText(line(selected, null))} />{/if}
 		</div>
 
 		<div class="askbar" hidden={!barShown}>
 			<span>{item.vars[selected].name}</span>
-			<button type="button" class="btn" onclick={() => form?.focus()}>Оставить заявку</button>
+			{#if live.orders}<button type="button" class="btn" onclick={() => form?.focus()}>Оставить заявку</button>
+			{:else}<a class="btn" href={live.tel}>Позвонить</a>{/if}
 		</div>
 	</div>
 </main>

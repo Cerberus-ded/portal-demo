@@ -1,9 +1,12 @@
 <script lang="ts">
 	// Корзина: позиции из коллекций, количество, одна заявка на всё. Цены нет. Перенесено из r31/cat.js (renderCart).
+	// Пока приём заявок выключен, ссылок сюда нет, а по прямому адресу стоят контакты салона.
 	import { onMount } from 'svelte';
 	import { href } from '#lib';
 	import { cart } from '#lib/cart.svelte.ts';
+	import { live } from '#lib/live.svelte.ts';
 	import { plural } from '#lib/text.ts';
+	import CallSalon from '#lib/components/CallSalon.svelte';
 	import Crumbs from '#lib/components/Crumbs.svelte';
 	import OrderForm from '#lib/components/OrderForm.svelte';
 	import type { Order } from '#lib/types.ts';
@@ -24,11 +27,14 @@
 	<Crumbs trail={[['Каталог', href.catalog()], ['Корзина']]} />
 	<div class="pagehead">
 		<h1>Корзина</h1>
-		<p>Цен на сайте нет: соберите позиции и отправьте одну заявку, менеджер назовёт цену и подтвердит наличие.</p>
+		{#if live.orders}<p>Цен на сайте нет: соберите позиции и отправьте одну заявку, менеджер назовёт цену и подтвердит наличие.</p>{/if}
 	</div>
 
 	<div class="cartbox">
-		{#if !cart.ready}
+		{#if live.ready && !live.orders}
+			<CallSalon title="Корзина пока не работает" />
+			<div class="cartbox__act"><a class="btn btn--outline" href={href.catalog()}>В каталог</a></div>
+		{:else if !cart.ready || !live.ready}
 			<p>Загружаем корзину.</p>
 		{:else if cart.lines.length || done}
 			{#if !done}

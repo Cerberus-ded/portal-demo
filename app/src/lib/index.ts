@@ -10,7 +10,6 @@ export const href = {
 	item: (s: string, slug: string, q = '') => go(`/katalog/${s}/${slug}/${q}`),
 	project: () => go('/3d-proekt/'),
 	cart: () => go('/korzina/'),
-	desk: () => go('/zayavki/'),
 	admin: () => go('/admin/'),
 	doc: (key: string) => go(`/dokumenty/${key}/`)
 };

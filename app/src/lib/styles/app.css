@@ -1,23 +1,6 @@
 /* Дополнения Svelte-версии к стилям демо */
-button.protolink { background: transparent; font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
-button.protolink:hover { background: var(--color-ink); color: var(--color-paper); }
-[data-demo-reset][data-armed] { background: var(--color-bad); border-color: var(--color-bad); color: var(--color-paper); }
-.order--done .order__demo { font-size: var(--text-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-left: 3px solid var(--color-accent); max-width: 70ch; }
-a.protolink { text-decoration: none; }
-.protomore, .modeline__short { display: none; }
-@media (max-width: 720px) {
-  .protobar:not(.protobar--open) :is(.modeline__full, .protolink) { display: none; }
-  .protobar:not(.protobar--open) .modeline__short { display: inline; }
-  .protobar:not(.protobar--open) .protobar__in { flex-wrap: nowrap; justify-content: space-between; padding-block: var(--space-xs); }
-  .protobar:not(.protobar--open) .modeline { flex: 0 1 auto; font-weight: 600; color: var(--color-ink); }
-  .protomore {
-    display: inline-flex; align-items: center; gap: var(--space-2xs); flex: 0 0 auto; min-height: 40px; padding: 0 var(--space-sm);
-    background: transparent; color: var(--color-ink); border: var(--rule-bar) solid var(--color-rule); border-radius: var(--radius-ctl);
-    font: inherit; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; cursor: pointer;
-  }
-  .protomore::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); }
-  .protobar--open .protomore::after { transform: translateY(2px) rotate(-135deg); }
-}
+/* без корзины (приём заявок выключен) в шапке телефона хватает места для кнопки звонка */
+@media (max-width: 720px) { .topbar[data-cart="0"] .tools__tel { display: inline-flex; } }
 /* документ отдельной страницей (в демо он открывался окном поверх каталога) */
 .docpage { max-width: 76ch; padding-block: var(--space-lg) var(--space-2xl); display: grid; gap: var(--space-sm); }
 .docpage h1 { margin-bottom: var(--space-xs); }

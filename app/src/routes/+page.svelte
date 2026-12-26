@@ -146,7 +146,7 @@
 				</a>
 			{/each}
 		</div>
-		{#if live.ready && !live.orders}<p class="note">Прототип главной. Число коллекций считается по каталогу, акции со сроком и работы демонстрационные.</p>{/if}
+		{#if live.ready && !live.site}<p class="note">Прототип главной. Число коллекций считается по каталогу, акции со сроком и работы демонстрационные.</p>{/if}
 	</section>
 
 	<div class="band">
@@ -274,8 +274,8 @@
 						<div>
 							<dt>Пишите нам</dt>
 							<dd>
-								<a href={SALON.vk} target="_blank" rel="noopener">Группа ВКонтакте</a><br />
-								{#if max}<a href={max} target="_blank" rel="noopener">Макс</a>{:else if !live.orders}<mark class="legal-fill">ссылка на Макс</mark>{/if}
+								<a href={SALON.vk} target="_blank" rel="noopener">Группа ВКонтакте</a>
+								{#if max}<br /><a href={max} target="_blank" rel="noopener">Макс</a>{/if}
 							</dd>
 						</div>
 					</dl>
