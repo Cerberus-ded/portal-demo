@@ -38,7 +38,7 @@ class Live {
 	tel = $derived('tel:+' + this.contacts.phone);
 	hours = $derived(hourRows(this.contacts).map(([d, h]) => d.toLowerCase() + ' ' + h).join(', '));
 	everyDay = $derived(!!(this.contacts.week && this.contacts.sat && this.contacts.sun));
-	/** сайт принимает заявки: они уходят на сервер салона. Пока нет, ни форм, ни корзины на страницах нет, вместо них телефон */
+	/** сайт принимает заявки: они уходят на сервер салона. Пока нет, форм на страницах нет, вместо них телефон */
 	orders = $derived(!!this.site?.orders);
 	promos = $derived((this.site?.promos ?? []).filter((p) => !isOver(p)));
 	private codes = $derived(new Set((this.site?.hidden ?? []).map((x) => x.code)));

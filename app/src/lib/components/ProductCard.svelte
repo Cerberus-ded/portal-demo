@@ -6,15 +6,16 @@
 	import { swiper } from '#lib/fit.ts';
 	import { live } from '#lib/live.svelte.ts';
 	import { baseName, cardWords, isSeries, isTile, isWall, nameOf, sidesOf, tileMax } from '#lib/kinds.ts';
+	import CartButton from './CartButton.svelte';
 	import Zoom from './Zoom.svelte';
-	import type { Design, Item } from '#lib/types.ts';
+	import type { CartLine, Design, Item } from '#lib/types.ts';
 
 	let {
 		item,
 		at = $bindable(0),
-		onCart,
+		line,
 		onForm
-	}: { item: Item; at: number; onCart: (i: number) => void; onForm: (i: number) => void } = $props();
+	}: { item: Item; at: number; line: (i: number) => CartLine; onForm: (i: number) => void } = $props();
 
 	// обои: характеристики коллекции, когда у артикула своих нет: как их называет карточка
 	const WALL_KEYS: Record<string, string> = { 'Размер рулона': 'Размеры', Страна: 'Производство', 'Страна происхождения': 'Производство', 'Раппорт (см)': 'Раппорт' };
@@ -27,7 +28,7 @@
 	let shut: HTMLButtonElement;
 	let img: HTMLImageElement | undefined = $state();
 	let zoom: Zoom | undefined = $state();
-	let shown = $state(false), added = $state(false), pic = $state(0);
+	let shown = $state(false), pic = $state(0);
 	/** какое крупное фото уже приехало: пока оно едет, стоит мелкое */
 	let loaded = $state('');
 	/** альбомный ли снимок: плитка лежит, как у фабрики на фото */
@@ -108,7 +109,6 @@
 	function pick(i: number) {
 		at = i;
 		pic = 0;
-		added = false;
 	}
 	const move = (k: number) => n > 1 && pick((at + k + n) % n);
 	const swipe = swiper(move);
@@ -207,8 +207,8 @@
 				<div class="wcard__acts">
 					{#if live.orders}
 						<button type="button" class="btn" onclick={() => { dlg.close(); onForm(at); }}>Оставить заявку</button>
-						<button type="button" class="btn btn--outline" onclick={() => { onCart(at); added = true; }}>{added ? 'Добавлено' : 'В корзину'}</button>
 					{:else}<a class="btn" href={live.tel}>Позвонить: {live.phone}</a>{/if}
+					<CartButton line={line(at)} />
 				</div>
 				<p class="wcard__note">
 					{#if item.any}Дизайн снаружи и изнутри любой на выбор из каталога фабрики. Цена зависит от дизайна, назовём её по запросу.

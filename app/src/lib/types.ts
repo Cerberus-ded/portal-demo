@@ -211,6 +211,12 @@ export interface Line {
 	unit: string;
 	qty: number | null;
 }
+/** строка корзины: к позиции заявки фото, тип товара и артикул, чтобы показать её без данных коллекции */
+export interface CartLine extends Line {
+	pic?: string;
+	kind?: string;
+	art?: string;
+}
 
 export interface Order {
 	id: string;

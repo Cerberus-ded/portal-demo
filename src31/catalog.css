@@ -556,24 +556,51 @@ h2 { font-size: var(--text-title); max-width: 26ch; }
 .ticket a { text-decoration: underline; text-underline-offset: 3px; }
 .ticket[data-status="closed"] { opacity: 0.72; }
 
-/* ---- the cart: several positions in one order ---- */
-.cartbox { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding: var(--space-xl); margin-block: var(--space-xl); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
-.lines td { padding: var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); vertical-align: middle; }
-.lines__unit { margin-left: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
-.lines td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.lines tr:last-child td { font-weight: 600; border-bottom: 0; }
-.cartbox > p { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 70ch; }
-.lines td + td { padding-left: var(--space-md); }
-.lines input { width: 88px; min-height: 40px; padding: 0 var(--space-xs); background: var(--color-paper); color: var(--color-ink); font-variant-numeric: tabular-nums; font-size: var(--text-sm); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-ctl); }
-.lines small { display: block; font-size: var(--text-xs); color: var(--color-muted); }
-.cartbox__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-@media (max-width: 560px) {
-  .cartbox { padding: var(--space-md); }
-  .lines td + td { padding-left: var(--space-xs); }
-  .lines td:nth-child(2) { white-space: nowrap; }
-  .lines input { width: 56px; }
-  .lines__unit { margin-left: var(--space-2xs); }
+/* ---- корзина: слева товары с фото и количеством, справа заявка на все ---- */
+.basket { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-xl) var(--space-2xl); align-items: start; padding-bottom: var(--space-3xl); }
+.basket--one { grid-template-columns: minmax(0, 1fr); }
+.basket__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+.basket__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2xs) var(--space-md); }
+.basket__lead { max-width: 60ch; color: var(--color-ink-2); }
+.basket__list { border-top: var(--rule-hair) solid var(--color-rule); }
+.basket__list > li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.basket__line { display: grid; grid-template-columns: 96px minmax(0, 1fr) 208px 44px; align-items: center; gap: var(--space-2xs) var(--space-md); padding-block: var(--space-md); }
+.basket__pic { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; padding: var(--space-2xs); background: var(--color-leaf-ground); border: var(--rule-hair) solid var(--color-hair); border-radius: var(--radius-ctl); }
+.basket__pic img { max-width: 100%; max-height: 100%; filter: var(--photo-filter); }
+.basket__name { font-weight: 600; overflow-wrap: anywhere; }
+/* отступы у ссылки под палец, строку они не раздвигают */
+.basket__name a { display: inline-block; margin-block: -10px; padding-block: 10px; text-decoration: none; }
+.basket__name a:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.basket__sub { margin-top: var(--space-3xs); font-size: var(--text-xs); color: var(--color-muted); }
+.basket__x { width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-ctl); background: transparent; color: var(--color-muted); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.basket__x:hover { background: var(--color-paper-2); color: var(--color-ink); }
+.basket__gone { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) var(--space-sm); background: var(--color-paper-2); font-size: var(--text-sm); }
+.basket__acts { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.qty { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2xs) var(--space-xs); }
+.qty__field { display: flex; border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-ctl); }
+.qty__field:focus-within { border-color: var(--color-accent); }
+.qty button { width: 42px; height: 42px; padding: 0; border: 0; background: transparent; color: var(--color-ink); font: inherit; font-size: var(--text-xl); line-height: 1; cursor: pointer; touch-action: manipulation; }
+.qty button:hover { background: var(--color-accent-soft); }
+.qty button:disabled { background: transparent; color: var(--color-rule); cursor: default; }
+.qty input { width: 52px; height: 42px; padding: 0; border: 0; background: transparent; color: var(--color-ink); font: inherit; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.qty__unit { font-size: var(--text-sm); color: var(--color-ink-2); }
+/* метраж и рулоны не указаны: их посчитает менеджер */
+.qty__note { grid-column: 1 / -1; font-size: var(--text-xs); color: var(--color-muted); }
+.qty:not([data-empty]) .qty__note { display: none; }
+@media (max-width: 1100px) { .basket { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .basket__line { grid-template-columns: 84px minmax(0, 1fr) 44px; align-items: start; }
+  .basket__pic { grid-row: span 2; width: 84px; height: 84px; }
+  .basket__what { grid-column: 2 / -1; grid-row: 1; }
+  .basket__name { padding-right: 36px; }
+  .basket__x { grid-column: 3; grid-row: 1; margin: -10px -10px 0 0; }
+  .qty { grid-column: 2 / -1; margin-top: var(--space-2xs); }
+  .basket__acts .btn { flex: 1 1 auto; }
 }
+/* товар уже в корзине: кнопка ведёт в неё */
+.btn[data-in] { border-color: var(--color-accent); color: var(--color-accent); }
+@media (hover: hover) { .btn[data-in]:hover { background: var(--color-accent); color: var(--color-accent-ink); } }
+@media (hover: none) { .btn[data-in]:hover { background: transparent; border-color: var(--color-accent); color: var(--color-accent); } }
 
 /* ---- footer ---- */
 .foot { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-xl); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-lg); font-size: var(--text-xs); color: var(--color-muted); }
@@ -1095,8 +1122,8 @@ mark.legal-fill { background: color-mix(in oklab, var(--color-accent) 22%, trans
   .foot a { padding-block: 10px; }
   .foot__legal a, .foot__nav a { display: inline-block; }
 }
-/* дверь крупно поверх страницы или открыта корзина: нижняя панель заявки на одну модель не нужна */
-html:has(.viewer[open]) .askbar, html:has(.wcard[open]) .askbar, body:has(#cartbox:not([hidden])) .askbar { display: none; }
+/* дверь крупно поверх страницы: нижняя панель заявки на одну модель не нужна */
+html:has(.viewer[open]) .askbar, html:has(.wcard[open]) .askbar { display: none; }
 @media (max-width: 720px) { .order textarea { min-height: 128px; } }
 
 /* ---- раздел из брендов (сантехника): сжатая сетка логотипов, сначала все, ниже по категориям ---- */

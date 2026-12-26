@@ -63,6 +63,21 @@ ok(inbox.n === 1 && /Проверка/.test(inbox.txt) && /Техно/.test(inbo
 ok(/Согласие на обработку данных\s*дано, редакция от 18 ноября 2026/.test(inbox.txt), "the order keeps which consent was given", inbox.txt.slice(0, 300));
 await p.screenshot({ path: join(shots, "demo-inbox.png") });
 
+// the cart: a screen of its own, one line per product, what was taken out can come back, one order for everything
+const kept = () => p.evaluate(() => JSON.parse(localStorage.getItem("cart") || "[]").map((l) => l.qty).join());
+for (const h of ["mezhkomnatnye-LORD-TECHNO", "plitka-GLOBALTILE-AVENTURA"]) { await open(p, "katalog.html#" + h); await clickText(p, ".pick__act .btn", "В корзину"); }
+ok(await p.evaluate(() => /В корзине/.test(document.querySelector(".pick__act [data-in]").textContent) && document.getElementById("cartN").textContent === "2"), "cart: two products, the button now leads to the cart");
+await p.evaluate(() => { window.scrollTo(0, document.body.scrollHeight); document.getElementById("cart").click(); }); await wait(900);
+let k = await p.evaluate(() => ({ y: scrollY, h: document.getElementById("title").textContent, lines: document.querySelectorAll(".basket__line").length, pics: [...document.querySelectorAll(".basket__pic img")].filter((i) => i.naturalWidth > 0).length }));
+ok(k.y === 0 && k.h === "Корзина" && k.lines === 2 && k.pics === 2, "cart: opens at its top, both products with photos", k);
+await p.click(".basket__line:nth-child(1) .qty button:last-child"); await p.type(".basket__line:nth-child(2) .qty input", "12,5");
+ok(await kept() === "2,12.5", "cart: + and a typed area are saved", await kept());
+await p.click(".basket__line:nth-child(1) .basket__x"); const less = await kept(); await clickText(p, ".basket__gone button", "Вернуть");
+ok(less === "12.5" && await kept() === "2,12.5", "cart: taken out and brought back", less);
+// the name and phone are still there from the first order
+await p.click("#cart-ok"); await p.click('#cart-order button[type="submit"]'); await wait(1200);
+ok(await p.evaluate(() => document.querySelectorAll(".order--done .order__list li").length === 2 && !document.getElementById("cartN").textContent), "cart: one order for both, then the cart is empty");
+
 // the admin: a promotion and a work with a photo
 await open(p, "katalog.html#admin");
 await clickText(p, ".adm__head .btn", "Добавить акцию"); await wait(200);

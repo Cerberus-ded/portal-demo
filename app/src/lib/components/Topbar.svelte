@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Шапка: салон, меню с разделами каталога, поиск, телефон, корзина (она только при включённом приёме заявок).
+	// Шапка: салон, меню с разделами каталога, поиск, телефон, корзина.
 	// Перенесено из r31/cat.body.html и home.body.html: та же разметка и те же классы base.css.
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -79,7 +79,7 @@
 <!-- пока эта метка на экране, страница не прокручена и тени под шапкой нет -->
 <div bind:this={top}></div>
 
-<header class="topbar" bind:this={bar} data-cart={live.orders ? '1' : '0'} data-open={menu ? '1' : '0'} data-stuck={stuck ? '1' : '0'}>
+<header class="topbar" bind:this={bar} data-orders={live.orders ? '1' : '0'} data-open={menu ? '1' : '0'} data-stuck={stuck ? '1' : '0'}>
 	<div class="topbar__strip">
 		<div class="container">
 			<span>{SALON.address}</span>
@@ -147,9 +147,7 @@
 				<b>{live.phone}</b>
 				<span>позвонить в салон</span>
 			</a>
-			{#if live.orders}
-				<a class="cart" href={href.cart()} aria-current={path.endsWith('/korzina/') ? 'page' : undefined}><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b>{cart.lines.length}</b></a>
-			{/if}
+			<a class="cart" href={href.cart()} aria-current={path.endsWith('/korzina/') ? 'page' : undefined}><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b>{cart.lines.length || ''}</b></a>
 			<button type="button" class="burger" aria-expanded={menu} aria-controls="nav" aria-label="Меню" onclick={() => (menu = !menu)}><span></span></button>
 		</div>
 	</div>
