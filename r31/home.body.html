@@ -57,7 +57,7 @@
         <b>+7 (996) 220-36-22</b>
         <span>позвонить в салон</span>
       </a>
-      <a class="cart" id="cart" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#korzina"><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b>0</b></a>
+      <a class="cart" id="cart" href="https://claude.ai/artifact/MTMYB5MvJyFsLYuVuPdNih#korzina"><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b></b></a>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span></button>
     </div>
   </div>
@@ -344,9 +344,9 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
 
-  // сколько позиций в корзине: корзина живёт в каталоге, здесь только счётчик
+  // сколько товаров в корзине: корзина живёт в каталоге, здесь только счётчик
   function render() {
-    try { $("cart").querySelector("b").textContent = String(JSON.parse(localStorage.getItem("cart") || "[]").length); } catch (e) {}
+    try { $("cart").querySelector("b").textContent = JSON.parse(localStorage.getItem("cart") || "[]").length || ""; } catch (e) {}
   }
 
   // ---- the catalogue drop panel ----

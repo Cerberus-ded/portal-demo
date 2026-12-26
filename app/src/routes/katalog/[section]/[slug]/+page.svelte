@@ -6,10 +6,11 @@
 	import { href, file } from '#lib';
 	import { SALON } from '#lib/site.ts';
 	import { live } from '#lib/live.svelte.ts';
-	import { cart } from '#lib/cart.svelte.ts';
+	import { cartLine } from '#lib/cart.svelte.ts';
 	import { isSeries, isTile, isWall, nameOf, units, words } from '#lib/kinds.ts';
 	import { lineOf, lineText, qtyUnit } from '#lib/text.ts';
 	import CallSalon from '#lib/components/CallSalon.svelte';
+	import CartButton from '#lib/components/CartButton.svelte';
 	import Crumbs from '#lib/components/Crumbs.svelte';
 	import Finishes from '#lib/components/Finishes.svelte';
 	import Head from '#lib/components/Head.svelte';
@@ -28,7 +29,6 @@
 
 	let picked = $state(0);
 	const selected = $derived(picked < n ? picked : 0);
-	let added = $state(false);
 	let barShown = $state(false);
 	let card: { open: (i: number) => void } | undefined = $state();
 	let form: OrderForm | undefined = $state(), contacts: CallSalon | undefined = $state();
@@ -67,15 +67,6 @@
 	// плитка и полы в м², обои в рулонах: сколько, посчитает менеджер
 	const qty = $derived(unit === 'м²' ? { unit: 'м²', one: false } : wall ? { unit: 'рулонов', one: false } : { unit: 'шт.', one: true });
 	const line = (i: number, q: number | null) => lineOf(item, item.vars[i], q, data.F);
-	function addToCart(i: number) {
-		cart.load();
-		cart.add(line(i, unit === 'м²' ? null : 1));
-	}
-	function toCart() {
-		addToCart(selected);
-		added = true;
-		setTimeout(() => (added = false), 1400);
-	}
 	function toForm(i: number) {
 		picked = i;
 		form?.focus();
@@ -227,8 +218,8 @@
 					<div class="pick__act">
 						{#if live.orders}
 							<button type="button" class="btn" bind:this={ask} onclick={() => form?.focus()}>Оставить заявку</button>
-							<button type="button" class="btn btn--outline" onclick={toCart}>{added ? 'Добавлено' : 'В корзину'}</button>
 						{:else}<a class="btn" bind:this={ask} href={live.tel}>Позвонить: {live.phone}</a>{/if}
+						<CartButton line={cartLine(item, selected, data.F)} />
 						<button type="button" class="btn btn--outline" onclick={() => card?.open(selected)}>Рассмотреть крупно</button>
 					</div>
 				</div>
@@ -273,5 +264,5 @@
 </main>
 
 {#key item.code}
-	<ProductCard {item} bind:this={card} bind:at={() => selected, (i) => (picked = i)} onCart={addToCart} onForm={toForm} />
+	<ProductCard {item} bind:this={card} bind:at={() => selected, (i) => (picked = i)} line={(i) => cartLine(item, i, data.F)} onForm={toForm} />
 {/key}

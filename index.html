@@ -305,7 +305,8 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md);
   transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
 }
 .cart:hover { background: var(--color-ink); color: var(--color-paper); }
-.cart b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cart b { min-width: 22px; padding: 0 6px; border-radius: 11px; background: var(--color-accent); color: var(--color-accent-ink); font-size: var(--text-2xs); font-weight: 700; line-height: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+.cart b:empty { display: none; }
 .cart__ico { display: none; }
 
 .burger { display: none; align-items: center; justify-content: center; width: 46px; height: 46px; background: transparent; border: var(--rule-bar) solid var(--color-rule); border-radius: var(--radius-ctl); color: var(--color-ink); cursor: pointer; }
@@ -551,8 +552,9 @@ html[data-seek] { overflow: hidden; scrollbar-gutter: stable; }
   /* on a phone the sticky header keeps only the name and the menu: the address and hours are on the page itself */
   .topbar__strip { display: none; }
   .brand img { height: 30px; }
-  /* корзина значком со счётчиком: слово оставалось бы за счёт логотипа */
-  .cart { position: relative; padding: 0 var(--space-sm); }
+  /* корзина значком, счётчик на углу: слово оставалось бы за счёт логотипа */
+  .cart { position: relative; justify-content: center; width: 46px; height: 46px; padding: 0; border-color: var(--color-rule); }
+  .cart b { position: absolute; top: -8px; right: -6px; }
   .cart__ico { display: block; }
   .cart span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .topbar__main { gap: var(--space-sm); }
@@ -1060,7 +1062,7 @@ window.PortalDemo = (function () {
         <b>+7 (996) 220-36-22</b>
         <span>позвонить в салон</span>
       </a>
-      <a class="cart" id="cart" href="katalog.html#korzina"><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b>0</b></a>
+      <a class="cart" id="cart" href="katalog.html#korzina"><svg class="cart__ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.5a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Zm4 0V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Корзина</span> <b></b></a>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span></button>
     </div>
   </div>
@@ -3045,9 +3047,9 @@ window.PortalCookieDoc = "katalog.html#cookie";
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
 
-  // сколько позиций в корзине: корзина живёт в каталоге, здесь только счётчик
+  // сколько товаров в корзине: корзина живёт в каталоге, здесь только счётчик
   function render() {
-    try { $("cart").querySelector("b").textContent = String(JSON.parse(localStorage.getItem("cart") || "[]").length); } catch (e) {}
+    try { $("cart").querySelector("b").textContent = JSON.parse(localStorage.getItem("cart") || "[]").length || ""; } catch (e) {}
   }
 
   // ---- the catalogue drop panel ----

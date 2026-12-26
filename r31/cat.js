@@ -85,17 +85,27 @@
   var active = {};
   var openId = null;
   var sortBy = "brand";
-  var view = "root";               // root: все разделы, section: раздел или коллекция, inbox: заявки, admin: админка, project: 3D-проект
+  var view = "root";               // root: все разделы, section: раздел или коллекция, cart: корзина, inbox: заявки, admin: админка, project: 3D-проект
   var selected = 0, nextSel = null;  // выбранная модель на странице коллекции
   var backY = 0, backSec = null;     // куда вернуться из коллекции в сетку
-  var cart = [];
-  var cartOpen = false;
-  var cartSeen = false;
-  var cartDone = null;
+  var cart = readCart();
+  var cartDone = null;               // заявка из корзины, которая только что ушла
+  var gone = null;                   // что убрали из корзины последним: { say, at, was }, чтобы вернуть
   // Что покупатель уже ввёл: не теряем при смене варианта.
   var draft = { name: "", phone: "", via: "call", comment: "", ok: false };
-  try { var kept = JSON.parse(localStorage.getItem("cart") || "[]"); if (Array.isArray(kept)) cart = kept; } catch (e) {}
   var openFacets = {};
+  // в корзине одна строка на товар: повторы, сохранённые прежней корзиной, складываются
+  function inCart(list, l) { return list.filter(function (x) { return x.s === l.s && x.code === l.code && x.vcode === l.vcode; })[0]; }
+  function readCart() {
+    var kept = null, list = [];
+    try { kept = JSON.parse(localStorage.getItem("cart")); } catch (e) {}
+    (Array.isArray(kept) ? kept : []).forEach(function (l) {
+      var was = inCart(list, l);
+      if (was) was.qty = (was.qty || 0) + (l.qty || 0) || null; else list.push(l);
+    });
+    return list;
+  }
+  if (cart.length) saveCart();       // счётчик на главной считает строки: пусть видит уже сложенные
   function saveCart() { try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) {} }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -310,6 +320,8 @@
       view = "admin"; openId = null;
     } else if (id === "3d-proekt") {
       view = "project"; openId = null;
+    } else if (id === "korzina") {
+      view = "cart"; openId = null;
     } else if (SECTIONS.some(function (x) { return x.id === id; })) {
       if (id !== current) {
         current = id; active = {}; openFacets = {};
@@ -327,7 +339,6 @@
       }
     } else {
       view = "root"; openId = null;
-      if (id === "korzina") cartOpen = true;
     }
     pendingActive = null;
     renderAll();
@@ -408,6 +419,7 @@
     $("crumbCatLi").hidden = view === "project";
     if (view === "project") { $("navCat").removeAttribute("aria-current"); $("navProj").setAttribute("aria-current", "page"); }
     else { $("navCat").setAttribute("aria-current", "page"); $("navProj").removeAttribute("aria-current"); }
+    if (view === "cart") $("cart").setAttribute("aria-current", "page"); else $("cart").removeAttribute("aria-current");
 
     var now = $("crumbNow"), secLi = $("crumbSecLi"), cat = $("crumbCat"), it = openedItem();
     if (view === "root") {
@@ -418,6 +430,12 @@
       now.hidden = false; secLi.hidden = true;
       now.textContent = "3D-проект";
       document.title = "3D-проект комнаты: раскладка плитки и визуализация, салон «Портал», Димитровград";
+    } else if (view === "cart") {
+      now.hidden = false; secLi.hidden = true; cat.removeAttribute("aria-current");
+      now.textContent = "Корзина";
+      $("title").textContent = "Корзина";
+      $("intro").textContent = "Цен на сайте нет: соберите товары и отправьте одну заявку, менеджер проверит наличие и назовёт цену.";
+      document.title = "Корзина, салон Портал";
     } else if (view === "admin") {
       now.hidden = false; secLi.hidden = true; cat.removeAttribute("aria-current");
       now.textContent = "Админка";
@@ -757,10 +775,12 @@
              finish: x.finish || F[x.fin], unit: qtyUnit(item), qty: qty };
   }
   function qtyText(q) { return String(q).replace(".", ","); }
+  // «1 рулон», «3 рулона»; штуки и метры не склоняются
+  function unitText(unit, q) { return unit === "рулонов" && q ? plural(q, "рулон", "рулона", "рулонов") : unit; }
+  function lineName(l) { return String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ", " + l.variant; }
 
   function lineText(l) {
-    var name = (String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ", " + l.variant).replace(", арт. ", ", артикул производителя ");
-    return l.brand + ", " + name + (l.finish ? ", " + l.finish : "") + (l.qty ? ", " + qtyText(l.qty) + " " + l.unit : "");
+    return l.brand + ", " + lineName(l).replace(", арт. ", ", артикул производителя ") + (l.finish ? ", " + l.finish : "") + (l.qty ? ", " + qtyText(l.qty) + " " + unitText(l.unit, l.qty) : "");
   }
 
   // как покупатель просит связаться; старые заявки прототипа могли прийти со способом «Телеграм»
@@ -1521,7 +1541,7 @@
       });
       paintMates(item, x, inf, w);
       prev.hidden = next.hidden = n < 2;
-      toCart.textContent = "В корзину";
+      paintAdd(toCart, item, st.at);
       note.textContent = item.any ? "Дизайн снаружи и изнутри любой на выбор из каталога фабрики. Цена зависит от дизайна, назовём её по запросу."
         : wall(item) ? "Образцы этих обоев можно посмотреть в салоне: цвет и фактуру по экрану не выбрать." : "Образцы стоят в салоне: цвет и фактуру по экрану не выбрать.";
       // крупное фото в пачке: пока едет, стоит мелкое
@@ -1541,7 +1561,11 @@
     next.addEventListener("click", function () { move(1); });
     shut.addEventListener("click", function () { d.close(); });
     allSpecs.addEventListener("click", function () { leaveTo(".specs"); });
-    toCart.addEventListener("click", function () { addToCart(st.item, st.at); toCart.textContent = "Добавлено"; });
+    toCart.addEventListener("click", function () {
+      if (addToCart(st.item, st.at)) { paintAdd(toCart, st.item, st.at); choose(st.at); return; }
+      d.close();
+      go("korzina");
+    });
     toForm.addEventListener("click", function () { d.close(); choose(st.at); if (st.form) st.form.focus(); });
     d.addEventListener("keydown", function (ev) {
       if (zoomBox && zoomBox.d.open) return;
@@ -1580,11 +1604,18 @@
     wcard.open(item, i, form);
   }
 
+  // положить в корзину; товар уже там — false, и кнопка ведёт в корзину. Сколько метров и рулонов, посчитает менеджер
   function addToCart(item, i) {
-    cart.push(lineOf(item, item.vars[i], qtyUnit(item) === "м²" ? null : 1));
-    saveCart();
-    cartDone = null;
-    renderCart();
+    var l = lineOf(item, item.vars[i], qtyUnit(item) === "шт." ? 1 : null);
+    if (inCart(cart, l)) return false;
+    cart.push(l);
+    cartChanged();
+    return true;
+  }
+  function paintAdd(b, item, i) {
+    var there = !!inCart(cart, lineOf(item, item.vars[i], null));
+    b.textContent = there ? "✓ В корзине, открыть" : "В корзину";
+    b.toggleAttribute("data-in", there);
   }
 
   // выбор модели на странице: рамка у двери, подпись и заявка идут за ним, адрес не меняется
@@ -1592,10 +1623,31 @@
 
   // ---- страница коллекции: все модели, крупно по нажатию, заявка на выбранную ----
   var askWatch = null;
-  function renderDetail() {
-    var box = $("detail");
+  function stopBar() {
     if (askWatch) { askWatch.disconnect(); askWatch = null; }
     document.body.removeAttribute("data-askbar");
+  }
+  // на телефоне кнопка заявки закреплена внизу, пока на экране нет ни одного из away: верхней кнопки, самой формы
+  function askBar(form, away) {
+    var bar = el("div", "askbar"), b = text("button", "btn", "Оставить заявку"), seen = [];
+    b.type = "button";
+    b.addEventListener("click", function () { form.focus(); });
+    bar.appendChild(el("span"));
+    bar.appendChild(b);
+    bar.hidden = true;
+    if (window.IntersectionObserver) {
+      askWatch = new IntersectionObserver(function (list) {
+        list.forEach(function (e) { seen[away.indexOf(e.target)] = e.isIntersecting; });
+        bar.hidden = seen.some(Boolean);
+        if (bar.hidden) document.body.removeAttribute("data-askbar"); else document.body.setAttribute("data-askbar", "1");
+      });
+      away.forEach(function (n) { askWatch.observe(n); });
+    }
+    return bar;
+  }
+  function renderDetail() {
+    var box = $("detail");
+    stopBar();
     box.textContent = "";
     var item = view === "section" ? openedItem() : null;
     box.hidden = !item;
@@ -1698,13 +1750,9 @@
     var ask = text("button", "btn", "Оставить заявку");
     ask.type = "button";
     act.appendChild(ask);
-    var add = text("button", "btn btn--outline", "В корзину");
+    var add = el("button", "btn btn--outline");
     add.type = "button";
-    add.addEventListener("click", function () {
-      addToCart(item, selected);
-      add.textContent = "Добавлено";
-      setTimeout(function () { add.textContent = "В корзину"; }, 1400);
-    });
+    add.addEventListener("click", function () { if (addToCart(item, selected)) paintAdd(add, item, selected); else go("korzina"); });
     act.appendChild(add);
     var look = text("button", "btn btn--outline", "Рассмотреть крупно");
     look.type = "button";
@@ -1825,31 +1873,15 @@
     box.appendChild(formBox);
     ask.addEventListener("click", function () { form.focus(); });
 
-    // на телефоне кнопка заявки закреплена внизу, пока на экране нет ни верхней кнопки, ни формы
-    var bar = el("div", "askbar"), barName = text("span", null, "");
-    var barGo = text("button", "btn", "Оставить заявку");
-    barGo.type = "button";
-    barGo.addEventListener("click", function () { form.focus(); });
-    bar.appendChild(barName);
-    bar.appendChild(barGo);
-    bar.hidden = true;
+    var bar = askBar(form, [ask, form.el]), barName = bar.firstChild;
     box.appendChild(bar);
-    if (window.IntersectionObserver) {
-      var inView = {};
-      askWatch = new IntersectionObserver(function (seen) {
-        seen.forEach(function (e) { inView[e.target === ask ? "ask" : "form"] = e.isIntersecting; });
-        bar.hidden = !!(inView.ask || inView.form);
-        if (bar.hidden) document.body.removeAttribute("data-askbar"); else document.body.setAttribute("data-askbar", "1");
-      });
-      askWatch.observe(ask);
-      askWatch.observe(form.el);
-    }
 
     choose = function (i) {
       selected = i;
       tiles.forEach(function (t, k) { t.setAttribute("aria-pressed", k === i ? "true" : "false"); });
       nm.textContent = item.vars[i].name;
       barName.textContent = item.vars[i].name;
+      paintAdd(add, item, i);
       form.what();
     };
     choose(selected);
@@ -2138,78 +2170,157 @@
     });
   }
 
+  // ---- корзина: свой экран #korzina (владелец 26.12.2026: «сделай нормальную корзину») ----
+  // Слева товары с фото и количеством, справа заявка на все сразу. Цен нет.
+  function goodsCount(n) { return n + " " + plural(n, "товар", "товара", "товаров"); }
+  function cartChanged() { saveCart(); renderCart(); }
+  // убрали товар или всё сразу: до следующего действия можно вернуть, как было
+  function takeOut(say, at, left) {
+    gone = { say: say, at: at, was: cart };
+    cart = left;
+    cartChanged();
+    $("basket").querySelector(".basket__gone button").focus();
+  }
+  function goneNote(tag) {
+    var n = el(tag, "basket__gone"), back = text("button", "btn btn--outline btn--mini", "Вернуть");
+    n.setAttribute("role", "status");
+    n.appendChild(text("span", null, gone.say));
+    back.type = "button";
+    back.addEventListener("click", function () { cart = gone.was; gone = null; cartChanged(); });
+    n.appendChild(back);
+    return n;
+  }
+
+  // количество: − поле +. Двери штуками, не меньше одной; метраж и рулоны можно не указывать, их посчитает менеджер
+  function qtyBox(l, name) {
+    var must = l.unit === "шт.", whole = l.unit !== "м²", box = el("div", "qty"), field = el("div", "qty__field");
+    function step(label, say, by) {
+      var b = text("button", null, label);
+      b.type = "button";
+      b.setAttribute("aria-label", say + ": " + name);
+      b.addEventListener("click", function () { set((l.qty || 0) + by); });
+      return b;
+    }
+    var less = step("−", "Меньше", -1), more = step("+", "Больше", 1), q = el("input"), unit = text("span", "qty__unit", "");
+    q.type = "text"; q.inputMode = whole ? "numeric" : "decimal"; q.autocomplete = "off"; q.maxLength = 7; q.placeholder = "—";
+    q.setAttribute("aria-label", "Количество, " + l.unit + ": " + name);
+    field.appendChild(less); field.appendChild(q); field.appendChild(more);
+    box.appendChild(field); box.appendChild(unit);
+    if (!must) box.appendChild(text("small", "qty__note", "посчитает менеджер"));
+    function read() {
+      var v = parseFloat(q.value.replace(",", ".").replace(/[^\d.]/g, "")) || 0;
+      return whole ? Math.round(v) : Math.round(v * 100) / 100;
+    }
+    function set(v, typing) {
+      v = Math.min(9999, Math.round(v * 100) / 100);
+      l.qty = v > 0 ? v : must ? 1 : null;
+      if (!typing) q.value = l.qty ? qtyText(l.qty) : "";
+      unit.textContent = unitText(l.unit, l.qty);
+      less.disabled = must ? l.qty <= 1 : !l.qty;
+      box.toggleAttribute("data-empty", !l.qty);
+      saveCart();
+    }
+    q.addEventListener("input", function () { set(read(), true); });
+    q.addEventListener("change", function () { set(read()); });
+    set(l.qty || 0);
+    return box;
+  }
+
+  function basketLine(l, i) {
+    var item = ITEMS.filter(function (x) { return x.s === l.s && x.code === l.code; })[0];
+    var at = item ? item.vars.map(function (x) { return x.code; }).indexOf(l.vcode) : -1, x = at < 0 ? null : item.vars[at];
+    var name = lineName(l).replace(/, арт\. .*$/, "");
+    // точка остаётся в конце строки, а не переезжает на следующую
+    var sub = (x ? [cardWords(item, x).t] : []).concat(l.brand, x && x.a ? "арт. " + x.a : [], l.finish || []).join("\u00a0· ");
+    var li = el("li", "basket__line"), pic = el(x ? "a" : "span", "basket__pic"), what = el("div", "basket__what"), nm = el("p", "basket__name");
+    if (x) {
+      // фото и название ведут к этой же модели на странице коллекции
+      pic.href = "#" + l.s + "-" + l.code + "?v=" + encodeURIComponent(l.vcode);
+      pic.tabIndex = -1;
+      pic.setAttribute("aria-hidden", "true");
+      pic.appendChild(photo("", item, at, "s", ""));
+      var a = text("a", null, name);
+      a.href = pic.href;
+      nm.appendChild(a);
+    } else nm.textContent = name;
+    what.appendChild(nm);
+    what.appendChild(text("p", "basket__sub", sub));
+    var rm = text("button", "basket__x", "×");
+    rm.type = "button";
+    rm.setAttribute("aria-label", "Убрать из корзины: " + name);
+    rm.addEventListener("click", function () { takeOut("Убрали: " + name, i, cart.filter(function (y) { return y !== l; })); });
+    [pic, what, qtyBox(l, name), rm].forEach(function (n) { li.appendChild(n); });
+    return li;
+  }
+
+  // список словами: отправить родным, во ВКонтакте или показать в салоне. На телефоне окно «Поделиться», на компьютере копия
+  function shareButton() {
+    var phone = !!navigator.share && matchMedia("(pointer: coarse)").matches;
+    var b = text("button", "btn btn--outline", phone ? "Поделиться списком" : "Скопировать список");
+    b.type = "button";
+    b.addEventListener("click", function () {
+      var list = cartText();
+      if (phone) { navigator.share({ text: list }).catch(function () {}); return; }
+      navigator.clipboard.writeText(list).then(function () { b.textContent = "Список скопирован"; }, function () { b.textContent = "Не скопировалось"; });
+    });
+    return b;
+  }
+  function cartText() {
+    return ["Список из каталога салона «Портал»:"].concat(cart.map(function (l, i) { return i + 1 + ". " + lineText(l); })).join("\n");
+  }
+
   function renderCart() {
-    var box = $("cartbox");
-    $("cartN").textContent = String(cart.length);
-    if (!cartOpen) { box.hidden = true; return; }
-
-    box.hidden = false;
+    var box = $("basket"), n = cart.length;
+    $("cartN").textContent = n || "";
+    box.hidden = view !== "cart";
     box.textContent = "";
-    var hide = text("button", "btn btn--outline", "Свернуть");
-    hide.type = "button";
-    hide.addEventListener("click", function () { cartOpen = false; cartDone = null; renderCart(); });
+    if (view !== "cart") { cartDone = gone = null; return; }
+    stopBar();
+    box.classList.toggle("basket--one", !n);
 
-    if (cartDone) {
-      box.appendChild(doneNote(cartDone));
-      var after = el("div", "cartbox__act");
-      after.appendChild(hide);
-      box.appendChild(after);
+    var main = el("div", "basket__main"), acts = el("div", "basket__acts"), more = text("a", n ? "btn btn--outline" : "btn", n ? "Добавить ещё" : "В каталог");
+    more.href = "#katalog";
+    box.appendChild(main);
+    if (!n) {
+      if (cartDone) main.appendChild(doneNote(cartDone));
+      else {
+        main.appendChild(text("h2", null, "В корзине пока пусто"));
+        main.appendChild(text("p", "basket__lead", "Откройте коллекцию, выберите модель и нажмите «В корзину». Здесь соберётся список, и на всё сразу хватит одной заявки."));
+        if (gone) main.appendChild(goneNote("p"));
+      }
+      acts.appendChild(more);
+      main.appendChild(acts);
       return;
     }
 
-    box.appendChild(text("h2", null, cart.length
-      ? "В корзине " + cart.length + " " + plural(cart.length, "позиция", "позиции", "позиций")
-      : "Корзина пуста"));
+    var head = el("div", "basket__head"), clear = text("button", "rail__reset", "Очистить корзину");
+    head.appendChild(text("h2", null, goodsCount(n)));
+    clear.type = "button";
+    clear.addEventListener("click", function () { takeOut("Корзина очищена.", 0, []); });
+    head.appendChild(clear);
+    main.appendChild(head);
+    var ul = el("ul", "basket__list");
+    cart.forEach(function (l, i) { ul.appendChild(basketLine(l, i)); });
+    if (gone) ul.insertBefore(goneNote("li"), ul.children[gone.at] || null);
+    main.appendChild(ul);
+    acts.appendChild(more);
+    acts.appendChild(shareButton());
+    main.appendChild(acts);
 
-    if (cart.length) {
-      var t = el("table", "lines"), tb = el("tbody");
-      cart.forEach(function (l, i) {
-        var tr = el("tr");
-        var c1 = el("td");
-        c1.appendChild(document.createTextNode(l.brand + ", " + (String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ", " + l.variant)));
-        c1.appendChild(text("small", null, l.finish || ""));
-        tr.appendChild(c1);
-        var c2 = el("td"), q = el("input");
-        q.type = "number"; q.min = "0"; q.step = "any"; q.value = l.qty || "";
-        q.placeholder = l.unit;
-        q.setAttribute("aria-label", "Количество, " + l.unit);
-        q.addEventListener("input", function () { l.qty = q.value === "" ? null : Number(q.value); saveCart(); });
-        c2.appendChild(q);
-        c2.appendChild(text("span", "lines__unit", l.unit));
-        tr.appendChild(c2);
-        var c3 = el("td"), rm = text("button", "btn btn--outline btn--mini", "Убрать");
-        rm.type = "button";
-        rm.addEventListener("click", function () { cart.splice(i, 1); saveCart(); renderCart(); });
-        c3.appendChild(rm);
-        tr.appendChild(c3);
-        tb.appendChild(tr);
-      });
-      t.appendChild(tb);
-      box.appendChild(t);
-      box.appendChild(text("p", null, "Цену и наличие менеджер назовёт, когда свяжется с вами."));
-      var form = orderForm({
-        key: "cart",
-        lines: function () { return cart.map(function (l) { var c = {}; Object.keys(l).forEach(function (k) { if (k !== "price") c[k] = l[k]; }); return c; }); },
-        done: function (order) {
-          cart = []; saveCart(); cartDone = order;
-          renderCart();
-          $("cartbox").scrollIntoView({ block: "start" });
-        }
-      });
-      box.appendChild(form.el);
-    } else {
-      box.appendChild(text("p", null, "Откройте коллекцию, выберите вариант и нажмите «В корзину». Заявка на несколько позиций уйдёт менеджеру одной строкой."));
-    }
-
-    var act = el("div", "cartbox__act");
-    if (cart.length) {
-      var clear = text("button", "btn btn--outline", "Очистить корзину");
-      clear.type = "button";
-      clear.addEventListener("click", function () { cart = []; saveCart(); renderCart(); });
-      act.appendChild(clear);
-    }
-    act.appendChild(hide);
-    box.appendChild(act);
+    var form = orderForm({
+      key: "cart",
+      lines: function () { return cart.map(function (l) { return Object.assign({}, l); }); },
+      done: function (order) {
+        cart = []; gone = null; cartDone = order;
+        cartChanged();
+        window.scrollTo(0, 0);
+        $("basket").querySelector(".order--done").focus({ preventScroll: true });
+      }
+    });
+    box.appendChild(form.el);
+    var bar = askBar(form, [form.el]);
+    bar.firstChild.textContent = goodsCount(n);
+    box.appendChild(bar);
   }
 
   /*ADMIN*/
@@ -2250,7 +2361,6 @@
   });
 
   function renderAll() {
-    renderCart();
     renderCats();
     renderHead();
     renderEmpty();
@@ -2261,6 +2371,7 @@
     renderBrands();
     renderOverview();
     renderDetail();
+    renderCart();
     renderInbox();
     renderAdmin();
     renderProject();
@@ -2316,7 +2427,8 @@
 
   $("reset").addEventListener("click", resetAll);
   $("sort").addEventListener("change", function () { sortBy = $("sort").value; renderGrid(); });
-  $("cart").addEventListener("click", function () { cartOpen = !cartOpen; renderCart(); });
+  // корзину поменяли в соседней вкладке
+  window.addEventListener("storage", function (ev) { if (ev.key === "cart") { cart = readCart(); gone = null; renderCart(); choose(selected); } });
   $("crumbCat").addEventListener("click", function (ev) { ev.preventDefault(); go("katalog"); });
   $("crumbSec").addEventListener("click", function (ev) { ev.preventDefault(); go(current); });
   $("inboxLink").addEventListener("click", function (ev) { ev.preventDefault(); go("zayavki"); });

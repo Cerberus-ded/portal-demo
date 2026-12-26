@@ -53,18 +53,21 @@ export function lineOf(
 		qty
 	};
 }
-const qtyText = (q: number) => String(q).replace('.', ',');
+export const qtyText = (q: number) => String(q).replace('.', ',');
+/** «1 рулон», «3 рулона»; штуки и метры не склоняются */
+export const unitText = (unit: string, q: number | null) => (unit === 'рулонов' && q ? plural(q, 'рулон', 'рулона', 'рулонов') : unit);
+export const lineName = (l: Line) => (String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ', ' + l.variant);
 
 export function lineText(l: Line) {
-	const name = (String(l.variant).indexOf(l.coll) === 0 ? l.variant : l.coll + ', ' + l.variant).replace(', арт. ', ', артикул производителя ');
 	return (
 		l.brand +
 		', ' +
-		name +
+		lineName(l).replace(', арт. ', ', артикул производителя ') +
 		(l.finish ? ', ' + l.finish : '') +
-		(l.qty ? ', ' + qtyText(l.qty) + ' ' + l.unit : '')
+		(l.qty ? ', ' + qtyText(l.qty) + ' ' + unitText(l.unit, l.qty) : '')
 	);
 }
+export const goodsCount = (n: number) => n + ' ' + plural(n, 'товар', 'товара', 'товаров');
 
 // как покупатель просит связаться; старые заявки прототипа могли прийти со способом «Телеграм»
 export const viaText = (v: string) =>

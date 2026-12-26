@@ -1,6 +1,7 @@
 /* Дополнения Svelte-версии к стилям демо */
-/* без корзины (приём заявок выключен) в шапке телефона хватает места для кнопки звонка */
-@media (max-width: 720px) { .topbar[data-cart="0"] .tools__tel { display: inline-flex; } }
+/* приём заявок выключен: в шапке телефона есть и кнопка звонка, на узком экране кнопки для неё сдвигаются */
+@media (max-width: 720px) { .topbar[data-orders="0"] .tools__tel { display: inline-flex; } }
+@media (max-width: 374px) { .topbar[data-orders="0"] :is(.topbar__main, .tools) { gap: var(--space-2xs); } }
 /* на странице 3D-проекта у телефонов в тексте отступы под палец: кнопке звонка они не нужны */
 .proj .order a.btn { margin-block: 0; }
 /* документ отдельной страницей (в демо он открывался окном поверх каталога) */
